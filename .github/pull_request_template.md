@@ -21,9 +21,11 @@ Fixes #
 #### AI assistance
 
 #### PR Readiness Checklist
-- [ ] Testing completed, or not applicable (explained above).
-- [ ] Documentation and changelog updated, where applicable.
-- [ ] Changes checked against the relevant OpenTelemetry specification, where applicable.
+- [ ] `CHANGELOG.md` updated, or not needed for this change
+- [ ] Documentation is updated, or not needed for this change
+- [ ] Changes are verified with spec compliance, or not applicable:
+- [ ] `./tool/setup-hooks.sh` is installed, or `tool/coverage.sh` passes locally
+- [ ] Assisted-by (AI tools used such as "Fable 5", or "None"):
 - [ ] I, a human, authored this pull request and stand behind these changes.
 
 <!-- Remove unused optional sections. Keep Testing (explain if not applicable), AI assistance (write "None" if unused), and the checklist. -->
