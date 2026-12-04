@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OracleCloudAttributes<T extends Object>(String name)
+extension type const OracleCloudAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The OCI realm identifier that indicates the isolated partition in which
   /// the tenancy and its resources reside.
@@ -22,7 +23,7 @@ extension type const OracleCloudAttributes<T extends Object>(String name)
   /// [OCI documentation on realms](https://docs.oracle.com/iaas/Content/General/Concepts/regions.htm)
   ///
   /// Stability: development
-  static const oracleCloudRealm = OracleCloudAttributes<String>(
+  static const oracleCloudRealm = OracleCloudAttributes<String>._(
     'oracle_cloud.realm',
   );
 }

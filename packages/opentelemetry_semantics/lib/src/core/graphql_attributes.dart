@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const GraphqlAttributes<T extends Object>(String name)
+extension type const GraphqlAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The GraphQL document being executed.
   ///
@@ -21,12 +22,14 @@ extension type const GraphqlAttributes<T extends Object>(String name)
   /// it SHOULD do it.
   ///
   /// Stability: development
-  static const graphqlDocument = GraphqlAttributes<String>('graphql.document');
+  static const graphqlDocument = GraphqlAttributes<String>._(
+    'graphql.document',
+  );
 
   /// The name of the operation being executed.
   ///
   /// Stability: development
-  static const graphqlOperationName = GraphqlAttributes<String>(
+  static const graphqlOperationName = GraphqlAttributes<String>._(
     'graphql.operation.name',
   );
 
@@ -35,7 +38,7 @@ extension type const GraphqlAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [GraphqlOperationTypeValues].
-  static const graphqlOperationType = GraphqlAttributes<GraphqlOperationType>(
+  static const graphqlOperationType = GraphqlAttributes<GraphqlOperationType>._(
     'graphql.operation.type',
   );
 }

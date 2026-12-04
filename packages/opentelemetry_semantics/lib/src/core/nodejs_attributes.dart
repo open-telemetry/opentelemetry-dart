@@ -10,17 +10,18 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const NodejsAttributes<T extends Object>(String name)
+extension type const NodejsAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The state of event loop time.
   ///
   /// Stability: development
   ///
   /// Values: [NodejsEventloopStateValues].
-  static const nodejsEventloopState = NodejsAttributes<NodejsEventloopState>(
+  static const nodejsEventloopState = NodejsAttributes<NodejsEventloopState>._(
     'nodejs.eventloop.state',
   );
 }

@@ -10,21 +10,22 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const NfsAttributes<T extends Object>(String name)
+extension type const NfsAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// NFSv4+ operation name.
   ///
   /// Stability: development
-  static const nfsOperationName = NfsAttributes<String>('nfs.operation.name');
+  static const nfsOperationName = NfsAttributes<String>._('nfs.operation.name');
 
   /// Linux: one of "hit" (NFSD_STATS_RC_HITS), "miss" (NFSD_STATS_RC_MISSES),
   /// or "nocache" (NFSD_STATS_RC_NOCACHE -- uncacheable)
   ///
   /// Stability: development
-  static const nfsServerRepcacheStatus = NfsAttributes<String>(
+  static const nfsServerRepcacheStatus = NfsAttributes<String>._(
     'nfs.server.repcache.status',
   );
 }

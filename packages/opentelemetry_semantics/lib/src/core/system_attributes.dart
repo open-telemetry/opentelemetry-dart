@@ -10,16 +10,17 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const SystemAttributes<T extends Object>(String name)
+extension type const SystemAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `cpu.logical_number` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `cpu.logical_number`.')
-  static const systemCpuLogicalNumber = SystemAttributes<int>(
+  static const systemCpuLogicalNumber = SystemAttributes<int>._(
     'system.cpu.logical_number',
   );
 
@@ -29,7 +30,7 @@ extension type const SystemAttributes<T extends Object>(String name)
   ///
   /// Values: [SystemCpuStateValues].
   @Deprecated('Replaced by `cpu.mode`.')
-  static const systemCpuState = SystemAttributes<SystemCpuState>(
+  static const systemCpuState = SystemAttributes<SystemCpuState>._(
     'system.cpu.state',
   );
 
@@ -37,27 +38,27 @@ extension type const SystemAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `system.device.name`.')
-  static const systemDevice = SystemAttributes<String>('system.device');
+  static const systemDevice = SystemAttributes<String>._('system.device');
 
   /// The OS level identifier for a device, such as disk, partition or network
   /// interface.
   ///
   /// Stability: release_candidate
-  static const systemDeviceName = SystemAttributes<String>(
+  static const systemDeviceName = SystemAttributes<String>._(
     'system.device.name',
   );
 
   /// The filesystem mode
   ///
   /// Stability: release_candidate
-  static const systemFilesystemMode = SystemAttributes<String>(
+  static const systemFilesystemMode = SystemAttributes<String>._(
     'system.filesystem.mode',
   );
 
   /// The filesystem mount path
   ///
   /// Stability: release_candidate
-  static const systemFilesystemMountpoint = SystemAttributes<String>(
+  static const systemFilesystemMountpoint = SystemAttributes<String>._(
     'system.filesystem.mountpoint',
   );
 
@@ -66,16 +67,15 @@ extension type const SystemAttributes<T extends Object>(String name)
   /// Stability: release_candidate
   ///
   /// Values: [SystemFilesystemStateValues].
-  static const systemFilesystemState = SystemAttributes<SystemFilesystemState>(
-    'system.filesystem.state',
-  );
+  static const systemFilesystemState =
+      SystemAttributes<SystemFilesystemState>._('system.filesystem.state');
 
   /// The filesystem type
   ///
   /// Stability: release_candidate
   ///
   /// Values: [SystemFilesystemTypeValues].
-  static const systemFilesystemType = SystemAttributes<SystemFilesystemType>(
+  static const systemFilesystemType = SystemAttributes<SystemFilesystemType>._(
     'system.filesystem.type',
   );
 
@@ -85,7 +85,7 @@ extension type const SystemAttributes<T extends Object>(String name)
   ///
   /// Values: [SystemMemoryLinuxHugepagesStateValues].
   static const systemMemoryLinuxHugepagesState =
-      SystemAttributes<SystemMemoryLinuxHugepagesState>(
+      SystemAttributes<SystemMemoryLinuxHugepagesState>._(
         'system.memory.linux.hugepages.state',
       );
 
@@ -95,7 +95,7 @@ extension type const SystemAttributes<T extends Object>(String name)
   ///
   /// Values: [SystemMemoryLinuxSlabStateValues].
   static const systemMemoryLinuxSlabState =
-      SystemAttributes<SystemMemoryLinuxSlabState>(
+      SystemAttributes<SystemMemoryLinuxSlabState>._(
         'system.memory.linux.slab.state',
       );
 
@@ -104,7 +104,7 @@ extension type const SystemAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [SystemMemoryStateValues].
-  static const systemMemoryState = SystemAttributes<SystemMemoryState>(
+  static const systemMemoryState = SystemAttributes<SystemMemoryState>._(
     'system.memory.state',
   );
 
@@ -114,7 +114,7 @@ extension type const SystemAttributes<T extends Object>(String name)
   ///
   /// Values: [SystemNetworkStateValues].
   @Deprecated('Replaced by `network.connection.state`.')
-  static const systemNetworkState = SystemAttributes<SystemNetworkState>(
+  static const systemNetworkState = SystemAttributes<SystemNetworkState>._(
     'system.network.state',
   );
 
@@ -123,25 +123,23 @@ extension type const SystemAttributes<T extends Object>(String name)
   /// Stability: release_candidate
   ///
   /// Values: [SystemPagingDirectionValues].
-  static const systemPagingDirection = SystemAttributes<SystemPagingDirection>(
-    'system.paging.direction',
-  );
+  static const systemPagingDirection =
+      SystemAttributes<SystemPagingDirection>._('system.paging.direction');
 
   /// The paging fault type
   ///
   /// Stability: release_candidate
   ///
   /// Values: [SystemPagingFaultTypeValues].
-  static const systemPagingFaultType = SystemAttributes<SystemPagingFaultType>(
-    'system.paging.fault.type',
-  );
+  static const systemPagingFaultType =
+      SystemAttributes<SystemPagingFaultType>._('system.paging.fault.type');
 
   /// The memory paging state
   ///
   /// Stability: release_candidate
   ///
   /// Values: [SystemPagingStateValues].
-  static const systemPagingState = SystemAttributes<SystemPagingState>(
+  static const systemPagingState = SystemAttributes<SystemPagingState>._(
     'system.paging.state',
   );
 
@@ -151,7 +149,7 @@ extension type const SystemAttributes<T extends Object>(String name)
   ///
   /// Values: [SystemPagingTypeValues].
   @Deprecated('Replaced by `system.paging.fault.type`.')
-  static const systemPagingType = SystemAttributes<SystemPagingType>(
+  static const systemPagingType = SystemAttributes<SystemPagingType>._(
     'system.paging.type',
   );
 
@@ -161,7 +159,7 @@ extension type const SystemAttributes<T extends Object>(String name)
   ///
   /// Values: [SystemProcessStatusValues].
   @Deprecated('Replaced by `process.state`.')
-  static const systemProcessStatus = SystemAttributes<SystemProcessStatus>(
+  static const systemProcessStatus = SystemAttributes<SystemProcessStatus>._(
     'system.process.status',
   );
 
@@ -171,9 +169,8 @@ extension type const SystemAttributes<T extends Object>(String name)
   ///
   /// Values: [SystemProcessesStatusValues].
   @Deprecated('Replaced by `process.state`.')
-  static const systemProcessesStatus = SystemAttributes<SystemProcessesStatus>(
-    'system.processes.status',
-  );
+  static const systemProcessesStatus =
+      SystemAttributes<SystemProcessesStatus>._('system.processes.status');
 }
 
 /// A value of [SystemAttributes.systemCpuState].

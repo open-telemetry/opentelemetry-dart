@@ -10,16 +10,17 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CodeAttributes<T extends Object>(String name)
+extension type const CodeAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `code.column.number`
   ///
   /// Stability: development
   @Deprecated('Replaced by `code.column.number`.')
-  static const codeColumn = CodeAttributes<int>('code.column');
+  static const codeColumn = CodeAttributes<int>._('code.column');
 
   /// The column number in `code.file.path` best representing the operation. It
   /// SHOULD point within the code unit named in `code.function.name`. This
@@ -28,7 +29,7 @@ extension type const CodeAttributes<T extends Object>(String name)
   /// redundancy and maintain data integrity.
   ///
   /// Stability: stable
-  static const codeColumnNumber = CodeAttributes<int>('code.column.number');
+  static const codeColumnNumber = CodeAttributes<int>._('code.column.number');
 
   /// The source code filename that identifies the code unit as uniquely as
   /// possible (preferably an absolute file path). This attribute MUST NOT be
@@ -37,13 +38,13 @@ extension type const CodeAttributes<T extends Object>(String name)
   /// data integrity.
   ///
   /// Stability: stable
-  static const codeFilePath = CodeAttributes<String>('code.file.path');
+  static const codeFilePath = CodeAttributes<String>._('code.file.path');
 
   /// Deprecated, use `code.file.path` instead
   ///
   /// Stability: development
   @Deprecated('Replaced by `code.file.path`.')
-  static const codeFilepath = CodeAttributes<String>('code.filepath');
+  static const codeFilepath = CodeAttributes<String>._('code.filepath');
 
   /// Deprecated, use `code.function.name` instead
   ///
@@ -51,7 +52,7 @@ extension type const CodeAttributes<T extends Object>(String name)
   @Deprecated(
     'Value should be included in `code.function.name` which is expected to be a fully-qualified name.',
   )
-  static const codeFunction = CodeAttributes<String>('code.function');
+  static const codeFunction = CodeAttributes<String>._('code.function');
 
   /// The method or function fully-qualified name without arguments. The value
   /// should fit the natural representation of the language runtime, which is
@@ -80,7 +81,9 @@ extension type const CodeAttributes<T extends Object>(String name)
   /// - C function: `fopen`
   ///
   /// Stability: stable
-  static const codeFunctionName = CodeAttributes<String>('code.function.name');
+  static const codeFunctionName = CodeAttributes<String>._(
+    'code.function.name',
+  );
 
   /// The line number in `code.file.path` best representing the operation. It
   /// SHOULD point within the code unit named in `code.function.name`. This
@@ -89,13 +92,13 @@ extension type const CodeAttributes<T extends Object>(String name)
   /// redundancy and maintain data integrity.
   ///
   /// Stability: stable
-  static const codeLineNumber = CodeAttributes<int>('code.line.number');
+  static const codeLineNumber = CodeAttributes<int>._('code.line.number');
 
   /// Deprecated, use `code.line.number` instead
   ///
   /// Stability: development
   @Deprecated('Replaced by `code.line.number`.')
-  static const codeLineno = CodeAttributes<int>('code.lineno');
+  static const codeLineno = CodeAttributes<int>._('code.lineno');
 
   /// Deprecated, namespace is now included into `code.function.name`
   ///
@@ -103,7 +106,7 @@ extension type const CodeAttributes<T extends Object>(String name)
   @Deprecated(
     'Value should be included in `code.function.name` which is expected to be a fully-qualified name.',
   )
-  static const codeNamespace = CodeAttributes<String>('code.namespace');
+  static const codeNamespace = CodeAttributes<String>._('code.namespace');
 
   /// A stacktrace as a string in the natural representation for the language
   /// runtime. The representation is identical to
@@ -113,5 +116,5 @@ extension type const CodeAttributes<T extends Object>(String name)
   /// prevent redundancy and maintain data integrity.
   ///
   /// Stability: stable
-  static const codeStacktrace = CodeAttributes<String>('code.stacktrace');
+  static const codeStacktrace = CodeAttributes<String>._('code.stacktrace');
 }

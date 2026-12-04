@@ -10,20 +10,21 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const SessionAttributes<T extends Object>(String name)
+extension type const SessionAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A unique ID to identify a session.
   ///
   /// Stability: development
-  static const sessionId = SessionAttributes<String>('session.id');
+  static const sessionId = SessionAttributes<String>._('session.id');
 
   /// The previous `session.id` for this user, when known.
   ///
   /// Stability: development
-  static const sessionPreviousId = SessionAttributes<String>(
+  static const sessionPreviousId = SessionAttributes<String>._(
     'session.previous_id',
   );
 }

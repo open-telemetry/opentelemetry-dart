@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const RocketmqAttributes<T extends Object>(String name)
+extension type const RocketmqAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Model of message consumption. This only applies to consumer spans.
   ///
@@ -21,7 +22,7 @@ extension type const RocketmqAttributes<T extends Object>(String name)
   ///
   /// Values: [RocketmqConsumptionModelValues].
   static const rocketmqConsumptionModel =
-      RocketmqAttributes<RocketmqConsumptionModel>(
+      RocketmqAttributes<RocketmqConsumptionModel>._(
         'rocketmq.consumption_model',
       );
 
@@ -29,7 +30,7 @@ extension type const RocketmqAttributes<T extends Object>(String name)
   /// delay time.
   ///
   /// Stability: development
-  static const rocketmqMessageDelayTimeLevel = RocketmqAttributes<int>(
+  static const rocketmqMessageDelayTimeLevel = RocketmqAttributes<int>._(
     'rocketmq.message.delay_time_level',
   );
 
@@ -37,7 +38,7 @@ extension type const RocketmqAttributes<T extends Object>(String name)
   /// delivered to consumer.
   ///
   /// Stability: development
-  static const rocketmqMessageDeliveryTimestamp = RocketmqAttributes<int>(
+  static const rocketmqMessageDeliveryTimestamp = RocketmqAttributes<int>._(
     'rocketmq.message.delivery_timestamp',
   );
 
@@ -46,21 +47,21 @@ extension type const RocketmqAttributes<T extends Object>(String name)
   /// group.
   ///
   /// Stability: development
-  static const rocketmqMessageGroup = RocketmqAttributes<String>(
+  static const rocketmqMessageGroup = RocketmqAttributes<String>._(
     'rocketmq.message.group',
   );
 
   /// Key(s) of message, another way to mark message besides message ID.
   ///
   /// Stability: development
-  static const rocketmqMessageKeys = RocketmqAttributes<List<String>>(
+  static const rocketmqMessageKeys = RocketmqAttributes<List<String>>._(
     'rocketmq.message.keys',
   );
 
   /// The secondary classifier of message besides topic.
   ///
   /// Stability: development
-  static const rocketmqMessageTag = RocketmqAttributes<String>(
+  static const rocketmqMessageTag = RocketmqAttributes<String>._(
     'rocketmq.message.tag',
   );
 
@@ -69,7 +70,7 @@ extension type const RocketmqAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [RocketmqMessageTypeValues].
-  static const rocketmqMessageType = RocketmqAttributes<RocketmqMessageType>(
+  static const rocketmqMessageType = RocketmqAttributes<RocketmqMessageType>._(
     'rocketmq.message.type',
   );
 
@@ -77,7 +78,7 @@ extension type const RocketmqAttributes<T extends Object>(String name)
   /// individual.
   ///
   /// Stability: development
-  static const rocketmqNamespace = RocketmqAttributes<String>(
+  static const rocketmqNamespace = RocketmqAttributes<String>._(
     'rocketmq.namespace',
   );
 }

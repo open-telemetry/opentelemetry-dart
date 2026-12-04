@@ -10,16 +10,17 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AppAttributes<T extends Object>(String name)
+extension type const AppAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Unique identifier for a particular build or compilation of the
   /// application.
   ///
   /// Stability: development
-  static const appBuildId = AppAttributes<String>('app.build_id');
+  static const appBuildId = AppAttributes<String>._('app.build_id');
 
   /// A unique identifier representing an instance of an end user facing app
   /// crash.
@@ -33,7 +34,7 @@ extension type const AppAttributes<T extends Object>(String name)
   /// data from other sources as well as facilitate deduplication.
   ///
   /// Stability: development
-  static const appCrashId = AppAttributes<String>('app.crash.id');
+  static const appCrashId = AppAttributes<String>._('app.crash.id');
 
   /// A unique identifier representing the installation of an application on a
   /// specific device
@@ -74,7 +75,9 @@ extension type const AppAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const appInstallationId = AppAttributes<String>('app.installation.id');
+  static const appInstallationId = AppAttributes<String>._(
+    'app.installation.id',
+  );
 
   /// A number of frame renders that experienced jank.
   ///
@@ -82,29 +85,29 @@ extension type const AppAttributes<T extends Object>(String name)
   /// approximation.
   ///
   /// Stability: development
-  static const appJankFrameCount = AppAttributes<int>('app.jank.frame_count');
+  static const appJankFrameCount = AppAttributes<int>._('app.jank.frame_count');
 
   /// The time period, in seconds, for which this jank is being reported.
   ///
   /// Stability: development
-  static const appJankPeriod = AppAttributes<double>('app.jank.period');
+  static const appJankPeriod = AppAttributes<double>._('app.jank.period');
 
   /// The minimum rendering threshold for this jank, in seconds.
   ///
   /// Stability: development
-  static const appJankThreshold = AppAttributes<double>('app.jank.threshold');
+  static const appJankThreshold = AppAttributes<double>._('app.jank.threshold');
 
   /// The x (horizontal) coordinate of a screen coordinate, in screen pixels.
   ///
   /// Stability: development
-  static const appScreenCoordinateX = AppAttributes<int>(
+  static const appScreenCoordinateX = AppAttributes<int>._(
     'app.screen.coordinate.x',
   );
 
   /// The y (vertical) component of a screen coordinate, in screen pixels.
   ///
   /// Stability: development
-  static const appScreenCoordinateY = AppAttributes<int>(
+  static const appScreenCoordinateY = AppAttributes<int>._(
     'app.screen.coordinate.y',
   );
 
@@ -117,7 +120,7 @@ extension type const AppAttributes<T extends Object>(String name)
   /// display simultaneously (e.g., split view on tablets).
   ///
   /// Stability: development
-  static const appScreenId = AppAttributes<String>('app.screen.id');
+  static const appScreenId = AppAttributes<String>._('app.screen.id');
 
   /// The name of an application screen.
   ///
@@ -127,7 +130,7 @@ extension type const AppAttributes<T extends Object>(String name)
   /// display simultaneously (e.g., split view on tablets).
   ///
   /// Stability: development
-  static const appScreenName = AppAttributes<String>('app.screen.name');
+  static const appScreenName = AppAttributes<String>._('app.screen.name');
 
   /// An identifier that uniquely differentiates this widget from other widgets
   /// in the same application.
@@ -136,7 +139,7 @@ extension type const AppAttributes<T extends Object>(String name)
   /// element.
   ///
   /// Stability: development
-  static const appWidgetId = AppAttributes<String>('app.widget.id');
+  static const appWidgetId = AppAttributes<String>._('app.widget.id');
 
   /// The name of an application widget.
   ///
@@ -144,5 +147,5 @@ extension type const AppAttributes<T extends Object>(String name)
   /// element.
   ///
   /// Stability: development
-  static const appWidgetName = AppAttributes<String>('app.widget.name');
+  static const appWidgetName = AppAttributes<String>._('app.widget.name');
 }

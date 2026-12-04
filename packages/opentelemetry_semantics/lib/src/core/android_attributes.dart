@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AndroidAttributes<T extends Object>(String name)
+extension type const AndroidAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// This attribute represents the state of the application.
   ///
@@ -24,7 +25,7 @@ extension type const AndroidAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [AndroidAppStateValues].
-  static const androidAppState = AndroidAttributes<AndroidAppState>(
+  static const androidAppState = AndroidAttributes<AndroidAppState>._(
     'android.app.state',
   );
 
@@ -35,7 +36,7 @@ extension type const AndroidAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const androidOsApiLevel = AndroidAttributes<String>(
+  static const androidOsApiLevel = AndroidAttributes<String>._(
     'android.os.api_level',
   );
 
@@ -45,7 +46,9 @@ extension type const AndroidAttributes<T extends Object>(String name)
   ///
   /// Values: [AndroidStateValues].
   @Deprecated('Replaced by `android.app.state`.')
-  static const androidState = AndroidAttributes<AndroidState>('android.state');
+  static const androidState = AndroidAttributes<AndroidState>._(
+    'android.state',
+  );
 }
 
 /// A value of [AndroidAttributes.androidAppState].

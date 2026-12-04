@@ -10,45 +10,48 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const HostAttributes<T extends Object>(String name)
+extension type const HostAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The CPU architecture the host system is running on.
   ///
   /// Stability: development
   ///
   /// Values: [HostArchValues].
-  static const hostArch = HostAttributes<HostArch>('host.arch');
+  static const hostArch = HostAttributes<HostArch>._('host.arch');
 
   /// The amount of level 2 memory cache available to the processor (in Bytes).
   ///
   /// Stability: development
-  static const hostCpuCacheL2Size = HostAttributes<int>(
+  static const hostCpuCacheL2Size = HostAttributes<int>._(
     'host.cpu.cache.l2.size',
   );
 
   /// Family or generation of the CPU.
   ///
   /// Stability: development
-  static const hostCpuFamily = HostAttributes<String>('host.cpu.family');
+  static const hostCpuFamily = HostAttributes<String>._('host.cpu.family');
 
   /// Model identifier. It provides more granular information about the CPU,
   /// distinguishing it from other CPUs within the same family.
   ///
   /// Stability: development
-  static const hostCpuModelId = HostAttributes<String>('host.cpu.model.id');
+  static const hostCpuModelId = HostAttributes<String>._('host.cpu.model.id');
 
   /// Model designation of the processor.
   ///
   /// Stability: development
-  static const hostCpuModelName = HostAttributes<String>('host.cpu.model.name');
+  static const hostCpuModelName = HostAttributes<String>._(
+    'host.cpu.model.name',
+  );
 
   /// Stepping or core revisions.
   ///
   /// Stability: development
-  static const hostCpuStepping = HostAttributes<String>('host.cpu.stepping');
+  static const hostCpuStepping = HostAttributes<String>._('host.cpu.stepping');
 
   /// Processor manufacturer identifier. A maximum 12-character string.
   ///
@@ -57,7 +60,7 @@ extension type const HostAttributes<T extends Object>(String name)
   /// order results in a 12-character string.
   ///
   /// Stability: development
-  static const hostCpuVendorId = HostAttributes<String>('host.cpu.vendor.id');
+  static const hostCpuVendorId = HostAttributes<String>._('host.cpu.vendor.id');
 
   /// Unique host ID, determined by the first matching source in the priority
   /// order.
@@ -148,25 +151,27 @@ extension type const HostAttributes<T extends Object>(String name)
   /// conforms to the properties stated above.
   ///
   /// Stability: development
-  static const hostId = HostAttributes<String>('host.id');
+  static const hostId = HostAttributes<String>._('host.id');
 
   /// VM image ID or host OS image ID. For Cloud, this value is from the
   /// provider.
   ///
   /// Stability: development
-  static const hostImageId = HostAttributes<String>('host.image.id');
+  static const hostImageId = HostAttributes<String>._('host.image.id');
 
   /// Name of the VM image or OS install the host was instantiated from.
   ///
   /// Stability: development
-  static const hostImageName = HostAttributes<String>('host.image.name');
+  static const hostImageName = HostAttributes<String>._('host.image.name');
 
   /// The version string of the VM image or host OS as defined in
   /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#version-attributes)
   /// .
   ///
   /// Stability: development
-  static const hostImageVersion = HostAttributes<String>('host.image.version');
+  static const hostImageVersion = HostAttributes<String>._(
+    'host.image.version',
+  );
 
   /// Available IP addresses of the host, excluding loopback interfaces.
   ///
@@ -175,7 +180,7 @@ extension type const HostAttributes<T extends Object>(String name)
   /// [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952.html) format.
   ///
   /// Stability: development
-  static const hostIp = HostAttributes<List<String>>('host.ip');
+  static const hostIp = HostAttributes<List<String>>._('host.ip');
 
   /// Available MAC addresses of the host, excluding loopback interfaces.
   ///
@@ -185,19 +190,19 @@ extension type const HostAttributes<T extends Object>(String name)
   /// least significant.
   ///
   /// Stability: development
-  static const hostMac = HostAttributes<List<String>>('host.mac');
+  static const hostMac = HostAttributes<List<String>>._('host.mac');
 
   /// Name of the host. On UNIX systems, it may contain what the hostname
   /// command returns, or the fully qualified hostname, or another name
   /// specified by the user.
   ///
   /// Stability: development
-  static const hostName = HostAttributes<String>('host.name');
+  static const hostName = HostAttributes<String>._('host.name');
 
   /// Type of host. For Cloud, this must be the machine type.
   ///
   /// Stability: development
-  static const hostType = HostAttributes<String>('host.type');
+  static const hostType = HostAttributes<String>._('host.type');
 }
 
 /// A value of [HostAttributes.hostArch].

@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ClientAttributes<T extends Object>(String name)
+extension type const ClientAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Client address - domain name if available without reverse DNS lookup;
   /// otherwise, IP address or UNIX domain socket name.
@@ -23,7 +24,7 @@ extension type const ClientAttributes<T extends Object>(String name)
   /// any intermediaries, for example proxies, if it's available.
   ///
   /// Stability: stable
-  static const clientAddress = ClientAttributes<String>('client.address');
+  static const clientAddress = ClientAttributes<String>._('client.address');
 
   /// The
   /// [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml)
@@ -35,7 +36,7 @@ extension type const ClientAttributes<T extends Object>(String name)
   /// prefix.
   ///
   /// Stability: development
-  static const clientAsNumber = ClientAttributes<int>('client.as.number');
+  static const clientAsNumber = ClientAttributes<int>._('client.as.number');
 
   /// The name of the organization associated with the autonomous system of the
   /// client IP address.
@@ -46,7 +47,7 @@ extension type const ClientAttributes<T extends Object>(String name)
   /// code.
   ///
   /// Stability: development
-  static const clientAsOrganization = ClientAttributes<String>(
+  static const clientAsOrganization = ClientAttributes<String>._(
     'client.as.organization',
   );
 
@@ -69,7 +70,7 @@ extension type const ClientAttributes<T extends Object>(String name)
   /// **Warning:** This attribute may contain sensitive (PII) information.
   ///
   /// Stability: development
-  static const clientMacAddress = ClientAttributes<String>(
+  static const clientMacAddress = ClientAttributes<String>._(
     'client.mac.address',
   );
 
@@ -80,7 +81,7 @@ extension type const ClientAttributes<T extends Object>(String name)
   /// intermediaries, for example proxies, if it's available.
   ///
   /// Stability: stable
-  static const clientPort = ClientAttributes<int>('client.port');
+  static const clientPort = ClientAttributes<int>._('client.port');
 
   /// The IP prefix associated with the client IP address, in CIDR notation.
   ///
@@ -117,7 +118,7 @@ extension type const ClientAttributes<T extends Object>(String name)
   /// be contained in it.
   ///
   /// Stability: development
-  static const clientPrefix = ClientAttributes<String>('client.prefix');
+  static const clientPrefix = ClientAttributes<String>._('client.prefix');
 
   /// Logical name of the service acting as the client in a connection-based
   /// network interaction.
@@ -129,7 +130,7 @@ extension type const ClientAttributes<T extends Object>(String name)
   /// server, or another observer.
   ///
   /// Stability: development
-  static const clientServiceName = ClientAttributes<String>(
+  static const clientServiceName = ClientAttributes<String>._(
     'client.service.name',
   );
 
@@ -145,7 +146,7 @@ extension type const ClientAttributes<T extends Object>(String name)
   /// namespace is equivalent to an unspecified namespace.
   ///
   /// Stability: development
-  static const clientServiceNamespace = ClientAttributes<String>(
+  static const clientServiceNamespace = ClientAttributes<String>._(
     'client.service.namespace',
   );
 }

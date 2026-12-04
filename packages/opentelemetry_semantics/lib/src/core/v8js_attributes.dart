@@ -10,17 +10,18 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const V8jsAttributes<T extends Object>(String name)
+extension type const V8jsAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The type of garbage collection.
   ///
   /// Stability: development
   ///
   /// Values: [V8jsGcTypeValues].
-  static const v8jsGcType = V8jsAttributes<V8jsGcType>('v8js.gc.type');
+  static const v8jsGcType = V8jsAttributes<V8jsGcType>._('v8js.gc.type');
 
   /// The name of the space type of heap memory.
   ///
@@ -32,7 +33,7 @@ extension type const V8jsAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [V8jsHeapSpaceNameValues].
-  static const v8jsHeapSpaceName = V8jsAttributes<V8jsHeapSpaceName>(
+  static const v8jsHeapSpaceName = V8jsAttributes<V8jsHeapSpaceName>._(
     'v8js.heap.space.name',
   );
 
@@ -41,7 +42,7 @@ extension type const V8jsAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [V8jsResourceTypeValues].
-  static const v8jsResourceType = V8jsAttributes<V8jsResourceType>(
+  static const v8jsResourceType = V8jsAttributes<V8jsResourceType>._(
     'v8js.resource.type',
   );
 }

@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const MessagingAttributes<T extends Object>(String name)
+extension type const MessagingAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The number of messages sent, received, or processed in the scope of the
   /// batching operation.
@@ -25,14 +26,14 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// APIs and SHOULD NOT use it for single-message APIs.
   ///
   /// Stability: development
-  static const messagingBatchMessageCount = MessagingAttributes<int>(
+  static const messagingBatchMessageCount = MessagingAttributes<int>._(
     'messaging.batch.message_count',
   );
 
   /// A unique identifier for the client that consumes or produces a message.
   ///
   /// Stability: development
-  static const messagingClientId = MessagingAttributes<String>(
+  static const messagingClientId = MessagingAttributes<String>._(
     'messaging.client.id',
   );
 
@@ -43,7 +44,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// in the context of that system.
   ///
   /// Stability: development
-  static const messagingConsumerGroupName = MessagingAttributes<String>(
+  static const messagingConsumerGroupName = MessagingAttributes<String>._(
     'messaging.consumer.group.name',
   );
 
@@ -51,7 +52,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// unnamed or have auto-generated name).
   ///
   /// Stability: development
-  static const messagingDestinationAnonymous = MessagingAttributes<bool>(
+  static const messagingDestinationAnonymous = MessagingAttributes<bool>._(
     'messaging.destination.anonymous',
   );
 
@@ -63,7 +64,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// broker.
   ///
   /// Stability: development
-  static const messagingDestinationName = MessagingAttributes<String>(
+  static const messagingDestinationName = MessagingAttributes<String>._(
     'messaging.destination.name',
   );
 
@@ -71,7 +72,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// unique within the `messaging.destination.name`.
   ///
   /// Stability: development
-  static const messagingDestinationPartitionId = MessagingAttributes<String>(
+  static const messagingDestinationPartitionId = MessagingAttributes<String>._(
     'messaging.destination.partition.id',
   );
 
@@ -84,7 +85,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const messagingDestinationSubscriptionName =
-      MessagingAttributes<String>('messaging.destination.subscription.name');
+      MessagingAttributes<String>._('messaging.destination.subscription.name');
 
   /// Low cardinality representation of the messaging destination name
   ///
@@ -95,7 +96,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// and aggregation.
   ///
   /// Stability: development
-  static const messagingDestinationTemplate = MessagingAttributes<String>(
+  static const messagingDestinationTemplate = MessagingAttributes<String>._(
     'messaging.destination.template',
   );
 
@@ -103,7 +104,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// not exist anymore after messages are processed.
   ///
   /// Stability: development
-  static const messagingDestinationTemporary = MessagingAttributes<bool>(
+  static const messagingDestinationTemporary = MessagingAttributes<bool>._(
     'messaging.destination.temporary',
   );
 
@@ -111,15 +112,14 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Removed. No replacement at this time.')
-  static const messagingDestinationPublishAnonymous = MessagingAttributes<bool>(
-    'messaging.destination_publish.anonymous',
-  );
+  static const messagingDestinationPublishAnonymous =
+      MessagingAttributes<bool>._('messaging.destination_publish.anonymous');
 
   /// Deprecated, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Removed. No replacement at this time.')
-  static const messagingDestinationPublishName = MessagingAttributes<String>(
+  static const messagingDestinationPublishName = MessagingAttributes<String>._(
     'messaging.destination_publish.name',
   );
 
@@ -127,7 +127,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `messaging.consumer.group.name`.')
-  static const messagingEventhubsConsumerGroup = MessagingAttributes<String>(
+  static const messagingEventhubsConsumerGroup = MessagingAttributes<String>._(
     'messaging.eventhubs.consumer.group',
   );
 
@@ -135,23 +135,21 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.eventhubs.message.enqueued_time`.')
-  static const messagingEventhubsMessageEnqueuedTime = MessagingAttributes<int>(
-    'messaging.eventhubs.message.enqueued_time',
-  );
+  static const messagingEventhubsMessageEnqueuedTime =
+      MessagingAttributes<int>._('messaging.eventhubs.message.enqueued_time');
 
   /// Deprecated, use `gcp.pubsub.message.ack_deadline` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `gcp.pubsub.message.ack_deadline`.')
-  static const messagingGcpPubsubMessageAckDeadline = MessagingAttributes<int>(
-    'messaging.gcp_pubsub.message.ack_deadline',
-  );
+  static const messagingGcpPubsubMessageAckDeadline =
+      MessagingAttributes<int>._('messaging.gcp_pubsub.message.ack_deadline');
 
   /// Deprecated, use `gcp.pubsub.message.ack_id` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `gcp.pubsub.message.ack_id`.')
-  static const messagingGcpPubsubMessageAckId = MessagingAttributes<String>(
+  static const messagingGcpPubsubMessageAckId = MessagingAttributes<String>._(
     'messaging.gcp_pubsub.message.ack_id',
   );
 
@@ -160,14 +158,18 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// Stability: development
   @Deprecated('Replaced by `gcp.pubsub.message.delivery_attempt`.')
   static const messagingGcpPubsubMessageDeliveryAttempt =
-      MessagingAttributes<int>('messaging.gcp_pubsub.message.delivery_attempt');
+      MessagingAttributes<int>._(
+        'messaging.gcp_pubsub.message.delivery_attempt',
+      );
 
   /// Deprecated, use `gcp.pubsub.message.ordering_key` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `gcp.pubsub.message.ordering_key`.')
   static const messagingGcpPubsubMessageOrderingKey =
-      MessagingAttributes<String>('messaging.gcp_pubsub.message.ordering_key');
+      MessagingAttributes<String>._(
+        'messaging.gcp_pubsub.message.ordering_key',
+      );
 
   /// Deprecated, use `kafka.cluster.id` instead.
   ///
@@ -178,7 +180,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `kafka.cluster.id`.')
-  static const messagingKafkaClusterId = MessagingAttributes<String>(
+  static const messagingKafkaClusterId = MessagingAttributes<String>._(
     'messaging.kafka.cluster.id',
   );
 
@@ -186,7 +188,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `messaging.consumer.group.name`.')
-  static const messagingKafkaConsumerGroup = MessagingAttributes<String>(
+  static const messagingKafkaConsumerGroup = MessagingAttributes<String>._(
     'messaging.kafka.consumer.group',
   );
 
@@ -196,7 +198,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   @Deprecated(
     'Record string representation of the partition ID in `messaging.destination.partition.id` attribute.',
   )
-  static const messagingKafkaDestinationPartition = MessagingAttributes<int>(
+  static const messagingKafkaDestinationPartition = MessagingAttributes<int>._(
     'messaging.kafka.destination.partition',
   );
 
@@ -208,7 +210,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `kafka.message.key`.')
-  static const messagingKafkaMessageKey = MessagingAttributes<String>(
+  static const messagingKafkaMessageKey = MessagingAttributes<String>._(
     'messaging.kafka.message.key',
   );
 
@@ -216,7 +218,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `kafka.offset`.')
-  static const messagingKafkaMessageOffset = MessagingAttributes<int>(
+  static const messagingKafkaMessageOffset = MessagingAttributes<int>._(
     'messaging.kafka.message.offset',
   );
 
@@ -224,7 +226,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `kafka.message.tombstone`.')
-  static const messagingKafkaMessageTombstone = MessagingAttributes<bool>(
+  static const messagingKafkaMessageTombstone = MessagingAttributes<bool>._(
     'messaging.kafka.message.tombstone',
   );
 
@@ -232,7 +234,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `kafka.offset`.')
-  static const messagingKafkaOffset = MessagingAttributes<int>(
+  static const messagingKafkaOffset = MessagingAttributes<int>._(
     'messaging.kafka.offset',
   );
 
@@ -243,7 +245,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// body size should be used.
   ///
   /// Stability: development
-  static const messagingMessageBodySize = MessagingAttributes<int>(
+  static const messagingMessageBodySize = MessagingAttributes<int>._(
     'messaging.message.body.size',
   );
 
@@ -251,7 +253,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// belongs, represented as a string. Sometimes called "Correlation ID".
   ///
   /// Stability: development
-  static const messagingMessageConversationId = MessagingAttributes<String>(
+  static const messagingMessageConversationId = MessagingAttributes<String>._(
     'messaging.message.conversation_id',
   );
 
@@ -262,7 +264,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// size should be used.
   ///
   /// Stability: development
-  static const messagingMessageEnvelopeSize = MessagingAttributes<int>(
+  static const messagingMessageEnvelopeSize = MessagingAttributes<int>._(
     'messaging.message.envelope.size',
   );
 
@@ -270,7 +272,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// represented as a string.
   ///
   /// Stability: development
-  static const messagingMessageId = MessagingAttributes<String>(
+  static const messagingMessageId = MessagingAttributes<String>._(
     'messaging.message.id',
   );
 
@@ -278,14 +280,14 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `messaging.operation.type`.')
-  static const messagingOperation = MessagingAttributes<String>(
+  static const messagingOperation = MessagingAttributes<String>._(
     'messaging.operation',
   );
 
   /// The system-specific name of the messaging operation.
   ///
   /// Stability: development
-  static const messagingOperationName = MessagingAttributes<String>(
+  static const messagingOperationName = MessagingAttributes<String>._(
     'messaging.operation.name',
   );
 
@@ -297,20 +299,22 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Values: [MessagingOperationTypeValues].
   static const messagingOperationType =
-      MessagingAttributes<MessagingOperationType>('messaging.operation.type');
+      MessagingAttributes<MessagingOperationType>._('messaging.operation.type');
 
   /// Deprecated, use `rabbitmq.destination.routing_key` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `rabbitmq.destination.routing_key`.')
   static const messagingRabbitmqDestinationRoutingKey =
-      MessagingAttributes<String>('messaging.rabbitmq.destination.routing_key');
+      MessagingAttributes<String>._(
+        'messaging.rabbitmq.destination.routing_key',
+      );
 
   /// Deprecated, use `rabbitmq.message.delivery_tag` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `rabbitmq.message.delivery_tag`.')
-  static const messagingRabbitmqMessageDeliveryTag = MessagingAttributes<int>(
+  static const messagingRabbitmqMessageDeliveryTag = MessagingAttributes<int>._(
     'messaging.rabbitmq.message.delivery_tag',
   );
 
@@ -320,7 +324,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `messaging.consumer.group.name` on the consumer spans. No replacement for producer spans.',
   )
-  static const messagingRocketmqClientGroup = MessagingAttributes<String>(
+  static const messagingRocketmqClientGroup = MessagingAttributes<String>._(
     'messaging.rocketmq.client_group',
   );
 
@@ -331,7 +335,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// Values: [MessagingRocketmqConsumptionModelValues].
   @Deprecated('Replaced by `rocketmq.consumption_model`.')
   static const messagingRocketmqConsumptionModel =
-      MessagingAttributes<MessagingRocketmqConsumptionModel>(
+      MessagingAttributes<MessagingRocketmqConsumptionModel>._(
         'messaging.rocketmq.consumption_model',
       );
 
@@ -340,20 +344,22 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// Stability: development
   @Deprecated('Replaced by `rocketmq.message.delay_time_level`.')
   static const messagingRocketmqMessageDelayTimeLevel =
-      MessagingAttributes<int>('messaging.rocketmq.message.delay_time_level');
+      MessagingAttributes<int>._('messaging.rocketmq.message.delay_time_level');
 
   /// Deprecated, use `rocketmq.message.delivery_timestamp` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `rocketmq.message.delivery_timestamp`.')
   static const messagingRocketmqMessageDeliveryTimestamp =
-      MessagingAttributes<int>('messaging.rocketmq.message.delivery_timestamp');
+      MessagingAttributes<int>._(
+        'messaging.rocketmq.message.delivery_timestamp',
+      );
 
   /// Deprecated, use `rocketmq.message.group` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `rocketmq.message.group`.')
-  static const messagingRocketmqMessageGroup = MessagingAttributes<String>(
+  static const messagingRocketmqMessageGroup = MessagingAttributes<String>._(
     'messaging.rocketmq.message.group',
   );
 
@@ -361,15 +367,14 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `rocketmq.message.keys`.')
-  static const messagingRocketmqMessageKeys = MessagingAttributes<List<String>>(
-    'messaging.rocketmq.message.keys',
-  );
+  static const messagingRocketmqMessageKeys =
+      MessagingAttributes<List<String>>._('messaging.rocketmq.message.keys');
 
   /// Deprecated, use `rocketmq.message.tag` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `rocketmq.message.tag`.')
-  static const messagingRocketmqMessageTag = MessagingAttributes<String>(
+  static const messagingRocketmqMessageTag = MessagingAttributes<String>._(
     'messaging.rocketmq.message.tag',
   );
 
@@ -380,7 +385,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// Values: [MessagingRocketmqMessageTypeValues].
   @Deprecated('Replaced by `rocketmq.message.type`.')
   static const messagingRocketmqMessageType =
-      MessagingAttributes<MessagingRocketmqMessageType>(
+      MessagingAttributes<MessagingRocketmqMessageType>._(
         'messaging.rocketmq.message.type',
       );
 
@@ -388,7 +393,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `rocketmq.namespace`.')
-  static const messagingRocketmqNamespace = MessagingAttributes<String>(
+  static const messagingRocketmqNamespace = MessagingAttributes<String>._(
     'messaging.rocketmq.namespace',
   );
 
@@ -397,7 +402,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// Stability: development
   @Deprecated('Replaced by `messaging.destination.subscription.name`.')
   static const messagingServicebusDestinationSubscriptionName =
-      MessagingAttributes<String>(
+      MessagingAttributes<String>._(
         'messaging.servicebus.destination.subscription_name',
       );
 
@@ -408,7 +413,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// Values: [MessagingServicebusDispositionStatusValues].
   @Deprecated('Replaced by `azure.servicebus.disposition_status`.')
   static const messagingServicebusDispositionStatus =
-      MessagingAttributes<MessagingServicebusDispositionStatus>(
+      MessagingAttributes<MessagingServicebusDispositionStatus>._(
         'messaging.servicebus.disposition_status',
       );
 
@@ -417,14 +422,14 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// Stability: development
   @Deprecated('Replaced by `azure.servicebus.message.delivery_count`.')
   static const messagingServicebusMessageDeliveryCount =
-      MessagingAttributes<int>('messaging.servicebus.message.delivery_count');
+      MessagingAttributes<int>._('messaging.servicebus.message.delivery_count');
 
   /// Deprecated, use `azure.servicebus.message.enqueued_time` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.servicebus.message.enqueued_time`.')
   static const messagingServicebusMessageEnqueuedTime =
-      MessagingAttributes<int>('messaging.servicebus.message.enqueued_time');
+      MessagingAttributes<int>._('messaging.servicebus.message.enqueued_time');
 
   /// Deprecated, use `messaging.system.name` instead.
   ///
@@ -447,7 +452,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   ///
   /// Values: [MessagingSystemValues].
   @Deprecated('Replaced by `messaging.system.name`.')
-  static const messagingSystem = MessagingAttributes<MessagingSystem>(
+  static const messagingSystem = MessagingAttributes<MessagingSystem>._(
     'messaging.system',
   );
 
@@ -461,7 +466,7 @@ extension type const MessagingAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [MessagingSystemNameValues].
-  static const messagingSystemName = MessagingAttributes<MessagingSystemName>(
+  static const messagingSystemName = MessagingAttributes<MessagingSystemName>._(
     'messaging.system.name',
   );
 }

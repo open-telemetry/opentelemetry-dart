@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const KafkaAttributes<T extends Object>(String name)
+extension type const KafkaAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The Kafka cluster ID, obtained from the broker metadata exposed through
   /// the Kafka client (or AdminClient) API.
@@ -24,7 +25,7 @@ extension type const KafkaAttributes<T extends Object>(String name)
   /// IP addresses, or ports change.
   ///
   /// Stability: development
-  static const kafkaClusterId = KafkaAttributes<String>('kafka.cluster.id');
+  static const kafkaClusterId = KafkaAttributes<String>._('kafka.cluster.id');
 
   /// Message keys in Kafka are used for grouping alike messages to ensure
   /// they're processed on the same partition. They differ from
@@ -36,17 +37,17 @@ extension type const KafkaAttributes<T extends Object>(String name)
   /// string form, don't include its value.
   ///
   /// Stability: development
-  static const kafkaMessageKey = KafkaAttributes<String>('kafka.message.key');
+  static const kafkaMessageKey = KafkaAttributes<String>._('kafka.message.key');
 
   /// A boolean that is true if the message is a tombstone.
   ///
   /// Stability: development
-  static const kafkaMessageTombstone = KafkaAttributes<bool>(
+  static const kafkaMessageTombstone = KafkaAttributes<bool>._(
     'kafka.message.tombstone',
   );
 
   /// The offset of a record in the corresponding Kafka partition.
   ///
   /// Stability: development
-  static const kafkaOffset = KafkaAttributes<int>('kafka.offset');
+  static const kafkaOffset = KafkaAttributes<int>._('kafka.offset');
 }

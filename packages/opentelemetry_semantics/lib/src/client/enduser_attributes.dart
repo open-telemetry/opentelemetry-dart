@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [client-side semantic conventions registry](https://github.com/open-telemetry/semantic-conventions-client-side).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/client-side-dev/0.1.0-dev`
-extension type const EnduserClientAttributes<T extends Object>(String name)
+extension type const EnduserClientAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Unique identifier of an end user in the system. It may be a username,
   /// email address, or other identifier.
@@ -23,7 +24,7 @@ extension type const EnduserClientAttributes<T extends Object>(String name)
   /// **Warning:** This field may contain sensitive (PII) information.
   ///
   /// Stability: development
-  static const enduserId = EnduserClientAttributes<String>('enduser.id');
+  static const enduserId = EnduserClientAttributes<String>._('enduser.id');
 
   /// Pseudonymous identifier of an end user. This identifier should be a
   /// random value that is not directly linked or associated with the end
@@ -34,7 +35,7 @@ extension type const EnduserClientAttributes<T extends Object>(String name)
   /// **Warning:** This field may contain sensitive (linkable PII) information.
   ///
   /// Stability: development
-  static const enduserPseudoId = EnduserClientAttributes<String>(
+  static const enduserPseudoId = EnduserClientAttributes<String>._(
     'enduser.pseudo.id',
   );
 }

@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ZosAttributes<T extends Object>(String name)
+extension type const ZosAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The System Management Facility (SMF) identifier that uniquely identifies
   /// a z/OS system within a sysplex or mainframe environment and is used for
@@ -23,7 +24,7 @@ extension type const ZosAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry Mainframe semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-mainframe).',
   )
-  static const zosSmfId = ZosAttributes<String>('zos.smf.id');
+  static const zosSmfId = ZosAttributes<String>._('zos.smf.id');
 
   /// The name of the sysplex to which the z/OS system belongs.
   ///
@@ -31,5 +32,5 @@ extension type const ZosAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry Mainframe semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-mainframe).',
   )
-  static const zosSysplexName = ZosAttributes<String>('zos.sysplex.name');
+  static const zosSysplexName = ZosAttributes<String>._('zos.sysplex.name');
 }

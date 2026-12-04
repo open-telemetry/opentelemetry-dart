@@ -10,15 +10,16 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DnsAttributes<T extends Object>(String name)
+extension type const DnsAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The list of IPv4 or IPv6 addresses resolved during DNS lookup.
   ///
   /// Stability: development
-  static const dnsAnswers = DnsAttributes<List<String>>('dns.answers');
+  static const dnsAnswers = DnsAttributes<List<String>>._('dns.answers');
 
   /// The name being queried.
   ///
@@ -26,5 +27,5 @@ extension type const DnsAttributes<T extends Object>(String name)
   /// query without any additional normalization.
   ///
   /// Stability: development
-  static const dnsQuestionName = DnsAttributes<String>('dns.question.name');
+  static const dnsQuestionName = DnsAttributes<String>._('dns.question.name');
 }

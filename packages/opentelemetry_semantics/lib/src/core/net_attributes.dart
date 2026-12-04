@@ -10,34 +10,35 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const NetAttributes<T extends Object>(String name)
+extension type const NetAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `network.local.address`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `network.local.address`.')
-  static const netHostIp = NetAttributes<String>('net.host.ip');
+  static const netHostIp = NetAttributes<String>._('net.host.ip');
 
   /// Deprecated, use `server.address`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `server.address`.')
-  static const netHostName = NetAttributes<String>('net.host.name');
+  static const netHostName = NetAttributes<String>._('net.host.name');
 
   /// Deprecated, use `server.port`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `server.port`.')
-  static const netHostPort = NetAttributes<int>('net.host.port');
+  static const netHostPort = NetAttributes<int>._('net.host.port');
 
   /// Deprecated, use `network.peer.address`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `network.peer.address`.')
-  static const netPeerIp = NetAttributes<String>('net.peer.ip');
+  static const netPeerIp = NetAttributes<String>._('net.peer.ip');
 
   /// Deprecated, use `server.address` on client spans and `client.address` on
   /// server spans.
@@ -46,7 +47,7 @@ extension type const NetAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `server.address` on client spans and `client.address` on server spans.',
   )
-  static const netPeerName = NetAttributes<String>('net.peer.name');
+  static const netPeerName = NetAttributes<String>._('net.peer.name');
 
   /// Deprecated, use `server.port` on client spans and `client.port` on server
   /// spans.
@@ -55,19 +56,19 @@ extension type const NetAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `server.port` on client spans and `client.port` on server spans.',
   )
-  static const netPeerPort = NetAttributes<int>('net.peer.port');
+  static const netPeerPort = NetAttributes<int>._('net.peer.port');
 
   /// Deprecated, use `network.protocol.name`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `network.protocol.name`.')
-  static const netProtocolName = NetAttributes<String>('net.protocol.name');
+  static const netProtocolName = NetAttributes<String>._('net.protocol.name');
 
   /// Deprecated, use `network.protocol.version`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `network.protocol.version`.')
-  static const netProtocolVersion = NetAttributes<String>(
+  static const netProtocolVersion = NetAttributes<String>._(
     'net.protocol.version',
   );
 
@@ -77,37 +78,39 @@ extension type const NetAttributes<T extends Object>(String name)
   ///
   /// Values: [NetSockFamilyValues].
   @Deprecated('Split to `network.transport` and `network.type`.')
-  static const netSockFamily = NetAttributes<NetSockFamily>('net.sock.family');
+  static const netSockFamily = NetAttributes<NetSockFamily>._(
+    'net.sock.family',
+  );
 
   /// Deprecated, use `network.local.address`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `network.local.address`.')
-  static const netSockHostAddr = NetAttributes<String>('net.sock.host.addr');
+  static const netSockHostAddr = NetAttributes<String>._('net.sock.host.addr');
 
   /// Deprecated, use `network.local.port`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `network.local.port`.')
-  static const netSockHostPort = NetAttributes<int>('net.sock.host.port');
+  static const netSockHostPort = NetAttributes<int>._('net.sock.host.port');
 
   /// Deprecated, use `network.peer.address`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `network.peer.address`.')
-  static const netSockPeerAddr = NetAttributes<String>('net.sock.peer.addr');
+  static const netSockPeerAddr = NetAttributes<String>._('net.sock.peer.addr');
 
   /// Deprecated, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Removed. No replacement at this time.')
-  static const netSockPeerName = NetAttributes<String>('net.sock.peer.name');
+  static const netSockPeerName = NetAttributes<String>._('net.sock.peer.name');
 
   /// Deprecated, use `network.peer.port`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `network.peer.port`.')
-  static const netSockPeerPort = NetAttributes<int>('net.sock.peer.port');
+  static const netSockPeerPort = NetAttributes<int>._('net.sock.peer.port');
 
   /// Deprecated, use `network.transport`.
   ///
@@ -115,7 +118,7 @@ extension type const NetAttributes<T extends Object>(String name)
   ///
   /// Values: [NetTransportValues].
   @Deprecated('Replaced by `network.transport`.')
-  static const netTransport = NetAttributes<NetTransport>('net.transport');
+  static const netTransport = NetAttributes<NetTransport>._('net.transport');
 }
 
 /// A value of [NetAttributes.netSockFamily].

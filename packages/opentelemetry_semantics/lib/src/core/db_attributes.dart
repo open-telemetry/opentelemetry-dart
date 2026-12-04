@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DbAttributes<T extends Object>(String name)
+extension type const DbAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `cassandra.consistency.level` instead.
   ///
@@ -22,7 +23,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// Values: [DbCassandraConsistencyLevelValues].
   @Deprecated('Replaced by `cassandra.consistency.level`.')
   static const dbCassandraConsistencyLevel =
-      DbAttributes<DbCassandraConsistencyLevel>(
+      DbAttributes<DbCassandraConsistencyLevel>._(
         'db.cassandra.consistency_level',
       );
 
@@ -30,7 +31,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `cassandra.coordinator.dc`.')
-  static const dbCassandraCoordinatorDc = DbAttributes<String>(
+  static const dbCassandraCoordinatorDc = DbAttributes<String>._(
     'db.cassandra.coordinator.dc',
   );
 
@@ -38,7 +39,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `cassandra.coordinator.id`.')
-  static const dbCassandraCoordinatorId = DbAttributes<String>(
+  static const dbCassandraCoordinatorId = DbAttributes<String>._(
     'db.cassandra.coordinator.id',
   );
 
@@ -46,7 +47,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `cassandra.query.idempotent`.')
-  static const dbCassandraIdempotence = DbAttributes<bool>(
+  static const dbCassandraIdempotence = DbAttributes<bool>._(
     'db.cassandra.idempotence',
   );
 
@@ -54,7 +55,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `cassandra.page.size`.')
-  static const dbCassandraPageSize = DbAttributes<int>(
+  static const dbCassandraPageSize = DbAttributes<int>._(
     'db.cassandra.page_size',
   );
 
@@ -62,7 +63,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `cassandra.speculative_execution.count`.')
-  static const dbCassandraSpeculativeExecutionCount = DbAttributes<int>(
+  static const dbCassandraSpeculativeExecutionCount = DbAttributes<int>._(
     'db.cassandra.speculative_execution_count',
   );
 
@@ -70,7 +71,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.collection.name`.')
-  static const dbCassandraTable = DbAttributes<String>('db.cassandra.table');
+  static const dbCassandraTable = DbAttributes<String>._('db.cassandra.table');
 
   /// The name of the connection pool. If the connection pool does not have a
   /// name, instrumentation SHOULD use `db.namespace`; otherwise
@@ -81,7 +82,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// pool library name.
   ///
   /// Stability: development
-  static const dbClientConnectionPoolName = DbAttributes<String>(
+  static const dbClientConnectionPoolName = DbAttributes<String>._(
     'db.client.connection.pool.name',
   );
 
@@ -90,15 +91,14 @@ extension type const DbAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [DbClientConnectionStateValues].
-  static const dbClientConnectionState = DbAttributes<DbClientConnectionState>(
-    'db.client.connection.state',
-  );
+  static const dbClientConnectionState =
+      DbAttributes<DbClientConnectionState>._('db.client.connection.state');
 
   /// Deprecated, use `db.client.connection.pool.name` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.client.connection.pool.name`.')
-  static const dbClientConnectionsPoolName = DbAttributes<String>(
+  static const dbClientConnectionsPoolName = DbAttributes<String>._(
     'db.client.connections.pool.name',
   );
 
@@ -109,7 +109,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// Values: [DbClientConnectionsStateValues].
   @Deprecated('Replaced by `db.client.connection.state`.')
   static const dbClientConnectionsState =
-      DbAttributes<DbClientConnectionsState>('db.client.connections.state');
+      DbAttributes<DbClientConnectionsState>._('db.client.connections.state');
 
   /// The name of a collection (table, container) within the database.
   ///
@@ -126,13 +126,13 @@ extension type const DbAttributes<T extends Object>(String name)
   /// then that collection name SHOULD be used.
   ///
   /// Stability: stable
-  static const dbCollectionName = DbAttributes<String>('db.collection.name');
+  static const dbCollectionName = DbAttributes<String>._('db.collection.name');
 
   /// Deprecated, use `server.address`, `server.port` attributes instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `server.address` and `server.port`.')
-  static const dbConnectionString = DbAttributes<String>(
+  static const dbConnectionString = DbAttributes<String>._(
     'db.connection_string',
   );
 
@@ -140,7 +140,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.client.id`.')
-  static const dbCosmosdbClientId = DbAttributes<String>(
+  static const dbCosmosdbClientId = DbAttributes<String>._(
     'db.cosmosdb.client_id',
   );
 
@@ -151,7 +151,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// Values: [DbCosmosdbConnectionModeValues].
   @Deprecated('Replaced by `azure.cosmosdb.connection.mode`.')
   static const dbCosmosdbConnectionMode =
-      DbAttributes<DbCosmosdbConnectionMode>('db.cosmosdb.connection_mode');
+      DbAttributes<DbCosmosdbConnectionMode>._('db.cosmosdb.connection_mode');
 
   /// Deprecated, use `cosmosdb.consistency.level` instead.
   ///
@@ -160,13 +160,15 @@ extension type const DbAttributes<T extends Object>(String name)
   /// Values: [DbCosmosdbConsistencyLevelValues].
   @Deprecated('Replaced by `azure.cosmosdb.consistency.level`.')
   static const dbCosmosdbConsistencyLevel =
-      DbAttributes<DbCosmosdbConsistencyLevel>('db.cosmosdb.consistency_level');
+      DbAttributes<DbCosmosdbConsistencyLevel>._(
+        'db.cosmosdb.consistency_level',
+      );
 
   /// Deprecated, use `db.collection.name` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.collection.name`.')
-  static const dbCosmosdbContainer = DbAttributes<String>(
+  static const dbCosmosdbContainer = DbAttributes<String>._(
     'db.cosmosdb.container',
   );
 
@@ -176,15 +178,14 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Values: [DbCosmosdbOperationTypeValues].
   @Deprecated('Removed, no replacement at this time.')
-  static const dbCosmosdbOperationType = DbAttributes<DbCosmosdbOperationType>(
-    'db.cosmosdb.operation_type',
-  );
+  static const dbCosmosdbOperationType =
+      DbAttributes<DbCosmosdbOperationType>._('db.cosmosdb.operation_type');
 
   /// Deprecated, use `azure.cosmosdb.operation.contacted_regions` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.cosmosdb.operation.contacted_regions`.')
-  static const dbCosmosdbRegionsContacted = DbAttributes<List<String>>(
+  static const dbCosmosdbRegionsContacted = DbAttributes<List<String>>._(
     'db.cosmosdb.regions_contacted',
   );
 
@@ -192,7 +193,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.cosmosdb.operation.request_charge`.')
-  static const dbCosmosdbRequestCharge = DbAttributes<double>(
+  static const dbCosmosdbRequestCharge = DbAttributes<double>._(
     'db.cosmosdb.request_charge',
   );
 
@@ -200,7 +201,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.cosmosdb.request.body.size`.')
-  static const dbCosmosdbRequestContentLength = DbAttributes<int>(
+  static const dbCosmosdbRequestContentLength = DbAttributes<int>._(
     'db.cosmosdb.request_content_length',
   );
 
@@ -208,7 +209,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Use `db.response.status_code` instead.')
-  static const dbCosmosdbStatusCode = DbAttributes<int>(
+  static const dbCosmosdbStatusCode = DbAttributes<int>._(
     'db.cosmosdb.status_code',
   );
 
@@ -216,7 +217,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.cosmosdb.response.sub_status_code`.')
-  static const dbCosmosdbSubStatusCode = DbAttributes<int>(
+  static const dbCosmosdbSubStatusCode = DbAttributes<int>._(
     'db.cosmosdb.sub_status_code',
   );
 
@@ -224,7 +225,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.namespace`.')
-  static const dbElasticsearchClusterName = DbAttributes<String>(
+  static const dbElasticsearchClusterName = DbAttributes<String>._(
     'db.elasticsearch.cluster.name',
   );
 
@@ -232,7 +233,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `elasticsearch.node.name`.')
-  static const dbElasticsearchNodeName = DbAttributes<String>(
+  static const dbElasticsearchNodeName = DbAttributes<String>._(
     'db.elasticsearch.node.name',
   );
 
@@ -244,7 +245,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// `db.elasticsearch.path_parts.<key>`.
   @Deprecated('Replaced by `db.operation.parameter`.')
   static DbAttributes<String> dbElasticsearchPathParts(String key) =>
-      DbAttributes('db.elasticsearch.path_parts.$key');
+      DbAttributes._('db.elasticsearch.path_parts.$key');
 
   /// Deprecated, no general replacement at this time. For Elasticsearch, use
   /// `db.elasticsearch.node.name` instead.
@@ -253,13 +254,13 @@ extension type const DbAttributes<T extends Object>(String name)
   @Deprecated(
     'Removed, no general replacement at this time. For Elasticsearch, use `db.elasticsearch.node.name` instead.',
   )
-  static const dbInstanceId = DbAttributes<String>('db.instance.id');
+  static const dbInstanceId = DbAttributes<String>._('db.instance.id');
 
   /// Removed, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Removed, no replacement at this time.')
-  static const dbJdbcDriverClassname = DbAttributes<String>(
+  static const dbJdbcDriverClassname = DbAttributes<String>._(
     'db.jdbc.driver_classname',
   );
 
@@ -267,7 +268,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.collection.name`.')
-  static const dbMongodbCollection = DbAttributes<String>(
+  static const dbMongodbCollection = DbAttributes<String>._(
     'db.mongodb.collection',
   );
 
@@ -276,7 +277,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Removed, no replacement at this time.')
-  static const dbMssqlInstanceName = DbAttributes<String>(
+  static const dbMssqlInstanceName = DbAttributes<String>._(
     'db.mssql.instance_name',
   );
 
@@ -284,7 +285,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.namespace`.')
-  static const dbName = DbAttributes<String>('db.name');
+  static const dbName = DbAttributes<String>._('db.name');
 
   /// The name of the database, fully qualified within the server address and
   /// port.
@@ -299,13 +300,13 @@ extension type const DbAttributes<T extends Object>(String name)
   /// without attempting to do any case normalization.
   ///
   /// Stability: stable
-  static const dbNamespace = DbAttributes<String>('db.namespace');
+  static const dbNamespace = DbAttributes<String>._('db.namespace');
 
   /// Deprecated, use `db.operation.name` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.operation.name`.')
-  static const dbOperation = DbAttributes<String>('db.operation');
+  static const dbOperation = DbAttributes<String>._('db.operation');
 
   /// The number of database operations included in a batch operation.
   ///
@@ -345,7 +346,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: stable
-  static const dbOperationBatchSize = DbAttributes<int>(
+  static const dbOperationBatchSize = DbAttributes<int>._(
     'db.operation.batch.size',
   );
 
@@ -369,7 +370,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// system specific term if more applicable.
   ///
   /// Stability: stable
-  static const dbOperationName = DbAttributes<String>('db.operation.name');
+  static const dbOperationName = DbAttributes<String>._('db.operation.name');
 
   /// A database operation parameter, with `<key>` being the parameter name,
   /// and the attribute value being a string representation of the parameter
@@ -388,7 +389,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `db.operation.parameter.<key>`.
   static DbAttributes<String> dbOperationParameter(String key) =>
-      DbAttributes('db.operation.parameter.$key');
+      DbAttributes._('db.operation.parameter.$key');
 
   /// A database query parameter, with `<key>` being the parameter name, and
   /// the attribute value being a string representation of the parameter value.
@@ -424,7 +425,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `db.query.parameter.<key>`.
   static DbAttributes<String> dbQueryParameter(String key) =>
-      DbAttributes('db.query.parameter.$key');
+      DbAttributes._('db.query.parameter.$key');
 
   /// Low cardinality summary of a database query.
   ///
@@ -448,7 +449,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// system specific term if more applicable.
   ///
   /// Stability: stable
-  static const dbQuerySummary = DbAttributes<String>('db.query.summary');
+  static const dbQuerySummary = DbAttributes<String>._('db.query.summary');
 
   /// The database query being executed.
   ///
@@ -468,20 +469,20 @@ extension type const DbAttributes<T extends Object>(String name)
   /// risk.
   ///
   /// Stability: stable
-  static const dbQueryText = DbAttributes<String>('db.query.text');
+  static const dbQueryText = DbAttributes<String>._('db.query.text');
 
   /// Deprecated, use `db.namespace` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.namespace` (string).')
-  static const dbRedisDatabaseIndex = DbAttributes<int>(
+  static const dbRedisDatabaseIndex = DbAttributes<int>._(
     'db.redis.database_index',
   );
 
   /// Number of rows returned by the operation.
   ///
   /// Stability: development
-  static const dbResponseReturnedRows = DbAttributes<int>(
+  static const dbResponseReturnedRows = DbAttributes<int>._(
     'db.response.returned_rows',
   );
 
@@ -498,7 +499,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// `db.response.status_code` means in the context of that system.
   ///
   /// Stability: stable
-  static const dbResponseStatusCode = DbAttributes<String>(
+  static const dbResponseStatusCode = DbAttributes<String>._(
     'db.response.status_code',
   );
 
@@ -508,13 +509,13 @@ extension type const DbAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `db.collection.name`, but only if not extracting the value from `db.query.text`.',
   )
-  static const dbSqlTable = DbAttributes<String>('db.sql.table');
+  static const dbSqlTable = DbAttributes<String>._('db.sql.table');
 
   /// The database statement being executed.
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.query.text`.')
-  static const dbStatement = DbAttributes<String>('db.statement');
+  static const dbStatement = DbAttributes<String>._('db.statement');
 
   /// The name of a stored procedure within the database.
   ///
@@ -527,7 +528,7 @@ extension type const DbAttributes<T extends Object>(String name)
   /// then that stored procedure name SHOULD be used.
   ///
   /// Stability: stable
-  static const dbStoredProcedureName = DbAttributes<String>(
+  static const dbStoredProcedureName = DbAttributes<String>._(
     'db.stored_procedure.name',
   );
 
@@ -537,7 +538,7 @@ extension type const DbAttributes<T extends Object>(String name)
   ///
   /// Values: [DbSystemValues].
   @Deprecated('Replaced by `db.system.name`.')
-  static const dbSystem = DbAttributes<DbSystem>('db.system');
+  static const dbSystem = DbAttributes<DbSystem>._('db.system');
 
   /// The database management system (DBMS) product as identified by the client
   /// instrumentation.
@@ -550,13 +551,13 @@ extension type const DbAttributes<T extends Object>(String name)
   /// Stability: stable
   ///
   /// Values: [DbSystemNameValues].
-  static const dbSystemName = DbAttributes<DbSystemName>('db.system.name');
+  static const dbSystemName = DbAttributes<DbSystemName>._('db.system.name');
 
   /// Deprecated, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Removed, no replacement at this time.')
-  static const dbUser = DbAttributes<String>('db.user');
+  static const dbUser = DbAttributes<String>._('db.user');
 }
 
 /// A value of [DbAttributes.dbCassandraConsistencyLevel].

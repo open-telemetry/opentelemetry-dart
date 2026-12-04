@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const PprofAttributes<T extends Object>(String name)
+extension type const PprofAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Provides an indication that multiple symbols map to this location's
   /// address, for example due to identical code folding by the linker. In that
@@ -22,35 +23,35 @@ extension type const PprofAttributes<T extends Object>(String name)
   /// changes.
   ///
   /// Stability: development
-  static const pprofLocationIsFolded = PprofAttributes<bool>(
+  static const pprofLocationIsFolded = PprofAttributes<bool>._(
     'pprof.location.is_folded',
   );
 
   /// Indicates that there are filenames related to this mapping.
   ///
   /// Stability: development
-  static const pprofMappingHasFilenames = PprofAttributes<bool>(
+  static const pprofMappingHasFilenames = PprofAttributes<bool>._(
     'pprof.mapping.has_filenames',
   );
 
   /// Indicates that there are functions related to this mapping.
   ///
   /// Stability: development
-  static const pprofMappingHasFunctions = PprofAttributes<bool>(
+  static const pprofMappingHasFunctions = PprofAttributes<bool>._(
     'pprof.mapping.has_functions',
   );
 
   /// Indicates that there are inline frames related to this mapping.
   ///
   /// Stability: development
-  static const pprofMappingHasInlineFrames = PprofAttributes<bool>(
+  static const pprofMappingHasInlineFrames = PprofAttributes<bool>._(
     'pprof.mapping.has_inline_frames',
   );
 
   /// Indicates that there are line numbers related to this mapping.
   ///
   /// Stability: development
-  static const pprofMappingHasLineNumbers = PprofAttributes<bool>(
+  static const pprofMappingHasLineNumbers = PprofAttributes<bool>._(
     'pprof.mapping.has_line_numbers',
   );
 
@@ -59,7 +60,7 @@ extension type const PprofAttributes<T extends Object>(String name)
   /// content.
   ///
   /// Stability: development
-  static const pprofProfileComment = PprofAttributes<List<String>>(
+  static const pprofProfileComment = PprofAttributes<List<String>>._(
     'pprof.profile.comment',
   );
 
@@ -69,7 +70,7 @@ extension type const PprofAttributes<T extends Object>(String name)
   /// by code that did not supply a link
   ///
   /// Stability: development
-  static const pprofProfileDocUrl = PprofAttributes<String>(
+  static const pprofProfileDocUrl = PprofAttributes<String>._(
     'pprof.profile.doc_url',
   );
 
@@ -77,7 +78,7 @@ extension type const PprofAttributes<T extends Object>(String name)
   /// will be dropped from the samples, along with their successors.
   ///
   /// Stability: development
-  static const pprofProfileDropFrames = PprofAttributes<String>(
+  static const pprofProfileDropFrames = PprofAttributes<String>._(
     'pprof.profile.drop_frames',
   );
 
@@ -85,7 +86,7 @@ extension type const PprofAttributes<T extends Object>(String name)
   /// will be kept, even if it matches drop_frames.
   ///
   /// Stability: development
-  static const pprofProfileKeepFrames = PprofAttributes<String>(
+  static const pprofProfileKeepFrames = PprofAttributes<String>._(
     'pprof.profile.keep_frames',
   );
 
@@ -96,7 +97,7 @@ extension type const PprofAttributes<T extends Object>(String name)
   /// (resource_profiles[].scope_profiles[].scope.attributes[]).
   ///
   /// Stability: development
-  static const pprofScopeDefaultSampleType = PprofAttributes<String>(
+  static const pprofScopeDefaultSampleType = PprofAttributes<String>._(
     'pprof.scope.default_sample_type',
   );
 
@@ -106,7 +107,7 @@ extension type const PprofAttributes<T extends Object>(String name)
   /// (resource_profiles[].scope_profiles[].scope.attributes[]).
   ///
   /// Stability: development
-  static const pprofScopeSampleTypeOrder = PprofAttributes<List<int>>(
+  static const pprofScopeSampleTypeOrder = PprofAttributes<List<int>>._(
     'pprof.scope.sample_type_order',
   );
 }

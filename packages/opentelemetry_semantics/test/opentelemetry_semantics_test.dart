@@ -1,6 +1,9 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
+// The tests use deprecated members on purpose. Dart 3.8 reports that.
+// ignore_for_file: deprecated_member_use_from_same_package
+
 import 'package:opentelemetry_semantics/client.dart' as client;
 import 'package:opentelemetry_semantics/opentelemetry_semantics.dart';
 import 'package:test/test.dart';

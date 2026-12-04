@@ -10,17 +10,18 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CloudAttributes<T extends Object>(String name)
+extension type const CloudAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The cloud account ID the resource is assigned to.
   ///
   /// For Azure, this is the subscription ID.
   ///
   /// Stability: development
-  static const cloudAccountId = CloudAttributes<String>('cloud.account.id');
+  static const cloudAccountId = CloudAttributes<String>._('cloud.account.id');
 
   /// Cloud regions often have multiple, isolated locations known as zones to
   /// increase availability. Availability zone represents the zone where the
@@ -29,7 +30,7 @@ extension type const CloudAttributes<T extends Object>(String name)
   /// Availability zones are called "zones" on Alibaba Cloud and Google Cloud.
   ///
   /// Stability: development
-  static const cloudAvailabilityZone = CloudAttributes<String>(
+  static const cloudAvailabilityZone = CloudAttributes<String>._(
     'cloud.availability_zone',
   );
 
@@ -41,14 +42,18 @@ extension type const CloudAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [CloudPlatformValues].
-  static const cloudPlatform = CloudAttributes<CloudPlatform>('cloud.platform');
+  static const cloudPlatform = CloudAttributes<CloudPlatform>._(
+    'cloud.platform',
+  );
 
   /// Name of the cloud provider.
   ///
   /// Stability: development
   ///
   /// Values: [CloudProviderValues].
-  static const cloudProvider = CloudAttributes<CloudProvider>('cloud.provider');
+  static const cloudProvider = CloudAttributes<CloudProvider>._(
+    'cloud.provider',
+  );
 
   /// The geographical region within a cloud provider. When associated with a
   /// resource, this attribute specifies the region where the resource
@@ -66,7 +71,7 @@ extension type const CloudAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const cloudRegion = CloudAttributes<String>('cloud.region');
+  static const cloudRegion = CloudAttributes<String>._('cloud.region');
 
   /// Cloud provider-specific native identifier of the monitored cloud resource
   /// (e.g. an
@@ -110,7 +115,7 @@ extension type const CloudAttributes<T extends Object>(String name)
   ///   a TracerProvider.
   ///
   /// Stability: development
-  static const cloudResourceId = CloudAttributes<String>('cloud.resource_id');
+  static const cloudResourceId = CloudAttributes<String>._('cloud.resource_id');
 }
 
 /// A value of [CloudAttributes.cloudPlatform].

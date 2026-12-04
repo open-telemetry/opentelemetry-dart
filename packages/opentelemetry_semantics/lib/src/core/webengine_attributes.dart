@@ -10,28 +10,29 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const WebengineAttributes<T extends Object>(String name)
+extension type const WebengineAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Additional description of the web engine (e.g. detailed version and
   /// edition information).
   ///
   /// Stability: development
-  static const webengineDescription = WebengineAttributes<String>(
+  static const webengineDescription = WebengineAttributes<String>._(
     'webengine.description',
   );
 
   /// The name of the web engine.
   ///
   /// Stability: development
-  static const webengineName = WebengineAttributes<String>('webengine.name');
+  static const webengineName = WebengineAttributes<String>._('webengine.name');
 
   /// The version of the web engine.
   ///
   /// Stability: development
-  static const webengineVersion = WebengineAttributes<String>(
+  static const webengineVersion = WebengineAttributes<String>._(
     'webengine.version',
   );
 }

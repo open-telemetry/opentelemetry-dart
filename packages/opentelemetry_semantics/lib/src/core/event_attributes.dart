@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const EventAttributes<T extends Object>(String name)
+extension type const EventAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Identifies the class / type of event.
   ///
@@ -21,5 +22,5 @@ extension type const EventAttributes<T extends Object>(String name)
   @Deprecated(
     'The value of this attribute MUST now be set as the value of the EventName field on the LogRecord to indicate that the LogRecord represents an Event.',
   )
-  static const eventName = EventAttributes<String>('event.name');
+  static const eventName = EventAttributes<String>._('event.name');
 }

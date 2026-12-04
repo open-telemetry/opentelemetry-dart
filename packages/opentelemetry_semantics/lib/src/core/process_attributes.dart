@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ProcessAttributes<T extends Object>(String name)
+extension type const ProcessAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Length of the process.command_args array
   ///
@@ -22,7 +23,9 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// be an indication of suspicious activity.
   ///
   /// Stability: release_candidate
-  static const processArgsCount = ProcessAttributes<int>('process.args_count');
+  static const processArgsCount = ProcessAttributes<int>._(
+    'process.args_count',
+  );
 
   /// The command used to launch the process (i.e. the command name). On Linux
   /// based systems, can be set to the zeroth string in `proc/[pid]/cmdline`.
@@ -30,7 +33,7 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// `GetCommandLineW`.
   ///
   /// Stability: release_candidate
-  static const processCommand = ProcessAttributes<String>('process.command');
+  static const processCommand = ProcessAttributes<String>._('process.command');
 
   /// All the command arguments (including the command/executable itself) as
   /// received by the process. On Linux-based systems (and some other Unixoid
@@ -41,7 +44,7 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// that excludes sensitive data.
   ///
   /// Stability: release_candidate
-  static const processCommandArgs = ProcessAttributes<List<String>>(
+  static const processCommandArgs = ProcessAttributes<List<String>>._(
     'process.command_args',
   );
 
@@ -52,7 +55,7 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// by default unless there is sanitization that excludes sensitive data.
   ///
   /// Stability: release_candidate
-  static const processCommandLine = ProcessAttributes<String>(
+  static const processCommandLine = ProcessAttributes<String>._(
     'process.command_line',
   );
 
@@ -63,7 +66,7 @@ extension type const ProcessAttributes<T extends Object>(String name)
   ///
   /// Values: [ProcessContextSwitchTypeValues].
   static const processContextSwitchType =
-      ProcessAttributes<ProcessContextSwitchType>(
+      ProcessAttributes<ProcessContextSwitchType>._(
         'process.context_switch.type',
       );
 
@@ -73,14 +76,14 @@ extension type const ProcessAttributes<T extends Object>(String name)
   ///
   /// Values: [ProcessCpuStateValues].
   @Deprecated('Replaced by `cpu.mode`.')
-  static const processCpuState = ProcessAttributes<ProcessCpuState>(
+  static const processCpuState = ProcessAttributes<ProcessCpuState>._(
     'process.cpu.state',
   );
 
   /// The date and time the process was created, in ISO 8601 format.
   ///
   /// Stability: release_candidate
-  static const processCreationTime = ProcessAttributes<String>(
+  static const processCreationTime = ProcessAttributes<String>._(
     'process.creation.time',
   );
 
@@ -101,20 +104,20 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `process.environment_variable.<key>`.
   static ProcessAttributes<String> processEnvironmentVariable(String key) =>
-      ProcessAttributes('process.environment_variable.$key');
+      ProcessAttributes._('process.environment_variable.$key');
 
   /// The GNU build ID as found in the `.note.gnu.build-id` ELF section (hex
   /// string).
   ///
   /// Stability: release_candidate
-  static const processExecutableBuildIdGnu = ProcessAttributes<String>(
+  static const processExecutableBuildIdGnu = ProcessAttributes<String>._(
     'process.executable.build_id.gnu',
   );
 
   /// The Go build ID as retrieved by `go tool buildid <go executable>`.
   ///
   /// Stability: release_candidate
-  static const processExecutableBuildIdGo = ProcessAttributes<String>(
+  static const processExecutableBuildIdGo = ProcessAttributes<String>._(
     'process.executable.build_id.go',
   );
 
@@ -136,7 +139,7 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// represented as a hex string.
   ///
   /// Stability: release_candidate
-  static const processExecutableBuildIdHtlhash = ProcessAttributes<String>(
+  static const processExecutableBuildIdHtlhash = ProcessAttributes<String>._(
     'process.executable.build_id.htlhash',
   );
 
@@ -144,7 +147,7 @@ extension type const ProcessAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `process.executable.build_id.htlhash`.')
-  static const processExecutableBuildIdProfiling = ProcessAttributes<String>(
+  static const processExecutableBuildIdProfiling = ProcessAttributes<String>._(
     'process.executable.build_id.profiling',
   );
 
@@ -153,7 +156,7 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// this SHOULD be set to the base name of `GetProcessImageFileNameW`.
   ///
   /// Stability: release_candidate
-  static const processExecutableName = ProcessAttributes<String>(
+  static const processExecutableName = ProcessAttributes<String>._(
     'process.executable.name',
   );
 
@@ -162,32 +165,34 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// result of `GetProcessImageFileNameW`.
   ///
   /// Stability: release_candidate
-  static const processExecutablePath = ProcessAttributes<String>(
+  static const processExecutablePath = ProcessAttributes<String>._(
     'process.executable.path',
   );
 
   /// The exit code of the process.
   ///
   /// Stability: release_candidate
-  static const processExitCode = ProcessAttributes<int>('process.exit.code');
+  static const processExitCode = ProcessAttributes<int>._('process.exit.code');
 
   /// The date and time the process exited, in ISO 8601 format.
   ///
   /// Stability: release_candidate
-  static const processExitTime = ProcessAttributes<String>('process.exit.time');
+  static const processExitTime = ProcessAttributes<String>._(
+    'process.exit.time',
+  );
 
   /// The PID of the process's group leader. This is also the process group ID
   /// (PGID) of the process.
   ///
   /// Stability: release_candidate
-  static const processGroupLeaderPid = ProcessAttributes<int>(
+  static const processGroupLeaderPid = ProcessAttributes<int>._(
     'process.group_leader.pid',
   );
 
   /// Whether the process is connected to an interactive shell.
   ///
   /// Stability: release_candidate
-  static const processInteractive = ProcessAttributes<bool>(
+  static const processInteractive = ProcessAttributes<bool>._(
     'process.interactive',
   );
 
@@ -200,14 +205,14 @@ extension type const ProcessAttributes<T extends Object>(String name)
   ///  file.
   ///
   /// Stability: release_candidate
-  static const processLinuxCgroup = ProcessAttributes<String>(
+  static const processLinuxCgroup = ProcessAttributes<String>._(
     'process.linux.cgroup',
   );
 
   /// The username of the user that owns the process.
   ///
   /// Stability: release_candidate
-  static const processOwner = ProcessAttributes<String>('process.owner');
+  static const processOwner = ProcessAttributes<String>._('process.owner');
 
   /// Deprecated, use `system.paging.fault.type` instead.
   ///
@@ -216,29 +221,31 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// Values: [ProcessPagingFaultTypeValues].
   @Deprecated('Replaced by `system.paging.fault.type`.')
   static const processPagingFaultType =
-      ProcessAttributes<ProcessPagingFaultType>('process.paging.fault_type');
+      ProcessAttributes<ProcessPagingFaultType>._('process.paging.fault_type');
 
   /// Parent Process identifier (PPID).
   ///
   /// Stability: release_candidate
-  static const processParentPid = ProcessAttributes<int>('process.parent_pid');
+  static const processParentPid = ProcessAttributes<int>._(
+    'process.parent_pid',
+  );
 
   /// Process identifier (PID).
   ///
   /// Stability: release_candidate
-  static const processPid = ProcessAttributes<int>('process.pid');
+  static const processPid = ProcessAttributes<int>._('process.pid');
 
   /// The real user ID (RUID) of the process.
   ///
   /// Stability: release_candidate
-  static const processRealUserId = ProcessAttributes<int>(
+  static const processRealUserId = ProcessAttributes<int>._(
     'process.real_user.id',
   );
 
   /// The username of the real user of the process.
   ///
   /// Stability: release_candidate
-  static const processRealUserName = ProcessAttributes<String>(
+  static const processRealUserName = ProcessAttributes<String>._(
     'process.real_user.name',
   );
 
@@ -246,14 +253,14 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// specific vendor customization of the runtime environment.
   ///
   /// Stability: release_candidate
-  static const processRuntimeDescription = ProcessAttributes<String>(
+  static const processRuntimeDescription = ProcessAttributes<String>._(
     'process.runtime.description',
   );
 
   /// The name of the runtime of this process.
   ///
   /// Stability: release_candidate
-  static const processRuntimeName = ProcessAttributes<String>(
+  static const processRuntimeName = ProcessAttributes<String>._(
     'process.runtime.name',
   );
 
@@ -261,21 +268,21 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// without modification.
   ///
   /// Stability: release_candidate
-  static const processRuntimeVersion = ProcessAttributes<String>(
+  static const processRuntimeVersion = ProcessAttributes<String>._(
     'process.runtime.version',
   );
 
   /// The saved user ID (SUID) of the process.
   ///
   /// Stability: release_candidate
-  static const processSavedUserId = ProcessAttributes<int>(
+  static const processSavedUserId = ProcessAttributes<int>._(
     'process.saved_user.id',
   );
 
   /// The username of the saved user.
   ///
   /// Stability: release_candidate
-  static const processSavedUserName = ProcessAttributes<String>(
+  static const processSavedUserName = ProcessAttributes<String>._(
     'process.saved_user.name',
   );
 
@@ -283,7 +290,7 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// (SID) of the process.
   ///
   /// Stability: release_candidate
-  static const processSessionLeaderPid = ProcessAttributes<int>(
+  static const processSessionLeaderPid = ProcessAttributes<int>._(
     'process.session_leader.pid',
   );
 
@@ -293,7 +300,9 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// Stability: release_candidate
   ///
   /// Values: [ProcessStateValues].
-  static const processState = ProcessAttributes<ProcessState>('process.state');
+  static const processState = ProcessAttributes<ProcessState>._(
+    'process.state',
+  );
 
   /// Process title (proctitle)
   ///
@@ -302,17 +311,19 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// system monitoring tools like ps, top, and htop.
   ///
   /// Stability: release_candidate
-  static const processTitle = ProcessAttributes<String>('process.title');
+  static const processTitle = ProcessAttributes<String>._('process.title');
 
   /// The effective user ID (EUID) of the process.
   ///
   /// Stability: release_candidate
-  static const processUserId = ProcessAttributes<int>('process.user.id');
+  static const processUserId = ProcessAttributes<int>._('process.user.id');
 
   /// The username of the effective user of the process.
   ///
   /// Stability: release_candidate
-  static const processUserName = ProcessAttributes<String>('process.user.name');
+  static const processUserName = ProcessAttributes<String>._(
+    'process.user.name',
+  );
 
   /// Virtual process identifier.
   ///
@@ -321,12 +332,12 @@ extension type const ProcessAttributes<T extends Object>(String name)
   /// namespace that the process exists within.
   ///
   /// Stability: release_candidate
-  static const processVpid = ProcessAttributes<int>('process.vpid');
+  static const processVpid = ProcessAttributes<int>._('process.vpid');
 
   /// The working directory of the process.
   ///
   /// Stability: release_candidate
-  static const processWorkingDirectory = ProcessAttributes<String>(
+  static const processWorkingDirectory = ProcessAttributes<String>._(
     'process.working_directory',
   );
 }

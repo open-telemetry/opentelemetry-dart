@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ExceptionAttributes<T extends Object>(String name)
+extension type const ExceptionAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Indicates that the exception is escaping the scope of the span.
   ///
@@ -21,7 +22,7 @@ extension type const ExceptionAttributes<T extends Object>(String name)
   @Deprecated(
     'It\'s no longer recommended to record exceptions that are handled and do not escape the scope of a span.',
   )
-  static const exceptionEscaped = ExceptionAttributes<bool>(
+  static const exceptionEscaped = ExceptionAttributes<bool>._(
     'exception.escaped',
   );
 
@@ -30,7 +31,7 @@ extension type const ExceptionAttributes<T extends Object>(String name)
   /// **Warning:** This attribute may contain sensitive information.
   ///
   /// Stability: stable
-  static const exceptionMessage = ExceptionAttributes<String>(
+  static const exceptionMessage = ExceptionAttributes<String>._(
     'exception.message',
   );
 
@@ -39,7 +40,7 @@ extension type const ExceptionAttributes<T extends Object>(String name)
   /// language SIG.
   ///
   /// Stability: stable
-  static const exceptionStacktrace = ExceptionAttributes<String>(
+  static const exceptionStacktrace = ExceptionAttributes<String>._(
     'exception.stacktrace',
   );
 
@@ -54,5 +55,5 @@ extension type const ExceptionAttributes<T extends Object>(String name)
   /// classify the failure.
   ///
   /// Stability: stable
-  static const exceptionType = ExceptionAttributes<String>('exception.type');
+  static const exceptionType = ExceptionAttributes<String>._('exception.type');
 }

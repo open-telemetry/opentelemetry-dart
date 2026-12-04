@@ -40,10 +40,11 @@ import '../attribute_key.dart';
 /// [{{ registry_name }}]({{ registry_url }}).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `{{ ctx.schema_url }}`
-extension type const {{ class_name }}<T extends Object>(String name)
+extension type const {{ class_name }}<T extends Object>._(String name)
     implements AttributeKey<T> {
 {% for attribute in ctx.attributes %}
 {% if not loop.first %}
@@ -74,9 +75,9 @@ Values: [{{ attribute.values_class }}].
   {{ deprecated(attribute) }}
 {% endif %}
 {% if attribute.is_template %}
-  static {{ class_name }}<{{ attribute.dart_type }}> {{ attribute.member_name }}(String key) => {{ class_name }}('{{ attribute.key }}.{% if attribute.lowercase %}${key.toLowerCase()}{% else %}$key{% endif %}');
+  static {{ class_name }}<{{ attribute.dart_type }}> {{ attribute.member_name }}(String key) => {{ class_name }}._('{{ attribute.key }}.{% if attribute.lowercase %}${key.toLowerCase()}{% else %}$key{% endif %}');
 {% else %}
-  static const {{ attribute.member_name }} = {{ class_name }}<{{ attribute.dart_type }}>('{{ attribute.key }}');
+  static const {{ attribute.member_name }} = {{ class_name }}<{{ attribute.dart_type }}>._('{{ attribute.key }}');
 {% endif %}
 {% endfor %}
 }

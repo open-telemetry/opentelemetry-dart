@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const SourceAttributes<T extends Object>(String name)
+extension type const SourceAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Source address as observed at the point of instrumentation - typically an
   /// IP address, or a UNIX domain socket name; a domain name only when the
@@ -28,7 +29,7 @@ extension type const SourceAttributes<T extends Object>(String name)
   /// obtain a domain name.
   ///
   /// Stability: development
-  static const sourceAddress = SourceAttributes<String>('source.address');
+  static const sourceAddress = SourceAttributes<String>._('source.address');
 
   /// The
   /// [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml)
@@ -40,7 +41,7 @@ extension type const SourceAttributes<T extends Object>(String name)
   /// prefix.
   ///
   /// Stability: development
-  static const sourceAsNumber = SourceAttributes<int>('source.as.number');
+  static const sourceAsNumber = SourceAttributes<int>._('source.as.number');
 
   /// The name of the organization associated with the autonomous system of the
   /// source IP address.
@@ -51,7 +52,7 @@ extension type const SourceAttributes<T extends Object>(String name)
   /// code.
   ///
   /// Stability: development
-  static const sourceAsOrganization = SourceAttributes<String>(
+  static const sourceAsOrganization = SourceAttributes<String>._(
     'source.as.organization',
   );
 
@@ -66,14 +67,14 @@ extension type const SourceAttributes<T extends Object>(String name)
   /// **Warning:** This attribute may contain sensitive (PII) information.
   ///
   /// Stability: development
-  static const sourceMacAddress = SourceAttributes<String>(
+  static const sourceMacAddress = SourceAttributes<String>._(
     'source.mac.address',
   );
 
   /// Source port number
   ///
   /// Stability: development
-  static const sourcePort = SourceAttributes<int>('source.port');
+  static const sourcePort = SourceAttributes<int>._('source.port');
 
   /// The IP prefix associated with the source IP address, in CIDR notation.
   ///
@@ -110,5 +111,5 @@ extension type const SourceAttributes<T extends Object>(String name)
   /// and be contained in this prefix.
   ///
   /// Stability: development
-  static const sourcePrefix = SourceAttributes<String>('source.prefix');
+  static const sourcePrefix = SourceAttributes<String>._('source.prefix');
 }

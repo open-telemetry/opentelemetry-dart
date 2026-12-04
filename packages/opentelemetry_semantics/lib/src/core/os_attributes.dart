@@ -10,41 +10,42 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OsAttributes<T extends Object>(String name)
+extension type const OsAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Unique identifier for a particular build or compilation of the operating
   /// system.
   ///
   /// Stability: development
-  static const osBuildId = OsAttributes<String>('os.build_id');
+  static const osBuildId = OsAttributes<String>._('os.build_id');
 
   /// Human readable (not intended to be parsed) OS version information, like
   /// e.g. reported by `ver` or `lsb_release -a` commands.
   ///
   /// Stability: development
-  static const osDescription = OsAttributes<String>('os.description');
+  static const osDescription = OsAttributes<String>._('os.description');
 
   /// Human readable operating system name.
   ///
   /// Stability: development
-  static const osName = OsAttributes<String>('os.name');
+  static const osName = OsAttributes<String>._('os.name');
 
   /// The operating system type.
   ///
   /// Stability: development
   ///
   /// Values: [OsTypeValues].
-  static const osType = OsAttributes<OsType>('os.type');
+  static const osType = OsAttributes<OsType>._('os.type');
 
   /// The version string of the operating system as defined in
   /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#version-attributes)
   /// .
   ///
   /// Stability: development
-  static const osVersion = OsAttributes<String>('os.version');
+  static const osVersion = OsAttributes<String>._('os.version');
 }
 
 /// A value of [OsAttributes.osType].

@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OpenaiAttributes<T extends Object>(String name)
+extension type const OpenaiAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The type of OpenAI API being used.
   ///
@@ -23,7 +24,7 @@ extension type const OpenaiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const openaiApiType = OpenaiAttributes<OpenaiApiType>(
+  static const openaiApiType = OpenaiAttributes<OpenaiApiType>._(
     'openai.api.type',
   );
 
@@ -36,7 +37,9 @@ extension type const OpenaiAttributes<T extends Object>(String name)
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
   static const openaiRequestServiceTier =
-      OpenaiAttributes<OpenaiRequestServiceTier>('openai.request.service_tier');
+      OpenaiAttributes<OpenaiRequestServiceTier>._(
+        'openai.request.service_tier',
+      );
 
   /// The service tier used for the response.
   ///
@@ -44,7 +47,7 @@ extension type const OpenaiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const openaiResponseServiceTier = OpenaiAttributes<String>(
+  static const openaiResponseServiceTier = OpenaiAttributes<String>._(
     'openai.response.service_tier',
   );
 
@@ -55,7 +58,7 @@ extension type const OpenaiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const openaiResponseSystemFingerprint = OpenaiAttributes<String>(
+  static const openaiResponseSystemFingerprint = OpenaiAttributes<String>._(
     'openai.response.system_fingerprint',
   );
 }

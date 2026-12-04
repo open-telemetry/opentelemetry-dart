@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const JvmAttributes<T extends Object>(String name)
+extension type const JvmAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Name of the buffer pool.
   ///
@@ -22,7 +23,7 @@ extension type const JvmAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const jvmBufferPoolName = JvmAttributes<String>(
+  static const jvmBufferPoolName = JvmAttributes<String>._(
     'jvm.buffer.pool.name',
   );
 
@@ -49,7 +50,7 @@ extension type const JvmAttributes<T extends Object>(String name)
   /// replay prior cumulative values under new attributes.
   ///
   /// Stability: development
-  static const jvmExecutorName = JvmAttributes<String>('jvm.executor.name');
+  static const jvmExecutorName = JvmAttributes<String>._('jvm.executor.name');
 
   /// Name of the logical component that owns the executor.
   ///
@@ -58,7 +59,7 @@ extension type const JvmAttributes<T extends Object>(String name)
   /// executor implementation type nor an OpenTelemetry instrumentation scope.
   ///
   /// Stability: development
-  static const jvmExecutorOwnerName = JvmAttributes<String>(
+  static const jvmExecutorOwnerName = JvmAttributes<String>._(
     'jvm.executor.owner.name',
   );
 
@@ -67,14 +68,14 @@ extension type const JvmAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [JvmExecutorThreadStateValues].
-  static const jvmExecutorThreadState = JvmAttributes<JvmExecutorThreadState>(
+  static const jvmExecutorThreadState = JvmAttributes<JvmExecutorThreadState>._(
     'jvm.executor.thread.state',
   );
 
   /// The fully qualified class name of the executor implementation.
   ///
   /// Stability: development
-  static const jvmExecutorType = JvmAttributes<String>('jvm.executor.type');
+  static const jvmExecutorType = JvmAttributes<String>._('jvm.executor.type');
 
   /// Name of the garbage collector action.
   ///
@@ -83,7 +84,7 @@ extension type const JvmAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: stable
-  static const jvmGcAction = JvmAttributes<String>('jvm.gc.action');
+  static const jvmGcAction = JvmAttributes<String>._('jvm.gc.action');
 
   /// Name of the garbage collector cause.
   ///
@@ -92,7 +93,7 @@ extension type const JvmAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const jvmGcCause = JvmAttributes<String>('jvm.gc.cause');
+  static const jvmGcCause = JvmAttributes<String>._('jvm.gc.cause');
 
   /// Name of the garbage collector.
   ///
@@ -101,7 +102,7 @@ extension type const JvmAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: stable
-  static const jvmGcName = JvmAttributes<String>('jvm.gc.name');
+  static const jvmGcName = JvmAttributes<String>._('jvm.gc.name');
 
   /// Name of the memory pool.
   ///
@@ -110,7 +111,7 @@ extension type const JvmAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: stable
-  static const jvmMemoryPoolName = JvmAttributes<String>(
+  static const jvmMemoryPoolName = JvmAttributes<String>._(
     'jvm.memory.pool.name',
   );
 
@@ -119,19 +120,21 @@ extension type const JvmAttributes<T extends Object>(String name)
   /// Stability: stable
   ///
   /// Values: [JvmMemoryTypeValues].
-  static const jvmMemoryType = JvmAttributes<JvmMemoryType>('jvm.memory.type');
+  static const jvmMemoryType = JvmAttributes<JvmMemoryType>._(
+    'jvm.memory.type',
+  );
 
   /// Whether the thread is daemon or not.
   ///
   /// Stability: stable
-  static const jvmThreadDaemon = JvmAttributes<bool>('jvm.thread.daemon');
+  static const jvmThreadDaemon = JvmAttributes<bool>._('jvm.thread.daemon');
 
   /// State of the thread.
   ///
   /// Stability: stable
   ///
   /// Values: [JvmThreadStateValues].
-  static const jvmThreadState = JvmAttributes<JvmThreadState>(
+  static const jvmThreadState = JvmAttributes<JvmThreadState>._(
     'jvm.thread.state',
   );
 }

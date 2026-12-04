@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ContainerAttributes<T extends Object>(String name)
+extension type const ContainerAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The command used to run the container (i.e. the command name).
   ///
@@ -21,7 +22,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// remove them to prevent potential leakage.
   ///
   /// Stability: development
-  static const containerCommand = ContainerAttributes<String>(
+  static const containerCommand = ContainerAttributes<String>._(
     'container.command',
   );
 
@@ -29,7 +30,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// by the container.
   ///
   /// Stability: development
-  static const containerCommandArgs = ContainerAttributes<List<String>>(
+  static const containerCommandArgs = ContainerAttributes<List<String>>._(
     'container.command_args',
   );
 
@@ -37,7 +38,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// full command.
   ///
   /// Stability: development
-  static const containerCommandLine = ContainerAttributes<String>(
+  static const containerCommandLine = ContainerAttributes<String>._(
     'container.command_line',
   );
 
@@ -47,7 +48,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   ///
   /// Values: [ContainerCpuStateValues].
   @Deprecated('Replaced by `cpu.mode`.')
-  static const containerCpuState = ContainerAttributes<ContainerCpuState>(
+  static const containerCpuState = ContainerAttributes<ContainerCpuState>._(
     'container.cpu.state',
   );
 
@@ -59,7 +60,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// This should represent the `name` field of the GetPluginInfo RPC.
   ///
   /// Stability: development
-  static const containerCsiPluginName = ContainerAttributes<String>(
+  static const containerCsiPluginName = ContainerAttributes<String>._(
     'container.csi.plugin.name',
   );
 
@@ -72,7 +73,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// CSI spec.
   ///
   /// Stability: development
-  static const containerCsiVolumeId = ContainerAttributes<String>(
+  static const containerCsiVolumeId = ContainerAttributes<String>._(
     'container.csi.volume.id',
   );
 
@@ -81,7 +82,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// . The UUID might be abbreviated.
   ///
   /// Stability: stable
-  static const containerId = ContainerAttributes<String>('container.id');
+  static const containerId = ContainerAttributes<String>._('container.id');
 
   /// Runtime specific image identifier. Usually a hash algorithm followed by a
   /// UUID.
@@ -98,14 +99,14 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// identify the same image in different environments/runtimes.
   ///
   /// Stability: development
-  static const containerImageId = ContainerAttributes<String>(
+  static const containerImageId = ContainerAttributes<String>._(
     'container.image.id',
   );
 
   /// Name of the image the container was built on.
   ///
   /// Stability: stable
-  static const containerImageName = ContainerAttributes<String>(
+  static const containerImageName = ContainerAttributes<String>._(
     'container.image.name',
   );
 
@@ -119,7 +120,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   ///  report those under the `RepoDigests` field.
   ///
   /// Stability: stable
-  static const containerImageRepoDigests = ContainerAttributes<List<String>>(
+  static const containerImageRepoDigests = ContainerAttributes<List<String>>._(
     'container.image.repo_digests',
   );
 
@@ -129,7 +130,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// `registry.example.com/my-org/my-image:<tag>`.
   ///
   /// Stability: stable
-  static const containerImageTags = ContainerAttributes<List<String>>(
+  static const containerImageTags = ContainerAttributes<List<String>>._(
     'container.image.tags',
   );
 
@@ -143,7 +144,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   ///
   /// A template attribute: [key] completes the name, `container.label.<key>`.
   static ContainerAttributes<String> containerLabel(String key) =>
-      ContainerAttributes('container.label.$key');
+      ContainerAttributes._('container.label.$key');
 
   /// Deprecated, use `container.label` instead.
   ///
@@ -153,18 +154,18 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// .
   @Deprecated('Replaced by `container.label`.')
   static ContainerAttributes<String> containerLabels(String key) =>
-      ContainerAttributes('container.labels.$key');
+      ContainerAttributes._('container.labels.$key');
 
   /// Container name used by container runtime.
   ///
   /// Stability: development
-  static const containerName = ContainerAttributes<String>('container.name');
+  static const containerName = ContainerAttributes<String>._('container.name');
 
   /// The container runtime managing this container.
   ///
   /// Stability: development
   @Deprecated('Replaced by `container.runtime.name`.')
-  static const containerRuntime = ContainerAttributes<String>(
+  static const containerRuntime = ContainerAttributes<String>._(
     'container.runtime',
   );
 
@@ -172,14 +173,14 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// about the CRI/API version being used or other customizations.
   ///
   /// Stability: development
-  static const containerRuntimeDescription = ContainerAttributes<String>(
+  static const containerRuntimeDescription = ContainerAttributes<String>._(
     'container.runtime.description',
   );
 
   /// The container runtime managing this container.
   ///
   /// Stability: development
-  static const containerRuntimeName = ContainerAttributes<String>(
+  static const containerRuntimeName = ContainerAttributes<String>._(
     'container.runtime.name',
   );
 
@@ -187,7 +188,7 @@ extension type const ContainerAttributes<T extends Object>(String name)
   /// without modification.
   ///
   /// Stability: development
-  static const containerRuntimeVersion = ContainerAttributes<String>(
+  static const containerRuntimeVersion = ContainerAttributes<String>._(
     'container.runtime.version',
   );
 }

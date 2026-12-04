@@ -10,16 +10,17 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const FeatureFlagAttributes<T extends Object>(String name)
+extension type const FeatureFlagAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The unique identifier for the flag evaluation context. For example, the
   /// targeting key.
   ///
   /// Stability: release_candidate
-  static const featureFlagContextId = FeatureFlagAttributes<String>(
+  static const featureFlagContextId = FeatureFlagAttributes<String>._(
     'feature_flag.context.id',
   );
 
@@ -27,7 +28,7 @@ extension type const FeatureFlagAttributes<T extends Object>(String name)
   /// feature flag evaluation in human-readable form.
   ///
   /// Stability: release_candidate
-  static const featureFlagErrorMessage = FeatureFlagAttributes<String>(
+  static const featureFlagErrorMessage = FeatureFlagAttributes<String>._(
     'feature_flag.error.message',
   );
 
@@ -36,7 +37,7 @@ extension type const FeatureFlagAttributes<T extends Object>(String name)
   /// Stability: development
   @Deprecated('Replaced by `feature_flag.error.message`.')
   static const featureFlagEvaluationErrorMessage =
-      FeatureFlagAttributes<String>('feature_flag.evaluation.error.message');
+      FeatureFlagAttributes<String>._('feature_flag.evaluation.error.message');
 
   /// Deprecated, use `feature_flag.result.reason` instead.
   ///
@@ -45,21 +46,21 @@ extension type const FeatureFlagAttributes<T extends Object>(String name)
   /// Values: [FeatureFlagEvaluationReasonValues].
   @Deprecated('Replaced by `feature_flag.result.reason`.')
   static const featureFlagEvaluationReason =
-      FeatureFlagAttributes<FeatureFlagEvaluationReason>(
+      FeatureFlagAttributes<FeatureFlagEvaluationReason>._(
         'feature_flag.evaluation.reason',
       );
 
   /// The lookup key of the feature flag.
   ///
   /// Stability: release_candidate
-  static const featureFlagKey = FeatureFlagAttributes<String>(
+  static const featureFlagKey = FeatureFlagAttributes<String>._(
     'feature_flag.key',
   );
 
   /// Identifies the feature flag provider.
   ///
   /// Stability: release_candidate
-  static const featureFlagProviderName = FeatureFlagAttributes<String>(
+  static const featureFlagProviderName = FeatureFlagAttributes<String>._(
     'feature_flag.provider.name',
   );
 
@@ -69,7 +70,7 @@ extension type const FeatureFlagAttributes<T extends Object>(String name)
   ///
   /// Values: [FeatureFlagResultReasonValues].
   static const featureFlagResultReason =
-      FeatureFlagAttributes<FeatureFlagResultReason>(
+      FeatureFlagAttributes<FeatureFlagResultReason>._(
         'feature_flag.result.reason',
       );
 
@@ -87,7 +88,7 @@ extension type const FeatureFlagAttributes<T extends Object>(String name)
   /// this.
   ///
   /// Stability: release_candidate
-  static const featureFlagResultValue = FeatureFlagAttributes<Object>(
+  static const featureFlagResultValue = FeatureFlagAttributes<Object>._(
     'feature_flag.result.value',
   );
 
@@ -100,7 +101,7 @@ extension type const FeatureFlagAttributes<T extends Object>(String name)
   /// For example, the variant `red` maybe be used for the value `#c05543`.
   ///
   /// Stability: release_candidate
-  static const featureFlagResultVariant = FeatureFlagAttributes<String>(
+  static const featureFlagResultVariant = FeatureFlagAttributes<String>._(
     'feature_flag.result.variant',
   );
 
@@ -109,7 +110,7 @@ extension type const FeatureFlagAttributes<T extends Object>(String name)
   /// which the feature flag belongs.
   ///
   /// Stability: release_candidate
-  static const featureFlagSetId = FeatureFlagAttributes<String>(
+  static const featureFlagSetId = FeatureFlagAttributes<String>._(
     'feature_flag.set.id',
   );
 
@@ -117,7 +118,7 @@ extension type const FeatureFlagAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `feature_flag.result.variant`.')
-  static const featureFlagVariant = FeatureFlagAttributes<String>(
+  static const featureFlagVariant = FeatureFlagAttributes<String>._(
     'feature_flag.variant',
   );
 
@@ -125,7 +126,7 @@ extension type const FeatureFlagAttributes<T extends Object>(String name)
   /// stable value which uniquely identifies the ruleset.
   ///
   /// Stability: release_candidate
-  static const featureFlagVersion = FeatureFlagAttributes<String>(
+  static const featureFlagVersion = FeatureFlagAttributes<String>._(
     'feature_flag.version',
   );
 }

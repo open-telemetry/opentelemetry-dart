@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const UrlAttributes<T extends Object>(String name)
+extension type const UrlAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Domain extracted from the `url.full`, such as "opentelemetry.io".
   ///
@@ -25,7 +26,7 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// captured in the domain field.
   ///
   /// Stability: development
-  static const urlDomain = UrlAttributes<String>('url.domain');
+  static const urlDomain = UrlAttributes<String>._('url.domain');
 
   /// The file extension extracted from the `url.full`, excluding the leading
   /// dot.
@@ -35,13 +36,13 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// only the last one should be captured `gz`, not `tar.gz`.
   ///
   /// Stability: development
-  static const urlExtension = UrlAttributes<String>('url.extension');
+  static const urlExtension = UrlAttributes<String>._('url.extension');
 
   /// The [URI fragment](https://www.rfc-editor.org/rfc/rfc3986#section-3.5)
   /// component
   ///
   /// Stability: stable
-  static const urlFragment = UrlAttributes<String>('url.fragment');
+  static const urlFragment = UrlAttributes<String>._('url.fragment');
 
   /// Absolute URL describing a network resource according to
   /// [RFC3986](https://www.rfc-editor.org/rfc/rfc3986)
@@ -109,7 +110,7 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// `https://www.example.com/path?color=blue&sig=REDACTED`.
   ///
   /// Stability: stable
-  static const urlFull = UrlAttributes<String>('url.full');
+  static const urlFull = UrlAttributes<String>._('url.full');
 
   /// Unmodified original URL as seen in the event source.
   ///
@@ -122,7 +123,7 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// same.
   ///
   /// Stability: development
-  static const urlOriginal = UrlAttributes<String>('url.original');
+  static const urlOriginal = UrlAttributes<String>._('url.original');
 
   /// The [URI path](https://www.rfc-editor.org/rfc/rfc3986#section-3.3)
   /// component
@@ -131,12 +132,12 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// instrumentations can identify it.
   ///
   /// Stability: stable
-  static const urlPath = UrlAttributes<String>('url.path');
+  static const urlPath = UrlAttributes<String>._('url.path');
 
   /// Port extracted from the `url.full`
   ///
   /// Stability: development
-  static const urlPort = UrlAttributes<int>('url.port');
+  static const urlPort = UrlAttributes<int>._('url.port');
 
   /// The [URI query](https://www.rfc-editor.org/rfc/rfc3986#section-3.4)
   /// component
@@ -188,7 +189,7 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// `q=OpenTelemetry&sig=REDACTED`.
   ///
   /// Stability: stable
-  static const urlQuery = UrlAttributes<String>('url.query');
+  static const urlQuery = UrlAttributes<String>._('url.query');
 
   /// The highest registered URL domain, stripped of the subdomain.
   ///
@@ -199,7 +200,7 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// for TLDs such as `co.uk`.
   ///
   /// Stability: development
-  static const urlRegisteredDomain = UrlAttributes<String>(
+  static const urlRegisteredDomain = UrlAttributes<String>._(
     'url.registered_domain',
   );
 
@@ -207,7 +208,7 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// component identifying the used protocol.
   ///
   /// Stability: stable
-  static const urlScheme = UrlAttributes<String>('url.scheme');
+  static const urlScheme = UrlAttributes<String>._('url.scheme');
 
   /// The subdomain portion of a fully qualified domain name includes all of
   /// the names except the hostname under the registered_domain. In a partially
@@ -221,14 +222,14 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// period.
   ///
   /// Stability: development
-  static const urlSubdomain = UrlAttributes<String>('url.subdomain');
+  static const urlSubdomain = UrlAttributes<String>._('url.subdomain');
 
   /// The low-cardinality template of an
   /// [absolute path reference](https://www.rfc-editor.org/rfc/rfc3986#section-4.2)
   /// .
   ///
   /// Stability: development
-  static const urlTemplate = UrlAttributes<String>('url.template');
+  static const urlTemplate = UrlAttributes<String>._('url.template');
 
   /// The effective top level domain (eTLD), also known as the domain suffix,
   /// is the last part of the domain name. For example, the top level domain
@@ -238,7 +239,7 @@ extension type const UrlAttributes<T extends Object>(String name)
   /// [public suffix list](https://publicsuffix.org/).
   ///
   /// Stability: development
-  static const urlTopLevelDomain = UrlAttributes<String>(
+  static const urlTopLevelDomain = UrlAttributes<String>._(
     'url.top_level_domain',
   );
 }

@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const EnduserAttributes<T extends Object>(String name)
+extension type const EnduserAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Unique identifier of an end user in the system. It maybe a username,
   /// email address, or other identifier.
@@ -26,7 +27,7 @@ extension type const EnduserAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
   )
-  static const enduserId = EnduserAttributes<String>('enduser.id');
+  static const enduserId = EnduserAttributes<String>._('enduser.id');
 
   /// Pseudonymous identifier of an end user. This identifier should be a
   /// random value that is not directly linked or associated with the end
@@ -40,17 +41,19 @@ extension type const EnduserAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
   )
-  static const enduserPseudoId = EnduserAttributes<String>('enduser.pseudo.id');
+  static const enduserPseudoId = EnduserAttributes<String>._(
+    'enduser.pseudo.id',
+  );
 
   /// Deprecated, use `user.roles` instead.
   ///
   /// Stability: development
   @Deprecated('Use `user.roles` instead.')
-  static const enduserRole = EnduserAttributes<String>('enduser.role');
+  static const enduserRole = EnduserAttributes<String>._('enduser.role');
 
   /// Deprecated, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Removed, no replacement at this time.')
-  static const enduserScope = EnduserAttributes<String>('enduser.scope');
+  static const enduserScope = EnduserAttributes<String>._('enduser.scope');
 }

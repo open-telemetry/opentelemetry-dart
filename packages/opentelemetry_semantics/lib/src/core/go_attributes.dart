@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const GoAttributes<T extends Object>(String name)
+extension type const GoAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The detailed state of the CPU.
   ///
@@ -22,7 +23,7 @@ extension type const GoAttributes<T extends Object>(String name)
   /// change with the Go version used.
   ///
   /// Stability: development
-  static const goCpuDetailedState = GoAttributes<String>(
+  static const goCpuDetailedState = GoAttributes<String>._(
     'go.cpu.detailed_state',
   );
 
@@ -31,7 +32,7 @@ extension type const GoAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [GoCpuStateValues].
-  static const goCpuState = GoAttributes<GoCpuState>('go.cpu.state');
+  static const goCpuState = GoAttributes<GoCpuState>._('go.cpu.state');
 
   /// The detailed type of memory.
   ///
@@ -40,7 +41,7 @@ extension type const GoAttributes<T extends Object>(String name)
   /// change with the Go version used.
   ///
   /// Stability: development
-  static const goMemoryDetailedType = GoAttributes<String>(
+  static const goMemoryDetailedType = GoAttributes<String>._(
     'go.memory.detailed_type',
   );
 
@@ -49,7 +50,7 @@ extension type const GoAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [GoMemoryTypeValues].
-  static const goMemoryType = GoAttributes<GoMemoryType>('go.memory.type');
+  static const goMemoryType = GoAttributes<GoMemoryType>._('go.memory.type');
 }
 
 /// A value of [GoAttributes.goCpuState].

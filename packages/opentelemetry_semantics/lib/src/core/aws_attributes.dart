@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AwsAttributes<T extends Object>(String name)
+extension type const AwsAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The unique identifier of the AWS Bedrock Guardrail. A
   /// [guardrail](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)
@@ -21,7 +22,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// user messages.
   ///
   /// Stability: development
-  static const awsBedrockGuardrailId = AwsAttributes<String>(
+  static const awsBedrockGuardrailId = AwsAttributes<String>._(
     'aws.bedrock.guardrail.id',
   );
 
@@ -31,7 +32,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// relevant responses and augment prompts.
   ///
   /// Stability: development
-  static const awsBedrockKnowledgeBaseId = AwsAttributes<String>(
+  static const awsBedrockKnowledgeBaseId = AwsAttributes<String>._(
     'aws.bedrock.knowledge_base.id',
   );
 
@@ -39,21 +40,21 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// request field.
   ///
   /// Stability: development
-  static const awsDynamodbAttributeDefinitions = AwsAttributes<List<String>>(
+  static const awsDynamodbAttributeDefinitions = AwsAttributes<List<String>>._(
     'aws.dynamodb.attribute_definitions',
   );
 
   /// The value of the `AttributesToGet` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbAttributesToGet = AwsAttributes<List<String>>(
+  static const awsDynamodbAttributesToGet = AwsAttributes<List<String>>._(
     'aws.dynamodb.attributes_to_get',
   );
 
   /// The value of the `ConsistentRead` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbConsistentRead = AwsAttributes<bool>(
+  static const awsDynamodbConsistentRead = AwsAttributes<bool>._(
     'aws.dynamodb.consistent_read',
   );
 
@@ -61,19 +62,19 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// field.
   ///
   /// Stability: development
-  static const awsDynamodbConsumedCapacity = AwsAttributes<List<String>>(
+  static const awsDynamodbConsumedCapacity = AwsAttributes<List<String>>._(
     'aws.dynamodb.consumed_capacity',
   );
 
   /// The value of the `Count` response parameter.
   ///
   /// Stability: development
-  static const awsDynamodbCount = AwsAttributes<int>('aws.dynamodb.count');
+  static const awsDynamodbCount = AwsAttributes<int>._('aws.dynamodb.count');
 
   /// The value of the `ExclusiveStartTableName` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbExclusiveStartTable = AwsAttributes<String>(
+  static const awsDynamodbExclusiveStartTable = AwsAttributes<String>._(
     'aws.dynamodb.exclusive_start_table',
   );
 
@@ -82,7 +83,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const awsDynamodbGlobalSecondaryIndexUpdates =
-      AwsAttributes<List<String>>(
+      AwsAttributes<List<String>>._(
         'aws.dynamodb.global_secondary_index_updates',
       );
 
@@ -90,41 +91,40 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// request field
   ///
   /// Stability: development
-  static const awsDynamodbGlobalSecondaryIndexes = AwsAttributes<List<String>>(
-    'aws.dynamodb.global_secondary_indexes',
-  );
+  static const awsDynamodbGlobalSecondaryIndexes =
+      AwsAttributes<List<String>>._('aws.dynamodb.global_secondary_indexes');
 
   /// The value of the `IndexName` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbIndexName = AwsAttributes<String>(
+  static const awsDynamodbIndexName = AwsAttributes<String>._(
     'aws.dynamodb.index_name',
   );
 
   /// The JSON-serialized value of the `ItemCollectionMetrics` response field.
   ///
   /// Stability: development
-  static const awsDynamodbItemCollectionMetrics = AwsAttributes<String>(
+  static const awsDynamodbItemCollectionMetrics = AwsAttributes<String>._(
     'aws.dynamodb.item_collection_metrics',
   );
 
   /// The value of the `Limit` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbLimit = AwsAttributes<int>('aws.dynamodb.limit');
+  static const awsDynamodbLimit = AwsAttributes<int>._('aws.dynamodb.limit');
 
   /// The JSON-serialized value of each item of the `LocalSecondaryIndexes`
   /// request field.
   ///
   /// Stability: development
-  static const awsDynamodbLocalSecondaryIndexes = AwsAttributes<List<String>>(
+  static const awsDynamodbLocalSecondaryIndexes = AwsAttributes<List<String>>._(
     'aws.dynamodb.local_secondary_indexes',
   );
 
   /// The value of the `ProjectionExpression` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbProjection = AwsAttributes<String>(
+  static const awsDynamodbProjection = AwsAttributes<String>._(
     'aws.dynamodb.projection',
   );
 
@@ -132,7 +132,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// parameter.
   ///
   /// Stability: development
-  static const awsDynamodbProvisionedReadCapacity = AwsAttributes<double>(
+  static const awsDynamodbProvisionedReadCapacity = AwsAttributes<double>._(
     'aws.dynamodb.provisioned_read_capacity',
   );
 
@@ -140,52 +140,56 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// parameter.
   ///
   /// Stability: development
-  static const awsDynamodbProvisionedWriteCapacity = AwsAttributes<double>(
+  static const awsDynamodbProvisionedWriteCapacity = AwsAttributes<double>._(
     'aws.dynamodb.provisioned_write_capacity',
   );
 
   /// The value of the `ScanIndexForward` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbScanForward = AwsAttributes<bool>(
+  static const awsDynamodbScanForward = AwsAttributes<bool>._(
     'aws.dynamodb.scan_forward',
   );
 
   /// The value of the `ScannedCount` response parameter.
   ///
   /// Stability: development
-  static const awsDynamodbScannedCount = AwsAttributes<int>(
+  static const awsDynamodbScannedCount = AwsAttributes<int>._(
     'aws.dynamodb.scanned_count',
   );
 
   /// The value of the `Segment` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbSegment = AwsAttributes<int>('aws.dynamodb.segment');
+  static const awsDynamodbSegment = AwsAttributes<int>._(
+    'aws.dynamodb.segment',
+  );
 
   /// The value of the `Select` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbSelect = AwsAttributes<String>('aws.dynamodb.select');
+  static const awsDynamodbSelect = AwsAttributes<String>._(
+    'aws.dynamodb.select',
+  );
 
   /// The number of items in the `TableNames` response parameter.
   ///
   /// Stability: development
-  static const awsDynamodbTableCount = AwsAttributes<int>(
+  static const awsDynamodbTableCount = AwsAttributes<int>._(
     'aws.dynamodb.table_count',
   );
 
   /// The keys in the `RequestItems` object field.
   ///
   /// Stability: development
-  static const awsDynamodbTableNames = AwsAttributes<List<String>>(
+  static const awsDynamodbTableNames = AwsAttributes<List<String>>._(
     'aws.dynamodb.table_names',
   );
 
   /// The value of the `TotalSegments` request parameter.
   ///
   /// Stability: development
-  static const awsDynamodbTotalSegments = AwsAttributes<int>(
+  static const awsDynamodbTotalSegments = AwsAttributes<int>._(
     'aws.dynamodb.total_segments',
   );
 
@@ -194,14 +198,16 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const awsEcsClusterArn = AwsAttributes<String>('aws.ecs.cluster.arn');
+  static const awsEcsClusterArn = AwsAttributes<String>._(
+    'aws.ecs.cluster.arn',
+  );
 
   /// The Amazon Resource Name (ARN) of an
   /// [ECS container](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-metadata-endpoint-v4-response.html)
   /// .
   ///
   /// Stability: development
-  static const awsEcsContainerArn = AwsAttributes<String>(
+  static const awsEcsContainerArn = AwsAttributes<String>._(
     'aws.ecs.container.arn',
   );
 
@@ -212,7 +218,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [AwsEcsLaunchtypeValues].
-  static const awsEcsLaunchtype = AwsAttributes<AwsEcsLaunchtype>(
+  static const awsEcsLaunchtype = AwsAttributes<AwsEcsLaunchtype>._(
     'aws.ecs.launchtype',
   );
 
@@ -221,37 +227,41 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const awsEcsTaskArn = AwsAttributes<String>('aws.ecs.task.arn');
+  static const awsEcsTaskArn = AwsAttributes<String>._('aws.ecs.task.arn');
 
   /// The family name of the
   /// [ECS task definition](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html)
   ///  used to create the ECS task.
   ///
   /// Stability: development
-  static const awsEcsTaskFamily = AwsAttributes<String>('aws.ecs.task.family');
+  static const awsEcsTaskFamily = AwsAttributes<String>._(
+    'aws.ecs.task.family',
+  );
 
   /// The ID of a running ECS task. The ID MUST be extracted from `task.arn`.
   ///
   /// Stability: development
-  static const awsEcsTaskId = AwsAttributes<String>('aws.ecs.task.id');
+  static const awsEcsTaskId = AwsAttributes<String>._('aws.ecs.task.id');
 
   /// The revision for the task definition used to create the ECS task.
   ///
   /// Stability: development
-  static const awsEcsTaskRevision = AwsAttributes<String>(
+  static const awsEcsTaskRevision = AwsAttributes<String>._(
     'aws.ecs.task.revision',
   );
 
   /// The ARN of an EKS cluster.
   ///
   /// Stability: development
-  static const awsEksClusterArn = AwsAttributes<String>('aws.eks.cluster.arn');
+  static const awsEksClusterArn = AwsAttributes<String>._(
+    'aws.eks.cluster.arn',
+  );
 
   /// The AWS extended request ID as returned in the response header
   /// `x-amz-id-2`.
   ///
   /// Stability: development
-  static const awsExtendedRequestId = AwsAttributes<String>(
+  static const awsExtendedRequestId = AwsAttributes<String>._(
     'aws.extended_request_id',
   );
 
@@ -263,7 +273,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   ///  operation.
   ///
   /// Stability: development
-  static const awsKinesisStreamName = AwsAttributes<String>(
+  static const awsKinesisStreamName = AwsAttributes<String>._(
     'aws.kinesis.stream_name',
   );
 
@@ -274,7 +284,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// This may be different from `cloud.resource_id` if an alias is involved.
   ///
   /// Stability: development
-  static const awsLambdaInvokedArn = AwsAttributes<String>(
+  static const awsLambdaInvokedArn = AwsAttributes<String>._(
     'aws.lambda.invoked_arn',
   );
 
@@ -288,7 +298,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// EventSourceMapping.
   ///
   /// Stability: development
-  static const awsLambdaResourceMappingId = AwsAttributes<String>(
+  static const awsLambdaResourceMappingId = AwsAttributes<String>._(
     'aws.lambda.resource_mapping.id',
   );
 
@@ -299,7 +309,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const awsLogGroupArns = AwsAttributes<List<String>>(
+  static const awsLogGroupArns = AwsAttributes<List<String>>._(
     'aws.log.group.arns',
   );
 
@@ -310,7 +320,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// write to their own log group.
   ///
   /// Stability: development
-  static const awsLogGroupNames = AwsAttributes<List<String>>(
+  static const awsLogGroupNames = AwsAttributes<List<String>>._(
     'aws.log.group.names',
   );
 
@@ -322,14 +332,14 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// necessarily identify both a log group and a log stream.
   ///
   /// Stability: development
-  static const awsLogStreamArns = AwsAttributes<List<String>>(
+  static const awsLogStreamArns = AwsAttributes<List<String>>._(
     'aws.log.stream.arns',
   );
 
   /// The name(s) of the AWS log stream(s) an application is writing to.
   ///
   /// Stability: development
-  static const awsLogStreamNames = AwsAttributes<List<String>>(
+  static const awsLogStreamNames = AwsAttributes<List<String>>._(
     'aws.log.stream.names',
   );
 
@@ -337,7 +347,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// , `x-amzn-request-id` or `x-amz-request-id`.
   ///
   /// Stability: development
-  static const awsRequestId = AwsAttributes<String>('aws.request_id');
+  static const awsRequestId = AwsAttributes<String>._('aws.request_id');
 
   /// The S3 bucket name the request refers to. Corresponds to the `--bucket`
   /// parameter of the
@@ -349,7 +359,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// This applies to almost all S3 operations except `list-buckets`.
   ///
   /// Stability: development
-  static const awsS3Bucket = AwsAttributes<String>('aws.s3.bucket');
+  static const awsS3Bucket = AwsAttributes<String>._('aws.s3.bucket');
 
   /// The source object (in the form `bucket`/`key`) for the copy operation.
   ///
@@ -366,7 +376,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   ///   [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
   ///
   /// Stability: development
-  static const awsS3CopySource = AwsAttributes<String>('aws.s3.copy_source');
+  static const awsS3CopySource = AwsAttributes<String>._('aws.s3.copy_source');
 
   /// The delete request container that specifies the objects to be deleted.
   ///
@@ -379,7 +389,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const awsS3Delete = AwsAttributes<String>('aws.s3.delete');
+  static const awsS3Delete = AwsAttributes<String>._('aws.s3.delete');
 
   /// The S3 object key the request refers to. Corresponds to the `--key`
   /// parameter of the
@@ -418,7 +428,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   ///   [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
   ///
   /// Stability: development
-  static const awsS3Key = AwsAttributes<String>('aws.s3.key');
+  static const awsS3Key = AwsAttributes<String>._('aws.s3.key');
 
   /// The part number of the part being uploaded in a multipart-upload
   /// operation. This is a positive integer between 1 and 10,000.
@@ -435,7 +445,7 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const awsS3PartNumber = AwsAttributes<int>('aws.s3.part_number');
+  static const awsS3PartNumber = AwsAttributes<int>._('aws.s3.part_number');
 
   /// Upload ID that identifies the multipart upload.
   ///
@@ -458,12 +468,12 @@ extension type const AwsAttributes<T extends Object>(String name)
   ///   [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
   ///
   /// Stability: development
-  static const awsS3UploadId = AwsAttributes<String>('aws.s3.upload_id');
+  static const awsS3UploadId = AwsAttributes<String>._('aws.s3.upload_id');
 
   /// The ARN of the Secret stored in the Secrets Manager
   ///
   /// Stability: development
-  static const awsSecretsmanagerSecretArn = AwsAttributes<String>(
+  static const awsSecretsmanagerSecretArn = AwsAttributes<String>._(
     'aws.secretsmanager.secret.arn',
   );
 
@@ -472,26 +482,26 @@ extension type const AwsAttributes<T extends Object>(String name)
   /// is a logical access point that acts as a communication channel.
   ///
   /// Stability: development
-  static const awsSnsTopicArn = AwsAttributes<String>('aws.sns.topic.arn');
+  static const awsSnsTopicArn = AwsAttributes<String>._('aws.sns.topic.arn');
 
   /// The URL of the AWS SQS Queue. It's a unique identifier for a queue in
   /// Amazon Simple Queue Service (SQS) and is used to access the queue and
   /// perform actions on it.
   ///
   /// Stability: development
-  static const awsSqsQueueUrl = AwsAttributes<String>('aws.sqs.queue.url');
+  static const awsSqsQueueUrl = AwsAttributes<String>._('aws.sqs.queue.url');
 
   /// The ARN of the AWS Step Functions Activity.
   ///
   /// Stability: development
-  static const awsStepFunctionsActivityArn = AwsAttributes<String>(
+  static const awsStepFunctionsActivityArn = AwsAttributes<String>._(
     'aws.step_functions.activity.arn',
   );
 
   /// The ARN of the AWS Step Functions State Machine.
   ///
   /// Stability: development
-  static const awsStepFunctionsStateMachineArn = AwsAttributes<String>(
+  static const awsStepFunctionsStateMachineArn = AwsAttributes<String>._(
     'aws.step_functions.state_machine.arn',
   );
 }

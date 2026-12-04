@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const PeerAttributes<T extends Object>(String name)
+extension type const PeerAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The
   /// [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#service)
@@ -31,5 +32,5 @@ extension type const PeerAttributes<T extends Object>(String name)
   @Deprecated(
     'Use `server.service.name` on the client side or `client.service.name` on the server side.',
   )
-  static const peerService = PeerAttributes<String>('peer.service');
+  static const peerService = PeerAttributes<String>._('peer.service');
 }

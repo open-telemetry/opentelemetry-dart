@@ -10,16 +10,17 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const MessageAttributes<T extends Object>(String name)
+extension type const MessageAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Deprecated, no replacement at this time.')
-  static const messageCompressedSize = MessageAttributes<int>(
+  static const messageCompressedSize = MessageAttributes<int>._(
     'message.compressed_size',
   );
 
@@ -27,7 +28,7 @@ extension type const MessageAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Deprecated, no replacement at this time.')
-  static const messageId = MessageAttributes<int>('message.id');
+  static const messageId = MessageAttributes<int>._('message.id');
 
   /// Deprecated, no replacement at this time.
   ///
@@ -35,13 +36,13 @@ extension type const MessageAttributes<T extends Object>(String name)
   ///
   /// Values: [MessageTypeValues].
   @Deprecated('Deprecated, no replacement at this time.')
-  static const messageType = MessageAttributes<MessageType>('message.type');
+  static const messageType = MessageAttributes<MessageType>._('message.type');
 
   /// Deprecated, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Deprecated, no replacement at this time.')
-  static const messageUncompressedSize = MessageAttributes<int>(
+  static const messageUncompressedSize = MessageAttributes<int>._(
     'message.uncompressed_size',
   );
 }

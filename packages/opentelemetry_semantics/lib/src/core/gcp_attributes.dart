@@ -10,29 +10,30 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const GcpAttributes<T extends Object>(String name)
+extension type const GcpAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The container within GCP where the AppHub application is defined.
   ///
   /// Stability: development
-  static const gcpApphubApplicationContainer = GcpAttributes<String>(
+  static const gcpApphubApplicationContainer = GcpAttributes<String>._(
     'gcp.apphub.application.container',
   );
 
   /// The name of the application as configured in AppHub.
   ///
   /// Stability: development
-  static const gcpApphubApplicationId = GcpAttributes<String>(
+  static const gcpApphubApplicationId = GcpAttributes<String>._(
     'gcp.apphub.application.id',
   );
 
   /// The GCP zone or region where the application is defined.
   ///
   /// Stability: development
-  static const gcpApphubApplicationLocation = GcpAttributes<String>(
+  static const gcpApphubApplicationLocation = GcpAttributes<String>._(
     'gcp.apphub.application.location',
   );
 
@@ -45,7 +46,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///
   /// Values: [GcpApphubServiceCriticalityTypeValues].
   static const gcpApphubServiceCriticalityType =
-      GcpAttributes<GcpApphubServiceCriticalityType>(
+      GcpAttributes<GcpApphubServiceCriticalityType>._(
         'gcp.apphub.service.criticality_type',
       );
 
@@ -58,14 +59,14 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///
   /// Values: [GcpApphubServiceEnvironmentTypeValues].
   static const gcpApphubServiceEnvironmentType =
-      GcpAttributes<GcpApphubServiceEnvironmentType>(
+      GcpAttributes<GcpApphubServiceEnvironmentType>._(
         'gcp.apphub.service.environment_type',
       );
 
   /// The name of the service as configured in AppHub.
   ///
   /// Stability: development
-  static const gcpApphubServiceId = GcpAttributes<String>(
+  static const gcpApphubServiceId = GcpAttributes<String>._(
     'gcp.apphub.service.id',
   );
 
@@ -78,7 +79,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///
   /// Values: [GcpApphubWorkloadCriticalityTypeValues].
   static const gcpApphubWorkloadCriticalityType =
-      GcpAttributes<GcpApphubWorkloadCriticalityType>(
+      GcpAttributes<GcpApphubWorkloadCriticalityType>._(
         'gcp.apphub.workload.criticality_type',
       );
 
@@ -91,14 +92,14 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///
   /// Values: [GcpApphubWorkloadEnvironmentTypeValues].
   static const gcpApphubWorkloadEnvironmentType =
-      GcpAttributes<GcpApphubWorkloadEnvironmentType>(
+      GcpAttributes<GcpApphubWorkloadEnvironmentType>._(
         'gcp.apphub.workload.environment_type',
       );
 
   /// The name of the workload as configured in AppHub.
   ///
   /// Stability: development
-  static const gcpApphubWorkloadId = GcpAttributes<String>(
+  static const gcpApphubWorkloadId = GcpAttributes<String>._(
     'gcp.apphub.workload.id',
   );
 
@@ -106,23 +107,21 @@ extension type const GcpAttributes<T extends Object>(String name)
   /// defined.
   ///
   /// Stability: development
-  static const gcpApphubDestinationApplicationContainer = GcpAttributes<String>(
-    'gcp.apphub_destination.application.container',
-  );
+  static const gcpApphubDestinationApplicationContainer =
+      GcpAttributes<String>._('gcp.apphub_destination.application.container');
 
   /// The name of the destination application as configured in AppHub.
   ///
   /// Stability: development
-  static const gcpApphubDestinationApplicationId = GcpAttributes<String>(
+  static const gcpApphubDestinationApplicationId = GcpAttributes<String>._(
     'gcp.apphub_destination.application.id',
   );
 
   /// The GCP zone or region where the destination application is defined.
   ///
   /// Stability: development
-  static const gcpApphubDestinationApplicationLocation = GcpAttributes<String>(
-    'gcp.apphub_destination.application.location',
-  );
+  static const gcpApphubDestinationApplicationLocation =
+      GcpAttributes<String>._('gcp.apphub_destination.application.location');
 
   /// Criticality of a destination workload indicates its importance to the
   /// business as specified in
@@ -132,7 +131,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///
   /// Values: [GcpApphubDestinationServiceCriticalityTypeValues].
   static const gcpApphubDestinationServiceCriticalityType =
-      GcpAttributes<GcpApphubDestinationServiceCriticalityType>(
+      GcpAttributes<GcpApphubDestinationServiceCriticalityType>._(
         'gcp.apphub_destination.service.criticality_type',
       );
 
@@ -143,14 +142,14 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///
   /// Values: [GcpApphubDestinationServiceEnvironmentTypeValues].
   static const gcpApphubDestinationServiceEnvironmentType =
-      GcpAttributes<GcpApphubDestinationServiceEnvironmentType>(
+      GcpAttributes<GcpApphubDestinationServiceEnvironmentType>._(
         'gcp.apphub_destination.service.environment_type',
       );
 
   /// The name of the destination service as configured in AppHub.
   ///
   /// Stability: development
-  static const gcpApphubDestinationServiceId = GcpAttributes<String>(
+  static const gcpApphubDestinationServiceId = GcpAttributes<String>._(
     'gcp.apphub_destination.service.id',
   );
 
@@ -162,7 +161,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///
   /// Values: [GcpApphubDestinationWorkloadCriticalityTypeValues].
   static const gcpApphubDestinationWorkloadCriticalityType =
-      GcpAttributes<GcpApphubDestinationWorkloadCriticalityType>(
+      GcpAttributes<GcpApphubDestinationWorkloadCriticalityType>._(
         'gcp.apphub_destination.workload.criticality_type',
       );
 
@@ -174,14 +173,14 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///
   /// Values: [GcpApphubDestinationWorkloadEnvironmentTypeValues].
   static const gcpApphubDestinationWorkloadEnvironmentType =
-      GcpAttributes<GcpApphubDestinationWorkloadEnvironmentType>(
+      GcpAttributes<GcpApphubDestinationWorkloadEnvironmentType>._(
         'gcp.apphub_destination.workload.environment_type',
       );
 
   /// The name of the destination workload as configured in AppHub.
   ///
   /// Stability: development
-  static const gcpApphubDestinationWorkloadId = GcpAttributes<String>(
+  static const gcpApphubDestinationWorkloadId = GcpAttributes<String>._(
     'gcp.apphub_destination.workload.id',
   );
 
@@ -194,7 +193,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   /// 'foo.googleapis.com' should result in a value of 'foo'.
   ///
   /// Stability: development
-  static const gcpClientService = GcpAttributes<String>('gcp.client.service');
+  static const gcpClientService = GcpAttributes<String>._('gcp.client.service');
 
   /// The name of the Cloud Run
   /// [execution](https://cloud.google.com/run/docs/managing/job-executions)
@@ -203,7 +202,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///  environment variable.
   ///
   /// Stability: development
-  static const gcpCloudRunJobExecution = GcpAttributes<String>(
+  static const gcpCloudRunJobExecution = GcpAttributes<String>._(
     'gcp.cloud_run.job.execution',
   );
 
@@ -212,7 +211,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   ///  environment variable.
   ///
   /// Stability: development
-  static const gcpCloudRunJobTaskIndex = GcpAttributes<int>(
+  static const gcpCloudRunJobTaskIndex = GcpAttributes<int>._(
     'gcp.cloud_run.job.task_index',
   );
 
@@ -221,7 +220,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const gcpGceInstanceHostname = GcpAttributes<String>(
+  static const gcpGceInstanceHostname = GcpAttributes<String>._(
     'gcp.gce.instance.hostname',
   );
 
@@ -238,7 +237,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `gcp.gce.instance.labels.<key>`.
   static GcpAttributes<String> gcpGceInstanceLabels(String key) =>
-      GcpAttributes('gcp.gce.instance.labels.$key');
+      GcpAttributes._('gcp.gce.instance.labels.$key');
 
   /// The instance name of a GCE instance. This is the value provided by
   /// `host.name`, the visible name of the instance in the Cloud Console UI,
@@ -247,7 +246,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const gcpGceInstanceName = GcpAttributes<String>(
+  static const gcpGceInstanceName = GcpAttributes<String>._(
     'gcp.gce.instance.name',
   );
 
@@ -255,7 +254,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   /// any.
   ///
   /// Stability: development
-  static const gcpGceInstanceGroupManagerName = GcpAttributes<String>(
+  static const gcpGceInstanceGroupManagerName = GcpAttributes<String>._(
     'gcp.gce.instance_group_manager.name',
   );
 
@@ -263,7 +262,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   /// ). Set this **only** when the IGM is regional.
   ///
   /// Stability: development
-  static const gcpGceInstanceGroupManagerRegion = GcpAttributes<String>(
+  static const gcpGceInstanceGroupManagerRegion = GcpAttributes<String>._(
     'gcp.gce.instance_group_manager.region',
   );
 
@@ -271,28 +270,28 @@ extension type const GcpAttributes<T extends Object>(String name)
   /// Set this **only** when the IGM is zonal.
   ///
   /// Stability: development
-  static const gcpGceInstanceGroupManagerZone = GcpAttributes<String>(
+  static const gcpGceInstanceGroupManagerZone = GcpAttributes<String>._(
     'gcp.gce.instance_group_manager.zone',
   );
 
   /// The ack deadline in seconds set for the modify ack deadline request.
   ///
   /// Stability: development
-  static const gcpPubsubMessageAckDeadline = GcpAttributes<int>(
+  static const gcpPubsubMessageAckDeadline = GcpAttributes<int>._(
     'gcp.pubsub.message.ack_deadline',
   );
 
   /// The ack ID for a given message.
   ///
   /// Stability: development
-  static const gcpPubsubMessageAckId = GcpAttributes<String>(
+  static const gcpPubsubMessageAckId = GcpAttributes<String>._(
     'gcp.pubsub.message.ack_id',
   );
 
   /// The delivery attempt for a given message.
   ///
   /// Stability: development
-  static const gcpPubsubMessageDeliveryAttempt = GcpAttributes<int>(
+  static const gcpPubsubMessageDeliveryAttempt = GcpAttributes<int>._(
     'gcp.pubsub.message.delivery_attempt',
   );
 
@@ -300,7 +299,7 @@ extension type const GcpAttributes<T extends Object>(String name)
   /// the message does not have an ordering key.
   ///
   /// Stability: development
-  static const gcpPubsubMessageOrderingKey = GcpAttributes<String>(
+  static const gcpPubsubMessageOrderingKey = GcpAttributes<String>._(
     'gcp.pubsub.message.ordering_key',
   );
 }

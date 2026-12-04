@@ -10,16 +10,17 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DeploymentAttributes<T extends Object>(String name)
+extension type const DeploymentAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `deployment.environment.name` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `deployment.environment.name`.')
-  static const deploymentEnvironment = DeploymentAttributes<String>(
+  static const deploymentEnvironment = DeploymentAttributes<String>._(
     'deployment.environment',
   );
 
@@ -42,26 +43,28 @@ extension type const DeploymentAttributes<T extends Object>(String name)
   ///
   /// Values: [DeploymentEnvironmentNameValues].
   static const deploymentEnvironmentName =
-      DeploymentAttributes<DeploymentEnvironmentName>(
+      DeploymentAttributes<DeploymentEnvironmentName>._(
         'deployment.environment.name',
       );
 
   /// The ID of the deployment.
   ///
   /// Stability: development
-  static const deploymentId = DeploymentAttributes<String>('deployment.id');
+  static const deploymentId = DeploymentAttributes<String>._('deployment.id');
 
   /// The name of the deployment.
   ///
   /// Stability: development
-  static const deploymentName = DeploymentAttributes<String>('deployment.name');
+  static const deploymentName = DeploymentAttributes<String>._(
+    'deployment.name',
+  );
 
   /// The status of the deployment.
   ///
   /// Stability: development
   ///
   /// Values: [DeploymentStatusValues].
-  static const deploymentStatus = DeploymentAttributes<DeploymentStatus>(
+  static const deploymentStatus = DeploymentAttributes<DeploymentStatus>._(
     'deployment.status',
   );
 }
