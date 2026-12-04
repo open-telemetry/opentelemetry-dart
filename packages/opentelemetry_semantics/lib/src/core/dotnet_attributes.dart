@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DotnetAttributes<T extends Object>(String name)
+extension type const DotnetAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Name of the garbage collector managed heap generation.
   ///
@@ -21,7 +22,7 @@ extension type const DotnetAttributes<T extends Object>(String name)
   ///
   /// Values: [DotnetGcHeapGenerationValues].
   static const dotnetGcHeapGeneration =
-      DotnetAttributes<DotnetGcHeapGeneration>('dotnet.gc.heap.generation');
+      DotnetAttributes<DotnetGcHeapGeneration>._('dotnet.gc.heap.generation');
 }
 
 /// A value of [DotnetAttributes.dotnetGcHeapGeneration].

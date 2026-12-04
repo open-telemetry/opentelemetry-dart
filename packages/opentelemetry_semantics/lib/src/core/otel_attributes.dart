@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OtelAttributes<T extends Object>(String name)
+extension type const OtelAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A name uniquely identifying the instance of the OpenTelemetry component
   /// within its containing SDK instance.
@@ -44,7 +45,7 @@ extension type const OtelAttributes<T extends Object>(String name)
   /// restart.
   ///
   /// Stability: development
-  static const otelComponentName = OtelAttributes<String>(
+  static const otelComponentName = OtelAttributes<String>._(
     'otel.component.name',
   );
 
@@ -57,7 +58,7 @@ extension type const OtelAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [OtelComponentTypeValues].
-  static const otelComponentType = OtelAttributes<OtelComponentType>(
+  static const otelComponentType = OtelAttributes<OtelComponentType>._(
     'otel.component.type',
   );
 
@@ -69,19 +70,19 @@ extension type const OtelAttributes<T extends Object>(String name)
   /// to set the `EventName` field by Collector or SDK components.
   ///
   /// Stability: stable
-  static const otelEventName = OtelAttributes<String>('otel.event.name');
+  static const otelEventName = OtelAttributes<String>._('otel.event.name');
 
   /// Deprecated. Use the `otel.scope.name` attribute
   ///
   /// Stability: development
   @Deprecated('Replaced by `otel.scope.name`.')
-  static const otelLibraryName = OtelAttributes<String>('otel.library.name');
+  static const otelLibraryName = OtelAttributes<String>._('otel.library.name');
 
   /// Deprecated. Use the `otel.scope.version` attribute.
   ///
   /// Stability: development
   @Deprecated('Replaced by `otel.scope.version`.')
-  static const otelLibraryVersion = OtelAttributes<String>(
+  static const otelLibraryVersion = OtelAttributes<String>._(
     'otel.library.version',
   );
 
@@ -89,12 +90,12 @@ extension type const OtelAttributes<T extends Object>(String name)
   /// OTLP).
   ///
   /// Stability: stable
-  static const otelScopeName = OtelAttributes<String>('otel.scope.name');
+  static const otelScopeName = OtelAttributes<String>._('otel.scope.name');
 
   /// The schema URL of the instrumentation scope.
   ///
   /// Stability: development
-  static const otelScopeSchemaUrl = OtelAttributes<String>(
+  static const otelScopeSchemaUrl = OtelAttributes<String>._(
     'otel.scope.schema_url',
   );
 
@@ -102,7 +103,9 @@ extension type const OtelAttributes<T extends Object>(String name)
   /// `InstrumentationScope.Version` in OTLP).
   ///
   /// Stability: stable
-  static const otelScopeVersion = OtelAttributes<String>('otel.scope.version');
+  static const otelScopeVersion = OtelAttributes<String>._(
+    'otel.scope.version',
+  );
 
   /// Determines whether the span has a parent span, and if so,
   /// [whether it is a remote parent](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote)
@@ -110,7 +113,7 @@ extension type const OtelAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [OtelSpanParentOriginValues].
-  static const otelSpanParentOrigin = OtelAttributes<OtelSpanParentOrigin>(
+  static const otelSpanParentOrigin = OtelAttributes<OtelSpanParentOrigin>._(
     'otel.span.parent.origin',
   );
 
@@ -119,9 +122,8 @@ extension type const OtelAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [OtelSpanSamplingResultValues].
-  static const otelSpanSamplingResult = OtelAttributes<OtelSpanSamplingResult>(
-    'otel.span.sampling_result',
-  );
+  static const otelSpanSamplingResult =
+      OtelAttributes<OtelSpanSamplingResult>._('otel.span.sampling_result');
 
   /// Name of the code, either "OK" or "ERROR". MUST NOT be set if the status
   /// code is UNSET.
@@ -129,14 +131,14 @@ extension type const OtelAttributes<T extends Object>(String name)
   /// Stability: stable
   ///
   /// Values: [OtelStatusCodeValues].
-  static const otelStatusCode = OtelAttributes<OtelStatusCode>(
+  static const otelStatusCode = OtelAttributes<OtelStatusCode>._(
     'otel.status_code',
   );
 
   /// Description of the Status if it has a value, otherwise not set.
   ///
   /// Stability: stable
-  static const otelStatusDescription = OtelAttributes<String>(
+  static const otelStatusDescription = OtelAttributes<String>._(
     'otel.status_description',
   );
 }

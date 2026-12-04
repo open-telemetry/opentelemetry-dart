@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const LinuxAttributes<T extends Object>(String name)
+extension type const LinuxAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The Linux Slab memory state
   ///
@@ -21,7 +22,7 @@ extension type const LinuxAttributes<T extends Object>(String name)
   ///
   /// Values: [LinuxMemorySlabStateValues].
   @Deprecated('Replaced by `system.memory.linux.slab.state`.')
-  static const linuxMemorySlabState = LinuxAttributes<LinuxMemorySlabState>(
+  static const linuxMemorySlabState = LinuxAttributes<LinuxMemorySlabState>._(
     'linux.memory.slab.state',
   );
 }

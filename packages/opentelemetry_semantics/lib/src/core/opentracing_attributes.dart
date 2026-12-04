@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OpentracingAttributes<T extends Object>(String name)
+extension type const OpentracingAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Parent-child Reference type
   ///
@@ -25,7 +26,7 @@ extension type const OpentracingAttributes<T extends Object>(String name)
   @Deprecated(
     'OpenTracing compatibility requirements are [deprecated in OpenTelemetry Specification](https://opentelemetry.io/docs/specs/otel/compatibility/opentracing/)',
   )
-  static const opentracingRefType = OpentracingAttributes<OpentracingRefType>(
+  static const opentracingRefType = OpentracingAttributes<OpentracingRefType>._(
     'opentracing.ref_type',
   );
 }

@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const FileAttributes<T extends Object>(String name)
+extension type const FileAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Time when the file was last accessed, in ISO 8601 format.
   ///
@@ -21,7 +22,7 @@ extension type const FileAttributes<T extends Object>(String name)
   /// FAT32, in embedded OS, etc.
   ///
   /// Stability: development
-  static const fileAccessed = FileAttributes<String>('file.accessed');
+  static const fileAccessed = FileAttributes<String>._('file.accessed');
 
   /// Array of file attributes.
   ///
@@ -32,7 +33,9 @@ extension type const FileAttributes<T extends Object>(String name)
   /// , `write`.
   ///
   /// Stability: development
-  static const fileAttributes = FileAttributes<List<String>>('file.attributes');
+  static const fileAttributes = FileAttributes<List<String>>._(
+    'file.attributes',
+  );
 
   /// Time when the file attributes or metadata was last changed, in ISO 8601
   /// format.
@@ -42,7 +45,7 @@ extension type const FileAttributes<T extends Object>(String name)
   /// captures the timestamp when the file content is modified.
   ///
   /// Stability: development
-  static const fileChanged = FileAttributes<String>('file.changed');
+  static const fileChanged = FileAttributes<String>._('file.changed');
 
   /// Time when the file was created, in ISO 8601 format.
   ///
@@ -50,13 +53,13 @@ extension type const FileAttributes<T extends Object>(String name)
   /// FAT32, in embedded OS, etc.
   ///
   /// Stability: development
-  static const fileCreated = FileAttributes<String>('file.created');
+  static const fileCreated = FileAttributes<String>._('file.created');
 
   /// Directory where the file is located. It should include the drive letter,
   /// when appropriate.
   ///
   /// Stability: development
-  static const fileDirectory = FileAttributes<String>('file.directory');
+  static const fileDirectory = FileAttributes<String>._('file.directory');
 
   /// File extension, excluding the leading dot.
   ///
@@ -64,7 +67,7 @@ extension type const FileAttributes<T extends Object>(String name)
   /// one should be captured ("gz", not "tar.gz").
   ///
   /// Stability: development
-  static const fileExtension = FileAttributes<String>('file.extension');
+  static const fileExtension = FileAttributes<String>._('file.extension');
 
   /// Name of the fork. A fork is additional data associated with a filesystem
   /// object.
@@ -82,28 +85,28 @@ extension type const FileAttributes<T extends Object>(String name)
   /// The full path, `file.path`, will include the fork name.
   ///
   /// Stability: development
-  static const fileForkName = FileAttributes<String>('file.fork_name');
+  static const fileForkName = FileAttributes<String>._('file.fork_name');
 
   /// Primary Group ID (GID) of the file.
   ///
   /// Stability: development
-  static const fileGroupId = FileAttributes<String>('file.group.id');
+  static const fileGroupId = FileAttributes<String>._('file.group.id');
 
   /// Primary group name of the file.
   ///
   /// Stability: development
-  static const fileGroupName = FileAttributes<String>('file.group.name');
+  static const fileGroupName = FileAttributes<String>._('file.group.name');
 
   /// Inode representing the file in the filesystem.
   ///
   /// Stability: development
-  static const fileInode = FileAttributes<String>('file.inode');
+  static const fileInode = FileAttributes<String>._('file.inode');
 
   /// The lock mechanism such as noted by
   /// [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
   ///
   /// Stability: development
-  static const fileLockMechanism = FileAttributes<String>(
+  static const fileLockMechanism = FileAttributes<String>._(
     'file.lock.mechanism',
   );
 
@@ -111,7 +114,7 @@ extension type const FileAttributes<T extends Object>(String name)
   /// [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
   ///
   /// Stability: development
-  static const fileLockMode = FileAttributes<String>('file.lock.mode');
+  static const fileLockMode = FileAttributes<String>._('file.lock.mode');
 
   /// The lock type as represented by i.e.
   /// [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
@@ -120,50 +123,50 @@ extension type const FileAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [FileLockTypeValues].
-  static const fileLockType = FileAttributes<FileLockType>('file.lock.type');
+  static const fileLockType = FileAttributes<FileLockType>._('file.lock.type');
 
   /// Mode of the file in octal representation.
   ///
   /// Stability: development
-  static const fileMode = FileAttributes<String>('file.mode');
+  static const fileMode = FileAttributes<String>._('file.mode');
 
   /// Time when the file content was last modified, in ISO 8601 format.
   ///
   /// Stability: development
-  static const fileModified = FileAttributes<String>('file.modified');
+  static const fileModified = FileAttributes<String>._('file.modified');
 
   /// Name of the file including the extension, without the directory.
   ///
   /// Stability: development
-  static const fileName = FileAttributes<String>('file.name');
+  static const fileName = FileAttributes<String>._('file.name');
 
   /// The user ID (UID) or security identifier (SID) of the file owner.
   ///
   /// Stability: development
-  static const fileOwnerId = FileAttributes<String>('file.owner.id');
+  static const fileOwnerId = FileAttributes<String>._('file.owner.id');
 
   /// Username of the file owner.
   ///
   /// Stability: development
-  static const fileOwnerName = FileAttributes<String>('file.owner.name');
+  static const fileOwnerName = FileAttributes<String>._('file.owner.name');
 
   /// Full path to the file, including the filename. It should include the
   /// drive letter, when appropriate.
   ///
   /// Stability: development
-  static const filePath = FileAttributes<String>('file.path');
+  static const filePath = FileAttributes<String>._('file.path');
 
   /// File size in bytes.
   ///
   /// Stability: development
-  static const fileSize = FileAttributes<int>('file.size');
+  static const fileSize = FileAttributes<int>._('file.size');
 
   /// Path to the target of a symbolic link.
   ///
   /// This attribute is only applicable to symbolic links.
   ///
   /// Stability: development
-  static const fileSymbolicLinkTargetPath = FileAttributes<String>(
+  static const fileSymbolicLinkTargetPath = FileAttributes<String>._(
     'file.symbolic_link.target_path',
   );
 }

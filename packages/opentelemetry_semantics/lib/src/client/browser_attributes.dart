@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [client-side semantic conventions registry](https://github.com/open-telemetry/semantic-conventions-client-side).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/client-side-dev/0.1.0-dev`
-extension type const BrowserClientAttributes<T extends Object>(String name)
+extension type const BrowserClientAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The console method that was called.
   ///
@@ -21,7 +22,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Values: [BrowserClientConsoleMethodValues].
   static const browserConsoleMethod =
-      BrowserClientAttributes<BrowserClientConsoleMethod>(
+      BrowserClientAttributes<BrowserClientConsoleMethod>._(
         'browser.console.method',
       );
 
@@ -31,7 +32,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   /// even though only the fragment changed.
   ///
   /// Stability: development
-  static const browserNavigationHashChange = BrowserClientAttributes<bool>(
+  static const browserNavigationHashChange = BrowserClientAttributes<bool>._(
     'browser.navigation.hash_change',
   );
 
@@ -43,7 +44,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   /// load is not.
   ///
   /// Stability: development
-  static const browserNavigationSameDocument = BrowserClientAttributes<bool>(
+  static const browserNavigationSameDocument = BrowserClientAttributes<bool>._(
     'browser.navigation.same_document',
   );
 
@@ -55,7 +56,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Values: [BrowserClientNavigationTypeValues].
   static const browserNavigationType =
-      BrowserClientAttributes<BrowserClientNavigationType>(
+      BrowserClientAttributes<BrowserClientNavigationType>._(
         'browser.navigation.type',
       );
 
@@ -64,7 +65,9 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserNavigationTimingDomComplete =
-      BrowserClientAttributes<double>('browser.navigation_timing.dom_complete');
+      BrowserClientAttributes<double>._(
+        'browser.navigation_timing.dom_complete',
+      );
 
   /// Time, in milliseconds relative to the start of the navigation,
   /// immediately after the `DOMContentLoaded` event handlers of the document
@@ -72,7 +75,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserNavigationTimingDomContentLoadedEventEnd =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.navigation_timing.dom_content_loaded_event_end',
       );
 
@@ -82,7 +85,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserNavigationTimingDomContentLoadedEventStart =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.navigation_timing.dom_content_loaded_event_start',
       );
 
@@ -91,7 +94,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserNavigationTimingDomInteractive =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.navigation_timing.dom_interactive',
       );
 
@@ -101,7 +104,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserNavigationTimingLoadEventEnd =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.navigation_timing.load_event_end',
       );
 
@@ -111,7 +114,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserNavigationTimingLoadEventStart =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.navigation_timing.load_event_start',
       );
 
@@ -120,7 +123,9 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserNavigationTimingRedirectCount =
-      BrowserClientAttributes<int>('browser.navigation_timing.redirect_count');
+      BrowserClientAttributes<int>._(
+        'browser.navigation_timing.redirect_count',
+      );
 
   /// The type of the navigation, as reported by
   /// [`PerformanceNavigationTiming.type`](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type)
@@ -130,7 +135,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Values: [BrowserClientNavigationTimingTypeValues].
   static const browserNavigationTimingType =
-      BrowserClientAttributes<BrowserClientNavigationTimingType>(
+      BrowserClientAttributes<BrowserClientNavigationTimingType>._(
         'browser.navigation_timing.type',
       );
 
@@ -143,7 +148,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserNavigationTimingUnloadEventEnd =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.navigation_timing.unload_event_end',
       );
 
@@ -156,7 +161,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserNavigationTimingUnloadEventStart =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.navigation_timing.unload_event_start',
       );
 
@@ -166,7 +171,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingConnectEnd =
-      BrowserClientAttributes<double>('browser.resource_timing.connect_end');
+      BrowserClientAttributes<double>._('browser.resource_timing.connect_end');
 
   /// Time, in milliseconds relative to the time origin of the document,
   /// immediately before the browser starts to establish the connection to the
@@ -174,14 +179,18 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingConnectStart =
-      BrowserClientAttributes<double>('browser.resource_timing.connect_start');
+      BrowserClientAttributes<double>._(
+        'browser.resource_timing.connect_start',
+      );
 
   /// The size, in bytes, of the message body after removing any applied
   /// content encoding.
   ///
   /// Stability: development
   static const browserResourceTimingDecodedBodySize =
-      BrowserClientAttributes<int>('browser.resource_timing.decoded_body_size');
+      BrowserClientAttributes<int>._(
+        'browser.resource_timing.decoded_body_size',
+      );
 
   /// Time, in milliseconds relative to the time origin of the document,
   /// immediately after the browser finishes the domain name lookup for the
@@ -189,7 +198,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingDomainLookupEnd =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.resource_timing.domain_lookup_end',
       );
 
@@ -199,30 +208,31 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingDomainLookupStart =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.resource_timing.domain_lookup_start',
       );
 
   /// The total time, in milliseconds, taken to fetch the resource.
   ///
   /// Stability: development
-  static const browserResourceTimingDuration = BrowserClientAttributes<double>(
-    'browser.resource_timing.duration',
-  );
+  static const browserResourceTimingDuration =
+      BrowserClientAttributes<double>._('browser.resource_timing.duration');
 
   /// The size, in bytes, of the payload body as received from the network,
   /// before removing any applied content encoding.
   ///
   /// Stability: development
   static const browserResourceTimingEncodedBodySize =
-      BrowserClientAttributes<int>('browser.resource_timing.encoded_body_size');
+      BrowserClientAttributes<int>._(
+        'browser.resource_timing.encoded_body_size',
+      );
 
   /// Time, in milliseconds relative to the time origin of the document,
   /// immediately before the browser starts to fetch the resource.
   ///
   /// Stability: development
   static const browserResourceTimingFetchStart =
-      BrowserClientAttributes<double>('browser.resource_timing.fetch_start');
+      BrowserClientAttributes<double>._('browser.resource_timing.fetch_start');
 
   /// The type of the resource that initiated the performance entry, as
   /// reported by
@@ -231,7 +241,9 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingInitiatorType =
-      BrowserClientAttributes<String>('browser.resource_timing.initiator_type');
+      BrowserClientAttributes<String>._(
+        'browser.resource_timing.initiator_type',
+      );
 
   /// The network protocol used to fetch the resource, as identified by the
   /// [ALPN Protocol ID](https://www.rfc-editor.org/rfc/rfc7301.html).
@@ -244,7 +256,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingNextHopProtocol =
-      BrowserClientAttributes<String>(
+      BrowserClientAttributes<String>._(
         'browser.resource_timing.next_hop_protocol',
       );
 
@@ -256,7 +268,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingRedirectEnd =
-      BrowserClientAttributes<double>('browser.resource_timing.redirect_end');
+      BrowserClientAttributes<double>._('browser.resource_timing.redirect_end');
 
   /// Time, in milliseconds relative to the time origin of the document, at the
   /// start of the fetch that initiated the first redirect.
@@ -265,7 +277,9 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingRedirectStart =
-      BrowserClientAttributes<double>('browser.resource_timing.redirect_start');
+      BrowserClientAttributes<double>._(
+        'browser.resource_timing.redirect_start',
+      );
 
   /// The render-blocking status of the resource, as reported by
   /// [`PerformanceResourceTiming.renderBlockingStatus`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/renderBlockingStatus)
@@ -275,9 +289,9 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Values: [BrowserClientResourceTimingRenderBlockingStatusValues].
   static const browserResourceTimingRenderBlockingStatus =
-      BrowserClientAttributes<BrowserClientResourceTimingRenderBlockingStatus>(
-        'browser.resource_timing.render_blocking_status',
-      );
+      BrowserClientAttributes<
+        BrowserClientResourceTimingRenderBlockingStatus
+      >._('browser.resource_timing.render_blocking_status');
 
   /// Time, in milliseconds relative to the time origin of the document,
   /// immediately before the browser starts requesting the resource from the
@@ -285,7 +299,9 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingRequestStart =
-      BrowserClientAttributes<double>('browser.resource_timing.request_start');
+      BrowserClientAttributes<double>._(
+        'browser.resource_timing.request_start',
+      );
 
   /// Time, in milliseconds relative to the time origin of the document,
   /// immediately after the browser receives the last byte of the resource, or
@@ -294,14 +310,16 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingResponseEnd =
-      BrowserClientAttributes<double>('browser.resource_timing.response_end');
+      BrowserClientAttributes<double>._('browser.resource_timing.response_end');
 
   /// Time, in milliseconds relative to the time origin of the document,
   /// immediately after the browser receives the first byte of the response.
   ///
   /// Stability: development
   static const browserResourceTimingResponseStart =
-      BrowserClientAttributes<double>('browser.resource_timing.response_start');
+      BrowserClientAttributes<double>._(
+        'browser.resource_timing.response_start',
+      );
 
   /// Time, in milliseconds relative to the time origin of the document,
   /// immediately before the browser starts the handshake process to secure the
@@ -311,7 +329,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingSecureConnectionStart =
-      BrowserClientAttributes<double>(
+      BrowserClientAttributes<double>._(
         'browser.resource_timing.secure_connection_start',
       );
 
@@ -323,9 +341,8 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   /// not an exact count of bytes transferred over the network.
   ///
   /// Stability: development
-  static const browserResourceTimingTransferSize = BrowserClientAttributes<int>(
-    'browser.resource_timing.transfer_size',
-  );
+  static const browserResourceTimingTransferSize =
+      BrowserClientAttributes<int>._('browser.resource_timing.transfer_size');
 
   /// Time, in milliseconds relative to the time origin of the document,
   /// immediately before the request is dispatched to a service worker.
@@ -334,7 +351,7 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   static const browserResourceTimingWorkerStart =
-      BrowserClientAttributes<double>('browser.resource_timing.worker_start');
+      BrowserClientAttributes<double>._('browser.resource_timing.worker_start');
 }
 
 /// A value of [BrowserClientAttributes.browserConsoleMethod].

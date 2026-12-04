@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const SignalrAttributes<T extends Object>(String name)
+extension type const SignalrAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// SignalR HTTP connection closure status.
   ///
@@ -21,14 +22,14 @@ extension type const SignalrAttributes<T extends Object>(String name)
   ///
   /// Values: [SignalrConnectionStatusValues].
   static const signalrConnectionStatus =
-      SignalrAttributes<SignalrConnectionStatus>('signalr.connection.status');
+      SignalrAttributes<SignalrConnectionStatus>._('signalr.connection.status');
 
   /// [SignalR transport type](https://github.com/dotnet/aspnetcore/blob/main/src/SignalR/docs/specs/TransportProtocols.md)
   ///
   /// Stability: stable
   ///
   /// Values: [SignalrTransportValues].
-  static const signalrTransport = SignalrAttributes<SignalrTransport>(
+  static const signalrTransport = SignalrAttributes<SignalrTransport>._(
     'signalr.transport',
   );
 }

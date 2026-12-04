@@ -10,34 +10,35 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const LogAttributes<T extends Object>(String name)
+extension type const LogAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The basename of the file to which the log record was emitted.
   ///
   /// Stability: development
-  static const logFileName = LogAttributes<String>('log.file.name');
+  static const logFileName = LogAttributes<String>._('log.file.name');
 
   /// The basename of the file to which the log record was emitted, with
   /// symlinks resolved.
   ///
   /// Stability: development
-  static const logFileNameResolved = LogAttributes<String>(
+  static const logFileNameResolved = LogAttributes<String>._(
     'log.file.name_resolved',
   );
 
   /// The full path to the file to which the log record was emitted.
   ///
   /// Stability: development
-  static const logFilePath = LogAttributes<String>('log.file.path');
+  static const logFilePath = LogAttributes<String>._('log.file.path');
 
   /// The full path to the file to which the log record was emitted, with
   /// symlinks resolved.
   ///
   /// Stability: development
-  static const logFilePathResolved = LogAttributes<String>(
+  static const logFilePathResolved = LogAttributes<String>._(
     'log.file.path_resolved',
   );
 
@@ -46,7 +47,7 @@ extension type const LogAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [LogIostreamValues].
-  static const logIostream = LogAttributes<LogIostream>('log.iostream');
+  static const logIostream = LogAttributes<LogIostream>._('log.iostream');
 
   /// The complete original Log Record.
   ///
@@ -56,7 +57,9 @@ extension type const LogAttributes<T extends Object>(String name)
   /// record read from a file.)
   ///
   /// Stability: development
-  static const logRecordOriginal = LogAttributes<String>('log.record.original');
+  static const logRecordOriginal = LogAttributes<String>._(
+    'log.record.original',
+  );
 
   /// A unique identifier for the Log Record.
   ///
@@ -68,7 +71,7 @@ extension type const LogAttributes<T extends Object>(String name)
   /// , but other identifiers (e.g. UUID) may be used as needed.
   ///
   /// Stability: development
-  static const logRecordUid = LogAttributes<String>('log.record.uid');
+  static const logRecordUid = LogAttributes<String>._('log.record.uid');
 }
 
 /// A value of [LogAttributes.logIostream].

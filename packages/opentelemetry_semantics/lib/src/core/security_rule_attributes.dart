@@ -10,23 +10,24 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const SecurityRuleAttributes<T extends Object>(String name)
+extension type const SecurityRuleAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A categorization value keyword used by the entity using the rule for
   /// detection of this event
   ///
   /// Stability: development
-  static const securityRuleCategory = SecurityRuleAttributes<String>(
+  static const securityRuleCategory = SecurityRuleAttributes<String>._(
     'security_rule.category',
   );
 
   /// The description of the rule generating the event.
   ///
   /// Stability: development
-  static const securityRuleDescription = SecurityRuleAttributes<String>(
+  static const securityRuleDescription = SecurityRuleAttributes<String>._(
     'security_rule.description',
   );
 
@@ -34,14 +35,14 @@ extension type const SecurityRuleAttributes<T extends Object>(String name)
   /// made available.
   ///
   /// Stability: development
-  static const securityRuleLicense = SecurityRuleAttributes<String>(
+  static const securityRuleLicense = SecurityRuleAttributes<String>._(
     'security_rule.license',
   );
 
   /// The name of the rule or signature generating the event.
   ///
   /// Stability: development
-  static const securityRuleName = SecurityRuleAttributes<String>(
+  static const securityRuleName = SecurityRuleAttributes<String>._(
     'security_rule.name',
   );
 
@@ -53,7 +54,7 @@ extension type const SecurityRuleAttributes<T extends Object>(String name)
   /// describing this type of alert.
   ///
   /// Stability: development
-  static const securityRuleReference = SecurityRuleAttributes<String>(
+  static const securityRuleReference = SecurityRuleAttributes<String>._(
     'security_rule.reference',
   );
 
@@ -61,7 +62,7 @@ extension type const SecurityRuleAttributes<T extends Object>(String name)
   /// used to generate this event is a member.
   ///
   /// Stability: development
-  static const securityRuleRulesetName = SecurityRuleAttributes<String>(
+  static const securityRuleRulesetName = SecurityRuleAttributes<String>._(
     'security_rule.ruleset.name',
   );
 
@@ -69,14 +70,14 @@ extension type const SecurityRuleAttributes<T extends Object>(String name)
   /// observers, or other entities using the rule for detection of this event.
   ///
   /// Stability: development
-  static const securityRuleUuid = SecurityRuleAttributes<String>(
+  static const securityRuleUuid = SecurityRuleAttributes<String>._(
     'security_rule.uuid',
   );
 
   /// The version / revision of the rule being used for analysis.
   ///
   /// Stability: development
-  static const securityRuleVersion = SecurityRuleAttributes<String>(
+  static const securityRuleVersion = SecurityRuleAttributes<String>._(
     'security_rule.version',
   );
 }

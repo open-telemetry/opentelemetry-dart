@@ -10,34 +10,35 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OncRpcAttributes<T extends Object>(String name)
+extension type const OncRpcAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// ONC/Sun RPC procedure name.
   ///
   /// Stability: development
-  static const oncRpcProcedureName = OncRpcAttributes<String>(
+  static const oncRpcProcedureName = OncRpcAttributes<String>._(
     'onc_rpc.procedure.name',
   );
 
   /// ONC/Sun RPC procedure number.
   ///
   /// Stability: development
-  static const oncRpcProcedureNumber = OncRpcAttributes<int>(
+  static const oncRpcProcedureNumber = OncRpcAttributes<int>._(
     'onc_rpc.procedure.number',
   );
 
   /// ONC/Sun RPC program name.
   ///
   /// Stability: development
-  static const oncRpcProgramName = OncRpcAttributes<String>(
+  static const oncRpcProgramName = OncRpcAttributes<String>._(
     'onc_rpc.program.name',
   );
 
   /// ONC/Sun RPC program version.
   ///
   /// Stability: development
-  static const oncRpcVersion = OncRpcAttributes<int>('onc_rpc.version');
+  static const oncRpcVersion = OncRpcAttributes<int>._('onc_rpc.version');
 }

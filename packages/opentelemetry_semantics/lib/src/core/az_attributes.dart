@@ -10,22 +10,23 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AzAttributes<T extends Object>(String name)
+extension type const AzAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `azure.resource_provider.namespace` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.resource_provider.namespace`.')
-  static const azNamespace = AzAttributes<String>('az.namespace');
+  static const azNamespace = AzAttributes<String>._('az.namespace');
 
   /// Deprecated, use `azure.service.request.id` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.service.request.id`.')
-  static const azServiceRequestId = AzAttributes<String>(
+  static const azServiceRequestId = AzAttributes<String>._(
     'az.service_request_id',
   );
 }

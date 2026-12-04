@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const TlsAttributes<T extends Object>(String name)
+extension type const TlsAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// String indicating the
   /// [cipher](https://datatracker.ietf.org/doc/html/rfc5246#appendix-A.5) used
@@ -25,14 +26,14 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const tlsCipher = TlsAttributes<String>('tls.cipher');
+  static const tlsCipher = TlsAttributes<String>._('tls.cipher');
 
   /// PEM-encoded stand-alone certificate offered by the client. This is
   /// usually mutually-exclusive of `client.certificate_chain` since this value
   /// also exists in that list.
   ///
   /// Stability: development
-  static const tlsClientCertificate = TlsAttributes<String>(
+  static const tlsClientCertificate = TlsAttributes<String>._(
     'tls.client.certificate',
   );
 
@@ -42,7 +43,7 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// the chain.
   ///
   /// Stability: development
-  static const tlsClientCertificateChain = TlsAttributes<List<String>>(
+  static const tlsClientCertificateChain = TlsAttributes<List<String>>._(
     'tls.client.certificate_chain',
   );
 
@@ -51,14 +52,16 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// values, this value should be formatted as an uppercase hash.
   ///
   /// Stability: development
-  static const tlsClientHashMd5 = TlsAttributes<String>('tls.client.hash.md5');
+  static const tlsClientHashMd5 = TlsAttributes<String>._(
+    'tls.client.hash.md5',
+  );
 
   /// Certificate fingerprint using the SHA1 digest of DER-encoded version of
   /// certificate offered by the client. For consistency with other hash
   /// values, this value should be formatted as an uppercase hash.
   ///
   /// Stability: development
-  static const tlsClientHashSha1 = TlsAttributes<String>(
+  static const tlsClientHashSha1 = TlsAttributes<String>._(
     'tls.client.hash.sha1',
   );
 
@@ -67,7 +70,7 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// values, this value should be formatted as an uppercase hash.
   ///
   /// Stability: development
-  static const tlsClientHashSha256 = TlsAttributes<String>(
+  static const tlsClientHashSha256 = TlsAttributes<String>._(
     'tls.client.hash.sha256',
   );
 
@@ -76,26 +79,26 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// of the issuer of the x.509 certificate presented by the client.
   ///
   /// Stability: development
-  static const tlsClientIssuer = TlsAttributes<String>('tls.client.issuer');
+  static const tlsClientIssuer = TlsAttributes<String>._('tls.client.issuer');
 
   /// A hash that identifies clients based on how they perform an SSL/TLS
   /// handshake.
   ///
   /// Stability: development
-  static const tlsClientJa3 = TlsAttributes<String>('tls.client.ja3');
+  static const tlsClientJa3 = TlsAttributes<String>._('tls.client.ja3');
 
   /// Date/Time indicating when client certificate is no longer considered
   /// valid.
   ///
   /// Stability: development
-  static const tlsClientNotAfter = TlsAttributes<String>(
+  static const tlsClientNotAfter = TlsAttributes<String>._(
     'tls.client.not_after',
   );
 
   /// Date/Time indicating when client certificate is first considered valid.
   ///
   /// Stability: development
-  static const tlsClientNotBefore = TlsAttributes<String>(
+  static const tlsClientNotBefore = TlsAttributes<String>._(
     'tls.client.not_before',
   );
 
@@ -103,7 +106,7 @@ extension type const TlsAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `server.address`.')
-  static const tlsClientServerName = TlsAttributes<String>(
+  static const tlsClientServerName = TlsAttributes<String>._(
     'tls.client.server_name',
   );
 
@@ -111,32 +114,32 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// client.
   ///
   /// Stability: development
-  static const tlsClientSubject = TlsAttributes<String>('tls.client.subject');
+  static const tlsClientSubject = TlsAttributes<String>._('tls.client.subject');
 
   /// Array of ciphers offered by the client during the client hello.
   ///
   /// Stability: development
-  static const tlsClientSupportedCiphers = TlsAttributes<List<String>>(
+  static const tlsClientSupportedCiphers = TlsAttributes<List<String>>._(
     'tls.client.supported_ciphers',
   );
 
   /// String indicating the curve used for the given cipher, when applicable
   ///
   /// Stability: development
-  static const tlsCurve = TlsAttributes<String>('tls.curve');
+  static const tlsCurve = TlsAttributes<String>._('tls.curve');
 
   /// Boolean flag indicating if the TLS negotiation was successful and
   /// transitioned to an encrypted tunnel.
   ///
   /// Stability: development
-  static const tlsEstablished = TlsAttributes<bool>('tls.established');
+  static const tlsEstablished = TlsAttributes<bool>._('tls.established');
 
   /// String indicating the protocol being tunneled. Per the values in the
   /// [IANA registry](https://www.iana.org/assignments/tls-extensiontype-values/tls-extensiontype-values.xhtml#alpn-protocol-ids)
   /// , this string should be lower case.
   ///
   /// Stability: development
-  static const tlsNextProtocol = TlsAttributes<String>('tls.next_protocol');
+  static const tlsNextProtocol = TlsAttributes<String>._('tls.next_protocol');
 
   /// Normalized lowercase protocol name parsed from original string of the
   /// negotiated
@@ -145,7 +148,7 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [TlsProtocolNameValues].
-  static const tlsProtocolName = TlsAttributes<TlsProtocolName>(
+  static const tlsProtocolName = TlsAttributes<TlsProtocolName>._(
     'tls.protocol.name',
   );
 
@@ -154,7 +157,7 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// [SSL/TLS protocol version](https://docs.openssl.org/1.1.1/man3/SSL_get_version/#return-values)
   ///
   /// Stability: development
-  static const tlsProtocolVersion = TlsAttributes<String>(
+  static const tlsProtocolVersion = TlsAttributes<String>._(
     'tls.protocol.version',
   );
 
@@ -162,14 +165,14 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// existing TLS negotiation.
   ///
   /// Stability: development
-  static const tlsResumed = TlsAttributes<bool>('tls.resumed');
+  static const tlsResumed = TlsAttributes<bool>._('tls.resumed');
 
   /// PEM-encoded stand-alone certificate offered by the server. This is
   /// usually mutually-exclusive of `server.certificate_chain` since this value
   /// also exists in that list.
   ///
   /// Stability: development
-  static const tlsServerCertificate = TlsAttributes<String>(
+  static const tlsServerCertificate = TlsAttributes<String>._(
     'tls.server.certificate',
   );
 
@@ -179,7 +182,7 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// the chain.
   ///
   /// Stability: development
-  static const tlsServerCertificateChain = TlsAttributes<List<String>>(
+  static const tlsServerCertificateChain = TlsAttributes<List<String>>._(
     'tls.server.certificate_chain',
   );
 
@@ -188,14 +191,16 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// values, this value should be formatted as an uppercase hash.
   ///
   /// Stability: development
-  static const tlsServerHashMd5 = TlsAttributes<String>('tls.server.hash.md5');
+  static const tlsServerHashMd5 = TlsAttributes<String>._(
+    'tls.server.hash.md5',
+  );
 
   /// Certificate fingerprint using the SHA1 digest of DER-encoded version of
   /// certificate offered by the server. For consistency with other hash
   /// values, this value should be formatted as an uppercase hash.
   ///
   /// Stability: development
-  static const tlsServerHashSha1 = TlsAttributes<String>(
+  static const tlsServerHashSha1 = TlsAttributes<String>._(
     'tls.server.hash.sha1',
   );
 
@@ -204,7 +209,7 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// values, this value should be formatted as an uppercase hash.
   ///
   /// Stability: development
-  static const tlsServerHashSha256 = TlsAttributes<String>(
+  static const tlsServerHashSha256 = TlsAttributes<String>._(
     'tls.server.hash.sha256',
   );
 
@@ -213,26 +218,26 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// of the issuer of the x.509 certificate presented by the client.
   ///
   /// Stability: development
-  static const tlsServerIssuer = TlsAttributes<String>('tls.server.issuer');
+  static const tlsServerIssuer = TlsAttributes<String>._('tls.server.issuer');
 
   /// A hash that identifies servers based on how they perform an SSL/TLS
   /// handshake.
   ///
   /// Stability: development
-  static const tlsServerJa3s = TlsAttributes<String>('tls.server.ja3s');
+  static const tlsServerJa3s = TlsAttributes<String>._('tls.server.ja3s');
 
   /// Date/Time indicating when server certificate is no longer considered
   /// valid.
   ///
   /// Stability: development
-  static const tlsServerNotAfter = TlsAttributes<String>(
+  static const tlsServerNotAfter = TlsAttributes<String>._(
     'tls.server.not_after',
   );
 
   /// Date/Time indicating when server certificate is first considered valid.
   ///
   /// Stability: development
-  static const tlsServerNotBefore = TlsAttributes<String>(
+  static const tlsServerNotBefore = TlsAttributes<String>._(
     'tls.server.not_before',
   );
 
@@ -240,7 +245,7 @@ extension type const TlsAttributes<T extends Object>(String name)
   /// server.
   ///
   /// Stability: development
-  static const tlsServerSubject = TlsAttributes<String>('tls.server.subject');
+  static const tlsServerSubject = TlsAttributes<String>._('tls.server.subject');
 }
 
 /// A value of [TlsAttributes.tlsProtocolName].

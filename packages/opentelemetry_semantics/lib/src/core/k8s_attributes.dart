@@ -10,15 +10,16 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const K8sAttributes<T extends Object>(String name)
+extension type const K8sAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The name of the cluster.
   ///
   /// Stability: stable
-  static const k8sClusterName = K8sAttributes<String>('k8s.cluster.name');
+  static const k8sClusterName = K8sAttributes<String>._('k8s.cluster.name');
 
   /// A pseudo-ID for the cluster, set to the UID of the `kube-system`
   /// namespace.
@@ -49,7 +50,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// conflict.
   ///
   /// Stability: stable
-  static const k8sClusterUid = K8sAttributes<String>('k8s.cluster.uid');
+  static const k8sClusterUid = K8sAttributes<String>._('k8s.cluster.uid');
 
   /// The type of file system component for ephemeral storage.
   ///
@@ -60,7 +61,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// Values: [K8sContainerEphemeralStorageFsTypeValues].
   static const k8sContainerEphemeralStorageFsType =
-      K8sAttributes<K8sContainerEphemeralStorageFsType>(
+      K8sAttributes<K8sContainerEphemeralStorageFsType>._(
         'k8s.container.ephemeral_storage.fs_type',
       );
 
@@ -69,21 +70,21 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// `container.name`).
   ///
   /// Stability: stable
-  static const k8sContainerName = K8sAttributes<String>('k8s.container.name');
+  static const k8sContainerName = K8sAttributes<String>._('k8s.container.name');
 
   /// Number of times the container was restarted. This attribute can be used
   /// to identify a particular container (running or stopped) within a
   /// container spec.
   ///
   /// Stability: stable
-  static const k8sContainerRestartCount = K8sAttributes<int>(
+  static const k8sContainerRestartCount = K8sAttributes<int>._(
     'k8s.container.restart_count',
   );
 
   /// Last terminated reason of the Container.
   ///
   /// Stability: development
-  static const k8sContainerStatusLastTerminatedReason = K8sAttributes<String>(
+  static const k8sContainerStatusLastTerminatedReason = K8sAttributes<String>._(
     'k8s.container.status.last_terminated_reason',
   );
 
@@ -97,7 +98,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// Values: [K8sContainerStatusReasonValues].
   static const k8sContainerStatusReason =
-      K8sAttributes<K8sContainerStatusReason>('k8s.container.status.reason');
+      K8sAttributes<K8sContainerStatusReason>._('k8s.container.status.reason');
 
   /// The state of the container.
   /// [K8s ContainerState](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#containerstate-v1-core)
@@ -105,9 +106,8 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [K8sContainerStatusStateValues].
-  static const k8sContainerStatusState = K8sAttributes<K8sContainerStatusState>(
-    'k8s.container.status.state',
-  );
+  static const k8sContainerStatusState =
+      K8sAttributes<K8sContainerStatusState>._('k8s.container.status.state');
 
   /// The cronjob annotation placed on the CronJob, the `<key>` being the
   /// annotation name, the value being the annotation value.
@@ -124,7 +124,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.cronjob.annotation.<key>`.
   static K8sAttributes<String> k8sCronjobAnnotation(String key) =>
-      K8sAttributes('k8s.cronjob.annotation.$key');
+      K8sAttributes._('k8s.cronjob.annotation.$key');
 
   /// The label placed on the CronJob, the `<key>` being the label name, the
   /// value being the label value.
@@ -141,17 +141,17 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name, `k8s.cronjob.label.<key>`
   /// .
   static K8sAttributes<String> k8sCronjobLabel(String key) =>
-      K8sAttributes('k8s.cronjob.label.$key');
+      K8sAttributes._('k8s.cronjob.label.$key');
 
   /// The name of the CronJob.
   ///
   /// Stability: stable
-  static const k8sCronjobName = K8sAttributes<String>('k8s.cronjob.name');
+  static const k8sCronjobName = K8sAttributes<String>._('k8s.cronjob.name');
 
   /// The UID of the CronJob.
   ///
   /// Stability: stable
-  static const k8sCronjobUid = K8sAttributes<String>('k8s.cronjob.uid');
+  static const k8sCronjobUid = K8sAttributes<String>._('k8s.cronjob.uid');
 
   /// The annotation placed on the DaemonSet, the `<key>` being the annotation
   /// name, the value being the annotation value, even if the value is empty.
@@ -168,7 +168,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.daemonset.annotation.<key>`.
   static K8sAttributes<String> k8sDaemonsetAnnotation(String key) =>
-      K8sAttributes('k8s.daemonset.annotation.$key');
+      K8sAttributes._('k8s.daemonset.annotation.$key');
 
   /// The label placed on the DaemonSet, the `<key>` being the label name, the
   /// value being the label value, even if the value is empty.
@@ -185,17 +185,17 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.daemonset.label.<key>`.
   static K8sAttributes<String> k8sDaemonsetLabel(String key) =>
-      K8sAttributes('k8s.daemonset.label.$key');
+      K8sAttributes._('k8s.daemonset.label.$key');
 
   /// The name of the DaemonSet.
   ///
   /// Stability: stable
-  static const k8sDaemonsetName = K8sAttributes<String>('k8s.daemonset.name');
+  static const k8sDaemonsetName = K8sAttributes<String>._('k8s.daemonset.name');
 
   /// The UID of the DaemonSet.
   ///
   /// Stability: stable
-  static const k8sDaemonsetUid = K8sAttributes<String>('k8s.daemonset.uid');
+  static const k8sDaemonsetUid = K8sAttributes<String>._('k8s.daemonset.uid');
 
   /// The annotation placed on the Deployment, the `<key>` being the annotation
   /// name, the value being the annotation value, even if the value is empty.
@@ -213,7 +213,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.deployment.annotation.<key>`.
   static K8sAttributes<String> k8sDeploymentAnnotation(String key) =>
-      K8sAttributes('k8s.deployment.annotation.$key');
+      K8sAttributes._('k8s.deployment.annotation.$key');
 
   /// The label placed on the Deployment, the `<key>` being the label name, the
   /// value being the label value, even if the value is empty.
@@ -230,29 +230,33 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.deployment.label.<key>`.
   static K8sAttributes<String> k8sDeploymentLabel(String key) =>
-      K8sAttributes('k8s.deployment.label.$key');
+      K8sAttributes._('k8s.deployment.label.$key');
 
   /// The name of the Deployment.
   ///
   /// Stability: stable
-  static const k8sDeploymentName = K8sAttributes<String>('k8s.deployment.name');
+  static const k8sDeploymentName = K8sAttributes<String>._(
+    'k8s.deployment.name',
+  );
 
   /// The UID of the Deployment.
   ///
   /// Stability: stable
-  static const k8sDeploymentUid = K8sAttributes<String>('k8s.deployment.uid');
+  static const k8sDeploymentUid = K8sAttributes<String>._('k8s.deployment.uid');
 
   /// The type of metric source for the horizontal pod autoscaler.
   ///
   /// This attribute reflects the `type` field of spec.metrics[] in the HPA.
   ///
   /// Stability: development
-  static const k8sHpaMetricType = K8sAttributes<String>('k8s.hpa.metric.type');
+  static const k8sHpaMetricType = K8sAttributes<String>._(
+    'k8s.hpa.metric.type',
+  );
 
   /// The name of the horizontal pod autoscaler.
   ///
   /// Stability: development
-  static const k8sHpaName = K8sAttributes<String>('k8s.hpa.name');
+  static const k8sHpaName = K8sAttributes<String>._('k8s.hpa.name');
 
   /// The API version of the target resource to scale for the
   /// HorizontalPodAutoscaler.
@@ -261,7 +265,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// spec.
   ///
   /// Stability: development
-  static const k8sHpaScaletargetrefApiVersion = K8sAttributes<String>(
+  static const k8sHpaScaletargetrefApiVersion = K8sAttributes<String>._(
     'k8s.hpa.scaletargetref.api_version',
   );
 
@@ -270,7 +274,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// This maps to the `kind` field in the `scaleTargetRef` of the HPA spec.
   ///
   /// Stability: development
-  static const k8sHpaScaletargetrefKind = K8sAttributes<String>(
+  static const k8sHpaScaletargetrefKind = K8sAttributes<String>._(
     'k8s.hpa.scaletargetref.kind',
   );
 
@@ -279,19 +283,19 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// This maps to the `name` field in the `scaleTargetRef` of the HPA spec.
   ///
   /// Stability: development
-  static const k8sHpaScaletargetrefName = K8sAttributes<String>(
+  static const k8sHpaScaletargetrefName = K8sAttributes<String>._(
     'k8s.hpa.scaletargetref.name',
   );
 
   /// The UID of the horizontal pod autoscaler.
   ///
   /// Stability: development
-  static const k8sHpaUid = K8sAttributes<String>('k8s.hpa.uid');
+  static const k8sHpaUid = K8sAttributes<String>._('k8s.hpa.uid');
 
   /// The size (identifier) of the K8s huge page.
   ///
   /// Stability: development
-  static const k8sHugepageSize = K8sAttributes<String>('k8s.hugepage.size');
+  static const k8sHugepageSize = K8sAttributes<String>._('k8s.hugepage.size');
 
   /// The annotation placed on the Job, the `<key>` being the annotation name,
   /// the value being the annotation value, even if the value is empty.
@@ -308,7 +312,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.job.annotation.<key>`.
   static K8sAttributes<String> k8sJobAnnotation(String key) =>
-      K8sAttributes('k8s.job.annotation.$key');
+      K8sAttributes._('k8s.job.annotation.$key');
 
   /// The label placed on the Job, the `<key>` being the label name, the value
   /// being the label value, even if the value is empty.
@@ -324,17 +328,17 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// A template attribute: [key] completes the name, `k8s.job.label.<key>`.
   static K8sAttributes<String> k8sJobLabel(String key) =>
-      K8sAttributes('k8s.job.label.$key');
+      K8sAttributes._('k8s.job.label.$key');
 
   /// The name of the Job.
   ///
   /// Stability: stable
-  static const k8sJobName = K8sAttributes<String>('k8s.job.name');
+  static const k8sJobName = K8sAttributes<String>._('k8s.job.name');
 
   /// The UID of the Job.
   ///
   /// Stability: stable
-  static const k8sJobUid = K8sAttributes<String>('k8s.job.uid');
+  static const k8sJobUid = K8sAttributes<String>._('k8s.job.uid');
 
   /// The annotation placed on the Namespace, the `<key>` being the annotation
   /// name, the value being the annotation value, even if the value is empty.
@@ -351,7 +355,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.namespace.annotation.<key>`.
   static K8sAttributes<String> k8sNamespaceAnnotation(String key) =>
-      K8sAttributes('k8s.namespace.annotation.$key');
+      K8sAttributes._('k8s.namespace.annotation.$key');
 
   /// The label placed on the Namespace, the `<key>` being the label name, the
   /// value being the label value, even if the value is empty.
@@ -370,12 +374,12 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.namespace.label.<key>`.
   static K8sAttributes<String> k8sNamespaceLabel(String key) =>
-      K8sAttributes('k8s.namespace.label.$key');
+      K8sAttributes._('k8s.namespace.label.$key');
 
   /// The name of the namespace that the pod is running in.
   ///
   /// Stability: stable
-  static const k8sNamespaceName = K8sAttributes<String>('k8s.namespace.name');
+  static const k8sNamespaceName = K8sAttributes<String>._('k8s.namespace.name');
 
   /// The phase of the K8s namespace.
   ///
@@ -386,7 +390,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [K8sNamespacePhaseValues].
-  static const k8sNamespacePhase = K8sAttributes<K8sNamespacePhase>(
+  static const k8sNamespacePhase = K8sAttributes<K8sNamespacePhase>._(
     'k8s.namespace.phase',
   );
 
@@ -407,7 +411,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.node.annotation.<key>`.
   static K8sAttributes<String> k8sNodeAnnotation(String key) =>
-      K8sAttributes('k8s.node.annotation.$key');
+      K8sAttributes._('k8s.node.annotation.$key');
 
   /// The status of the condition, one of True, False, Unknown.
   ///
@@ -418,7 +422,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [K8sNodeConditionStatusValues].
-  static const k8sNodeConditionStatus = K8sAttributes<K8sNodeConditionStatus>(
+  static const k8sNodeConditionStatus = K8sAttributes<K8sNodeConditionStatus>._(
     'k8s.node.condition.status',
   );
 
@@ -442,7 +446,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [K8sNodeConditionTypeValues].
-  static const k8sNodeConditionType = K8sAttributes<K8sNodeConditionType>(
+  static const k8sNodeConditionType = K8sAttributes<K8sNodeConditionType>._(
     'k8s.node.condition.type',
   );
 
@@ -461,24 +465,24 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// A template attribute: [key] completes the name, `k8s.node.label.<key>`.
   static K8sAttributes<String> k8sNodeLabel(String key) =>
-      K8sAttributes('k8s.node.label.$key');
+      K8sAttributes._('k8s.node.label.$key');
 
   /// The name of the Node.
   ///
   /// Stability: stable
-  static const k8sNodeName = K8sAttributes<String>('k8s.node.name');
+  static const k8sNodeName = K8sAttributes<String>._('k8s.node.name');
 
   /// The name of the system container running on the K8s Node.
   ///
   /// Stability: development
-  static const k8sNodeSystemContainerName = K8sAttributes<String>(
+  static const k8sNodeSystemContainerName = K8sAttributes<String>._(
     'k8s.node.system_container.name',
   );
 
   /// The UID of the Node.
   ///
   /// Stability: stable
-  static const k8sNodeUid = K8sAttributes<String>('k8s.node.uid');
+  static const k8sNodeUid = K8sAttributes<String>._('k8s.node.uid');
 
   /// The annotation placed on the PersistentVolume, the `<key>` being the
   /// annotation name, the value being the annotation value, even if the value
@@ -498,7 +502,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.persistentvolume.annotation.<key>`.
   static K8sAttributes<String> k8sPersistentvolumeAnnotation(String key) =>
-      K8sAttributes('k8s.persistentvolume.annotation.$key');
+      K8sAttributes._('k8s.persistentvolume.annotation.$key');
 
   /// The label placed on the PersistentVolume, the `<key>` being the label
   /// name, the value being the label value, even if the value is empty.
@@ -515,12 +519,12 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.persistentvolume.label.<key>`.
   static K8sAttributes<String> k8sPersistentvolumeLabel(String key) =>
-      K8sAttributes('k8s.persistentvolume.label.$key');
+      K8sAttributes._('k8s.persistentvolume.label.$key');
 
   /// The name of the PersistentVolume.
   ///
   /// Stability: development
-  static const k8sPersistentvolumeName = K8sAttributes<String>(
+  static const k8sPersistentvolumeName = K8sAttributes<String>._(
     'k8s.persistentvolume.name',
   );
 
@@ -536,7 +540,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// Values: [K8sPersistentvolumeReclaimPolicyValues].
   static const k8sPersistentvolumeReclaimPolicy =
-      K8sAttributes<K8sPersistentvolumeReclaimPolicy>(
+      K8sAttributes<K8sPersistentvolumeReclaimPolicy>._(
         'k8s.persistentvolume.reclaim_policy',
       );
 
@@ -551,14 +555,14 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// Values: [K8sPersistentvolumeStatusPhaseValues].
   static const k8sPersistentvolumeStatusPhase =
-      K8sAttributes<K8sPersistentvolumeStatusPhase>(
+      K8sAttributes<K8sPersistentvolumeStatusPhase>._(
         'k8s.persistentvolume.status.phase',
       );
 
   /// The UID of the PersistentVolume.
   ///
   /// Stability: development
-  static const k8sPersistentvolumeUid = K8sAttributes<String>(
+  static const k8sPersistentvolumeUid = K8sAttributes<String>._(
     'k8s.persistentvolume.uid',
   );
 
@@ -582,7 +586,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.persistentvolumeclaim.annotation.<key>`.
   static K8sAttributes<String> k8sPersistentvolumeclaimAnnotation(String key) =>
-      K8sAttributes('k8s.persistentvolumeclaim.annotation.$key');
+      K8sAttributes._('k8s.persistentvolumeclaim.annotation.$key');
 
   /// The label placed on the PersistentVolumeClaim, the `<key>` being the
   /// label name, the value being the label value, even if the value is empty.
@@ -600,12 +604,12 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.persistentvolumeclaim.label.<key>`.
   static K8sAttributes<String> k8sPersistentvolumeclaimLabel(String key) =>
-      K8sAttributes('k8s.persistentvolumeclaim.label.$key');
+      K8sAttributes._('k8s.persistentvolumeclaim.label.$key');
 
   /// The name of the PersistentVolumeClaim.
   ///
   /// Stability: development
-  static const k8sPersistentvolumeclaimName = K8sAttributes<String>(
+  static const k8sPersistentvolumeclaimName = K8sAttributes<String>._(
     'k8s.persistentvolumeclaim.name',
   );
 
@@ -620,14 +624,14 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// Values: [K8sPersistentvolumeclaimStatusPhaseValues].
   static const k8sPersistentvolumeclaimStatusPhase =
-      K8sAttributes<K8sPersistentvolumeclaimStatusPhase>(
+      K8sAttributes<K8sPersistentvolumeclaimStatusPhase>._(
         'k8s.persistentvolumeclaim.status.phase',
       );
 
   /// The UID of the PersistentVolumeClaim.
   ///
   /// Stability: development
-  static const k8sPersistentvolumeclaimUid = K8sAttributes<String>(
+  static const k8sPersistentvolumeclaimUid = K8sAttributes<String>._(
     'k8s.persistentvolumeclaim.uid',
   );
 
@@ -652,7 +656,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.pod.annotation.<key>`.
   static K8sAttributes<String> k8sPodAnnotation(String key) =>
-      K8sAttributes('k8s.pod.annotation.$key');
+      K8sAttributes._('k8s.pod.annotation.$key');
 
   /// Specifies the hostname of the Pod.
   ///
@@ -668,7 +672,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: stable
-  static const k8sPodHostname = K8sAttributes<String>('k8s.pod.hostname');
+  static const k8sPodHostname = K8sAttributes<String>._('k8s.pod.hostname');
 
   /// IP address allocated to the Pod.
   ///
@@ -678,7 +682,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: stable
-  static const k8sPodIp = K8sAttributes<String>('k8s.pod.ip');
+  static const k8sPodIp = K8sAttributes<String>._('k8s.pod.ip');
 
   /// The label placed on the Pod, the `<key>` being the label name, the value
   /// being the label value.
@@ -696,7 +700,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// A template attribute: [key] completes the name, `k8s.pod.label.<key>`.
   static K8sAttributes<String> k8sPodLabel(String key) =>
-      K8sAttributes('k8s.pod.label.$key');
+      K8sAttributes._('k8s.pod.label.$key');
 
   /// Deprecated, use `k8s.pod.label` instead.
   ///
@@ -705,12 +709,12 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name, `k8s.pod.labels.<key>`.
   @Deprecated('Replaced by `k8s.pod.label`.')
   static K8sAttributes<String> k8sPodLabels(String key) =>
-      K8sAttributes('k8s.pod.labels.$key');
+      K8sAttributes._('k8s.pod.labels.$key');
 
   /// The name of the Pod.
   ///
   /// Stability: stable
-  static const k8sPodName = K8sAttributes<String>('k8s.pod.name');
+  static const k8sPodName = K8sAttributes<String>._('k8s.pod.name');
 
   /// The start timestamp of the Pod.
   ///
@@ -724,7 +728,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// in ISO 8601 (RFC 3339 compatible) format.
   ///
   /// Stability: stable
-  static const k8sPodStartTime = K8sAttributes<String>('k8s.pod.start_time');
+  static const k8sPodStartTime = K8sAttributes<String>._('k8s.pod.start_time');
 
   /// The phase for the pod. Corresponds to the `phase` field of the:
   /// [K8s PodStatus](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.33/#podstatus-v1-core)
@@ -732,7 +736,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [K8sPodStatusPhaseValues].
-  static const k8sPodStatusPhase = K8sAttributes<K8sPodStatusPhase>(
+  static const k8sPodStatusPhase = K8sAttributes<K8sPodStatusPhase>._(
     'k8s.pod.status.phase',
   );
 
@@ -742,14 +746,14 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [K8sPodStatusReasonValues].
-  static const k8sPodStatusReason = K8sAttributes<K8sPodStatusReason>(
+  static const k8sPodStatusReason = K8sAttributes<K8sPodStatusReason>._(
     'k8s.pod.status.reason',
   );
 
   /// The UID of the Pod.
   ///
   /// Stability: stable
-  static const k8sPodUid = K8sAttributes<String>('k8s.pod.uid');
+  static const k8sPodUid = K8sAttributes<String>._('k8s.pod.uid');
 
   /// The annotation placed on the ReplicaSet, the `<key>` being the annotation
   /// name, the value being the annotation value, even if the value is empty.
@@ -767,7 +771,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.replicaset.annotation.<key>`.
   static K8sAttributes<String> k8sReplicasetAnnotation(String key) =>
-      K8sAttributes('k8s.replicaset.annotation.$key');
+      K8sAttributes._('k8s.replicaset.annotation.$key');
 
   /// The label placed on the ReplicaSet, the `<key>` being the label name, the
   /// value being the label value, even if the value is empty.
@@ -784,36 +788,38 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.replicaset.label.<key>`.
   static K8sAttributes<String> k8sReplicasetLabel(String key) =>
-      K8sAttributes('k8s.replicaset.label.$key');
+      K8sAttributes._('k8s.replicaset.label.$key');
 
   /// The name of the ReplicaSet.
   ///
   /// Stability: stable
-  static const k8sReplicasetName = K8sAttributes<String>('k8s.replicaset.name');
+  static const k8sReplicasetName = K8sAttributes<String>._(
+    'k8s.replicaset.name',
+  );
 
   /// The UID of the ReplicaSet.
   ///
   /// Stability: stable
-  static const k8sReplicasetUid = K8sAttributes<String>('k8s.replicaset.uid');
+  static const k8sReplicasetUid = K8sAttributes<String>._('k8s.replicaset.uid');
 
   /// The name of the replication controller.
   ///
   /// Stability: development
-  static const k8sReplicationcontrollerName = K8sAttributes<String>(
+  static const k8sReplicationcontrollerName = K8sAttributes<String>._(
     'k8s.replicationcontroller.name',
   );
 
   /// The UID of the replication controller.
   ///
   /// Stability: development
-  static const k8sReplicationcontrollerUid = K8sAttributes<String>(
+  static const k8sReplicationcontrollerUid = K8sAttributes<String>._(
     'k8s.replicationcontroller.uid',
   );
 
   /// The name of the resource quota.
   ///
   /// Stability: development
-  static const k8sResourcequotaName = K8sAttributes<String>(
+  static const k8sResourcequotaName = K8sAttributes<String>._(
     'k8s.resourcequota.name',
   );
 
@@ -828,14 +834,14 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///  for more details.
   ///
   /// Stability: development
-  static const k8sResourcequotaResourceName = K8sAttributes<String>(
+  static const k8sResourcequotaResourceName = K8sAttributes<String>._(
     'k8s.resourcequota.resource_name',
   );
 
   /// The UID of the resource quota.
   ///
   /// Stability: development
-  static const k8sResourcequotaUid = K8sAttributes<String>(
+  static const k8sResourcequotaUid = K8sAttributes<String>._(
     'k8s.resourcequota.uid',
   );
 
@@ -856,7 +862,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.service.annotation.<key>`.
   static K8sAttributes<String> k8sServiceAnnotation(String key) =>
-      K8sAttributes('k8s.service.annotation.$key');
+      K8sAttributes._('k8s.service.annotation.$key');
 
   /// The address type of the service endpoint.
   ///
@@ -873,7 +879,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// Values: [K8sServiceEndpointAddressTypeValues].
   static const k8sServiceEndpointAddressType =
-      K8sAttributes<K8sServiceEndpointAddressType>(
+      K8sAttributes<K8sServiceEndpointAddressType>._(
         'k8s.service.endpoint.address_type',
       );
 
@@ -890,7 +896,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   ///
   /// Values: [K8sServiceEndpointConditionValues].
   static const k8sServiceEndpointCondition =
-      K8sAttributes<K8sServiceEndpointCondition>(
+      K8sAttributes<K8sServiceEndpointCondition>._(
         'k8s.service.endpoint.condition',
       );
 
@@ -913,7 +919,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// the attribute value will be an empty string.
   ///
   /// Stability: development
-  static const k8sServiceEndpointZone = K8sAttributes<String>(
+  static const k8sServiceEndpointZone = K8sAttributes<String>._(
     'k8s.service.endpoint.zone',
   );
 
@@ -932,12 +938,12 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name, `k8s.service.label.<key>`
   /// .
   static K8sAttributes<String> k8sServiceLabel(String key) =>
-      K8sAttributes('k8s.service.label.$key');
+      K8sAttributes._('k8s.service.label.$key');
 
   /// The name of the Service.
   ///
   /// Stability: development
-  static const k8sServiceName = K8sAttributes<String>('k8s.service.name');
+  static const k8sServiceName = K8sAttributes<String>._('k8s.service.name');
 
   /// Whether the Service publishes not-ready endpoints.
   ///
@@ -953,7 +959,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// .
   ///
   /// Stability: development
-  static const k8sServicePublishNotReadyAddresses = K8sAttributes<bool>(
+  static const k8sServicePublishNotReadyAddresses = K8sAttributes<bool>._(
     'k8s.service.publish_not_ready_addresses',
   );
 
@@ -975,7 +981,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.service.selector.<key>`.
   static K8sAttributes<String> k8sServiceSelector(String key) =>
-      K8sAttributes('k8s.service.selector.$key');
+      K8sAttributes._('k8s.service.selector.$key');
 
   /// The traffic distribution policy for the Service.
   ///
@@ -994,7 +1000,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// cluster-wide.
   ///
   /// Stability: development
-  static const k8sServiceTrafficDistribution = K8sAttributes<String>(
+  static const k8sServiceTrafficDistribution = K8sAttributes<String>._(
     'k8s.service.traffic_distribution',
   );
 
@@ -1008,14 +1014,14 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [K8sServiceTypeValues].
-  static const k8sServiceType = K8sAttributes<K8sServiceType>(
+  static const k8sServiceType = K8sAttributes<K8sServiceType>._(
     'k8s.service.type',
   );
 
   /// The UID of the Service.
   ///
   /// Stability: development
-  static const k8sServiceUid = K8sAttributes<String>('k8s.service.uid');
+  static const k8sServiceUid = K8sAttributes<String>._('k8s.service.uid');
 
   /// The annotation placed on the StatefulSet, the `<key>` being the
   /// annotation name, the value being the annotation value, even if the value
@@ -1034,7 +1040,7 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.statefulset.annotation.<key>`.
   static K8sAttributes<String> k8sStatefulsetAnnotation(String key) =>
-      K8sAttributes('k8s.statefulset.annotation.$key');
+      K8sAttributes._('k8s.statefulset.annotation.$key');
 
   /// The label placed on the StatefulSet, the `<key>` being the label name,
   /// the value being the label value, even if the value is empty.
@@ -1051,40 +1057,44 @@ extension type const K8sAttributes<T extends Object>(String name)
   /// A template attribute: [key] completes the name,
   /// `k8s.statefulset.label.<key>`.
   static K8sAttributes<String> k8sStatefulsetLabel(String key) =>
-      K8sAttributes('k8s.statefulset.label.$key');
+      K8sAttributes._('k8s.statefulset.label.$key');
 
   /// The name of the StatefulSet.
   ///
   /// Stability: stable
-  static const k8sStatefulsetName = K8sAttributes<String>(
+  static const k8sStatefulsetName = K8sAttributes<String>._(
     'k8s.statefulset.name',
   );
 
   /// The UID of the StatefulSet.
   ///
   /// Stability: stable
-  static const k8sStatefulsetUid = K8sAttributes<String>('k8s.statefulset.uid');
+  static const k8sStatefulsetUid = K8sAttributes<String>._(
+    'k8s.statefulset.uid',
+  );
 
   /// The name of K8s
   /// [StorageClass](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.34/#storageclass-v1-storage-k8s-io)
   ///  object.
   ///
   /// Stability: development
-  static const k8sStorageclassName = K8sAttributes<String>(
+  static const k8sStorageclassName = K8sAttributes<String>._(
     'k8s.storageclass.name',
   );
 
   /// The name of the K8s volume.
   ///
   /// Stability: development
-  static const k8sVolumeName = K8sAttributes<String>('k8s.volume.name');
+  static const k8sVolumeName = K8sAttributes<String>._('k8s.volume.name');
 
   /// The type of the K8s volume.
   ///
   /// Stability: development
   ///
   /// Values: [K8sVolumeTypeValues].
-  static const k8sVolumeType = K8sAttributes<K8sVolumeType>('k8s.volume.type');
+  static const k8sVolumeType = K8sAttributes<K8sVolumeType>._(
+    'k8s.volume.type',
+  );
 }
 
 /// A value of [K8sAttributes.k8sContainerEphemeralStorageFsType].

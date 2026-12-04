@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const McpAttributes<T extends Object>(String name)
+extension type const McpAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The name of the request or notification method.
   ///
@@ -23,7 +24,9 @@ extension type const McpAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const mcpMethodName = McpAttributes<McpMethodName>('mcp.method.name');
+  static const mcpMethodName = McpAttributes<McpMethodName>._(
+    'mcp.method.name',
+  );
 
   /// The [version](https://modelcontextprotocol.io/specification/versioning)
   /// of the Model Context Protocol used.
@@ -32,7 +35,7 @@ extension type const McpAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const mcpProtocolVersion = McpAttributes<String>(
+  static const mcpProtocolVersion = McpAttributes<String>._(
     'mcp.protocol.version',
   );
 
@@ -46,7 +49,7 @@ extension type const McpAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const mcpResourceUri = McpAttributes<String>('mcp.resource.uri');
+  static const mcpResourceUri = McpAttributes<String>._('mcp.resource.uri');
 
   /// Identifies
   /// [MCP session](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#session-management)
@@ -56,7 +59,7 @@ extension type const McpAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const mcpSessionId = McpAttributes<String>('mcp.session.id');
+  static const mcpSessionId = McpAttributes<String>._('mcp.session.id');
 }
 
 /// A value of [McpAttributes.mcpMethodName].

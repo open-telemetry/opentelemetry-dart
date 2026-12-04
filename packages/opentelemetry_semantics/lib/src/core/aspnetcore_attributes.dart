@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AspnetcoreAttributes<T extends Object>(String name)
+extension type const AspnetcoreAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The result of the authentication operation.
   ///
@@ -21,21 +22,21 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreAuthenticationResultValues].
   static const aspnetcoreAuthenticationResult =
-      AspnetcoreAttributes<AspnetcoreAuthenticationResult>(
+      AspnetcoreAttributes<AspnetcoreAuthenticationResult>._(
         'aspnetcore.authentication.result',
       );
 
   /// The identifier that names a particular authentication handler.
   ///
   /// Stability: development
-  static const aspnetcoreAuthenticationScheme = AspnetcoreAttributes<String>(
+  static const aspnetcoreAuthenticationScheme = AspnetcoreAttributes<String>._(
     'aspnetcore.authentication.scheme',
   );
 
   /// The name of the authorization policy.
   ///
   /// Stability: development
-  static const aspnetcoreAuthorizationPolicy = AspnetcoreAttributes<String>(
+  static const aspnetcoreAuthorizationPolicy = AspnetcoreAttributes<String>._(
     'aspnetcore.authorization.policy',
   );
 
@@ -45,7 +46,7 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreAuthorizationResultValues].
   static const aspnetcoreAuthorizationResult =
-      AspnetcoreAttributes<AspnetcoreAuthorizationResult>(
+      AspnetcoreAttributes<AspnetcoreAuthorizationResult>._(
         'aspnetcore.authorization.result',
       );
 
@@ -55,7 +56,7 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreDiagnosticsExceptionResultValues].
   static const aspnetcoreDiagnosticsExceptionResult =
-      AspnetcoreAttributes<AspnetcoreDiagnosticsExceptionResult>(
+      AspnetcoreAttributes<AspnetcoreDiagnosticsExceptionResult>._(
         'aspnetcore.diagnostics.exception.result',
       );
 
@@ -64,14 +65,13 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///  implementation that handled the exception.
   ///
   /// Stability: stable
-  static const aspnetcoreDiagnosticsHandlerType = AspnetcoreAttributes<String>(
-    'aspnetcore.diagnostics.handler.type',
-  );
+  static const aspnetcoreDiagnosticsHandlerType =
+      AspnetcoreAttributes<String>._('aspnetcore.diagnostics.handler.type');
 
   /// The error code for a failed identity operation.
   ///
   /// Stability: development
-  static const aspnetcoreIdentityErrorCode = AspnetcoreAttributes<String>(
+  static const aspnetcoreIdentityErrorCode = AspnetcoreAttributes<String>._(
     'aspnetcore.identity.error_code',
   );
 
@@ -81,7 +81,7 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreIdentityPasswordCheckResultValues].
   static const aspnetcoreIdentityPasswordCheckResult =
-      AspnetcoreAttributes<AspnetcoreIdentityPasswordCheckResult>(
+      AspnetcoreAttributes<AspnetcoreIdentityPasswordCheckResult>._(
         'aspnetcore.identity.password_check_result',
       );
 
@@ -91,7 +91,7 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreIdentityResultValues].
   static const aspnetcoreIdentityResult =
-      AspnetcoreAttributes<AspnetcoreIdentityResult>(
+      AspnetcoreAttributes<AspnetcoreIdentityResult>._(
         'aspnetcore.identity.result',
       );
 
@@ -101,7 +101,7 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreIdentitySignInResultValues].
   static const aspnetcoreIdentitySignInResult =
-      AspnetcoreAttributes<AspnetcoreIdentitySignInResult>(
+      AspnetcoreAttributes<AspnetcoreIdentitySignInResult>._(
         'aspnetcore.identity.sign_in.result',
       );
 
@@ -111,7 +111,7 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreIdentitySignInTypeValues].
   static const aspnetcoreIdentitySignInType =
-      AspnetcoreAttributes<AspnetcoreIdentitySignInType>(
+      AspnetcoreAttributes<AspnetcoreIdentitySignInType>._(
         'aspnetcore.identity.sign_in.type',
       );
 
@@ -121,7 +121,7 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreIdentityTokenPurposeValues].
   static const aspnetcoreIdentityTokenPurpose =
-      AspnetcoreAttributes<AspnetcoreIdentityTokenPurpose>(
+      AspnetcoreAttributes<AspnetcoreIdentityTokenPurpose>._(
         'aspnetcore.identity.token_purpose',
       );
 
@@ -131,7 +131,7 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreIdentityTokenVerifiedValues].
   static const aspnetcoreIdentityTokenVerified =
-      AspnetcoreAttributes<AspnetcoreIdentityTokenVerified>(
+      AspnetcoreAttributes<AspnetcoreIdentityTokenVerified>._(
         'aspnetcore.identity.token_verified',
       );
 
@@ -141,28 +141,28 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreIdentityUserUpdateTypeValues].
   static const aspnetcoreIdentityUserUpdateType =
-      AspnetcoreAttributes<AspnetcoreIdentityUserUpdateType>(
+      AspnetcoreAttributes<AspnetcoreIdentityUserUpdateType>._(
         'aspnetcore.identity.user.update_type',
       );
 
   /// The full name of the identity user type.
   ///
   /// Stability: development
-  static const aspnetcoreIdentityUserType = AspnetcoreAttributes<String>(
+  static const aspnetcoreIdentityUserType = AspnetcoreAttributes<String>._(
     'aspnetcore.identity.user_type',
   );
 
   /// The name of the library or subsystem using the memory pool instance.
   ///
   /// Stability: development
-  static const aspnetcoreMemoryPoolOwner = AspnetcoreAttributes<String>(
+  static const aspnetcoreMemoryPoolOwner = AspnetcoreAttributes<String>._(
     'aspnetcore.memory_pool.owner',
   );
 
   /// Rate limiting policy name.
   ///
   /// Stability: stable
-  static const aspnetcoreRateLimitingPolicy = AspnetcoreAttributes<String>(
+  static const aspnetcoreRateLimitingPolicy = AspnetcoreAttributes<String>._(
     'aspnetcore.rate_limiting.policy',
   );
 
@@ -173,21 +173,21 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreRateLimitingResultValues].
   static const aspnetcoreRateLimitingResult =
-      AspnetcoreAttributes<AspnetcoreRateLimitingResult>(
+      AspnetcoreAttributes<AspnetcoreRateLimitingResult>._(
         'aspnetcore.rate_limiting.result',
       );
 
   /// Flag indicating if request was handled by the application pipeline.
   ///
   /// Stability: stable
-  static const aspnetcoreRequestIsUnhandled = AspnetcoreAttributes<bool>(
+  static const aspnetcoreRequestIsUnhandled = AspnetcoreAttributes<bool>._(
     'aspnetcore.request.is_unhandled',
   );
 
   /// A value that indicates whether the matched route is a fallback route.
   ///
   /// Stability: stable
-  static const aspnetcoreRoutingIsFallback = AspnetcoreAttributes<bool>(
+  static const aspnetcoreRoutingIsFallback = AspnetcoreAttributes<bool>._(
     'aspnetcore.routing.is_fallback',
   );
 
@@ -197,21 +197,21 @@ extension type const AspnetcoreAttributes<T extends Object>(String name)
   ///
   /// Values: [AspnetcoreRoutingMatchStatusValues].
   static const aspnetcoreRoutingMatchStatus =
-      AspnetcoreAttributes<AspnetcoreRoutingMatchStatus>(
+      AspnetcoreAttributes<AspnetcoreRoutingMatchStatus>._(
         'aspnetcore.routing.match_status',
       );
 
   /// A flag indicating whether the sign in is persistent.
   ///
   /// Stability: development
-  static const aspnetcoreSignInIsPersistent = AspnetcoreAttributes<bool>(
+  static const aspnetcoreSignInIsPersistent = AspnetcoreAttributes<bool>._(
     'aspnetcore.sign_in.is_persistent',
   );
 
   /// A value that indicates whether the user is authenticated.
   ///
   /// Stability: stable
-  static const aspnetcoreUserIsAuthenticated = AspnetcoreAttributes<bool>(
+  static const aspnetcoreUserIsAuthenticated = AspnetcoreAttributes<bool>._(
     'aspnetcore.user.is_authenticated',
   );
 }

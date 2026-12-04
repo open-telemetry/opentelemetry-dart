@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CloudfoundryAttributes<T extends Object>(String name)
+extension type const CloudfoundryAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The guid of the application.
   ///
@@ -22,7 +23,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// reported by `cf app <app-name> --guid`.
   ///
   /// Stability: development
-  static const cloudfoundryAppId = CloudfoundryAttributes<String>(
+  static const cloudfoundryAppId = CloudfoundryAttributes<String>._(
     'cloudfoundry.app.id',
   );
 
@@ -40,7 +41,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// variable `CF_INSTANCE_INDEX`.
   ///
   /// Stability: development
-  static const cloudfoundryAppInstanceId = CloudfoundryAttributes<String>(
+  static const cloudfoundryAppInstanceId = CloudfoundryAttributes<String>._(
     'cloudfoundry.app.instance.id',
   );
 
@@ -51,7 +52,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// as reported by `cf apps`.
   ///
   /// Stability: development
-  static const cloudfoundryAppName = CloudfoundryAttributes<String>(
+  static const cloudfoundryAppName = CloudfoundryAttributes<String>._(
     'cloudfoundry.app.name',
   );
 
@@ -62,7 +63,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// reported by `cf org <org-name> --guid`.
   ///
   /// Stability: development
-  static const cloudfoundryOrgId = CloudfoundryAttributes<String>(
+  static const cloudfoundryOrgId = CloudfoundryAttributes<String>._(
     'cloudfoundry.org.id',
   );
 
@@ -73,7 +74,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// reported by `cf orgs`.
   ///
   /// Stability: development
-  static const cloudfoundryOrgName = CloudfoundryAttributes<String>(
+  static const cloudfoundryOrgName = CloudfoundryAttributes<String>._(
     'cloudfoundry.org.name',
   );
 
@@ -85,7 +86,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// For system components, this could be the actual PID.
   ///
   /// Stability: development
-  static const cloudfoundryProcessId = CloudfoundryAttributes<String>(
+  static const cloudfoundryProcessId = CloudfoundryAttributes<String>._(
     'cloudfoundry.process.id',
   );
 
@@ -96,7 +97,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// tasks or side-cars with different process types.
   ///
   /// Stability: development
-  static const cloudfoundryProcessType = CloudfoundryAttributes<String>(
+  static const cloudfoundryProcessType = CloudfoundryAttributes<String>._(
     'cloudfoundry.process.type',
   );
 
@@ -107,7 +108,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// reported by `cf space <space-name> --guid`.
   ///
   /// Stability: development
-  static const cloudfoundrySpaceId = CloudfoundryAttributes<String>(
+  static const cloudfoundrySpaceId = CloudfoundryAttributes<String>._(
     'cloudfoundry.space.id',
   );
 
@@ -118,7 +119,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// reported by `cf spaces`.
   ///
   /// Stability: development
-  static const cloudfoundrySpaceName = CloudfoundryAttributes<String>(
+  static const cloudfoundrySpaceName = CloudfoundryAttributes<String>._(
     'cloudfoundry.space.name',
   );
 
@@ -137,7 +138,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// `spec.deployment/spec.name`.
   ///
   /// Stability: development
-  static const cloudfoundrySystemId = CloudfoundryAttributes<String>(
+  static const cloudfoundrySystemId = CloudfoundryAttributes<String>._(
     'cloudfoundry.system.id',
   );
 
@@ -154,7 +155,7 @@ extension type const CloudfoundryAttributes<T extends Object>(String name)
   /// should be used. The `system.instance.id` should be set to `spec.id`.
   ///
   /// Stability: development
-  static const cloudfoundrySystemInstanceId = CloudfoundryAttributes<String>(
+  static const cloudfoundrySystemInstanceId = CloudfoundryAttributes<String>._(
     'cloudfoundry.system.instance.id',
   );
 }

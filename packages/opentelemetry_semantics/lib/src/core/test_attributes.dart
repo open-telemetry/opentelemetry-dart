@@ -10,23 +10,24 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const TestAttributes<T extends Object>(String name)
+extension type const TestAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The fully qualified human readable name of the
   /// [test case](https://wikipedia.org/wiki/Test_case).
   ///
   /// Stability: development
-  static const testCaseName = TestAttributes<String>('test.case.name');
+  static const testCaseName = TestAttributes<String>._('test.case.name');
 
   /// The status of the actual test case result from test execution.
   ///
   /// Stability: development
   ///
   /// Values: [TestCaseResultStatusValues].
-  static const testCaseResultStatus = TestAttributes<TestCaseResultStatus>(
+  static const testCaseResultStatus = TestAttributes<TestCaseResultStatus>._(
     'test.case.result.status',
   );
 
@@ -34,14 +35,14 @@ extension type const TestAttributes<T extends Object>(String name)
   /// [test suite](https://wikipedia.org/wiki/Test_suite).
   ///
   /// Stability: development
-  static const testSuiteName = TestAttributes<String>('test.suite.name');
+  static const testSuiteName = TestAttributes<String>._('test.suite.name');
 
   /// The status of the test suite run.
   ///
   /// Stability: development
   ///
   /// Values: [TestSuiteRunStatusValues].
-  static const testSuiteRunStatus = TestAttributes<TestSuiteRunStatus>(
+  static const testSuiteRunStatus = TestAttributes<TestSuiteRunStatus>._(
     'test.suite.run.status',
   );
 }

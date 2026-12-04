@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CpuAttributes<T extends Object>(String name)
+extension type const CpuAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The identifier of a logical execution target (CPU) as seen by the
   /// operating system, in the range `[0..n-1]`.
@@ -24,14 +25,14 @@ extension type const CpuAttributes<T extends Object>(String name)
   /// CPUs for the system to use.
   ///
   /// Stability: release_candidate
-  static const cpuLogicalNumber = CpuAttributes<int>('cpu.logical_number');
+  static const cpuLogicalNumber = CpuAttributes<int>._('cpu.logical_number');
 
   /// The mode of the CPU
   ///
   /// Stability: release_candidate
   ///
   /// Values: [CpuModeValues].
-  static const cpuMode = CpuAttributes<CpuMode>('cpu.mode');
+  static const cpuMode = CpuAttributes<CpuMode>._('cpu.mode');
 }
 
 /// A value of [CpuAttributes.cpuMode].

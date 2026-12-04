@@ -10,23 +10,24 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const HttpAttributes<T extends Object>(String name)
+extension type const HttpAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `client.address` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `client.address`.')
-  static const httpClientIp = HttpAttributes<String>('http.client_ip');
+  static const httpClientIp = HttpAttributes<String>._('http.client_ip');
 
   /// State of the HTTP connection in the HTTP connection pool.
   ///
   /// Stability: development
   ///
   /// Values: [HttpConnectionStateValues].
-  static const httpConnectionState = HttpAttributes<HttpConnectionState>(
+  static const httpConnectionState = HttpAttributes<HttpConnectionState>._(
     'http.connection.state',
   );
 
@@ -39,7 +40,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   @Deprecated(
     'Split into `network.protocol.name` and `network.protocol.version`',
   )
-  static const httpFlavor = HttpAttributes<HttpFlavor>('http.flavor');
+  static const httpFlavor = HttpAttributes<HttpFlavor>._('http.flavor');
 
   /// Deprecated, use one of `server.address`, `client.address` or
   /// `http.request.header.host` instead, depending on the usage.
@@ -48,13 +49,13 @@ extension type const HttpAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by one of `server.address`, `client.address` or `http.request.header.host`, depending on the usage.',
   )
-  static const httpHost = HttpAttributes<String>('http.host');
+  static const httpHost = HttpAttributes<String>._('http.host');
 
   /// Deprecated, use `http.request.method` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `http.request.method`.')
-  static const httpMethod = HttpAttributes<String>('http.method');
+  static const httpMethod = HttpAttributes<String>._('http.method');
 
   /// The content of the HTTP request body, with any content coding indicated
   /// by
@@ -98,7 +99,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// and MUST NOT base64-encode binary content into a string value.
   ///
   /// Stability: development
-  static const httpRequestBodyContent = HttpAttributes<Object>(
+  static const httpRequestBodyContent = HttpAttributes<Object>._(
     'http.request.body.content',
   );
 
@@ -110,7 +111,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// compressed size.
   ///
   /// Stability: development
-  static const httpRequestBodySize = HttpAttributes<int>(
+  static const httpRequestBodySize = HttpAttributes<int>._(
     'http.request.body.size',
   );
 
@@ -149,7 +150,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// `http.request.header.<key>`.
   /// [key] is lowercased, as the conventions require.
   static HttpAttributes<List<String>> httpRequestHeader(String key) =>
-      HttpAttributes('http.request.header.${key.toLowerCase()}');
+      HttpAttributes._('http.request.header.${key.toLowerCase()}');
 
   /// HTTP request method.
   ///
@@ -193,14 +194,14 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// Stability: stable
   ///
   /// Values: [HttpRequestMethodValues].
-  static const httpRequestMethod = HttpAttributes<HttpRequestMethod>(
+  static const httpRequestMethod = HttpAttributes<HttpRequestMethod>._(
     'http.request.method',
   );
 
   /// Original HTTP method sent by the client in the request line.
   ///
   /// Stability: stable
-  static const httpRequestMethodOriginal = HttpAttributes<String>(
+  static const httpRequestMethodOriginal = HttpAttributes<String>._(
     'http.request.method_original',
   );
 
@@ -213,7 +214,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// issues, or any other).
   ///
   /// Stability: stable
-  static const httpRequestResendCount = HttpAttributes<int>(
+  static const httpRequestResendCount = HttpAttributes<int>._(
     'http.request.resend_count',
   );
 
@@ -222,13 +223,13 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// framing (HTTP/2 and HTTP/3), headers, and request body if any.
   ///
   /// Stability: development
-  static const httpRequestSize = HttpAttributes<int>('http.request.size');
+  static const httpRequestSize = HttpAttributes<int>._('http.request.size');
 
   /// Deprecated, use `http.request.header.content-length` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `http.request.header.content-length`.')
-  static const httpRequestContentLength = HttpAttributes<int>(
+  static const httpRequestContentLength = HttpAttributes<int>._(
     'http.request_content_length',
   );
 
@@ -236,7 +237,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `http.request.body.size`.')
-  static const httpRequestContentLengthUncompressed = HttpAttributes<int>(
+  static const httpRequestContentLengthUncompressed = HttpAttributes<int>._(
     'http.request_content_length_uncompressed',
   );
 
@@ -288,7 +289,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// and MUST NOT base64-encode binary content into a string value.
   ///
   /// Stability: development
-  static const httpResponseBodyContent = HttpAttributes<Object>(
+  static const httpResponseBodyContent = HttpAttributes<Object>._(
     'http.response.body.content',
   );
 
@@ -300,7 +301,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// compressed size.
   ///
   /// Stability: development
-  static const httpResponseBodySize = HttpAttributes<int>(
+  static const httpResponseBodySize = HttpAttributes<int>._(
     'http.response.body.size',
   );
 
@@ -337,7 +338,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// `http.response.header.<key>`.
   /// [key] is lowercased, as the conventions require.
   static HttpAttributes<List<String>> httpResponseHeader(String key) =>
-      HttpAttributes('http.response.header.${key.toLowerCase()}');
+      HttpAttributes._('http.response.header.${key.toLowerCase()}');
 
   /// The total size of the response in bytes. This should be the total number
   /// of bytes sent over the wire, including the status line (HTTP/1.1),
@@ -345,13 +346,13 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// any.
   ///
   /// Stability: development
-  static const httpResponseSize = HttpAttributes<int>('http.response.size');
+  static const httpResponseSize = HttpAttributes<int>._('http.response.size');
 
   /// [HTTP response status code](https://tools.ietf.org/html/rfc7231#section-6)
   /// .
   ///
   /// Stability: stable
-  static const httpResponseStatusCode = HttpAttributes<int>(
+  static const httpResponseStatusCode = HttpAttributes<int>._(
     'http.response.status_code',
   );
 
@@ -359,7 +360,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `http.response.header.content-length`.')
-  static const httpResponseContentLength = HttpAttributes<int>(
+  static const httpResponseContentLength = HttpAttributes<int>._(
     'http.response_content_length',
   );
 
@@ -367,7 +368,7 @@ extension type const HttpAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `http.response.body.size`.')
-  static const httpResponseContentLengthUncompressed = HttpAttributes<int>(
+  static const httpResponseContentLengthUncompressed = HttpAttributes<int>._(
     'http.response_content_length_uncompressed',
   );
 
@@ -399,43 +400,43 @@ extension type const HttpAttributes<T extends Object>(String name)
   /// format and the API used to obtain the route string.
   ///
   /// Stability: stable
-  static const httpRoute = HttpAttributes<String>('http.route');
+  static const httpRoute = HttpAttributes<String>._('http.route');
 
   /// Deprecated, use `url.scheme` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `url.scheme`.')
-  static const httpScheme = HttpAttributes<String>('http.scheme');
+  static const httpScheme = HttpAttributes<String>._('http.scheme');
 
   /// Deprecated, use `server.address` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `server.address`.')
-  static const httpServerName = HttpAttributes<String>('http.server_name');
+  static const httpServerName = HttpAttributes<String>._('http.server_name');
 
   /// Deprecated, use `http.response.status_code` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `http.response.status_code`.')
-  static const httpStatusCode = HttpAttributes<int>('http.status_code');
+  static const httpStatusCode = HttpAttributes<int>._('http.status_code');
 
   /// Deprecated, use `url.path` and `url.query` instead.
   ///
   /// Stability: development
   @Deprecated('Split to `url.path` and `url.query`.')
-  static const httpTarget = HttpAttributes<String>('http.target');
+  static const httpTarget = HttpAttributes<String>._('http.target');
 
   /// Deprecated, use `url.full` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `url.full`.')
-  static const httpUrl = HttpAttributes<String>('http.url');
+  static const httpUrl = HttpAttributes<String>._('http.url');
 
   /// Deprecated, use `user_agent.original` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `user_agent.original`.')
-  static const httpUserAgent = HttpAttributes<String>('http.user_agent');
+  static const httpUserAgent = HttpAttributes<String>._('http.user_agent');
 }
 
 /// A value of [HttpAttributes.httpConnectionState].

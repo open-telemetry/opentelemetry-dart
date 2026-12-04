@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const GenAiAttributes<T extends Object>(String name)
+extension type const GenAiAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Free-form description of the GenAI agent provided by the application.
   ///
@@ -21,7 +22,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiAgentDescription = GenAiAttributes<String>(
+  static const genAiAgentDescription = GenAiAttributes<String>._(
     'gen_ai.agent.description',
   );
 
@@ -31,7 +32,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiAgentId = GenAiAttributes<String>('gen_ai.agent.id');
+  static const genAiAgentId = GenAiAttributes<String>._('gen_ai.agent.id');
 
   /// Human-readable name of the GenAI agent provided by the application.
   ///
@@ -39,7 +40,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiAgentName = GenAiAttributes<String>('gen_ai.agent.name');
+  static const genAiAgentName = GenAiAttributes<String>._('gen_ai.agent.name');
 
   /// The version of the GenAI agent.
   ///
@@ -47,7 +48,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiAgentVersion = GenAiAttributes<String>(
+  static const genAiAgentVersion = GenAiAttributes<String>._(
     'gen_ai.agent.version',
   );
 
@@ -55,7 +56,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Removed, no replacement at this time.')
-  static const genAiCompletion = GenAiAttributes<String>('gen_ai.completion');
+  static const genAiCompletion = GenAiAttributes<String>._('gen_ai.completion');
 
   /// The unique identifier for a conversation (session, thread), used to store
   /// and correlate messages within this conversation.
@@ -64,7 +65,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiConversationId = GenAiAttributes<String>(
+  static const genAiConversationId = GenAiAttributes<String>._(
     'gen_ai.conversation.id',
   );
 
@@ -84,7 +85,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiDataSourceId = GenAiAttributes<String>(
+  static const genAiDataSourceId = GenAiAttributes<String>._(
     'gen_ai.data_source.id',
   );
 
@@ -94,7 +95,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiEmbeddingsDimensionCount = GenAiAttributes<int>(
+  static const genAiEmbeddingsDimensionCount = GenAiAttributes<int>._(
     'gen_ai.embeddings.dimension.count',
   );
 
@@ -104,7 +105,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiEvaluationExplanation = GenAiAttributes<String>(
+  static const genAiEvaluationExplanation = GenAiAttributes<String>._(
     'gen_ai.evaluation.explanation',
   );
 
@@ -114,7 +115,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiEvaluationName = GenAiAttributes<String>(
+  static const genAiEvaluationName = GenAiAttributes<String>._(
     'gen_ai.evaluation.name',
   );
 
@@ -131,7 +132,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiEvaluationScoreLabel = GenAiAttributes<String>(
+  static const genAiEvaluationScoreLabel = GenAiAttributes<String>._(
     'gen_ai.evaluation.score.label',
   );
 
@@ -141,7 +142,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiEvaluationScoreValue = GenAiAttributes<double>(
+  static const genAiEvaluationScoreValue = GenAiAttributes<double>._(
     'gen_ai.evaluation.score.value',
   );
 
@@ -172,7 +173,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiInputMessages = GenAiAttributes<Object>(
+  static const genAiInputMessages = GenAiAttributes<Object>._(
     'gen_ai.input.messages',
   );
 
@@ -185,7 +186,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
     'Replaced by `gen_ai.output.type`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
   static const genAiOpenaiRequestResponseFormat =
-      GenAiAttributes<GenAiOpenaiRequestResponseFormat>(
+      GenAiAttributes<GenAiOpenaiRequestResponseFormat>._(
         'gen_ai.openai.request.response_format',
       );
 
@@ -195,7 +196,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `gen_ai.request.seed`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiOpenaiRequestSeed = GenAiAttributes<int>(
+  static const genAiOpenaiRequestSeed = GenAiAttributes<int>._(
     'gen_ai.openai.request.seed',
   );
 
@@ -208,7 +209,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
     'Replaced by `openai.request.service_tier`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
   static const genAiOpenaiRequestServiceTier =
-      GenAiAttributes<GenAiOpenaiRequestServiceTier>(
+      GenAiAttributes<GenAiOpenaiRequestServiceTier>._(
         'gen_ai.openai.request.service_tier',
       );
 
@@ -218,7 +219,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `openai.response.service_tier`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiOpenaiResponseServiceTier = GenAiAttributes<String>(
+  static const genAiOpenaiResponseServiceTier = GenAiAttributes<String>._(
     'gen_ai.openai.response.service_tier',
   );
 
@@ -228,7 +229,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `openai.response.system_fingerprint`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiOpenaiResponseSystemFingerprint = GenAiAttributes<String>(
+  static const genAiOpenaiResponseSystemFingerprint = GenAiAttributes<String>._(
     'gen_ai.openai.response.system_fingerprint',
   );
 
@@ -246,7 +247,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiOperationName = GenAiAttributes<GenAiOperationName>(
+  static const genAiOperationName = GenAiAttributes<GenAiOperationName>._(
     'gen_ai.operation.name',
   );
 
@@ -283,7 +284,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiOutputMessages = GenAiAttributes<Object>(
+  static const genAiOutputMessages = GenAiAttributes<Object>._(
     'gen_ai.output.messages',
   );
 
@@ -303,7 +304,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiOutputType = GenAiAttributes<GenAiOutputType>(
+  static const genAiOutputType = GenAiAttributes<GenAiOutputType>._(
     'gen_ai.output.type',
   );
 
@@ -311,7 +312,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   @Deprecated('Removed, no replacement at this time.')
-  static const genAiPrompt = GenAiAttributes<String>('gen_ai.prompt');
+  static const genAiPrompt = GenAiAttributes<String>._('gen_ai.prompt');
 
   /// The name of the prompt that uniquely identifies it.
   ///
@@ -319,7 +320,9 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiPromptName = GenAiAttributes<String>('gen_ai.prompt.name');
+  static const genAiPromptName = GenAiAttributes<String>._(
+    'gen_ai.prompt.name',
+  );
 
   /// The Generative AI provider as identified by the client or server
   /// instrumentation.
@@ -352,7 +355,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiProviderName = GenAiAttributes<GenAiProviderName>(
+  static const genAiProviderName = GenAiAttributes<GenAiProviderName>._(
     'gen_ai.provider.name',
   );
 
@@ -362,7 +365,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestChoiceCount = GenAiAttributes<int>(
+  static const genAiRequestChoiceCount = GenAiAttributes<int>._(
     'gen_ai.request.choice.count',
   );
 
@@ -375,7 +378,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestEncodingFormats = GenAiAttributes<List<String>>(
+  static const genAiRequestEncodingFormats = GenAiAttributes<List<String>>._(
     'gen_ai.request.encoding_formats',
   );
 
@@ -385,7 +388,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestFrequencyPenalty = GenAiAttributes<double>(
+  static const genAiRequestFrequencyPenalty = GenAiAttributes<double>._(
     'gen_ai.request.frequency_penalty',
   );
 
@@ -395,7 +398,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestMaxTokens = GenAiAttributes<int>(
+  static const genAiRequestMaxTokens = GenAiAttributes<int>._(
     'gen_ai.request.max_tokens',
   );
 
@@ -405,7 +408,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestModel = GenAiAttributes<String>(
+  static const genAiRequestModel = GenAiAttributes<String>._(
     'gen_ai.request.model',
   );
 
@@ -415,7 +418,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestPresencePenalty = GenAiAttributes<double>(
+  static const genAiRequestPresencePenalty = GenAiAttributes<double>._(
     'gen_ai.request.presence_penalty',
   );
 
@@ -425,7 +428,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestSeed = GenAiAttributes<int>('gen_ai.request.seed');
+  static const genAiRequestSeed = GenAiAttributes<int>._('gen_ai.request.seed');
 
   /// List of sequences that the model will use to stop generating further
   /// tokens.
@@ -434,7 +437,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestStopSequences = GenAiAttributes<List<String>>(
+  static const genAiRequestStopSequences = GenAiAttributes<List<String>>._(
     'gen_ai.request.stop_sequences',
   );
 
@@ -444,7 +447,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestStream = GenAiAttributes<bool>(
+  static const genAiRequestStream = GenAiAttributes<bool>._(
     'gen_ai.request.stream',
   );
 
@@ -454,7 +457,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestTemperature = GenAiAttributes<double>(
+  static const genAiRequestTemperature = GenAiAttributes<double>._(
     'gen_ai.request.temperature',
   );
 
@@ -464,7 +467,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestTopK = GenAiAttributes<double>(
+  static const genAiRequestTopK = GenAiAttributes<double>._(
     'gen_ai.request.top_k',
   );
 
@@ -474,7 +477,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRequestTopP = GenAiAttributes<double>(
+  static const genAiRequestTopP = GenAiAttributes<double>._(
     'gen_ai.request.top_p',
   );
 
@@ -485,7 +488,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiResponseFinishReasons = GenAiAttributes<List<String>>(
+  static const genAiResponseFinishReasons = GenAiAttributes<List<String>>._(
     'gen_ai.response.finish_reasons',
   );
 
@@ -495,7 +498,9 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiResponseId = GenAiAttributes<String>('gen_ai.response.id');
+  static const genAiResponseId = GenAiAttributes<String>._(
+    'gen_ai.response.id',
+  );
 
   /// The name of the model that generated the response.
   ///
@@ -503,7 +508,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiResponseModel = GenAiAttributes<String>(
+  static const genAiResponseModel = GenAiAttributes<String>._(
     'gen_ai.response.model',
   );
 
@@ -516,7 +521,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiResponseTimeToFirstChunk = GenAiAttributes<double>(
+  static const genAiResponseTimeToFirstChunk = GenAiAttributes<double>._(
     'gen_ai.response.time_to_first_chunk',
   );
 
@@ -540,7 +545,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRetrievalDocuments = GenAiAttributes<Object>(
+  static const genAiRetrievalDocuments = GenAiAttributes<Object>._(
     'gen_ai.retrieval.documents',
   );
 
@@ -552,7 +557,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiRetrievalQueryText = GenAiAttributes<String>(
+  static const genAiRetrievalQueryText = GenAiAttributes<String>._(
     'gen_ai.retrieval.query.text',
   );
 
@@ -564,7 +569,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `gen_ai.provider.name`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiSystem = GenAiAttributes<GenAiSystem>('gen_ai.system');
+  static const genAiSystem = GenAiAttributes<GenAiSystem>._('gen_ai.system');
 
   /// The system message or instructions provided to the GenAI model separately
   /// from the chat history.
@@ -597,7 +602,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiSystemInstructions = GenAiAttributes<Object>(
+  static const genAiSystemInstructions = GenAiAttributes<Object>._(
     'gen_ai.system_instructions',
   );
 
@@ -609,7 +614,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiTokenType = GenAiAttributes<GenAiTokenType>(
+  static const genAiTokenType = GenAiAttributes<GenAiTokenType>._(
     'gen_ai.token.type',
   );
 
@@ -627,7 +632,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiToolCallArguments = GenAiAttributes<Object>(
+  static const genAiToolCallArguments = GenAiAttributes<Object>._(
     'gen_ai.tool.call.arguments',
   );
 
@@ -637,7 +642,9 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiToolCallId = GenAiAttributes<String>('gen_ai.tool.call.id');
+  static const genAiToolCallId = GenAiAttributes<String>._(
+    'gen_ai.tool.call.id',
+  );
 
   /// The result returned by the tool call (if any and if execution was
   /// successful).
@@ -654,7 +661,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiToolCallResult = GenAiAttributes<Object>(
+  static const genAiToolCallResult = GenAiAttributes<Object>._(
     'gen_ai.tool.call.result',
   );
 
@@ -679,7 +686,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiToolDefinitions = GenAiAttributes<Object>(
+  static const genAiToolDefinitions = GenAiAttributes<Object>._(
     'gen_ai.tool.definitions',
   );
 
@@ -689,7 +696,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiToolDescription = GenAiAttributes<String>(
+  static const genAiToolDescription = GenAiAttributes<String>._(
     'gen_ai.tool.description',
   );
 
@@ -699,7 +706,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiToolName = GenAiAttributes<String>('gen_ai.tool.name');
+  static const genAiToolName = GenAiAttributes<String>._('gen_ai.tool.name');
 
   /// Type of the tool utilized by the agent
   ///
@@ -719,7 +726,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiToolType = GenAiAttributes<String>('gen_ai.tool.type');
+  static const genAiToolType = GenAiAttributes<String>._('gen_ai.tool.type');
 
   /// The number of input tokens written to a provider-managed cache.
   ///
@@ -729,7 +736,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiUsageCacheCreationInputTokens = GenAiAttributes<int>(
+  static const genAiUsageCacheCreationInputTokens = GenAiAttributes<int>._(
     'gen_ai.usage.cache_creation.input_tokens',
   );
 
@@ -741,7 +748,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiUsageCacheReadInputTokens = GenAiAttributes<int>(
+  static const genAiUsageCacheReadInputTokens = GenAiAttributes<int>._(
     'gen_ai.usage.cache_read.input_tokens',
   );
 
@@ -751,7 +758,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `gen_ai.usage.output_tokens`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiUsageCompletionTokens = GenAiAttributes<int>(
+  static const genAiUsageCompletionTokens = GenAiAttributes<int>._(
     'gen_ai.usage.completion_tokens',
   );
 
@@ -769,7 +776,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiUsageInputTokens = GenAiAttributes<int>(
+  static const genAiUsageInputTokens = GenAiAttributes<int>._(
     'gen_ai.usage.input_tokens',
   );
 
@@ -779,7 +786,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiUsageOutputTokens = GenAiAttributes<int>(
+  static const genAiUsageOutputTokens = GenAiAttributes<int>._(
     'gen_ai.usage.output_tokens',
   );
 
@@ -789,7 +796,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Replaced by `gen_ai.usage.input_tokens`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiUsagePromptTokens = GenAiAttributes<int>(
+  static const genAiUsagePromptTokens = GenAiAttributes<int>._(
     'gen_ai.usage.prompt_tokens',
   );
 
@@ -802,7 +809,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiUsageReasoningOutputTokens = GenAiAttributes<int>(
+  static const genAiUsageReasoningOutputTokens = GenAiAttributes<int>._(
     'gen_ai.usage.reasoning.output_tokens',
   );
 
@@ -815,7 +822,7 @@ extension type const GenAiAttributes<T extends Object>(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const genAiWorkflowName = GenAiAttributes<String>(
+  static const genAiWorkflowName = GenAiAttributes<String>._(
     'gen_ai.workflow.name',
   );
 }

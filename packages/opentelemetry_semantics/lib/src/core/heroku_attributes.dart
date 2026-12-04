@@ -10,27 +10,28 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const HerokuAttributes<T extends Object>(String name)
+extension type const HerokuAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Unique identifier for the application
   ///
   /// Stability: development
-  static const herokuAppId = HerokuAttributes<String>('heroku.app.id');
+  static const herokuAppId = HerokuAttributes<String>._('heroku.app.id');
 
   /// Commit hash for the current release
   ///
   /// Stability: development
-  static const herokuReleaseCommit = HerokuAttributes<String>(
+  static const herokuReleaseCommit = HerokuAttributes<String>._(
     'heroku.release.commit',
   );
 
   /// Time and date the release was created
   ///
   /// Stability: development
-  static const herokuReleaseCreationTimestamp = HerokuAttributes<String>(
+  static const herokuReleaseCreationTimestamp = HerokuAttributes<String>._(
     'heroku.release.creation_timestamp',
   );
 }

@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DestinationAttributes<T extends Object>(String name)
+extension type const DestinationAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Destination address as observed at the point of instrumentation -
   /// typically an IP address, or a UNIX domain socket name; a domain name only
@@ -28,7 +29,7 @@ extension type const DestinationAttributes<T extends Object>(String name)
   /// reverse DNS lookup to obtain a domain name.
   ///
   /// Stability: development
-  static const destinationAddress = DestinationAttributes<String>(
+  static const destinationAddress = DestinationAttributes<String>._(
     'destination.address',
   );
 
@@ -42,7 +43,7 @@ extension type const DestinationAttributes<T extends Object>(String name)
   /// prefix.
   ///
   /// Stability: development
-  static const destinationAsNumber = DestinationAttributes<int>(
+  static const destinationAsNumber = DestinationAttributes<int>._(
     'destination.as.number',
   );
 
@@ -55,7 +56,7 @@ extension type const DestinationAttributes<T extends Object>(String name)
   /// short code.
   ///
   /// Stability: development
-  static const destinationAsOrganization = DestinationAttributes<String>(
+  static const destinationAsOrganization = DestinationAttributes<String>._(
     'destination.as.organization',
   );
 
@@ -70,14 +71,16 @@ extension type const DestinationAttributes<T extends Object>(String name)
   /// **Warning:** This attribute may contain sensitive (PII) information.
   ///
   /// Stability: development
-  static const destinationMacAddress = DestinationAttributes<String>(
+  static const destinationMacAddress = DestinationAttributes<String>._(
     'destination.mac.address',
   );
 
   /// Destination port number
   ///
   /// Stability: development
-  static const destinationPort = DestinationAttributes<int>('destination.port');
+  static const destinationPort = DestinationAttributes<int>._(
+    'destination.port',
+  );
 
   /// The IP prefix associated with the destination IP address, in CIDR
   /// notation.
@@ -115,7 +118,7 @@ extension type const DestinationAttributes<T extends Object>(String name)
   /// and be contained in this prefix.
   ///
   /// Stability: development
-  static const destinationPrefix = DestinationAttributes<String>(
+  static const destinationPrefix = DestinationAttributes<String>._(
     'destination.prefix',
   );
 }

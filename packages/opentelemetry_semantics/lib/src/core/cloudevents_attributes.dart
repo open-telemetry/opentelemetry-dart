@@ -10,17 +10,18 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CloudeventsAttributes<T extends Object>(String name)
+extension type const CloudeventsAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The
   /// [event_id](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id)
   ///  uniquely identifies the event.
   ///
   /// Stability: development
-  static const cloudeventsEventId = CloudeventsAttributes<String>(
+  static const cloudeventsEventId = CloudeventsAttributes<String>._(
     'cloudevents.event_id',
   );
 
@@ -29,7 +30,7 @@ extension type const CloudeventsAttributes<T extends Object>(String name)
   ///  identifies the context in which an event happened.
   ///
   /// Stability: development
-  static const cloudeventsEventSource = CloudeventsAttributes<String>(
+  static const cloudeventsEventSource = CloudeventsAttributes<String>._(
     'cloudevents.event_source',
   );
 
@@ -38,7 +39,7 @@ extension type const CloudeventsAttributes<T extends Object>(String name)
   ///  which the event uses.
   ///
   /// Stability: development
-  static const cloudeventsEventSpecVersion = CloudeventsAttributes<String>(
+  static const cloudeventsEventSpecVersion = CloudeventsAttributes<String>._(
     'cloudevents.event_spec_version',
   );
 
@@ -48,7 +49,7 @@ extension type const CloudeventsAttributes<T extends Object>(String name)
   /// source).
   ///
   /// Stability: development
-  static const cloudeventsEventSubject = CloudeventsAttributes<String>(
+  static const cloudeventsEventSubject = CloudeventsAttributes<String>._(
     'cloudevents.event_subject',
   );
 
@@ -58,7 +59,7 @@ extension type const CloudeventsAttributes<T extends Object>(String name)
   /// occurrence.
   ///
   /// Stability: development
-  static const cloudeventsEventType = CloudeventsAttributes<String>(
+  static const cloudeventsEventType = CloudeventsAttributes<String>._(
     'cloudevents.event_type',
   );
 }

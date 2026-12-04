@@ -10,38 +10,40 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CicdAttributes<T extends Object>(String name)
+extension type const CicdAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The kind of action a pipeline run is performing.
   ///
   /// Stability: release_candidate
   ///
   /// Values: [CicdPipelineActionNameValues].
-  static const cicdPipelineActionName = CicdAttributes<CicdPipelineActionName>(
-    'cicd.pipeline.action.name',
-  );
+  static const cicdPipelineActionName =
+      CicdAttributes<CicdPipelineActionName>._('cicd.pipeline.action.name');
 
   /// The human readable name of the pipeline within a CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineName = CicdAttributes<String>('cicd.pipeline.name');
+  static const cicdPipelineName = CicdAttributes<String>._(
+    'cicd.pipeline.name',
+  );
 
   /// The result of a pipeline run.
   ///
   /// Stability: release_candidate
   ///
   /// Values: [CicdPipelineResultValues].
-  static const cicdPipelineResult = CicdAttributes<CicdPipelineResult>(
+  static const cicdPipelineResult = CicdAttributes<CicdPipelineResult>._(
     'cicd.pipeline.result',
   );
 
   /// The unique identifier of a pipeline run within a CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineRunId = CicdAttributes<String>(
+  static const cicdPipelineRunId = CicdAttributes<String>._(
     'cicd.pipeline.run.id',
   );
 
@@ -50,7 +52,7 @@ extension type const CicdAttributes<T extends Object>(String name)
   /// Stability: release_candidate
   ///
   /// Values: [CicdPipelineRunStateValues].
-  static const cicdPipelineRunState = CicdAttributes<CicdPipelineRunState>(
+  static const cicdPipelineRunState = CicdAttributes<CicdPipelineRunState>._(
     'cicd.pipeline.run.state',
   );
 
@@ -58,7 +60,7 @@ extension type const CicdAttributes<T extends Object>(String name)
   /// the complete address in order to locate and identify the pipeline run.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineRunUrlFull = CicdAttributes<String>(
+  static const cicdPipelineRunUrlFull = CicdAttributes<String>._(
     'cicd.pipeline.run.url.full',
   );
 
@@ -68,7 +70,7 @@ extension type const CicdAttributes<T extends Object>(String name)
   /// pipeline. Other terms for tasks include commands, steps, and procedures.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineTaskName = CicdAttributes<String>(
+  static const cicdPipelineTaskName = CicdAttributes<String>._(
     'cicd.pipeline.task.name',
   );
 
@@ -81,7 +83,7 @@ extension type const CicdAttributes<T extends Object>(String name)
   /// multiple pipeline runs.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineTaskRunId = CicdAttributes<String>(
+  static const cicdPipelineTaskRunId = CicdAttributes<String>._(
     'cicd.pipeline.task.run.id',
   );
 
@@ -91,7 +93,7 @@ extension type const CicdAttributes<T extends Object>(String name)
   ///
   /// Values: [CicdPipelineTaskRunResultValues].
   static const cicdPipelineTaskRunResult =
-      CicdAttributes<CicdPipelineTaskRunResult>(
+      CicdAttributes<CicdPipelineTaskRunResult>._(
         'cicd.pipeline.task.run.result',
       );
 
@@ -100,7 +102,7 @@ extension type const CicdAttributes<T extends Object>(String name)
   /// pipeline task run.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineTaskRunUrlFull = CicdAttributes<String>(
+  static const cicdPipelineTaskRunUrlFull = CicdAttributes<String>._(
     'cicd.pipeline.task.run.url.full',
   );
 
@@ -109,33 +111,33 @@ extension type const CicdAttributes<T extends Object>(String name)
   /// Stability: release_candidate
   ///
   /// Values: [CicdPipelineTaskTypeValues].
-  static const cicdPipelineTaskType = CicdAttributes<CicdPipelineTaskType>(
+  static const cicdPipelineTaskType = CicdAttributes<CicdPipelineTaskType>._(
     'cicd.pipeline.task.type',
   );
 
   /// The name of a component of the CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdSystemComponent = CicdAttributes<String>(
+  static const cicdSystemComponent = CicdAttributes<String>._(
     'cicd.system.component',
   );
 
   /// The unique identifier of a worker within a CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdWorkerId = CicdAttributes<String>('cicd.worker.id');
+  static const cicdWorkerId = CicdAttributes<String>._('cicd.worker.id');
 
   /// The name of a worker within a CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdWorkerName = CicdAttributes<String>('cicd.worker.name');
+  static const cicdWorkerName = CicdAttributes<String>._('cicd.worker.name');
 
   /// The state of a CI/CD worker / agent.
   ///
   /// Stability: release_candidate
   ///
   /// Values: [CicdWorkerStateValues].
-  static const cicdWorkerState = CicdAttributes<CicdWorkerState>(
+  static const cicdWorkerState = CicdAttributes<CicdWorkerState>._(
     'cicd.worker.state',
   );
 
@@ -143,7 +145,7 @@ extension type const CicdAttributes<T extends Object>(String name)
   /// complete address in order to locate and identify the worker.
   ///
   /// Stability: release_candidate
-  static const cicdWorkerUrlFull = CicdAttributes<String>(
+  static const cicdWorkerUrlFull = CicdAttributes<String>._(
     'cicd.worker.url.full',
   );
 }

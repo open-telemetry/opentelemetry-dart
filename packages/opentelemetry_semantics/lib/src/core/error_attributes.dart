@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ErrorAttributes<T extends Object>(String name)
+extension type const ErrorAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A message providing more detail about an error in human-readable form.
   ///
@@ -31,7 +32,7 @@ extension type const ErrorAttributes<T extends Object>(String name)
   @Deprecated(
     'Use domain-specific error message attribute. For example, use `feature_flag.error.message` for feature flag errors.',
   )
-  static const errorMessage = ErrorAttributes<String>('error.message');
+  static const errorMessage = ErrorAttributes<String>._('error.message');
 
   /// Describes a class of error the operation ended with.
   ///
@@ -71,7 +72,7 @@ extension type const ErrorAttributes<T extends Object>(String name)
   /// Stability: stable
   ///
   /// Values: [ErrorTypeValues].
-  static const errorType = ErrorAttributes<ErrorType>('error.type');
+  static const errorType = ErrorAttributes<ErrorType>._('error.type');
 }
 
 /// A value of [ErrorAttributes.errorType].

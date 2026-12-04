@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const IosAttributes<T extends Object>(String name)
+extension type const IosAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// This attribute represents the state of the application.
   ///
@@ -24,7 +25,7 @@ extension type const IosAttributes<T extends Object>(String name)
   /// Stability: development
   ///
   /// Values: [IosAppStateValues].
-  static const iosAppState = IosAttributes<IosAppState>('ios.app.state');
+  static const iosAppState = IosAttributes<IosAppState>._('ios.app.state');
 
   /// Deprecated. Use the `ios.app.state` attribute.
   ///
@@ -36,7 +37,7 @@ extension type const IosAttributes<T extends Object>(String name)
   ///
   /// Values: [IosStateValues].
   @Deprecated('Replaced by `ios.app.state`.')
-  static const iosState = IosAttributes<IosState>('ios.state');
+  static const iosState = IosAttributes<IosState>._('ios.state');
 }
 
 /// A value of [IosAttributes.iosAppState].

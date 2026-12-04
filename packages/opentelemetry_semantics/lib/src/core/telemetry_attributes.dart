@@ -10,10 +10,11 @@ import '../attribute_key.dart';
 /// [core semantic conventions registry](https://github.com/open-telemetry/semantic-conventions).
 ///
 /// Each key is typed by the value it takes. At runtime a key is its attribute
-/// name, a plain `String`.
+/// name, a plain `String`. For keys outside the conventions, use
+/// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const TelemetryAttributes<T extends Object>(String name)
+extension type const TelemetryAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The name of the auto instrumentation agent or distribution, if used.
   ///
@@ -23,7 +24,7 @@ extension type const TelemetryAttributes<T extends Object>(String name)
   /// `opentelemetry-java-instrumentation`.
   ///
   /// Stability: stable
-  static const telemetryDistroName = TelemetryAttributes<String>(
+  static const telemetryDistroName = TelemetryAttributes<String>._(
     'telemetry.distro.name',
   );
 
@@ -31,7 +32,7 @@ extension type const TelemetryAttributes<T extends Object>(String name)
   /// used.
   ///
   /// Stability: stable
-  static const telemetryDistroVersion = TelemetryAttributes<String>(
+  static const telemetryDistroVersion = TelemetryAttributes<String>._(
     'telemetry.distro.version',
   );
 
@@ -40,9 +41,8 @@ extension type const TelemetryAttributes<T extends Object>(String name)
   /// Stability: stable
   ///
   /// Values: [TelemetrySdkLanguageValues].
-  static const telemetrySdkLanguage = TelemetryAttributes<TelemetrySdkLanguage>(
-    'telemetry.sdk.language',
-  );
+  static const telemetrySdkLanguage =
+      TelemetryAttributes<TelemetrySdkLanguage>._('telemetry.sdk.language');
 
   /// The name of the telemetry SDK as defined above.
   ///
@@ -59,14 +59,14 @@ extension type const TelemetryAttributes<T extends Object>(String name)
   /// implementation.
   ///
   /// Stability: stable
-  static const telemetrySdkName = TelemetryAttributes<String>(
+  static const telemetrySdkName = TelemetryAttributes<String>._(
     'telemetry.sdk.name',
   );
 
   /// The version string of the telemetry SDK.
   ///
   /// Stability: stable
-  static const telemetrySdkVersion = TelemetryAttributes<String>(
+  static const telemetrySdkVersion = TelemetryAttributes<String>._(
     'telemetry.sdk.version',
   );
 }
