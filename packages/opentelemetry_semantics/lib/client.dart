@@ -9,8 +9,9 @@
 /// `package:opentelemetry_semantics/opentelemetry_semantics.dart`; both can be
 /// imported together.
 ///
-/// A root namespace that also exists in the core registry gets a `Client`
-/// suffix: `BrowserClientAttributes` next to the core `BrowserAttributes`.
+/// Client namespace classes have a `Client` suffix, such as
+/// `BrowserClientAttributes` next to the core `BrowserAttributes`, so their
+/// names don't depend on which namespaces the core registry has.
 ///
 /// Not released yet.
 library;

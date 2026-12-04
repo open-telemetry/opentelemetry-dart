@@ -87,6 +87,20 @@ params:
   # and `Stream`, which dart:core re-exports). A generated type with one of
   # these names would silently shadow it in every library that imports
   # this package.
+  # Common type names from `package:flutter/widgets.dart` and
+  # `material.dart`. A generated type with one of these names makes every
+  # Flutter file that imports both libraries fail with `ambiguous_import`.
+  # A deprecated attribute's value type gets a `Deprecated` suffix instead
+  # (`state` -> `StateDeprecated`); any other one fails generation.
+  flutter_types: [
+    Action, Align, Animation, AppBar, Border, BorderRadius, Brightness,
+    BuildContext, Card, Center, Color, Colors, Column, Container, Curve,
+    Element, Expanded, Icon, Icons, Image, Intent, Key, Locale, Navigator,
+    Offset, Orientation, Padding, Radius, Rect, Route, Row, Scaffold,
+    Shortcuts, Size, SizedBox, Stack, State, StatefulWidget,
+    StatelessWidget, Text, TextStyle, Theme, Visibility, Widget,
+  ]
+
   dart_core_types: [
     ArgumentError, AssertionError, BidirectionalIterator, BigInt,
     Comparable, Comparator, ConcurrentModificationError, DateTime,
@@ -145,13 +159,13 @@ templates:
           | gsub("\\\\\\[(?<inner>[^\\]\\\\]*)\\\\\\]"; "{\(.inner)}")
         end;
 
-      def namespaces($registry; $core_roots):
+      def namespaces($registry):
         (map(.key | identifier("Attribute key")) | empty), (group_by(.key | root)
         | map(
             (.[0].key | root) as $root
             | ($root | pascal) as $root_pascal
-            | ($root_pascal + (if $registry == "client" and ($core_roots | index($root)) != null
-                then "Client" else "" end) + "Attributes") as $class_name
+            | ($root_pascal + (if $registry == "client" then "Client" else "" end)
+                + "Attributes") as $class_name
             | (map(select(.deprecated | not) | .key | camel)) as $active
             | map(
                 (.key | camel) as $camel
@@ -165,7 +179,10 @@ templates:
                     lowercase: (.key as $k | ($lowercase_template_keys | index($k)) != null),
                   }
                 | if (.type | type) == "object" then
-                    (.key | pascal + (if $renamed then "Deprecated" else "" end)) as $value_type
+                    (.key | pascal) as $pascal
+                    | ($pascal + (if $renamed or ((.deprecated != null)
+                        and ($flutter_types | index($pascal)) != null)
+                        then "Deprecated" else "" end)) as $value_type
                     | (.type.members | map(.value | type) | unique) as $kinds
                     | (if $kinds == ["string"] then "String"
                        elif $kinds == ["number"] and (.type.members | all(.value == (.value | floor))) then "int"
@@ -213,7 +230,6 @@ templates:
       .schema_url as $schema_url
       | (.registry.attributes // [] | map(select(.provenance.source | not)) | generated) as $own
       | ([(.dependencies // {})[] | .registry.attributes // [] | .[]] | generated) as $core
-      | ($core | map(.key | root) | unique) as $core_roots
       | ($own | map(select(is_template) | .key)) as $template_keys
       | ($own | map(select(is_template and ((.brief // "") | test("\\(lowercase\\)"))) | .key)) as $mentions
       | ($lowercase_template_keys + $case_sensitive_template_keys) as $reviewed
@@ -224,17 +240,17 @@ templates:
           error("Keys in lowercase_template_keys or case_sensitive_template_keys in dart/weaver.yaml that are not template keys in the registry: \($reviewed - $template_keys | join(", "))")
         else . end
 
-      | $own | namespaces($registry; $core_roots) | map(. + { schema_url: $schema_url })
+      | $own | namespaces($registry) | map(. + { schema_url: $schema_url })
 
       | (map(.class_name) + [.[].attributes[] | select(.value_type) | .value_type, .values_class]
           + ["AttributeKey"]
-          + (if $registry == "client" then [$core | namespaces("core"; []) | .[] | .class_name, (.attributes[] | select(.value_type) | .value_type, .values_class)] else [] end)) as $types
+          + (if $registry == "client" then [$core | namespaces("core") | .[] | .class_name, (.attributes[] | select(.value_type) | .value_type, .values_class)] else [] end)) as $types
       | ($types | dups) as $d
-      | ($types | map(select(. as $n | ($dart_core_types | index($n)) != null))) as $shadow
+      | ($types | map(select(. as $n | ($dart_core_types + $flutter_types | index($n)) != null))) as $shadow
       | if ($d | length) > 0 then
           error("Generated type names clash in Dart: \($d | join(", ")).")
         elif ($shadow | length) > 0 then
-          error("Generated type names shadow dart:core types: \($shadow | join(", ")).")
+          error("Generated type names clash with dart:core or common Flutter types: \($shadow | join(", ")).")
         else . end
     application_mode: each
     file_name: "{{ ctx.registry }}/{{ ctx.root_namespace }}_attributes.dart"

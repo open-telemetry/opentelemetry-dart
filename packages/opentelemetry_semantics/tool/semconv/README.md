@@ -35,7 +35,11 @@ and fails generation, with a message that names the cause, when:
 - two keys of a namespace, two values of a value list, or two public types
   get the same Dart name. A deprecated key or value whose name equals an
   active one gets a `Deprecated` suffix instead.
-- a type name would shadow a `dart:core` type.
+- a type name would shadow a `dart:core` type, or clash with a common
+  Flutter type (`flutter_types`): a Flutter file that imports both libraries
+  and uses that name would fail with `ambiguous_import`. For a Flutter clash,
+  a deprecated attribute's value type gets a `Deprecated` suffix instead
+  (`state` -> `StateDeprecated`).
 - a key or value id cannot become a Dart identifier, or a key name is a Dart
   reserved word.
 - a value list mixes value types, or has boolean or double values.

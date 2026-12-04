@@ -19,29 +19,30 @@ extension type const StateAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   ///
-  /// Values: [StateValues].
+  /// Values: [StateDeprecatedValues].
   @Deprecated('Replaced by `db.client.connection.state`.')
-  static const state = StateAttributes<State>('state');
+  static const state = StateAttributes<StateDeprecated>('state');
 }
 
 /// A value of [StateAttributes.state].
 ///
-/// The semantic conventions define the values in [StateValues]. Other values,
-/// such as `State('custom')`, are allowed unless the attribute's documentation
-/// sets rules for them (for example, a fallback value to use instead).
+/// The semantic conventions define the values in [StateDeprecatedValues].
+/// Other values, such as `StateDeprecated('custom')`, are allowed unless the
+/// attribute's documentation sets rules for them (for example, a fallback
+/// value to use instead).
 @Deprecated('Replaced by `db.client.connection.state`.')
-extension type const State(String value) implements String {}
+extension type const StateDeprecated(String value) implements String {}
 
 /// The values of [StateAttributes.state] defined by the semantic conventions.
 @Deprecated('Replaced by `db.client.connection.state`.')
-abstract final class StateValues {
+abstract final class StateDeprecatedValues {
   /// `idle`
-  static const idle = State('idle');
+  static const idle = StateDeprecated('idle');
 
   /// `used`
-  static const used = State('used');
+  static const used = StateDeprecated('used');
 
   /// All values defined by the semantic conventions, without deprecated
   /// values. Custom values are not included.
-  static const values = <State>[idle, used];
+  static const values = <StateDeprecated>[idle, used];
 }
