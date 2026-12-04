@@ -19,9 +19,11 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   ///
-  /// Values: [BrowserConsoleMethodValues].
+  /// Values: [BrowserClientConsoleMethodValues].
   static const browserConsoleMethod =
-      BrowserClientAttributes<BrowserConsoleMethod>('browser.console.method');
+      BrowserClientAttributes<BrowserClientConsoleMethod>(
+        'browser.console.method',
+      );
 
   /// Whether the navigation added or changed the fragment of the URL.
   ///
@@ -51,9 +53,11 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   ///
-  /// Values: [BrowserNavigationTypeValues].
+  /// Values: [BrowserClientNavigationTypeValues].
   static const browserNavigationType =
-      BrowserClientAttributes<BrowserNavigationType>('browser.navigation.type');
+      BrowserClientAttributes<BrowserClientNavigationType>(
+        'browser.navigation.type',
+      );
 
   /// Time, in milliseconds relative to the start of the navigation, at which
   /// the document and all of its subresources finished loading.
@@ -124,9 +128,9 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   ///
-  /// Values: [BrowserNavigationTimingTypeValues].
+  /// Values: [BrowserClientNavigationTimingTypeValues].
   static const browserNavigationTimingType =
-      BrowserClientAttributes<BrowserNavigationTimingType>(
+      BrowserClientAttributes<BrowserClientNavigationTimingType>(
         'browser.navigation_timing.type',
       );
 
@@ -269,9 +273,9 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
   ///
   /// Stability: development
   ///
-  /// Values: [BrowserResourceTimingRenderBlockingStatusValues].
+  /// Values: [BrowserClientResourceTimingRenderBlockingStatusValues].
   static const browserResourceTimingRenderBlockingStatus =
-      BrowserClientAttributes<BrowserResourceTimingRenderBlockingStatus>(
+      BrowserClientAttributes<BrowserClientResourceTimingRenderBlockingStatus>(
         'browser.resource_timing.render_blocking_status',
       );
 
@@ -335,64 +339,73 @@ extension type const BrowserClientAttributes<T extends Object>(String name)
 
 /// A value of [BrowserClientAttributes.browserConsoleMethod].
 ///
-/// The semantic conventions define the values in [BrowserConsoleMethodValues].
-/// Other values, such as `BrowserConsoleMethod('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
-extension type const BrowserConsoleMethod(String value) implements String {}
+/// The semantic conventions define the values in
+/// [BrowserClientConsoleMethodValues]. Other values, such as
+/// `BrowserClientConsoleMethod('custom')`, are allowed unless the attribute's
+/// documentation sets rules for them (for example, a fallback value to use
+/// instead).
+extension type const BrowserClientConsoleMethod(String value)
+    implements String {}
 
 /// The values of [BrowserClientAttributes.browserConsoleMethod] defined by the
 /// semantic conventions.
-abstract final class BrowserConsoleMethodValues {
+abstract final class BrowserClientConsoleMethodValues {
   /// `console.log` was called.
-  static const log = BrowserConsoleMethod('log');
+  static const log = BrowserClientConsoleMethod('log');
 
   /// `console.info` was called.
-  static const info = BrowserConsoleMethod('info');
+  static const info = BrowserClientConsoleMethod('info');
 
   /// `console.warn` was called.
-  static const warn = BrowserConsoleMethod('warn');
+  static const warn = BrowserClientConsoleMethod('warn');
 
   /// `console.error` was called.
-  static const error = BrowserConsoleMethod('error');
+  static const error = BrowserClientConsoleMethod('error');
 
   /// `console.debug` was called.
-  static const debug = BrowserConsoleMethod('debug');
+  static const debug = BrowserClientConsoleMethod('debug');
 
   /// All values defined by the semantic conventions, without deprecated
   /// values. Custom values are not included.
-  static const values = <BrowserConsoleMethod>[log, info, warn, error, debug];
+  static const values = <BrowserClientConsoleMethod>[
+    log,
+    info,
+    warn,
+    error,
+    debug,
+  ];
 }
 
 /// A value of [BrowserClientAttributes.browserNavigationType].
 ///
 /// The semantic conventions define the values in
-/// [BrowserNavigationTypeValues]. Other values, such as
-/// `BrowserNavigationType('custom')`, are allowed unless the attribute's
+/// [BrowserClientNavigationTypeValues]. Other values, such as
+/// `BrowserClientNavigationType('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-extension type const BrowserNavigationType(String value) implements String {}
+extension type const BrowserClientNavigationType(String value)
+    implements String {}
 
 /// The values of [BrowserClientAttributes.browserNavigationType] defined by
 /// the semantic conventions.
-abstract final class BrowserNavigationTypeValues {
+abstract final class BrowserClientNavigationTypeValues {
   /// A new entry was added to the history, e.g. by `history.pushState()`.
-  static const push = BrowserNavigationType('push');
+  static const push = BrowserClientNavigationType('push');
 
   /// The current history entry was replaced, e.g. by `history.replaceState()`
   /// .
-  static const replace = BrowserNavigationType('replace');
+  static const replace = BrowserClientNavigationType('replace');
 
   /// The current history entry was reloaded.
-  static const reload = BrowserNavigationType('reload');
+  static const reload = BrowserClientNavigationType('reload');
 
   /// An existing history entry was navigated to, e.g. by the back or forward
   /// button.
-  static const traverse = BrowserNavigationType('traverse');
+  static const traverse = BrowserClientNavigationType('traverse');
 
   /// All values defined by the semantic conventions, without deprecated
   /// values. Custom values are not included.
-  static const values = <BrowserNavigationType>[
+  static const values = <BrowserClientNavigationType>[
     push,
     replace,
     reload,
@@ -403,30 +416,30 @@ abstract final class BrowserNavigationTypeValues {
 /// A value of [BrowserClientAttributes.browserNavigationTimingType].
 ///
 /// The semantic conventions define the values in
-/// [BrowserNavigationTimingTypeValues]. Other values, such as
-/// `BrowserNavigationTimingType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
-extension type const BrowserNavigationTimingType(String value)
+/// [BrowserClientNavigationTimingTypeValues]. Other values, such as
+/// `BrowserClientNavigationTimingType('custom')`, are allowed unless the
+/// attribute's documentation sets rules for them (for example, a fallback
+/// value to use instead).
+extension type const BrowserClientNavigationTimingType(String value)
     implements String {}
 
 /// The values of [BrowserClientAttributes.browserNavigationTimingType] defined
 /// by the semantic conventions.
-abstract final class BrowserNavigationTimingTypeValues {
+abstract final class BrowserClientNavigationTimingTypeValues {
   /// Navigation started by clicking a link, entering a URL, a form submission,
   /// or a script operation.
-  static const navigate = BrowserNavigationTimingType('navigate');
+  static const navigate = BrowserClientNavigationTimingType('navigate');
 
   /// Navigation through a reload operation or a `Location.reload()` call.
-  static const reload = BrowserNavigationTimingType('reload');
+  static const reload = BrowserClientNavigationTimingType('reload');
 
   /// Navigation through the browser's history traversal, e.g. the back or
   /// forward button.
-  static const backForward = BrowserNavigationTimingType('back_forward');
+  static const backForward = BrowserClientNavigationTimingType('back_forward');
 
   /// All values defined by the semantic conventions, without deprecated
   /// values. Custom values are not included.
-  static const values = <BrowserNavigationTimingType>[
+  static const values = <BrowserClientNavigationTimingType>[
     navigate,
     reload,
     backForward,
@@ -437,28 +450,32 @@ abstract final class BrowserNavigationTimingTypeValues {
 /// [BrowserClientAttributes.browserResourceTimingRenderBlockingStatus].
 ///
 /// The semantic conventions define the values in
-/// [BrowserResourceTimingRenderBlockingStatusValues]. Other values, such as
-/// `BrowserResourceTimingRenderBlockingStatus('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
-extension type const BrowserResourceTimingRenderBlockingStatus(String value)
+/// [BrowserClientResourceTimingRenderBlockingStatusValues]. Other values, such
+/// as `BrowserClientResourceTimingRenderBlockingStatus('custom')`, are allowed
+/// unless the attribute's documentation sets rules for them (for example, a
+/// fallback value to use instead).
+extension type const BrowserClientResourceTimingRenderBlockingStatus(
+  String value
+)
     implements String {}
 
 /// The values of
 /// [BrowserClientAttributes.browserResourceTimingRenderBlockingStatus] defined
 /// by the semantic conventions.
-abstract final class BrowserResourceTimingRenderBlockingStatusValues {
+abstract final class BrowserClientResourceTimingRenderBlockingStatusValues {
   /// The resource blocked rendering.
-  static const blocking = BrowserResourceTimingRenderBlockingStatus('blocking');
+  static const blocking = BrowserClientResourceTimingRenderBlockingStatus(
+    'blocking',
+  );
 
   /// The resource did not block rendering.
-  static const nonBlocking = BrowserResourceTimingRenderBlockingStatus(
+  static const nonBlocking = BrowserClientResourceTimingRenderBlockingStatus(
     'non-blocking',
   );
 
   /// All values defined by the semantic conventions, without deprecated
   /// values. Custom values are not included.
-  static const values = <BrowserResourceTimingRenderBlockingStatus>[
+  static const values = <BrowserClientResourceTimingRenderBlockingStatus>[
     blocking,
     nonBlocking,
   ];

@@ -118,6 +118,14 @@ void main() {
         'process.context_switch.type',
       );
     });
+
+    test('get a Deprecated suffix when they clash with Flutter types', () {
+      // `State` would clash with Flutter's `State` in every widget file.
+      expect(StateAttributes.state, 'state');
+      const AttributeKey<StateDeprecated> key = StateAttributes.state;
+      expect(key, 'state');
+      expect(StateDeprecatedValues.idle, 'idle');
+    });
   });
 
   group('client library', () {
@@ -126,24 +134,16 @@ void main() {
         client.BrowserClientAttributes.browserNavigationType,
         'browser.navigation.type',
       );
-      expect(client.BrowserNavigationTypeValues.push, 'push');
+      expect(client.BrowserClientNavigationTypeValues.push, 'push');
       // Compiles only with the right static key type (see 'keys' above).
-      const AttributeKey<client.BrowserNavigationType> key =
+      const AttributeKey<client.BrowserClientNavigationType> key =
           client.BrowserClientAttributes.browserNavigationType;
       expect(key, 'browser.navigation.type');
     });
 
-    test('suffixes namespace classes with Client', () {
+    test('put Client after the root namespace in type names', () {
       expect(client.EnduserClientAttributes.enduserId, 'enduser.id');
       expect(BrowserAttributes.browserLanguage, 'browser.language');
-    });
-
-    test('suffix deprecated value types that clash with Flutter types', () {
-      // `State` would clash with Flutter's `State` in every widget file.
-      expect(StateAttributes.state, 'state');
-      const AttributeKey<StateDeprecated> key = StateAttributes.state;
-      expect(key, 'state');
-      expect(StateDeprecatedValues.idle, 'idle');
     });
   });
 }
