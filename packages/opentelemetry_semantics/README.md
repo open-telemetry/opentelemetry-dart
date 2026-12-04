@@ -41,8 +41,9 @@ in a separate library:
 import 'package:opentelemetry_semantics/client.dart';
 ```
 
-Client namespace classes have a `Client` suffix, such as
-`BrowserClientAttributes` next to the core `BrowserAttributes`.
+Client type names have `Client` after the root namespace, such as
+`BrowserClientAttributes` (next to the core `BrowserAttributes`) and
+`BrowserClientNavigationType`.
 
 Deprecated keys and values are generated with `@Deprecated` and the
 replacement from the registry, except those the registry excludes from code

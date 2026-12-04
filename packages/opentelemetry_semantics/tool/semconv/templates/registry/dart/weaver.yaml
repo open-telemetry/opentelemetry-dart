@@ -14,7 +14,9 @@
 #   - two keys of a namespace, two values of a value list, or two public types
 #     (across all namespaces, and for `client` also across the core library)
 #     get the same Dart name,
-#   - a type name would shadow a `dart:core` type,
+#   - a type name would shadow a `dart:core` type, or clash with a common
+#     Flutter type (a deprecated attribute's value type gets a `Deprecated`
+#     suffix instead),
 #   - a key or value id cannot become a Dart identifier,
 #   - a value list mixes string and int values, or has boolean or double
 #     values,
@@ -83,10 +85,6 @@ params:
     name, hashCode, runtimeType, toString, noSuchMethod,
   ]
 
-  # Public `dart:core` types (the SDK's lib/core declarations, plus `Future`
-  # and `Stream`, which dart:core re-exports). A generated type with one of
-  # these names would silently shadow it in every library that imports
-  # this package.
   # Common type names from `package:flutter/widgets.dart` and
   # `material.dart`. A generated type with one of these names makes every
   # Flutter file that imports both libraries fail with `ambiguous_import`.
@@ -101,6 +99,10 @@ params:
     StatelessWidget, Text, TextStyle, Theme, Visibility, Widget,
   ]
 
+  # Public `dart:core` types (the SDK's lib/core declarations, plus `Future`
+  # and `Stream`, which dart:core re-exports). A generated type with one of
+  # these names would silently shadow it in every library that imports
+  # this package.
   dart_core_types: [
     ArgumentError, AssertionError, BidirectionalIterator, BigInt,
     Comparable, Comparator, ConcurrentModificationError, DateTime,
@@ -179,7 +181,9 @@ templates:
                     lowercase: (.key as $k | ($lowercase_template_keys | index($k)) != null),
                   }
                 | if (.type | type) == "object" then
-                    (.key | pascal) as $pascal
+                    (if $registry == "client"
+                      then $root_pascal + "Client" + (.key | split(".") | .[1:] | join(".") | pascal // "")
+                      else .key | pascal end) as $pascal
                     | ($pascal + (if $renamed or ((.deprecated != null)
                         and ($flutter_types | index($pascal)) != null)
                         then "Deprecated" else "" end)) as $value_type
