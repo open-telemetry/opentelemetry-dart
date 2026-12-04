@@ -133,9 +133,17 @@ void main() {
       expect(key, 'browser.navigation.type');
     });
 
-    test('suffixes namespaces that also exist in core', () {
+    test('suffixes namespace classes with Client', () {
       expect(client.EnduserClientAttributes.enduserId, 'enduser.id');
       expect(BrowserAttributes.browserLanguage, 'browser.language');
+    });
+
+    test('suffix deprecated value types that clash with Flutter types', () {
+      // `State` would clash with Flutter's `State` in every widget file.
+      expect(StateAttributes.state, 'state');
+      const AttributeKey<StateDeprecated> key = StateAttributes.state;
+      expect(key, 'state');
+      expect(StateDeprecatedValues.idle, 'idle');
     });
   });
 }
