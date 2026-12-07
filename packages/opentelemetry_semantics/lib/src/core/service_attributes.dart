@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ServiceAttributes<T extends Object>._(String name)
+extension type const Service<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The operational criticality of the service.
   ///
@@ -26,7 +26,7 @@ extension type const ServiceAttributes<T extends Object>._(String name)
   /// Stability: alpha
   ///
   /// Values: [ServiceCriticalityValues].
-  static const serviceCriticality = ServiceAttributes<ServiceCriticality>._(
+  static const serviceCriticality = Service<ServiceCriticality>._(
     'service.criticality',
   );
 
@@ -38,7 +38,7 @@ extension type const ServiceAttributes<T extends Object>._(String name)
   /// allocation code, or internal accounting ID.
   ///
   /// Stability: development
-  static const serviceInstanceCostCenterId = ServiceAttributes<String>._(
+  static const serviceInstanceCostCenterId = Service<String>._(
     'service.instance.cost_center.id',
   );
 
@@ -48,7 +48,7 @@ extension type const ServiceAttributes<T extends Object>._(String name)
   /// unit responsible for the service instance costs.
   ///
   /// Stability: development
-  static const serviceInstanceCostCenterName = ServiceAttributes<String>._(
+  static const serviceInstanceCostCenterName = Service<String>._(
     'service.instance.cost_center.name',
   );
 
@@ -100,9 +100,7 @@ extension type const ServiceAttributes<T extends Object>._(String name)
   /// port.
   ///
   /// Stability: stable
-  static const serviceInstanceId = ServiceAttributes<String>._(
-    'service.instance.id',
-  );
+  static const serviceInstanceId = Service<String>._('service.instance.id');
 
   /// Logical name of the service.
   ///
@@ -117,7 +115,7 @@ extension type const ServiceAttributes<T extends Object>._(String name)
   ///  resource attribute.
   ///
   /// Stability: stable
-  static const serviceName = ServiceAttributes<String>._('service.name');
+  static const serviceName = Service<String>._('service.name');
 
   /// A namespace for `service.name`.
   ///
@@ -131,9 +129,7 @@ extension type const ServiceAttributes<T extends Object>._(String name)
   /// namespace.
   ///
   /// Stability: stable
-  static const serviceNamespace = ServiceAttributes<String>._(
-    'service.namespace',
-  );
+  static const serviceNamespace = Service<String>._('service.namespace');
 
   /// Logical name of the service on the other side of the connection. SHOULD
   /// be equal to the actual
@@ -144,9 +140,7 @@ extension type const ServiceAttributes<T extends Object>._(String name)
   @Deprecated(
     'Use `server.service.name` on the client side or `client.service.name` on the server side.',
   )
-  static const servicePeerName = ServiceAttributes<String>._(
-    'service.peer.name',
-  );
+  static const servicePeerName = Service<String>._('service.peer.name');
 
   /// Logical namespace of the service on the other side of the connection.
   /// SHOULD be equal to the actual
@@ -157,7 +151,7 @@ extension type const ServiceAttributes<T extends Object>._(String name)
   @Deprecated(
     'Use `server.service.namespace` on the client side or `client.service.namespace` on the server side.',
   )
-  static const servicePeerNamespace = ServiceAttributes<String>._(
+  static const servicePeerNamespace = Service<String>._(
     'service.peer.namespace',
   );
 
@@ -165,10 +159,10 @@ extension type const ServiceAttributes<T extends Object>._(String name)
   /// these conventions.
   ///
   /// Stability: stable
-  static const serviceVersion = ServiceAttributes<String>._('service.version');
+  static const serviceVersion = Service<String>._('service.version');
 }
 
-/// A value of [ServiceAttributes.serviceCriticality].
+/// A value of [Service.serviceCriticality].
 ///
 /// The semantic conventions define the values in [ServiceCriticalityValues].
 /// Other values, such as `ServiceCriticality('custom')`, are allowed unless
@@ -176,8 +170,8 @@ extension type const ServiceAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const ServiceCriticality(String value) implements String {}
 
-/// The values of [ServiceAttributes.serviceCriticality] defined by the
-/// semantic conventions.
+/// The values of [Service.serviceCriticality] defined by the semantic
+/// conventions.
 abstract final class ServiceCriticalityValues {
   /// Service is business-critical; downtime directly impacts revenue, user
   /// experience, or core functionality.

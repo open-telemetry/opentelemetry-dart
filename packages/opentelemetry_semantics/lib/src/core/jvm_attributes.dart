@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const JvmAttributes<T extends Object>._(String name)
+extension type const Jvm<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Name of the buffer pool.
   ///
@@ -23,9 +23,7 @@ extension type const JvmAttributes<T extends Object>._(String name)
   /// .
   ///
   /// Stability: development
-  static const jvmBufferPoolName = JvmAttributes<String>._(
-    'jvm.buffer.pool.name',
-  );
+  static const jvmBufferPoolName = Jvm<String>._('jvm.buffer.pool.name');
 
   /// Name of the executor.
   ///
@@ -50,7 +48,7 @@ extension type const JvmAttributes<T extends Object>._(String name)
   /// replay prior cumulative values under new attributes.
   ///
   /// Stability: development
-  static const jvmExecutorName = JvmAttributes<String>._('jvm.executor.name');
+  static const jvmExecutorName = Jvm<String>._('jvm.executor.name');
 
   /// Name of the logical component that owns the executor.
   ///
@@ -59,23 +57,21 @@ extension type const JvmAttributes<T extends Object>._(String name)
   /// executor implementation type nor an OpenTelemetry instrumentation scope.
   ///
   /// Stability: development
-  static const jvmExecutorOwnerName = JvmAttributes<String>._(
-    'jvm.executor.owner.name',
-  );
+  static const jvmExecutorOwnerName = Jvm<String>._('jvm.executor.owner.name');
 
   /// State of an executor thread.
   ///
   /// Stability: development
   ///
   /// Values: [JvmExecutorThreadStateValues].
-  static const jvmExecutorThreadState = JvmAttributes<JvmExecutorThreadState>._(
+  static const jvmExecutorThreadState = Jvm<JvmExecutorThreadState>._(
     'jvm.executor.thread.state',
   );
 
   /// The fully qualified class name of the executor implementation.
   ///
   /// Stability: development
-  static const jvmExecutorType = JvmAttributes<String>._('jvm.executor.type');
+  static const jvmExecutorType = Jvm<String>._('jvm.executor.type');
 
   /// Name of the garbage collector action.
   ///
@@ -84,7 +80,7 @@ extension type const JvmAttributes<T extends Object>._(String name)
   /// .
   ///
   /// Stability: stable
-  static const jvmGcAction = JvmAttributes<String>._('jvm.gc.action');
+  static const jvmGcAction = Jvm<String>._('jvm.gc.action');
 
   /// Name of the garbage collector cause.
   ///
@@ -93,7 +89,7 @@ extension type const JvmAttributes<T extends Object>._(String name)
   /// .
   ///
   /// Stability: development
-  static const jvmGcCause = JvmAttributes<String>._('jvm.gc.cause');
+  static const jvmGcCause = Jvm<String>._('jvm.gc.cause');
 
   /// Name of the garbage collector.
   ///
@@ -102,7 +98,7 @@ extension type const JvmAttributes<T extends Object>._(String name)
   /// .
   ///
   /// Stability: stable
-  static const jvmGcName = JvmAttributes<String>._('jvm.gc.name');
+  static const jvmGcName = Jvm<String>._('jvm.gc.name');
 
   /// Name of the memory pool.
   ///
@@ -111,35 +107,29 @@ extension type const JvmAttributes<T extends Object>._(String name)
   /// .
   ///
   /// Stability: stable
-  static const jvmMemoryPoolName = JvmAttributes<String>._(
-    'jvm.memory.pool.name',
-  );
+  static const jvmMemoryPoolName = Jvm<String>._('jvm.memory.pool.name');
 
   /// The type of memory.
   ///
   /// Stability: stable
   ///
   /// Values: [JvmMemoryTypeValues].
-  static const jvmMemoryType = JvmAttributes<JvmMemoryType>._(
-    'jvm.memory.type',
-  );
+  static const jvmMemoryType = Jvm<JvmMemoryType>._('jvm.memory.type');
 
   /// Whether the thread is daemon or not.
   ///
   /// Stability: stable
-  static const jvmThreadDaemon = JvmAttributes<bool>._('jvm.thread.daemon');
+  static const jvmThreadDaemon = Jvm<bool>._('jvm.thread.daemon');
 
   /// State of the thread.
   ///
   /// Stability: stable
   ///
   /// Values: [JvmThreadStateValues].
-  static const jvmThreadState = JvmAttributes<JvmThreadState>._(
-    'jvm.thread.state',
-  );
+  static const jvmThreadState = Jvm<JvmThreadState>._('jvm.thread.state');
 }
 
-/// A value of [JvmAttributes.jvmExecutorThreadState].
+/// A value of [Jvm.jvmExecutorThreadState].
 ///
 /// The semantic conventions define the values in
 /// [JvmExecutorThreadStateValues]. Other values, such as
@@ -148,8 +138,8 @@ extension type const JvmAttributes<T extends Object>._(String name)
 /// instead).
 extension type const JvmExecutorThreadState(String value) implements String {}
 
-/// The values of [JvmAttributes.jvmExecutorThreadState] defined by the
-/// semantic conventions.
+/// The values of [Jvm.jvmExecutorThreadState] defined by the semantic
+/// conventions.
 abstract final class JvmExecutorThreadStateValues {
   /// The thread is currently executing a task.
   static const active = JvmExecutorThreadState('active');
@@ -162,7 +152,7 @@ abstract final class JvmExecutorThreadStateValues {
   static const values = <JvmExecutorThreadState>[active, idle];
 }
 
-/// A value of [JvmAttributes.jvmMemoryType].
+/// A value of [Jvm.jvmMemoryType].
 ///
 /// The semantic conventions define the values in [JvmMemoryTypeValues]. Other
 /// values, such as `JvmMemoryType('custom')`, are allowed unless the
@@ -170,8 +160,7 @@ abstract final class JvmExecutorThreadStateValues {
 /// value to use instead).
 extension type const JvmMemoryType(String value) implements String {}
 
-/// The values of [JvmAttributes.jvmMemoryType] defined by the semantic
-/// conventions.
+/// The values of [Jvm.jvmMemoryType] defined by the semantic conventions.
 abstract final class JvmMemoryTypeValues {
   /// Heap memory.
   static const heap = JvmMemoryType('heap');
@@ -184,7 +173,7 @@ abstract final class JvmMemoryTypeValues {
   static const values = <JvmMemoryType>[heap, nonHeap];
 }
 
-/// A value of [JvmAttributes.jvmThreadState].
+/// A value of [Jvm.jvmThreadState].
 ///
 /// The semantic conventions define the values in [JvmThreadStateValues]. Other
 /// values, such as `JvmThreadState('custom')`, are allowed unless the
@@ -192,8 +181,7 @@ abstract final class JvmMemoryTypeValues {
 /// value to use instead).
 extension type const JvmThreadState(String value) implements String {}
 
-/// The values of [JvmAttributes.jvmThreadState] defined by the semantic
-/// conventions.
+/// The values of [Jvm.jvmThreadState] defined by the semantic conventions.
 abstract final class JvmThreadStateValues {
   /// A thread that has not yet started is in this state.
   static const new$ = JvmThreadState('new');

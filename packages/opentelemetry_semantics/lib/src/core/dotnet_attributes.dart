@@ -14,18 +14,19 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DotnetAttributes<T extends Object>._(String name)
+extension type const Dotnet<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Name of the garbage collector managed heap generation.
   ///
   /// Stability: stable
   ///
   /// Values: [DotnetGcHeapGenerationValues].
-  static const dotnetGcHeapGeneration =
-      DotnetAttributes<DotnetGcHeapGeneration>._('dotnet.gc.heap.generation');
+  static const dotnetGcHeapGeneration = Dotnet<DotnetGcHeapGeneration>._(
+    'dotnet.gc.heap.generation',
+  );
 }
 
-/// A value of [DotnetAttributes.dotnetGcHeapGeneration].
+/// A value of [Dotnet.dotnetGcHeapGeneration].
 ///
 /// The semantic conventions define the values in
 /// [DotnetGcHeapGenerationValues]. Other values, such as
@@ -34,8 +35,8 @@ extension type const DotnetAttributes<T extends Object>._(String name)
 /// instead).
 extension type const DotnetGcHeapGeneration(String value) implements String {}
 
-/// The values of [DotnetAttributes.dotnetGcHeapGeneration] defined by the
-/// semantic conventions.
+/// The values of [Dotnet.dotnetGcHeapGeneration] defined by the semantic
+/// conventions.
 abstract final class DotnetGcHeapGenerationValues {
   /// Generation 0
   static const gen0 = DotnetGcHeapGeneration('gen0');

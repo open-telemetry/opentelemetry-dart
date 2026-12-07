@@ -14,19 +14,19 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const RabbitmqAttributes<T extends Object>._(String name)
+extension type const Rabbitmq<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// RabbitMQ message routing key.
   ///
   /// Stability: development
-  static const rabbitmqDestinationRoutingKey = RabbitmqAttributes<String>._(
+  static const rabbitmqDestinationRoutingKey = Rabbitmq<String>._(
     'rabbitmq.destination.routing_key',
   );
 
   /// RabbitMQ message delivery tag
   ///
   /// Stability: development
-  static const rabbitmqMessageDeliveryTag = RabbitmqAttributes<int>._(
+  static const rabbitmqMessageDeliveryTag = Rabbitmq<int>._(
     'rabbitmq.message.delivery_tag',
   );
 }

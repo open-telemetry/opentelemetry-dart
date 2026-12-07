@@ -14,19 +14,19 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const NodejsAttributes<T extends Object>._(String name)
+extension type const Nodejs<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The state of event loop time.
   ///
   /// Stability: development
   ///
   /// Values: [NodejsEventloopStateValues].
-  static const nodejsEventloopState = NodejsAttributes<NodejsEventloopState>._(
+  static const nodejsEventloopState = Nodejs<NodejsEventloopState>._(
     'nodejs.eventloop.state',
   );
 }
 
-/// A value of [NodejsAttributes.nodejsEventloopState].
+/// A value of [Nodejs.nodejsEventloopState].
 ///
 /// The semantic conventions define the values in [NodejsEventloopStateValues].
 /// Other values, such as `NodejsEventloopState('custom')`, are allowed unless
@@ -34,8 +34,8 @@ extension type const NodejsAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const NodejsEventloopState(String value) implements String {}
 
-/// The values of [NodejsAttributes.nodejsEventloopState] defined by the
-/// semantic conventions.
+/// The values of [Nodejs.nodejsEventloopState] defined by the semantic
+/// conventions.
 abstract final class NodejsEventloopStateValues {
   /// Active time.
   static const active = NodejsEventloopState('active');

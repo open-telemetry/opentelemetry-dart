@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const PprofAttributes<T extends Object>._(String name)
+extension type const Pprof<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Provides an indication that multiple symbols map to this location's
   /// address, for example due to identical code folding by the linker. In that
@@ -23,35 +23,35 @@ extension type const PprofAttributes<T extends Object>._(String name)
   /// changes.
   ///
   /// Stability: development
-  static const pprofLocationIsFolded = PprofAttributes<bool>._(
+  static const pprofLocationIsFolded = Pprof<bool>._(
     'pprof.location.is_folded',
   );
 
   /// Indicates that there are filenames related to this mapping.
   ///
   /// Stability: development
-  static const pprofMappingHasFilenames = PprofAttributes<bool>._(
+  static const pprofMappingHasFilenames = Pprof<bool>._(
     'pprof.mapping.has_filenames',
   );
 
   /// Indicates that there are functions related to this mapping.
   ///
   /// Stability: development
-  static const pprofMappingHasFunctions = PprofAttributes<bool>._(
+  static const pprofMappingHasFunctions = Pprof<bool>._(
     'pprof.mapping.has_functions',
   );
 
   /// Indicates that there are inline frames related to this mapping.
   ///
   /// Stability: development
-  static const pprofMappingHasInlineFrames = PprofAttributes<bool>._(
+  static const pprofMappingHasInlineFrames = Pprof<bool>._(
     'pprof.mapping.has_inline_frames',
   );
 
   /// Indicates that there are line numbers related to this mapping.
   ///
   /// Stability: development
-  static const pprofMappingHasLineNumbers = PprofAttributes<bool>._(
+  static const pprofMappingHasLineNumbers = Pprof<bool>._(
     'pprof.mapping.has_line_numbers',
   );
 
@@ -60,7 +60,7 @@ extension type const PprofAttributes<T extends Object>._(String name)
   /// content.
   ///
   /// Stability: development
-  static const pprofProfileComment = PprofAttributes<List<String>>._(
+  static const pprofProfileComment = Pprof<List<String>>._(
     'pprof.profile.comment',
   );
 
@@ -70,15 +70,13 @@ extension type const PprofAttributes<T extends Object>._(String name)
   /// by code that did not supply a link
   ///
   /// Stability: development
-  static const pprofProfileDocUrl = PprofAttributes<String>._(
-    'pprof.profile.doc_url',
-  );
+  static const pprofProfileDocUrl = Pprof<String>._('pprof.profile.doc_url');
 
   /// Frames with Function.function_name fully matching the regular expression
   /// will be dropped from the samples, along with their successors.
   ///
   /// Stability: development
-  static const pprofProfileDropFrames = PprofAttributes<String>._(
+  static const pprofProfileDropFrames = Pprof<String>._(
     'pprof.profile.drop_frames',
   );
 
@@ -86,7 +84,7 @@ extension type const PprofAttributes<T extends Object>._(String name)
   /// will be kept, even if it matches drop_frames.
   ///
   /// Stability: development
-  static const pprofProfileKeepFrames = PprofAttributes<String>._(
+  static const pprofProfileKeepFrames = Pprof<String>._(
     'pprof.profile.keep_frames',
   );
 
@@ -97,7 +95,7 @@ extension type const PprofAttributes<T extends Object>._(String name)
   /// (resource_profiles[].scope_profiles[].scope.attributes[]).
   ///
   /// Stability: development
-  static const pprofScopeDefaultSampleType = PprofAttributes<String>._(
+  static const pprofScopeDefaultSampleType = Pprof<String>._(
     'pprof.scope.default_sample_type',
   );
 
@@ -107,7 +105,7 @@ extension type const PprofAttributes<T extends Object>._(String name)
   /// (resource_profiles[].scope_profiles[].scope.attributes[]).
   ///
   /// Stability: development
-  static const pprofScopeSampleTypeOrder = PprofAttributes<List<int>>._(
+  static const pprofScopeSampleTypeOrder = Pprof<List<int>>._(
     'pprof.scope.sample_type_order',
   );
 }

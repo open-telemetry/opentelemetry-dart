@@ -15,8 +15,10 @@
 #     (across all namespaces, and for `client` also across the core library)
 #     get the same Dart name,
 #   - a type name would shadow a `dart:core` type, or clash with a common
-#     Flutter type (a deprecated attribute's value type gets a `Deprecated`
-#     suffix instead),
+#     Flutter, `dart:io` or web type (a namespace class in
+#     `suffixed_namespace_classes` gets an `Attributes` suffix instead, and
+#     for a Flutter clash a deprecated attribute's value type a `Deprecated`
+#     suffix),
 #   - a key or value id cannot become a Dart identifier,
 #   - a value list mixes string and int values, or has boolean or double
 #     values,
@@ -83,6 +85,21 @@ params:
     enum, extends, false, final, finally, for, if, in, is, new, null, rethrow,
     return, super, switch, this, throw, true, try, var, void, while, with,
     name, hashCode, runtimeType, toString, noSuchMethod,
+  ]
+
+  # Namespace classes are named after their root namespace (`Db`, `Http`), or
+  # `<Root>Client` in the client library (`BrowserClient`). Names listed here
+  # would clash with a type in `dart_core_types`, `flutter_types` or
+  # `platform_types`, and get an `Attributes` suffix (`ErrorAttributes`).
+  # Generation fails when a namespace class clashes and is not listed.
+  suffixed_namespace_classes: [Container, Error, Event, Exception, File, Process, State]
+
+  # Common type names from `dart:io` and the web (`package:web`, `dart:html`).
+  # A generated type with one of these names makes a file that imports both
+  # libraries fail with `ambiguous_import` where it uses the name.
+  platform_types: [
+    Directory, Document, Event, File, HttpClient, Location, Platform,
+    Process, Socket, Window,
   ]
 
   # Common type names from `package:flutter/widgets.dart` and
@@ -166,8 +183,9 @@ templates:
         | map(
             (.[0].key | root) as $root
             | ($root | pascal) as $root_pascal
-            | ($root_pascal + (if $registry == "client" then "Client" else "" end)
-                + "Attributes") as $class_name
+            | ($root_pascal + (if $registry == "client" then "Client" else "" end)) as $short_name
+            | ($short_name + (if ($suffixed_namespace_classes | index($short_name)) != null
+                then "Attributes" else "" end)) as $class_name
             | (map(select(.deprecated | not) | .key | camel)) as $active
             | map(
                 (.key | camel) as $camel
@@ -250,11 +268,11 @@ templates:
           + ["AttributeKey"]
           + (if $registry == "client" then [$core | namespaces("core") | .[] | .class_name, (.attributes[] | select(.value_type) | .value_type, .values_class)] else [] end)) as $types
       | ($types | dups) as $d
-      | ($types | map(select(. as $n | ($dart_core_types + $flutter_types | index($n)) != null))) as $shadow
+      | ($types | map(select(. as $n | ($dart_core_types + $flutter_types + $platform_types | index($n)) != null))) as $shadow
       | if ($d | length) > 0 then
           error("Generated type names clash in Dart: \($d | join(", ")).")
         elif ($shadow | length) > 0 then
-          error("Generated type names clash with dart:core or common Flutter types: \($shadow | join(", ")).")
+          error("Generated type names clash with dart:core or common Flutter, dart:io or web types (see suffixed_namespace_classes in dart/weaver.yaml): \($shadow | join(", ")).")
         else . end
     application_mode: each
     file_name: "{{ ctx.registry }}/{{ ctx.root_namespace }}_attributes.dart"

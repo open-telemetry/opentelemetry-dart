@@ -14,20 +14,20 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const SecurityRuleAttributes<T extends Object>._(String name)
+extension type const SecurityRule<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A categorization value keyword used by the entity using the rule for
   /// detection of this event
   ///
   /// Stability: development
-  static const securityRuleCategory = SecurityRuleAttributes<String>._(
+  static const securityRuleCategory = SecurityRule<String>._(
     'security_rule.category',
   );
 
   /// The description of the rule generating the event.
   ///
   /// Stability: development
-  static const securityRuleDescription = SecurityRuleAttributes<String>._(
+  static const securityRuleDescription = SecurityRule<String>._(
     'security_rule.description',
   );
 
@@ -35,16 +35,14 @@ extension type const SecurityRuleAttributes<T extends Object>._(String name)
   /// made available.
   ///
   /// Stability: development
-  static const securityRuleLicense = SecurityRuleAttributes<String>._(
+  static const securityRuleLicense = SecurityRule<String>._(
     'security_rule.license',
   );
 
   /// The name of the rule or signature generating the event.
   ///
   /// Stability: development
-  static const securityRuleName = SecurityRuleAttributes<String>._(
-    'security_rule.name',
-  );
+  static const securityRuleName = SecurityRule<String>._('security_rule.name');
 
   /// Reference URL to additional information about the rule used to generate
   /// this event.
@@ -54,7 +52,7 @@ extension type const SecurityRuleAttributes<T extends Object>._(String name)
   /// describing this type of alert.
   ///
   /// Stability: development
-  static const securityRuleReference = SecurityRuleAttributes<String>._(
+  static const securityRuleReference = SecurityRule<String>._(
     'security_rule.reference',
   );
 
@@ -62,7 +60,7 @@ extension type const SecurityRuleAttributes<T extends Object>._(String name)
   /// used to generate this event is a member.
   ///
   /// Stability: development
-  static const securityRuleRulesetName = SecurityRuleAttributes<String>._(
+  static const securityRuleRulesetName = SecurityRule<String>._(
     'security_rule.ruleset.name',
   );
 
@@ -70,14 +68,12 @@ extension type const SecurityRuleAttributes<T extends Object>._(String name)
   /// observers, or other entities using the rule for detection of this event.
   ///
   /// Stability: development
-  static const securityRuleUuid = SecurityRuleAttributes<String>._(
-    'security_rule.uuid',
-  );
+  static const securityRuleUuid = SecurityRule<String>._('security_rule.uuid');
 
   /// The version / revision of the rule being used for analysis.
   ///
   /// Stability: development
-  static const securityRuleVersion = SecurityRuleAttributes<String>._(
+  static const securityRuleVersion = SecurityRule<String>._(
     'security_rule.version',
   );
 }

@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const IosAttributes<T extends Object>._(String name)
+extension type const Ios<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// This attribute represents the state of the application.
   ///
@@ -25,7 +25,7 @@ extension type const IosAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [IosAppStateValues].
-  static const iosAppState = IosAttributes<IosAppState>._('ios.app.state');
+  static const iosAppState = Ios<IosAppState>._('ios.app.state');
 
   /// Deprecated. Use the `ios.app.state` attribute.
   ///
@@ -37,10 +37,10 @@ extension type const IosAttributes<T extends Object>._(String name)
   ///
   /// Values: [IosStateValues].
   @Deprecated('Replaced by `ios.app.state`.')
-  static const iosState = IosAttributes<IosState>._('ios.state');
+  static const iosState = Ios<IosState>._('ios.state');
 }
 
-/// A value of [IosAttributes.iosAppState].
+/// A value of [Ios.iosAppState].
 ///
 /// The semantic conventions define the values in [IosAppStateValues]. Other
 /// values, such as `IosAppState('custom')`, are allowed unless the attribute's
@@ -48,8 +48,7 @@ extension type const IosAttributes<T extends Object>._(String name)
 /// instead).
 extension type const IosAppState(String value) implements String {}
 
-/// The values of [IosAttributes.iosAppState] defined by the semantic
-/// conventions.
+/// The values of [Ios.iosAppState] defined by the semantic conventions.
 abstract final class IosAppStateValues {
   /// The app has become `active`. Associated with UIKit notification
   /// `applicationDidBecomeActive`.
@@ -82,7 +81,7 @@ abstract final class IosAppStateValues {
   ];
 }
 
-/// A value of [IosAttributes.iosState].
+/// A value of [Ios.iosState].
 ///
 /// The semantic conventions define the values in [IosStateValues]. Other
 /// values, such as `IosState('custom')`, are allowed unless the attribute's
@@ -91,7 +90,7 @@ abstract final class IosAppStateValues {
 @Deprecated('Replaced by `ios.app.state`.')
 extension type const IosState(String value) implements String {}
 
-/// The values of [IosAttributes.iosState] defined by the semantic conventions.
+/// The values of [Ios.iosState] defined by the semantic conventions.
 @Deprecated('Replaced by `ios.app.state`.')
 abstract final class IosStateValues {
   /// The app has become `active`. Associated with UIKit notification

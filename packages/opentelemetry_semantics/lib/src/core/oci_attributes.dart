@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OciAttributes<T extends Object>._(String name)
+extension type const Oci<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The digest of the OCI image manifest. For container images specifically
   /// is the digest by which the container image is known.
@@ -29,7 +29,5 @@ extension type const OciAttributes<T extends Object>._(String name)
   /// .
   ///
   /// Stability: development
-  static const ociManifestDigest = OciAttributes<String>._(
-    'oci.manifest.digest',
-  );
+  static const ociManifestDigest = Oci<String>._('oci.manifest.digest');
 }

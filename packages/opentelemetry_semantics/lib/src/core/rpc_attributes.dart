@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const RpcAttributes<T extends Object>._(String name)
+extension type const Rpc<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `rpc.status_code` attribute instead.
   ///
@@ -22,7 +22,7 @@ extension type const RpcAttributes<T extends Object>._(String name)
   ///
   /// Values: [RpcConnectRpcErrorCodeValues].
   @Deprecated('Replaced by `rpc.status_code`.')
-  static const rpcConnectRpcErrorCode = RpcAttributes<RpcConnectRpcErrorCode>._(
+  static const rpcConnectRpcErrorCode = Rpc<RpcConnectRpcErrorCode>._(
     'rpc.connect_rpc.error_code',
   );
 
@@ -34,8 +34,8 @@ extension type const RpcAttributes<T extends Object>._(String name)
   /// `rpc.connect_rpc.request.metadata.<key>`.
   /// [key] is lowercased, as the conventions require.
   @Deprecated('Replaced by `rpc.request.header`.')
-  static RpcAttributes<List<String>> rpcConnectRpcRequestMetadata(String key) =>
-      RpcAttributes._('rpc.connect_rpc.request.metadata.${key.toLowerCase()}');
+  static Rpc<List<String>> rpcConnectRpcRequestMetadata(String key) =>
+      Rpc._('rpc.connect_rpc.request.metadata.${key.toLowerCase()}');
 
   /// Deprecated, use `rpc.response.header` and `rpc.response.trailer`.
   ///
@@ -47,10 +47,8 @@ extension type const RpcAttributes<T extends Object>._(String name)
   @Deprecated(
     'Split to `rpc.response.header` for metadata sent before the response payload and `rpc.response.trailer` for metadata sent after it.',
   )
-  static RpcAttributes<List<String>> rpcConnectRpcResponseMetadata(
-    String key,
-  ) =>
-      RpcAttributes._('rpc.connect_rpc.response.metadata.${key.toLowerCase()}');
+  static Rpc<List<String>> rpcConnectRpcResponseMetadata(String key) =>
+      Rpc._('rpc.connect_rpc.response.metadata.${key.toLowerCase()}');
 
   /// Deprecated, use `rpc.request.header` instead.
   ///
@@ -60,8 +58,8 @@ extension type const RpcAttributes<T extends Object>._(String name)
   /// `rpc.grpc.request.metadata.<key>`.
   /// [key] is lowercased, as the conventions require.
   @Deprecated('Replaced by `rpc.request.header`.')
-  static RpcAttributes<List<String>> rpcGrpcRequestMetadata(String key) =>
-      RpcAttributes._('rpc.grpc.request.metadata.${key.toLowerCase()}');
+  static Rpc<List<String>> rpcGrpcRequestMetadata(String key) =>
+      Rpc._('rpc.grpc.request.metadata.${key.toLowerCase()}');
 
   /// Deprecated, use `rpc.response.header` and `rpc.response.trailer`.
   ///
@@ -73,8 +71,8 @@ extension type const RpcAttributes<T extends Object>._(String name)
   @Deprecated(
     'Split to `rpc.response.header` for metadata sent before the response payload and `rpc.response.trailer` for metadata sent after it.',
   )
-  static RpcAttributes<List<String>> rpcGrpcResponseMetadata(String key) =>
-      RpcAttributes._('rpc.grpc.response.metadata.${key.toLowerCase()}');
+  static Rpc<List<String>> rpcGrpcResponseMetadata(String key) =>
+      Rpc._('rpc.grpc.response.metadata.${key.toLowerCase()}');
 
   /// Deprecated, use string representation on the `rpc.status_code` attribute
   /// instead.
@@ -85,7 +83,7 @@ extension type const RpcAttributes<T extends Object>._(String name)
   @Deprecated(
     'Use string representation of the gRPC status code on the `rpc.status_code` attribute.',
   )
-  static const rpcGrpcStatusCode = RpcAttributes<RpcGrpcStatusCode>._(
+  static const rpcGrpcStatusCode = Rpc<RpcGrpcStatusCode>._(
     'rpc.grpc.status_code',
   );
 
@@ -96,16 +94,14 @@ extension type const RpcAttributes<T extends Object>._(String name)
   @Deprecated(
     'Use string representation of the error code on the `rpc.status_code` attribute.',
   )
-  static const rpcJsonrpcErrorCode = RpcAttributes<int>._(
-    'rpc.jsonrpc.error_code',
-  );
+  static const rpcJsonrpcErrorCode = Rpc<int>._('rpc.jsonrpc.error_code');
 
   /// Deprecated, use the span status description when reporting JSON-RPC
   /// spans.
   ///
   /// Stability: development
   @Deprecated('Use the span status description when reporting JSON-RPC spans.')
-  static const rpcJsonrpcErrorMessage = RpcAttributes<String>._(
+  static const rpcJsonrpcErrorMessage = Rpc<String>._(
     'rpc.jsonrpc.error_message',
   );
 
@@ -113,23 +109,19 @@ extension type const RpcAttributes<T extends Object>._(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `jsonrpc.request.id`.')
-  static const rpcJsonrpcRequestId = RpcAttributes<String>._(
-    'rpc.jsonrpc.request_id',
-  );
+  static const rpcJsonrpcRequestId = Rpc<String>._('rpc.jsonrpc.request_id');
 
   /// Deprecated, use `jsonrpc.protocol.version` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `jsonrpc.protocol.version`.')
-  static const rpcJsonrpcVersion = RpcAttributes<String>._(
-    'rpc.jsonrpc.version',
-  );
+  static const rpcJsonrpcVersion = Rpc<String>._('rpc.jsonrpc.version');
 
   /// Compressed size of the message in bytes.
   ///
   /// Stability: development
   @Deprecated('Deprecated, no replacement at this time.')
-  static const rpcMessageCompressedSize = RpcAttributes<int>._(
+  static const rpcMessageCompressedSize = Rpc<int>._(
     'rpc.message.compressed_size',
   );
 
@@ -141,7 +133,7 @@ extension type const RpcAttributes<T extends Object>._(String name)
   ///
   /// Stability: development
   @Deprecated('Deprecated, no replacement at this time.')
-  static const rpcMessageId = RpcAttributes<int>._('rpc.message.id');
+  static const rpcMessageId = Rpc<int>._('rpc.message.id');
 
   /// Whether this is a received or sent message.
   ///
@@ -149,15 +141,13 @@ extension type const RpcAttributes<T extends Object>._(String name)
   ///
   /// Values: [RpcMessageTypeValues].
   @Deprecated('Deprecated, no replacement at this time.')
-  static const rpcMessageType = RpcAttributes<RpcMessageType>._(
-    'rpc.message.type',
-  );
+  static const rpcMessageType = Rpc<RpcMessageType>._('rpc.message.type');
 
   /// Uncompressed size of the message in bytes.
   ///
   /// Stability: development
   @Deprecated('Deprecated, no replacement at this time.')
-  static const rpcMessageUncompressedSize = RpcAttributes<int>._(
+  static const rpcMessageUncompressedSize = Rpc<int>._(
     'rpc.message.uncompressed_size',
   );
 
@@ -191,14 +181,12 @@ extension type const RpcAttributes<T extends Object>._(String name)
   /// RPC client stub method on the client side.
   ///
   /// Stability: stable
-  static const rpcMethod = RpcAttributes<String>._('rpc.method');
+  static const rpcMethod = Rpc<String>._('rpc.method');
 
   /// The original name of the method used by the client.
   ///
   /// Stability: stable
-  static const rpcMethodOriginal = RpcAttributes<String>._(
-    'rpc.method_original',
-  );
+  static const rpcMethodOriginal = Rpc<String>._('rpc.method_original');
 
   /// RPC request headers or metadata, `<key>` being the normalized header name
   /// (lowercase), the value being the header values.
@@ -228,8 +216,8 @@ extension type const RpcAttributes<T extends Object>._(String name)
   /// A template attribute: [key] completes the name,
   /// `rpc.request.header.<key>`.
   /// [key] is lowercased, as the conventions require.
-  static RpcAttributes<List<String>> rpcRequestHeader(String key) =>
-      RpcAttributes._('rpc.request.header.${key.toLowerCase()}');
+  static Rpc<List<String>> rpcRequestHeader(String key) =>
+      Rpc._('rpc.request.header.${key.toLowerCase()}');
 
   /// Deprecated, use `rpc.request.header` instead.
   ///
@@ -239,8 +227,8 @@ extension type const RpcAttributes<T extends Object>._(String name)
   /// `rpc.request.metadata.<key>`.
   /// [key] is lowercased, as the conventions require.
   @Deprecated('Replaced by `rpc.request.header`.')
-  static RpcAttributes<List<String>> rpcRequestMetadata(String key) =>
-      RpcAttributes._('rpc.request.metadata.${key.toLowerCase()}');
+  static Rpc<List<String>> rpcRequestMetadata(String key) =>
+      Rpc._('rpc.request.metadata.${key.toLowerCase()}');
 
   /// RPC response headers or metadata sent before the response payload,
   /// `<key>` being the normalized header name (lowercase), the value being the
@@ -271,8 +259,8 @@ extension type const RpcAttributes<T extends Object>._(String name)
   /// A template attribute: [key] completes the name,
   /// `rpc.response.header.<key>`.
   /// [key] is lowercased, as the conventions require.
-  static RpcAttributes<List<String>> rpcResponseHeader(String key) =>
-      RpcAttributes._('rpc.response.header.${key.toLowerCase()}');
+  static Rpc<List<String>> rpcResponseHeader(String key) =>
+      Rpc._('rpc.response.header.${key.toLowerCase()}');
 
   /// Deprecated, use `rpc.response.header` and `rpc.response.trailer`.
   ///
@@ -284,14 +272,14 @@ extension type const RpcAttributes<T extends Object>._(String name)
   @Deprecated(
     'Split to `rpc.response.header` for metadata sent before the response payload and `rpc.response.trailer` for metadata sent after it.',
   )
-  static RpcAttributes<List<String>> rpcResponseMetadata(String key) =>
-      RpcAttributes._('rpc.response.metadata.${key.toLowerCase()}');
+  static Rpc<List<String>> rpcResponseMetadata(String key) =>
+      Rpc._('rpc.response.metadata.${key.toLowerCase()}');
 
   /// Deprecated, use `rpc.status_code` instead.
   ///
   /// Stability: release_candidate
   @Deprecated('Replaced by `rpc.status_code`.')
-  static const rpcResponseStatusCode = RpcAttributes<String>._(
+  static const rpcResponseStatusCode = Rpc<String>._(
     'rpc.response.status_code',
   );
 
@@ -324,8 +312,8 @@ extension type const RpcAttributes<T extends Object>._(String name)
   /// A template attribute: [key] completes the name,
   /// `rpc.response.trailer.<key>`.
   /// [key] is lowercased, as the conventions require.
-  static RpcAttributes<List<String>> rpcResponseTrailer(String key) =>
-      RpcAttributes._('rpc.response.trailer.${key.toLowerCase()}');
+  static Rpc<List<String>> rpcResponseTrailer(String key) =>
+      Rpc._('rpc.response.trailer.${key.toLowerCase()}');
 
   /// Deprecated, use fully-qualified `rpc.method` instead.
   ///
@@ -333,7 +321,7 @@ extension type const RpcAttributes<T extends Object>._(String name)
   @Deprecated(
     'Value should be included in `rpc.method` which is expected to be a fully-qualified name.',
   )
-  static const rpcService = RpcAttributes<String>._('rpc.service');
+  static const rpcService = Rpc<String>._('rpc.service');
 
   /// Status code of the RPC returned by the RPC server or generated by the
   /// client
@@ -350,7 +338,7 @@ extension type const RpcAttributes<T extends Object>._(String name)
   /// are considered to represent errors.
   ///
   /// Stability: stable
-  static const rpcStatusCode = RpcAttributes<String>._('rpc.status_code');
+  static const rpcStatusCode = Rpc<String>._('rpc.status_code');
 
   /// Deprecated, use `rpc.system.name` attribute instead.
   ///
@@ -358,7 +346,7 @@ extension type const RpcAttributes<T extends Object>._(String name)
   ///
   /// Values: [RpcSystemValues].
   @Deprecated('Replaced by `rpc.system.name`.')
-  static const rpcSystem = RpcAttributes<RpcSystem>._('rpc.system');
+  static const rpcSystem = Rpc<RpcSystem>._('rpc.system');
 
   /// The Remote Procedure Call (RPC) system.
   ///
@@ -370,12 +358,10 @@ extension type const RpcAttributes<T extends Object>._(String name)
   /// Stability: stable
   ///
   /// Values: [RpcSystemNameValues].
-  static const rpcSystemName = RpcAttributes<RpcSystemName>._(
-    'rpc.system.name',
-  );
+  static const rpcSystemName = Rpc<RpcSystemName>._('rpc.system.name');
 }
 
-/// A value of [RpcAttributes.rpcConnectRpcErrorCode].
+/// A value of [Rpc.rpcConnectRpcErrorCode].
 ///
 /// The semantic conventions define the values in
 /// [RpcConnectRpcErrorCodeValues]. Other values, such as
@@ -385,8 +371,8 @@ extension type const RpcAttributes<T extends Object>._(String name)
 @Deprecated('Replaced by `rpc.status_code`.')
 extension type const RpcConnectRpcErrorCode(String value) implements String {}
 
-/// The values of [RpcAttributes.rpcConnectRpcErrorCode] defined by the
-/// semantic conventions.
+/// The values of [Rpc.rpcConnectRpcErrorCode] defined by the semantic
+/// conventions.
 @Deprecated('Replaced by `rpc.status_code`.')
 abstract final class RpcConnectRpcErrorCodeValues {
   /// `cancelled`
@@ -461,7 +447,7 @@ abstract final class RpcConnectRpcErrorCodeValues {
   ];
 }
 
-/// A value of [RpcAttributes.rpcGrpcStatusCode].
+/// A value of [Rpc.rpcGrpcStatusCode].
 ///
 /// The semantic conventions define the values in [RpcGrpcStatusCodeValues].
 /// Other values, such as `RpcGrpcStatusCode(42)`, are allowed unless the
@@ -472,8 +458,7 @@ abstract final class RpcConnectRpcErrorCodeValues {
 )
 extension type const RpcGrpcStatusCode(int value) implements int {}
 
-/// The values of [RpcAttributes.rpcGrpcStatusCode] defined by the semantic
-/// conventions.
+/// The values of [Rpc.rpcGrpcStatusCode] defined by the semantic conventions.
 @Deprecated(
   'Use string representation of the gRPC status code on the `rpc.status_code` attribute.',
 )
@@ -552,7 +537,7 @@ abstract final class RpcGrpcStatusCodeValues {
   ];
 }
 
-/// A value of [RpcAttributes.rpcMessageType].
+/// A value of [Rpc.rpcMessageType].
 ///
 /// The semantic conventions define the values in [RpcMessageTypeValues]. Other
 /// values, such as `RpcMessageType('custom')`, are allowed unless the
@@ -561,8 +546,7 @@ abstract final class RpcGrpcStatusCodeValues {
 @Deprecated('Deprecated, no replacement at this time.')
 extension type const RpcMessageType(String value) implements String {}
 
-/// The values of [RpcAttributes.rpcMessageType] defined by the semantic
-/// conventions.
+/// The values of [Rpc.rpcMessageType] defined by the semantic conventions.
 @Deprecated('Deprecated, no replacement at this time.')
 abstract final class RpcMessageTypeValues {
   /// `SENT`
@@ -576,7 +560,7 @@ abstract final class RpcMessageTypeValues {
   static const values = <RpcMessageType>[sent, received];
 }
 
-/// A value of [RpcAttributes.rpcSystem].
+/// A value of [Rpc.rpcSystem].
 ///
 /// The semantic conventions define the values in [RpcSystemValues]. Other
 /// values, such as `RpcSystem('custom')`, are allowed unless the attribute's
@@ -585,8 +569,7 @@ abstract final class RpcMessageTypeValues {
 @Deprecated('Replaced by `rpc.system.name`.')
 extension type const RpcSystem(String value) implements String {}
 
-/// The values of [RpcAttributes.rpcSystem] defined by the semantic
-/// conventions.
+/// The values of [Rpc.rpcSystem] defined by the semantic conventions.
 @Deprecated('Replaced by `rpc.system.name`.')
 abstract final class RpcSystemValues {
   /// gRPC
@@ -623,7 +606,7 @@ abstract final class RpcSystemValues {
   ];
 }
 
-/// A value of [RpcAttributes.rpcSystemName].
+/// A value of [Rpc.rpcSystemName].
 ///
 /// The semantic conventions define the values in [RpcSystemNameValues]. Other
 /// values, such as `RpcSystemName('custom')`, are allowed unless the
@@ -631,8 +614,7 @@ abstract final class RpcSystemValues {
 /// value to use instead).
 extension type const RpcSystemName(String value) implements String {}
 
-/// The values of [RpcAttributes.rpcSystemName] defined by the semantic
-/// conventions.
+/// The values of [Rpc.rpcSystemName] defined by the semantic conventions.
 abstract final class RpcSystemNameValues {
   /// [gRPC](https://grpc.io/)
   static const grpc = RpcSystemName('grpc');

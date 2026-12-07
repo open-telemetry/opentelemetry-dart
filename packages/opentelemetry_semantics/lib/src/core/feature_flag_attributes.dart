@@ -14,13 +14,13 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const FeatureFlagAttributes<T extends Object>._(String name)
+extension type const FeatureFlag<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The unique identifier for the flag evaluation context. For example, the
   /// targeting key.
   ///
   /// Stability: release_candidate
-  static const featureFlagContextId = FeatureFlagAttributes<String>._(
+  static const featureFlagContextId = FeatureFlag<String>._(
     'feature_flag.context.id',
   );
 
@@ -28,7 +28,7 @@ extension type const FeatureFlagAttributes<T extends Object>._(String name)
   /// feature flag evaluation in human-readable form.
   ///
   /// Stability: release_candidate
-  static const featureFlagErrorMessage = FeatureFlagAttributes<String>._(
+  static const featureFlagErrorMessage = FeatureFlag<String>._(
     'feature_flag.error.message',
   );
 
@@ -36,8 +36,9 @@ extension type const FeatureFlagAttributes<T extends Object>._(String name)
   ///
   /// Stability: development
   @Deprecated('Replaced by `feature_flag.error.message`.')
-  static const featureFlagEvaluationErrorMessage =
-      FeatureFlagAttributes<String>._('feature_flag.evaluation.error.message');
+  static const featureFlagEvaluationErrorMessage = FeatureFlag<String>._(
+    'feature_flag.evaluation.error.message',
+  );
 
   /// Deprecated, use `feature_flag.result.reason` instead.
   ///
@@ -46,21 +47,19 @@ extension type const FeatureFlagAttributes<T extends Object>._(String name)
   /// Values: [FeatureFlagEvaluationReasonValues].
   @Deprecated('Replaced by `feature_flag.result.reason`.')
   static const featureFlagEvaluationReason =
-      FeatureFlagAttributes<FeatureFlagEvaluationReason>._(
+      FeatureFlag<FeatureFlagEvaluationReason>._(
         'feature_flag.evaluation.reason',
       );
 
   /// The lookup key of the feature flag.
   ///
   /// Stability: release_candidate
-  static const featureFlagKey = FeatureFlagAttributes<String>._(
-    'feature_flag.key',
-  );
+  static const featureFlagKey = FeatureFlag<String>._('feature_flag.key');
 
   /// Identifies the feature flag provider.
   ///
   /// Stability: release_candidate
-  static const featureFlagProviderName = FeatureFlagAttributes<String>._(
+  static const featureFlagProviderName = FeatureFlag<String>._(
     'feature_flag.provider.name',
   );
 
@@ -69,10 +68,9 @@ extension type const FeatureFlagAttributes<T extends Object>._(String name)
   /// Stability: release_candidate
   ///
   /// Values: [FeatureFlagResultReasonValues].
-  static const featureFlagResultReason =
-      FeatureFlagAttributes<FeatureFlagResultReason>._(
-        'feature_flag.result.reason',
-      );
+  static const featureFlagResultReason = FeatureFlag<FeatureFlagResultReason>._(
+    'feature_flag.result.reason',
+  );
 
   /// The evaluated value of the feature flag.
   ///
@@ -88,7 +86,7 @@ extension type const FeatureFlagAttributes<T extends Object>._(String name)
   /// this.
   ///
   /// Stability: release_candidate
-  static const featureFlagResultValue = FeatureFlagAttributes<Object>._(
+  static const featureFlagResultValue = FeatureFlag<Object>._(
     'feature_flag.result.value',
   );
 
@@ -101,7 +99,7 @@ extension type const FeatureFlagAttributes<T extends Object>._(String name)
   /// For example, the variant `red` maybe be used for the value `#c05543`.
   ///
   /// Stability: release_candidate
-  static const featureFlagResultVariant = FeatureFlagAttributes<String>._(
+  static const featureFlagResultVariant = FeatureFlag<String>._(
     'feature_flag.result.variant',
   );
 
@@ -110,15 +108,13 @@ extension type const FeatureFlagAttributes<T extends Object>._(String name)
   /// which the feature flag belongs.
   ///
   /// Stability: release_candidate
-  static const featureFlagSetId = FeatureFlagAttributes<String>._(
-    'feature_flag.set.id',
-  );
+  static const featureFlagSetId = FeatureFlag<String>._('feature_flag.set.id');
 
   /// Deprecated, use `feature_flag.result.variant` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `feature_flag.result.variant`.')
-  static const featureFlagVariant = FeatureFlagAttributes<String>._(
+  static const featureFlagVariant = FeatureFlag<String>._(
     'feature_flag.variant',
   );
 
@@ -126,12 +122,12 @@ extension type const FeatureFlagAttributes<T extends Object>._(String name)
   /// stable value which uniquely identifies the ruleset.
   ///
   /// Stability: release_candidate
-  static const featureFlagVersion = FeatureFlagAttributes<String>._(
+  static const featureFlagVersion = FeatureFlag<String>._(
     'feature_flag.version',
   );
 }
 
-/// A value of [FeatureFlagAttributes.featureFlagEvaluationReason].
+/// A value of [FeatureFlag.featureFlagEvaluationReason].
 ///
 /// The semantic conventions define the values in
 /// [FeatureFlagEvaluationReasonValues]. Other values, such as
@@ -142,8 +138,8 @@ extension type const FeatureFlagAttributes<T extends Object>._(String name)
 extension type const FeatureFlagEvaluationReason(String value)
     implements String {}
 
-/// The values of [FeatureFlagAttributes.featureFlagEvaluationReason] defined
-/// by the semantic conventions.
+/// The values of [FeatureFlag.featureFlagEvaluationReason] defined by the
+/// semantic conventions.
 @Deprecated('Replaced by `feature_flag.result.reason`.')
 abstract final class FeatureFlagEvaluationReasonValues {
   /// The resolved value is static (no dynamic evaluation).
@@ -191,7 +187,7 @@ abstract final class FeatureFlagEvaluationReasonValues {
   ];
 }
 
-/// A value of [FeatureFlagAttributes.featureFlagResultReason].
+/// A value of [FeatureFlag.featureFlagResultReason].
 ///
 /// The semantic conventions define the values in
 /// [FeatureFlagResultReasonValues]. Other values, such as
@@ -200,8 +196,8 @@ abstract final class FeatureFlagEvaluationReasonValues {
 /// instead).
 extension type const FeatureFlagResultReason(String value) implements String {}
 
-/// The values of [FeatureFlagAttributes.featureFlagResultReason] defined by
-/// the semantic conventions.
+/// The values of [FeatureFlag.featureFlagResultReason] defined by the semantic
+/// conventions.
 abstract final class FeatureFlagResultReasonValues {
   /// The resolved value is static (no dynamic evaluation).
   static const static = FeatureFlagResultReason('static');

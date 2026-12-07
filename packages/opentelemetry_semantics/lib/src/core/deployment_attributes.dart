@@ -14,13 +14,13 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DeploymentAttributes<T extends Object>._(String name)
+extension type const Deployment<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `deployment.environment.name` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `deployment.environment.name`.')
-  static const deploymentEnvironment = DeploymentAttributes<String>._(
+  static const deploymentEnvironment = Deployment<String>._(
     'deployment.environment',
   );
 
@@ -43,33 +43,29 @@ extension type const DeploymentAttributes<T extends Object>._(String name)
   ///
   /// Values: [DeploymentEnvironmentNameValues].
   static const deploymentEnvironmentName =
-      DeploymentAttributes<DeploymentEnvironmentName>._(
-        'deployment.environment.name',
-      );
+      Deployment<DeploymentEnvironmentName>._('deployment.environment.name');
 
   /// The ID of the deployment.
   ///
   /// Stability: development
-  static const deploymentId = DeploymentAttributes<String>._('deployment.id');
+  static const deploymentId = Deployment<String>._('deployment.id');
 
   /// The name of the deployment.
   ///
   /// Stability: development
-  static const deploymentName = DeploymentAttributes<String>._(
-    'deployment.name',
-  );
+  static const deploymentName = Deployment<String>._('deployment.name');
 
   /// The status of the deployment.
   ///
   /// Stability: development
   ///
   /// Values: [DeploymentStatusValues].
-  static const deploymentStatus = DeploymentAttributes<DeploymentStatus>._(
+  static const deploymentStatus = Deployment<DeploymentStatus>._(
     'deployment.status',
   );
 }
 
-/// A value of [DeploymentAttributes.deploymentEnvironmentName].
+/// A value of [Deployment.deploymentEnvironmentName].
 ///
 /// The semantic conventions define the values in
 /// [DeploymentEnvironmentNameValues]. Other values, such as
@@ -79,8 +75,8 @@ extension type const DeploymentAttributes<T extends Object>._(String name)
 extension type const DeploymentEnvironmentName(String value)
     implements String {}
 
-/// The values of [DeploymentAttributes.deploymentEnvironmentName] defined by
-/// the semantic conventions.
+/// The values of [Deployment.deploymentEnvironmentName] defined by the
+/// semantic conventions.
 abstract final class DeploymentEnvironmentNameValues {
   /// Production environment
   static const production = DeploymentEnvironmentName('production');
@@ -104,7 +100,7 @@ abstract final class DeploymentEnvironmentNameValues {
   ];
 }
 
-/// A value of [DeploymentAttributes.deploymentStatus].
+/// A value of [Deployment.deploymentStatus].
 ///
 /// The semantic conventions define the values in [DeploymentStatusValues].
 /// Other values, such as `DeploymentStatus('custom')`, are allowed unless the
@@ -112,8 +108,8 @@ abstract final class DeploymentEnvironmentNameValues {
 /// value to use instead).
 extension type const DeploymentStatus(String value) implements String {}
 
-/// The values of [DeploymentAttributes.deploymentStatus] defined by the
-/// semantic conventions.
+/// The values of [Deployment.deploymentStatus] defined by the semantic
+/// conventions.
 abstract final class DeploymentStatusValues {
   /// failed
   static const failed = DeploymentStatus('failed');

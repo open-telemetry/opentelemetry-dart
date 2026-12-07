@@ -14,23 +14,22 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const RocketmqAttributes<T extends Object>._(String name)
+extension type const Rocketmq<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Model of message consumption. This only applies to consumer spans.
   ///
   /// Stability: development
   ///
   /// Values: [RocketmqConsumptionModelValues].
-  static const rocketmqConsumptionModel =
-      RocketmqAttributes<RocketmqConsumptionModel>._(
-        'rocketmq.consumption_model',
-      );
+  static const rocketmqConsumptionModel = Rocketmq<RocketmqConsumptionModel>._(
+    'rocketmq.consumption_model',
+  );
 
   /// The delay time level for delay message, which determines the message
   /// delay time.
   ///
   /// Stability: development
-  static const rocketmqMessageDelayTimeLevel = RocketmqAttributes<int>._(
+  static const rocketmqMessageDelayTimeLevel = Rocketmq<int>._(
     'rocketmq.message.delay_time_level',
   );
 
@@ -38,7 +37,7 @@ extension type const RocketmqAttributes<T extends Object>._(String name)
   /// delivered to consumer.
   ///
   /// Stability: development
-  static const rocketmqMessageDeliveryTimestamp = RocketmqAttributes<int>._(
+  static const rocketmqMessageDeliveryTimestamp = Rocketmq<int>._(
     'rocketmq.message.delivery_timestamp',
   );
 
@@ -47,30 +46,28 @@ extension type const RocketmqAttributes<T extends Object>._(String name)
   /// group.
   ///
   /// Stability: development
-  static const rocketmqMessageGroup = RocketmqAttributes<String>._(
+  static const rocketmqMessageGroup = Rocketmq<String>._(
     'rocketmq.message.group',
   );
 
   /// Key(s) of message, another way to mark message besides message ID.
   ///
   /// Stability: development
-  static const rocketmqMessageKeys = RocketmqAttributes<List<String>>._(
+  static const rocketmqMessageKeys = Rocketmq<List<String>>._(
     'rocketmq.message.keys',
   );
 
   /// The secondary classifier of message besides topic.
   ///
   /// Stability: development
-  static const rocketmqMessageTag = RocketmqAttributes<String>._(
-    'rocketmq.message.tag',
-  );
+  static const rocketmqMessageTag = Rocketmq<String>._('rocketmq.message.tag');
 
   /// Type of message.
   ///
   /// Stability: development
   ///
   /// Values: [RocketmqMessageTypeValues].
-  static const rocketmqMessageType = RocketmqAttributes<RocketmqMessageType>._(
+  static const rocketmqMessageType = Rocketmq<RocketmqMessageType>._(
     'rocketmq.message.type',
   );
 
@@ -78,12 +75,10 @@ extension type const RocketmqAttributes<T extends Object>._(String name)
   /// individual.
   ///
   /// Stability: development
-  static const rocketmqNamespace = RocketmqAttributes<String>._(
-    'rocketmq.namespace',
-  );
+  static const rocketmqNamespace = Rocketmq<String>._('rocketmq.namespace');
 }
 
-/// A value of [RocketmqAttributes.rocketmqConsumptionModel].
+/// A value of [Rocketmq.rocketmqConsumptionModel].
 ///
 /// The semantic conventions define the values in
 /// [RocketmqConsumptionModelValues]. Other values, such as
@@ -92,8 +87,8 @@ extension type const RocketmqAttributes<T extends Object>._(String name)
 /// instead).
 extension type const RocketmqConsumptionModel(String value) implements String {}
 
-/// The values of [RocketmqAttributes.rocketmqConsumptionModel] defined by the
-/// semantic conventions.
+/// The values of [Rocketmq.rocketmqConsumptionModel] defined by the semantic
+/// conventions.
 abstract final class RocketmqConsumptionModelValues {
   /// Clustering consumption model
   static const clustering = RocketmqConsumptionModel('clustering');
@@ -106,7 +101,7 @@ abstract final class RocketmqConsumptionModelValues {
   static const values = <RocketmqConsumptionModel>[clustering, broadcasting];
 }
 
-/// A value of [RocketmqAttributes.rocketmqMessageType].
+/// A value of [Rocketmq.rocketmqMessageType].
 ///
 /// The semantic conventions define the values in [RocketmqMessageTypeValues].
 /// Other values, such as `RocketmqMessageType('custom')`, are allowed unless
@@ -114,8 +109,8 @@ abstract final class RocketmqConsumptionModelValues {
 /// value to use instead).
 extension type const RocketmqMessageType(String value) implements String {}
 
-/// The values of [RocketmqAttributes.rocketmqMessageType] defined by the
-/// semantic conventions.
+/// The values of [Rocketmq.rocketmqMessageType] defined by the semantic
+/// conventions.
 abstract final class RocketmqMessageTypeValues {
   /// Normal message
   static const normal = RocketmqMessageType('normal');

@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OpentracingAttributes<T extends Object>._(String name)
+extension type const Opentracing<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Parent-child Reference type
   ///
@@ -26,12 +26,12 @@ extension type const OpentracingAttributes<T extends Object>._(String name)
   @Deprecated(
     'OpenTracing compatibility requirements are [deprecated in OpenTelemetry Specification](https://opentelemetry.io/docs/specs/otel/compatibility/opentracing/)',
   )
-  static const opentracingRefType = OpentracingAttributes<OpentracingRefType>._(
+  static const opentracingRefType = Opentracing<OpentracingRefType>._(
     'opentracing.ref_type',
   );
 }
 
-/// A value of [OpentracingAttributes.opentracingRefType].
+/// A value of [Opentracing.opentracingRefType].
 ///
 /// The semantic conventions define the values in [OpentracingRefTypeValues].
 /// Other values, such as `OpentracingRefType('custom')`, are allowed unless
@@ -42,8 +42,8 @@ extension type const OpentracingAttributes<T extends Object>._(String name)
 )
 extension type const OpentracingRefType(String value) implements String {}
 
-/// The values of [OpentracingAttributes.opentracingRefType] defined by the
-/// semantic conventions.
+/// The values of [Opentracing.opentracingRefType] defined by the semantic
+/// conventions.
 @Deprecated(
   'OpenTracing compatibility requirements are [deprecated in OpenTelemetry Specification](https://opentelemetry.io/docs/specs/otel/compatibility/opentracing/)',
 )

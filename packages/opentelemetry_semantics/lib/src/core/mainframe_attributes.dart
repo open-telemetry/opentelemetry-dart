@@ -14,13 +14,11 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const MainframeAttributes<T extends Object>._(String name)
+extension type const Mainframe<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Name of the logical partition that hosts a systems with a mainframe
   /// operating system.
   ///
   /// Stability: development
-  static const mainframeLparName = MainframeAttributes<String>._(
-    'mainframe.lpar.name',
-  );
+  static const mainframeLparName = Mainframe<String>._('mainframe.lpar.name');
 }

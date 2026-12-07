@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ArtifactAttributes<T extends Object>._(String name)
+extension type const Artifact<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The provenance filename of the built attestation which directly relates
   /// to the build artifact filename. This filename SHOULD accompany the
@@ -23,7 +23,7 @@ extension type const ArtifactAttributes<T extends Object>._(String name)
   ///  specification for more information.
   ///
   /// Stability: development
-  static const artifactAttestationFilename = ArtifactAttributes<String>._(
+  static const artifactAttestationFilename = Artifact<String>._(
     'artifact.attestation.filename',
   );
 
@@ -34,7 +34,7 @@ extension type const ArtifactAttributes<T extends Object>._(String name)
   ///  also refer to this as the **digest**.
   ///
   /// Stability: development
-  static const artifactAttestationHash = ArtifactAttributes<String>._(
+  static const artifactAttestationHash = Artifact<String>._(
     'artifact.attestation.hash',
   );
 
@@ -42,7 +42,7 @@ extension type const ArtifactAttributes<T extends Object>._(String name)
   /// [software attestation](https://slsa.dev/attestation-model).
   ///
   /// Stability: development
-  static const artifactAttestationId = ArtifactAttributes<String>._(
+  static const artifactAttestationId = Artifact<String>._(
     'artifact.attestation.id',
   );
 
@@ -58,9 +58,7 @@ extension type const ArtifactAttributes<T extends Object>._(String name)
   /// for others, but that is not a guarantee.
   ///
   /// Stability: development
-  static const artifactFilename = ArtifactAttributes<String>._(
-    'artifact.filename',
-  );
+  static const artifactFilename = Artifact<String>._('artifact.filename');
 
   /// The full
   /// [hash value (see glossary)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf)
@@ -77,19 +75,17 @@ extension type const ArtifactAttributes<T extends Object>._(String name)
   /// deem necessary.
   ///
   /// Stability: development
-  static const artifactHash = ArtifactAttributes<String>._('artifact.hash');
+  static const artifactHash = Artifact<String>._('artifact.hash');
 
   /// The [Package URL](https://github.com/package-url/purl-spec) of the
   /// [package artifact](https://slsa.dev/spec/v1.0/terminology#package-model)
   /// provides a standard way to identify and locate the packaged artifact.
   ///
   /// Stability: development
-  static const artifactPurl = ArtifactAttributes<String>._('artifact.purl');
+  static const artifactPurl = Artifact<String>._('artifact.purl');
 
   /// The version of the artifact.
   ///
   /// Stability: development
-  static const artifactVersion = ArtifactAttributes<String>._(
-    'artifact.version',
-  );
+  static const artifactVersion = Artifact<String>._('artifact.version');
 }

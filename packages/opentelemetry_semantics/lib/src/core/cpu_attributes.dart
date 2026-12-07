@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CpuAttributes<T extends Object>._(String name)
+extension type const Cpu<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The identifier of a logical execution target (CPU) as seen by the
   /// operating system, in the range `[0..n-1]`.
@@ -25,17 +25,17 @@ extension type const CpuAttributes<T extends Object>._(String name)
   /// CPUs for the system to use.
   ///
   /// Stability: release_candidate
-  static const cpuLogicalNumber = CpuAttributes<int>._('cpu.logical_number');
+  static const cpuLogicalNumber = Cpu<int>._('cpu.logical_number');
 
   /// The mode of the CPU
   ///
   /// Stability: release_candidate
   ///
   /// Values: [CpuModeValues].
-  static const cpuMode = CpuAttributes<CpuMode>._('cpu.mode');
+  static const cpuMode = Cpu<CpuMode>._('cpu.mode');
 }
 
-/// A value of [CpuAttributes.cpuMode].
+/// A value of [Cpu.cpuMode].
 ///
 /// The semantic conventions define the values in [CpuModeValues]. Other
 /// values, such as `CpuMode('custom')`, are allowed unless the attribute's
@@ -43,7 +43,7 @@ extension type const CpuAttributes<T extends Object>._(String name)
 /// instead).
 extension type const CpuMode(String value) implements String {}
 
-/// The values of [CpuAttributes.cpuMode] defined by the semantic conventions.
+/// The values of [Cpu.cpuMode] defined by the semantic conventions.
 abstract final class CpuModeValues {
   /// User
   static const user = CpuMode('user');

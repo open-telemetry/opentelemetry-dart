@@ -14,13 +14,13 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const MessageAttributes<T extends Object>._(String name)
+extension type const Message<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Deprecated, no replacement at this time.')
-  static const messageCompressedSize = MessageAttributes<int>._(
+  static const messageCompressedSize = Message<int>._(
     'message.compressed_size',
   );
 
@@ -28,7 +28,7 @@ extension type const MessageAttributes<T extends Object>._(String name)
   ///
   /// Stability: development
   @Deprecated('Deprecated, no replacement at this time.')
-  static const messageId = MessageAttributes<int>._('message.id');
+  static const messageId = Message<int>._('message.id');
 
   /// Deprecated, no replacement at this time.
   ///
@@ -36,18 +36,18 @@ extension type const MessageAttributes<T extends Object>._(String name)
   ///
   /// Values: [MessageTypeValues].
   @Deprecated('Deprecated, no replacement at this time.')
-  static const messageType = MessageAttributes<MessageType>._('message.type');
+  static const messageType = Message<MessageType>._('message.type');
 
   /// Deprecated, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Deprecated, no replacement at this time.')
-  static const messageUncompressedSize = MessageAttributes<int>._(
+  static const messageUncompressedSize = Message<int>._(
     'message.uncompressed_size',
   );
 }
 
-/// A value of [MessageAttributes.messageType].
+/// A value of [Message.messageType].
 ///
 /// The semantic conventions define the values in [MessageTypeValues]. Other
 /// values, such as `MessageType('custom')`, are allowed unless the attribute's
@@ -56,8 +56,7 @@ extension type const MessageAttributes<T extends Object>._(String name)
 @Deprecated('Deprecated, no replacement at this time.')
 extension type const MessageType(String value) implements String {}
 
-/// The values of [MessageAttributes.messageType] defined by the semantic
-/// conventions.
+/// The values of [Message.messageType] defined by the semantic conventions.
 @Deprecated('Deprecated, no replacement at this time.')
 abstract final class MessageTypeValues {
   /// `SENT`

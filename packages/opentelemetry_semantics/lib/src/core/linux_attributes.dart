@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const LinuxAttributes<T extends Object>._(String name)
+extension type const Linux<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The Linux Slab memory state
   ///
@@ -22,12 +22,12 @@ extension type const LinuxAttributes<T extends Object>._(String name)
   ///
   /// Values: [LinuxMemorySlabStateValues].
   @Deprecated('Replaced by `system.memory.linux.slab.state`.')
-  static const linuxMemorySlabState = LinuxAttributes<LinuxMemorySlabState>._(
+  static const linuxMemorySlabState = Linux<LinuxMemorySlabState>._(
     'linux.memory.slab.state',
   );
 }
 
-/// A value of [LinuxAttributes.linuxMemorySlabState].
+/// A value of [Linux.linuxMemorySlabState].
 ///
 /// The semantic conventions define the values in [LinuxMemorySlabStateValues].
 /// Other values, such as `LinuxMemorySlabState('custom')`, are allowed unless
@@ -36,8 +36,8 @@ extension type const LinuxAttributes<T extends Object>._(String name)
 @Deprecated('Replaced by `system.memory.linux.slab.state`.')
 extension type const LinuxMemorySlabState(String value) implements String {}
 
-/// The values of [LinuxAttributes.linuxMemorySlabState] defined by the
-/// semantic conventions.
+/// The values of [Linux.linuxMemorySlabState] defined by the semantic
+/// conventions.
 @Deprecated('Replaced by `system.memory.linux.slab.state`.')
 abstract final class LinuxMemorySlabStateValues {
   /// `reclaimable`

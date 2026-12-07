@@ -11,19 +11,20 @@ import 'package:test/test.dart';
 void main() {
   group('keys', () {
     test('are their attribute names', () {
-      expect(DbAttributes.dbSystemName, 'db.system.name');
-      expect(HttpAttributes.httpRequestMethod.name, 'http.request.method');
-      expect(ServiceAttributes.serviceName, 'service.name');
+      expect(Db.dbSystemName, 'db.system.name');
+      expect(Http.httpRequestMethod.name, 'http.request.method');
+      expect(Service.serviceName, 'service.name');
     });
 
     test('are typed by their value type', () {
       // Extension types are erased at runtime, so `isA` cannot check this.
       // These assignments only compile with the right static key types.
-      const AttributeKey<DbSystemName> system = DbAttributes.dbSystemName;
-      const AttributeKey<String> service = ServiceAttributes.serviceName;
-      const AttributeKey<int> status = HttpAttributes.httpResponseStatusCode;
-      final AttributeKey<List<String>> header =
-          HttpAttributes.httpRequestHeader('accept');
+      const AttributeKey<DbSystemName> system = Db.dbSystemName;
+      const AttributeKey<String> service = Service.serviceName;
+      const AttributeKey<int> status = Http.httpResponseStatusCode;
+      final AttributeKey<List<String>> header = Http.httpRequestHeader(
+        'accept',
+      );
       const DbSystemName value = DbSystemNameValues.postgresql;
       expect(
         [system, service, status, header, value],
@@ -37,9 +38,17 @@ void main() {
       );
     });
 
+    test('keep an Attributes suffix on namespaces that clash with common '
+        'types', () {
+      // `Error` and `Exception` are dart:core types, `File` a dart:io one.
+      expect(ErrorAttributes.errorType, 'error.type');
+      expect(ExceptionAttributes.exceptionMessage, 'exception.message');
+      expect(FileAttributes.filePath, 'file.path');
+    });
+
     test('can be used as map keys next to plain strings', () {
       final attributes = <String, Object>{
-        DbAttributes.dbSystemName: DbSystemNameValues.postgresql,
+        Db.dbSystemName: DbSystemNameValues.postgresql,
       };
       expect(attributes['db.system.name'], 'postgresql');
     });
@@ -48,21 +57,18 @@ void main() {
   group('template keys', () {
     test('complete the attribute name', () {
       // Kubernetes label keys are case-sensitive: kept as they are.
-      expect(K8sAttributes.k8sPodLabel('App.Tier'), 'k8s.pod.label.App.Tier');
+      expect(K8s.k8sPodLabel('App.Tier'), 'k8s.pod.label.App.Tier');
     });
 
     test('lowercase the key when the conventions require it', () {
       expect(
-        HttpAttributes.httpRequestHeader('Content-Type'),
+        Http.httpRequestHeader('Content-Type'),
         'http.request.header.content-type',
       );
-      expect(
-        RpcAttributes.rpcResponseTrailer('X-Trace'),
-        'rpc.response.trailer.x-trace',
-      );
+      expect(Rpc.rpcResponseTrailer('X-Trace'), 'rpc.response.trailer.x-trace');
       // Deprecated; required lowercase in the conventions it comes from.
       expect(
-        RpcAttributes.rpcGrpcRequestMetadata('My-Key'),
+        Rpc.rpcGrpcRequestMetadata('My-Key'),
         'rpc.grpc.request.metadata.my-key',
       );
     });
@@ -107,7 +113,7 @@ void main() {
 
   group('deprecated members', () {
     test('are still generated', () {
-      expect(HttpAttributes.httpMethod, 'http.method');
+      expect(Http.httpMethod, 'http.method');
       expect(OsTypeValues.zOs, 'z_os');
     });
 
@@ -134,19 +140,19 @@ void main() {
   group('client library', () {
     test('has the client-owned attributes', () {
       expect(
-        client.BrowserClientAttributes.browserNavigationType,
+        client.BrowserClient.browserNavigationType,
         'browser.navigation.type',
       );
       expect(client.BrowserClientNavigationTypeValues.push, 'push');
       // Compiles only with the right static key type (see 'keys' above).
       const AttributeKey<client.BrowserClientNavigationType> key =
-          client.BrowserClientAttributes.browserNavigationType;
+          client.BrowserClient.browserNavigationType;
       expect(key, 'browser.navigation.type');
     });
 
     test('put Client after the root namespace in type names', () {
-      expect(client.EnduserClientAttributes.enduserId, 'enduser.id');
-      expect(BrowserAttributes.browserLanguage, 'browser.language');
+      expect(client.EnduserClient.enduserId, 'enduser.id');
+      expect(Browser.browserLanguage, 'browser.language');
     });
   });
 }

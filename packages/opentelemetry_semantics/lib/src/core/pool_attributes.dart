@@ -14,11 +14,11 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const PoolAttributes<T extends Object>._(String name)
+extension type const Pool<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `db.client.connection.pool.name` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `db.client.connection.pool.name`.')
-  static const poolName = PoolAttributes<String>._('pool.name');
+  static const poolName = Pool<String>._('pool.name');
 }

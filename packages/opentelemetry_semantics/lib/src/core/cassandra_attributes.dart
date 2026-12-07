@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CassandraAttributes<T extends Object>._(String name)
+extension type const Cassandra<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The consistency level of the query. Based on consistency values from
   /// [CQL](https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/dml/dmlConfigConsistency.html)
@@ -24,21 +24,19 @@ extension type const CassandraAttributes<T extends Object>._(String name)
   ///
   /// Values: [CassandraConsistencyLevelValues].
   static const cassandraConsistencyLevel =
-      CassandraAttributes<CassandraConsistencyLevel>._(
-        'cassandra.consistency.level',
-      );
+      Cassandra<CassandraConsistencyLevel>._('cassandra.consistency.level');
 
   /// The data center of the coordinating node for a query.
   ///
   /// Stability: development
-  static const cassandraCoordinatorDc = CassandraAttributes<String>._(
+  static const cassandraCoordinatorDc = Cassandra<String>._(
     'cassandra.coordinator.dc',
   );
 
   /// The ID of the coordinating node for a query.
   ///
   /// Stability: development
-  static const cassandraCoordinatorId = CassandraAttributes<String>._(
+  static const cassandraCoordinatorId = Cassandra<String>._(
     'cassandra.coordinator.id',
   );
 
@@ -46,14 +44,12 @@ extension type const CassandraAttributes<T extends Object>._(String name)
   /// once.
   ///
   /// Stability: development
-  static const cassandraPageSize = CassandraAttributes<int>._(
-    'cassandra.page.size',
-  );
+  static const cassandraPageSize = Cassandra<int>._('cassandra.page.size');
 
   /// Whether or not the query is idempotent.
   ///
   /// Stability: development
-  static const cassandraQueryIdempotent = CassandraAttributes<bool>._(
+  static const cassandraQueryIdempotent = Cassandra<bool>._(
     'cassandra.query.idempotent',
   );
 
@@ -61,12 +57,12 @@ extension type const CassandraAttributes<T extends Object>._(String name)
   /// the query was not executed speculatively.
   ///
   /// Stability: development
-  static const cassandraSpeculativeExecutionCount = CassandraAttributes<int>._(
+  static const cassandraSpeculativeExecutionCount = Cassandra<int>._(
     'cassandra.speculative_execution.count',
   );
 }
 
-/// A value of [CassandraAttributes.cassandraConsistencyLevel].
+/// A value of [Cassandra.cassandraConsistencyLevel].
 ///
 /// The semantic conventions define the values in
 /// [CassandraConsistencyLevelValues]. Other values, such as
@@ -76,8 +72,8 @@ extension type const CassandraAttributes<T extends Object>._(String name)
 extension type const CassandraConsistencyLevel(String value)
     implements String {}
 
-/// The values of [CassandraAttributes.cassandraConsistencyLevel] defined by
-/// the semantic conventions.
+/// The values of [Cassandra.cassandraConsistencyLevel] defined by the semantic
+/// conventions.
 abstract final class CassandraConsistencyLevelValues {
   /// All
   static const all = CassandraConsistencyLevel('all');

@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OracleAttributes<T extends Object>._(String name)
+extension type const Oracle<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The database domain associated with the connection.
   ///
@@ -29,7 +29,7 @@ extension type const OracleAttributes<T extends Object>._(String name)
   /// (alphanumeric ASCII characters) separated by periods.
   ///
   /// Stability: release_candidate
-  static const oracleDbDomain = OracleAttributes<String>._('oracle.db.domain');
+  static const oracleDbDomain = Oracle<String>._('oracle.db.domain');
 
   /// The instance name associated with the connection in an Oracle Real
   /// Application Clusters environment.
@@ -41,7 +41,7 @@ extension type const OracleAttributes<T extends Object>._(String name)
   /// defaults to the `oracle.db.name`.
   ///
   /// Stability: release_candidate
-  static const oracleDbInstanceName = OracleAttributes<String>._(
+  static const oracleDbInstanceName = Oracle<String>._(
     'oracle.db.instance.name',
   );
 
@@ -51,7 +51,7 @@ extension type const OracleAttributes<T extends Object>._(String name)
   /// exposed in `v$parameter`.
   ///
   /// Stability: release_candidate
-  static const oracleDbName = OracleAttributes<String>._('oracle.db.name');
+  static const oracleDbName = Oracle<String>._('oracle.db.name');
 
   /// The pluggable database (PDB) name associated with the connection.
   ///
@@ -64,7 +64,7 @@ extension type const OracleAttributes<T extends Object>._(String name)
   /// establishment.
   ///
   /// Stability: release_candidate
-  static const oracleDbPdb = OracleAttributes<String>._('oracle.db.pdb');
+  static const oracleDbPdb = Oracle<String>._('oracle.db.pdb');
 
   /// The service name currently associated with the database connection.
   ///
@@ -79,7 +79,5 @@ extension type const OracleAttributes<T extends Object>._(String name)
   /// service name originally provided at connection establishment.
   ///
   /// Stability: release_candidate
-  static const oracleDbService = OracleAttributes<String>._(
-    'oracle.db.service',
-  );
+  static const oracleDbService = Oracle<String>._('oracle.db.service');
 }

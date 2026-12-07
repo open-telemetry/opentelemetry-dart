@@ -14,19 +14,19 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ProfileAttributes<T extends Object>._(String name)
+extension type const Profile<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Describes the interpreter or compiler of a single frame.
   ///
   /// Stability: development
   ///
   /// Values: [ProfileFrameTypeValues].
-  static const profileFrameType = ProfileAttributes<ProfileFrameType>._(
+  static const profileFrameType = Profile<ProfileFrameType>._(
     'profile.frame.type',
   );
 }
 
-/// A value of [ProfileAttributes.profileFrameType].
+/// A value of [Profile.profileFrameType].
 ///
 /// The semantic conventions define the values in [ProfileFrameTypeValues].
 /// Other values, such as `ProfileFrameType('custom')`, are allowed unless the
@@ -34,7 +34,7 @@ extension type const ProfileAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const ProfileFrameType(String value) implements String {}
 
-/// The values of [ProfileAttributes.profileFrameType] defined by the semantic
+/// The values of [Profile.profileFrameType] defined by the semantic
 /// conventions.
 abstract final class ProfileFrameTypeValues {
   /// [.NET](https://wikipedia.org/wiki/.NET)

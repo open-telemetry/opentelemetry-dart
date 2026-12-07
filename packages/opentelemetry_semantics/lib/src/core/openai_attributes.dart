@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OpenaiAttributes<T extends Object>._(String name)
+extension type const Openai<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The type of OpenAI API being used.
   ///
@@ -24,9 +24,7 @@ extension type const OpenaiAttributes<T extends Object>._(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const openaiApiType = OpenaiAttributes<OpenaiApiType>._(
-    'openai.api.type',
-  );
+  static const openaiApiType = Openai<OpenaiApiType>._('openai.api.type');
 
   /// The service tier requested. May be a specific tier, default, or auto.
   ///
@@ -36,10 +34,9 @@ extension type const OpenaiAttributes<T extends Object>._(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const openaiRequestServiceTier =
-      OpenaiAttributes<OpenaiRequestServiceTier>._(
-        'openai.request.service_tier',
-      );
+  static const openaiRequestServiceTier = Openai<OpenaiRequestServiceTier>._(
+    'openai.request.service_tier',
+  );
 
   /// The service tier used for the response.
   ///
@@ -47,7 +44,7 @@ extension type const OpenaiAttributes<T extends Object>._(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const openaiResponseServiceTier = OpenaiAttributes<String>._(
+  static const openaiResponseServiceTier = Openai<String>._(
     'openai.response.service_tier',
   );
 
@@ -58,12 +55,12 @@ extension type const OpenaiAttributes<T extends Object>._(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
   )
-  static const openaiResponseSystemFingerprint = OpenaiAttributes<String>._(
+  static const openaiResponseSystemFingerprint = Openai<String>._(
     'openai.response.system_fingerprint',
   );
 }
 
-/// A value of [OpenaiAttributes.openaiApiType].
+/// A value of [Openai.openaiApiType].
 ///
 /// The semantic conventions define the values in [OpenaiApiTypeValues]. Other
 /// values, such as `OpenaiApiType('custom')`, are allowed unless the
@@ -74,8 +71,7 @@ extension type const OpenaiAttributes<T extends Object>._(String name)
 )
 extension type const OpenaiApiType(String value) implements String {}
 
-/// The values of [OpenaiAttributes.openaiApiType] defined by the semantic
-/// conventions.
+/// The values of [Openai.openaiApiType] defined by the semantic conventions.
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
@@ -95,7 +91,7 @@ abstract final class OpenaiApiTypeValues {
   static const values = <OpenaiApiType>[chatCompletions, responses];
 }
 
-/// A value of [OpenaiAttributes.openaiRequestServiceTier].
+/// A value of [Openai.openaiRequestServiceTier].
 ///
 /// The semantic conventions define the values in
 /// [OpenaiRequestServiceTierValues]. Other values, such as
@@ -107,8 +103,8 @@ abstract final class OpenaiApiTypeValues {
 )
 extension type const OpenaiRequestServiceTier(String value) implements String {}
 
-/// The values of [OpenaiAttributes.openaiRequestServiceTier] defined by the
-/// semantic conventions.
+/// The values of [Openai.openaiRequestServiceTier] defined by the semantic
+/// conventions.
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )

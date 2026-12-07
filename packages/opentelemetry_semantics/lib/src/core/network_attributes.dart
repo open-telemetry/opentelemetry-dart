@@ -14,36 +14,28 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const NetworkAttributes<T extends Object>._(String name)
+extension type const Network<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The ISO 3166-1 alpha-2 2-character country code associated with the
   /// mobile carrier network.
   ///
   /// Stability: development
-  static const networkCarrierIcc = NetworkAttributes<String>._(
-    'network.carrier.icc',
-  );
+  static const networkCarrierIcc = Network<String>._('network.carrier.icc');
 
   /// The mobile carrier country code.
   ///
   /// Stability: development
-  static const networkCarrierMcc = NetworkAttributes<String>._(
-    'network.carrier.mcc',
-  );
+  static const networkCarrierMcc = Network<String>._('network.carrier.mcc');
 
   /// The mobile carrier network code.
   ///
   /// Stability: development
-  static const networkCarrierMnc = NetworkAttributes<String>._(
-    'network.carrier.mnc',
-  );
+  static const networkCarrierMnc = Network<String>._('network.carrier.mnc');
 
   /// The name of the mobile carrier.
   ///
   /// Stability: development
-  static const networkCarrierName = NetworkAttributes<String>._(
-    'network.carrier.name',
-  );
+  static const networkCarrierName = Network<String>._('network.carrier.name');
 
   /// The state of network connection
   ///
@@ -53,8 +45,9 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// Stability: release_candidate
   ///
   /// Values: [NetworkConnectionStateValues].
-  static const networkConnectionState =
-      NetworkAttributes<NetworkConnectionState>._('network.connection.state');
+  static const networkConnectionState = Network<NetworkConnectionState>._(
+    'network.connection.state',
+  );
 
   /// This describes more details regarding the connection.type. It may be the
   /// type of cell technology connection, but it could be used for describing
@@ -63,23 +56,23 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [NetworkConnectionSubtypeValues].
-  static const networkConnectionSubtype =
-      NetworkAttributes<NetworkConnectionSubtype>._(
-        'network.connection.subtype',
-      );
+  static const networkConnectionSubtype = Network<NetworkConnectionSubtype>._(
+    'network.connection.subtype',
+  );
 
   /// The internet connection type.
   ///
   /// Stability: development
   ///
   /// Values: [NetworkConnectionTypeValues].
-  static const networkConnectionType =
-      NetworkAttributes<NetworkConnectionType>._('network.connection.type');
+  static const networkConnectionType = Network<NetworkConnectionType>._(
+    'network.connection.type',
+  );
 
   /// The network interface name.
   ///
   /// Stability: release_candidate
-  static const networkInterfaceName = NetworkAttributes<String>._(
+  static const networkInterfaceName = Network<String>._(
     'network.interface.name',
   );
 
@@ -90,7 +83,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// Stability: release_candidate
   ///
   /// Values: [NetworkIoDirectionValues].
-  static const networkIoDirection = NetworkAttributes<NetworkIoDirection>._(
+  static const networkIoDirection = Network<NetworkIoDirection>._(
     'network.io.direction',
   );
 
@@ -98,9 +91,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// socket name.
   ///
   /// Stability: stable
-  static const networkLocalAddress = NetworkAttributes<String>._(
-    'network.local.address',
-  );
+  static const networkLocalAddress = Network<String>._('network.local.address');
 
   /// The
   /// [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml)
@@ -111,9 +102,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// value SHOULD be represented as an integer without the `AS` prefix.
   ///
   /// Stability: development
-  static const networkLocalAsNumber = NetworkAttributes<int>._(
-    'network.local.as.number',
-  );
+  static const networkLocalAsNumber = Network<int>._('network.local.as.number');
 
   /// The name of the organization associated with the autonomous system of the
   /// local IP address.
@@ -124,7 +113,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// AS name or short code.
   ///
   /// Stability: development
-  static const networkLocalAsOrganization = NetworkAttributes<String>._(
+  static const networkLocalAsOrganization = Network<String>._(
     'network.local.as.organization',
   );
 
@@ -139,16 +128,14 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// **Warning:** This attribute may contain sensitive (PII) information.
   ///
   /// Stability: development
-  static const networkLocalMacAddress = NetworkAttributes<String>._(
+  static const networkLocalMacAddress = Network<String>._(
     'network.local.mac.address',
   );
 
   /// Local port number of the network connection.
   ///
   /// Stability: stable
-  static const networkLocalPort = NetworkAttributes<int>._(
-    'network.local.port',
-  );
+  static const networkLocalPort = Network<int>._('network.local.port');
 
   /// The IP prefix associated with the local IP address, in CIDR notation.
   ///
@@ -186,17 +173,13 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// and be contained in this prefix.
   ///
   /// Stability: development
-  static const networkLocalPrefix = NetworkAttributes<String>._(
-    'network.local.prefix',
-  );
+  static const networkLocalPrefix = Network<String>._('network.local.prefix');
 
   /// Peer address of the network connection - IP address or UNIX domain socket
   /// name.
   ///
   /// Stability: stable
-  static const networkPeerAddress = NetworkAttributes<String>._(
-    'network.peer.address',
-  );
+  static const networkPeerAddress = Network<String>._('network.peer.address');
 
   /// The
   /// [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml)
@@ -207,9 +190,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// value SHOULD be represented as an integer without the `AS` prefix.
   ///
   /// Stability: development
-  static const networkPeerAsNumber = NetworkAttributes<int>._(
-    'network.peer.as.number',
-  );
+  static const networkPeerAsNumber = Network<int>._('network.peer.as.number');
 
   /// The name of the organization associated with the autonomous system of the
   /// peer IP address.
@@ -220,7 +201,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// AS name or short code.
   ///
   /// Stability: development
-  static const networkPeerAsOrganization = NetworkAttributes<String>._(
+  static const networkPeerAsOrganization = Network<String>._(
     'network.peer.as.organization',
   );
 
@@ -235,14 +216,14 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// **Warning:** This attribute may contain sensitive (PII) information.
   ///
   /// Stability: development
-  static const networkPeerMacAddress = NetworkAttributes<String>._(
+  static const networkPeerMacAddress = Network<String>._(
     'network.peer.mac.address',
   );
 
   /// Peer port number of the network connection.
   ///
   /// Stability: stable
-  static const networkPeerPort = NetworkAttributes<int>._('network.peer.port');
+  static const networkPeerPort = Network<int>._('network.peer.port');
 
   /// The IP prefix associated with the peer IP address, in CIDR notation.
   ///
@@ -280,9 +261,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// and be contained in this prefix.
   ///
   /// Stability: development
-  static const networkPeerPrefix = NetworkAttributes<String>._(
-    'network.peer.prefix',
-  );
+  static const networkPeerPrefix = Network<String>._('network.peer.prefix');
 
   /// [OSI application layer](https://wikipedia.org/wiki/Application_layer) or
   /// non-OSI equivalent.
@@ -290,9 +269,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// The value SHOULD be normalized to lowercase.
   ///
   /// Stability: stable
-  static const networkProtocolName = NetworkAttributes<String>._(
-    'network.protocol.name',
-  );
+  static const networkProtocolName = Network<String>._('network.protocol.name');
 
   /// The actual version of the protocol used for network communication.
   ///
@@ -302,7 +279,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// is not known, this attribute SHOULD NOT be set.
   ///
   /// Stability: stable
-  static const networkProtocolVersion = NetworkAttributes<String>._(
+  static const networkProtocolVersion = Network<String>._(
     'network.protocol.version',
   );
 
@@ -320,7 +297,7 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// Stability: stable
   ///
   /// Values: [NetworkTransportValues].
-  static const networkTransport = NetworkAttributes<NetworkTransport>._(
+  static const networkTransport = Network<NetworkTransport>._(
     'network.transport',
   );
 
@@ -332,10 +309,10 @@ extension type const NetworkAttributes<T extends Object>._(String name)
   /// Stability: stable
   ///
   /// Values: [NetworkTypeValues].
-  static const networkType = NetworkAttributes<NetworkType>._('network.type');
+  static const networkType = Network<NetworkType>._('network.type');
 }
 
-/// A value of [NetworkAttributes.networkConnectionState].
+/// A value of [Network.networkConnectionState].
 ///
 /// The semantic conventions define the values in
 /// [NetworkConnectionStateValues]. Other values, such as
@@ -344,8 +321,8 @@ extension type const NetworkAttributes<T extends Object>._(String name)
 /// instead).
 extension type const NetworkConnectionState(String value) implements String {}
 
-/// The values of [NetworkAttributes.networkConnectionState] defined by the
-/// semantic conventions.
+/// The values of [Network.networkConnectionState] defined by the semantic
+/// conventions.
 abstract final class NetworkConnectionStateValues {
   /// `closed`
   static const closed = NetworkConnectionState('closed');
@@ -397,7 +374,7 @@ abstract final class NetworkConnectionStateValues {
   ];
 }
 
-/// A value of [NetworkAttributes.networkConnectionSubtype].
+/// A value of [Network.networkConnectionSubtype].
 ///
 /// The semantic conventions define the values in
 /// [NetworkConnectionSubtypeValues]. Other values, such as
@@ -406,8 +383,8 @@ abstract final class NetworkConnectionStateValues {
 /// instead).
 extension type const NetworkConnectionSubtype(String value) implements String {}
 
-/// The values of [NetworkAttributes.networkConnectionSubtype] defined by the
-/// semantic conventions.
+/// The values of [Network.networkConnectionSubtype] defined by the semantic
+/// conventions.
 abstract final class NetworkConnectionSubtypeValues {
   /// GPRS
   static const gprs = NetworkConnectionSubtype('gprs');
@@ -499,7 +476,7 @@ abstract final class NetworkConnectionSubtypeValues {
   ];
 }
 
-/// A value of [NetworkAttributes.networkConnectionType].
+/// A value of [Network.networkConnectionType].
 ///
 /// The semantic conventions define the values in
 /// [NetworkConnectionTypeValues]. Other values, such as
@@ -508,8 +485,8 @@ abstract final class NetworkConnectionSubtypeValues {
 /// instead).
 extension type const NetworkConnectionType(String value) implements String {}
 
-/// The values of [NetworkAttributes.networkConnectionType] defined by the
-/// semantic conventions.
+/// The values of [Network.networkConnectionType] defined by the semantic
+/// conventions.
 abstract final class NetworkConnectionTypeValues {
   /// Wi-Fi
   static const wifi = NetworkConnectionType('wifi');
@@ -537,7 +514,7 @@ abstract final class NetworkConnectionTypeValues {
   ];
 }
 
-/// A value of [NetworkAttributes.networkIoDirection].
+/// A value of [Network.networkIoDirection].
 ///
 /// The semantic conventions define the values in [NetworkIoDirectionValues].
 /// Other values, such as `NetworkIoDirection('custom')`, are allowed unless
@@ -545,8 +522,8 @@ abstract final class NetworkConnectionTypeValues {
 /// value to use instead).
 extension type const NetworkIoDirection(String value) implements String {}
 
-/// The values of [NetworkAttributes.networkIoDirection] defined by the
-/// semantic conventions.
+/// The values of [Network.networkIoDirection] defined by the semantic
+/// conventions.
 abstract final class NetworkIoDirectionValues {
   /// `transmit`
   static const transmit = NetworkIoDirection('transmit');
@@ -559,7 +536,7 @@ abstract final class NetworkIoDirectionValues {
   static const values = <NetworkIoDirection>[transmit, receive];
 }
 
-/// A value of [NetworkAttributes.networkTransport].
+/// A value of [Network.networkTransport].
 ///
 /// The semantic conventions define the values in [NetworkTransportValues].
 /// Other values, such as `NetworkTransport('custom')`, are allowed unless the
@@ -567,7 +544,7 @@ abstract final class NetworkIoDirectionValues {
 /// value to use instead).
 extension type const NetworkTransport(String value) implements String {}
 
-/// The values of [NetworkAttributes.networkTransport] defined by the semantic
+/// The values of [Network.networkTransport] defined by the semantic
 /// conventions.
 abstract final class NetworkTransportValues {
   /// TCP
@@ -590,7 +567,7 @@ abstract final class NetworkTransportValues {
   static const values = <NetworkTransport>[tcp, udp, pipe, unix, quic];
 }
 
-/// A value of [NetworkAttributes.networkType].
+/// A value of [Network.networkType].
 ///
 /// The semantic conventions define the values in [NetworkTypeValues]. Other
 /// values, such as `NetworkType('custom')`, are allowed unless the attribute's
@@ -598,8 +575,7 @@ abstract final class NetworkTransportValues {
 /// instead).
 extension type const NetworkType(String value) implements String {}
 
-/// The values of [NetworkAttributes.networkType] defined by the semantic
-/// conventions.
+/// The values of [Network.networkType] defined by the semantic conventions.
 abstract final class NetworkTypeValues {
   /// IPv4
   static const ipv4 = NetworkType('ipv4');

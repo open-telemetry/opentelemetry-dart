@@ -14,14 +14,14 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const V8jsAttributes<T extends Object>._(String name)
+extension type const V8js<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The type of garbage collection.
   ///
   /// Stability: development
   ///
   /// Values: [V8jsGcTypeValues].
-  static const v8jsGcType = V8jsAttributes<V8jsGcType>._('v8js.gc.type');
+  static const v8jsGcType = V8js<V8jsGcType>._('v8js.gc.type');
 
   /// The name of the space type of heap memory.
   ///
@@ -33,7 +33,7 @@ extension type const V8jsAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [V8jsHeapSpaceNameValues].
-  static const v8jsHeapSpaceName = V8jsAttributes<V8jsHeapSpaceName>._(
+  static const v8jsHeapSpaceName = V8js<V8jsHeapSpaceName>._(
     'v8js.heap.space.name',
   );
 
@@ -42,12 +42,12 @@ extension type const V8jsAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [V8jsResourceTypeValues].
-  static const v8jsResourceType = V8jsAttributes<V8jsResourceType>._(
+  static const v8jsResourceType = V8js<V8jsResourceType>._(
     'v8js.resource.type',
   );
 }
 
-/// A value of [V8jsAttributes.v8jsGcType].
+/// A value of [V8js.v8jsGcType].
 ///
 /// The semantic conventions define the values in [V8jsGcTypeValues]. Other
 /// values, such as `V8jsGcType('custom')`, are allowed unless the attribute's
@@ -55,8 +55,7 @@ extension type const V8jsAttributes<T extends Object>._(String name)
 /// instead).
 extension type const V8jsGcType(String value) implements String {}
 
-/// The values of [V8jsAttributes.v8jsGcType] defined by the semantic
-/// conventions.
+/// The values of [V8js.v8jsGcType] defined by the semantic conventions.
 abstract final class V8jsGcTypeValues {
   /// Major (Mark Sweep Compact).
   static const major = V8jsGcType('major');
@@ -75,7 +74,7 @@ abstract final class V8jsGcTypeValues {
   static const values = <V8jsGcType>[major, minor, incremental, weakcb];
 }
 
-/// A value of [V8jsAttributes.v8jsHeapSpaceName].
+/// A value of [V8js.v8jsHeapSpaceName].
 ///
 /// The semantic conventions define the values in [V8jsHeapSpaceNameValues].
 /// Other values, such as `V8jsHeapSpaceName('custom')`, are allowed unless the
@@ -83,8 +82,7 @@ abstract final class V8jsGcTypeValues {
 /// value to use instead).
 extension type const V8jsHeapSpaceName(String value) implements String {}
 
-/// The values of [V8jsAttributes.v8jsHeapSpaceName] defined by the semantic
-/// conventions.
+/// The values of [V8js.v8jsHeapSpaceName] defined by the semantic conventions.
 abstract final class V8jsHeapSpaceNameValues {
   /// New memory space.
   static const newSpace = V8jsHeapSpaceName('new_space');
@@ -160,7 +158,7 @@ abstract final class V8jsHeapSpaceNameValues {
   ];
 }
 
-/// A value of [V8jsAttributes.v8jsResourceType].
+/// A value of [V8js.v8jsResourceType].
 ///
 /// The semantic conventions define the values in [V8jsResourceTypeValues].
 /// Other values, such as `V8jsResourceType('custom')`, are allowed unless the
@@ -168,8 +166,7 @@ abstract final class V8jsHeapSpaceNameValues {
 /// value to use instead).
 extension type const V8jsResourceType(String value) implements String {}
 
-/// The values of [V8jsAttributes.v8jsResourceType] defined by the semantic
-/// conventions.
+/// The values of [V8js.v8jsResourceType] defined by the semantic conventions.
 abstract final class V8jsResourceTypeValues {
   /// Active `setImmediate` callbacks.
   static const immediate = V8jsResourceType('Immediate');

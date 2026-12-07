@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const GoAttributes<T extends Object>._(String name)
+extension type const Go<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The detailed state of the CPU.
   ///
@@ -23,16 +23,14 @@ extension type const GoAttributes<T extends Object>._(String name)
   /// change with the Go version used.
   ///
   /// Stability: development
-  static const goCpuDetailedState = GoAttributes<String>._(
-    'go.cpu.detailed_state',
-  );
+  static const goCpuDetailedState = Go<String>._('go.cpu.detailed_state');
 
   /// The state of the CPU.
   ///
   /// Stability: development
   ///
   /// Values: [GoCpuStateValues].
-  static const goCpuState = GoAttributes<GoCpuState>._('go.cpu.state');
+  static const goCpuState = Go<GoCpuState>._('go.cpu.state');
 
   /// The detailed type of memory.
   ///
@@ -41,19 +39,17 @@ extension type const GoAttributes<T extends Object>._(String name)
   /// change with the Go version used.
   ///
   /// Stability: development
-  static const goMemoryDetailedType = GoAttributes<String>._(
-    'go.memory.detailed_type',
-  );
+  static const goMemoryDetailedType = Go<String>._('go.memory.detailed_type');
 
   /// The type of memory.
   ///
   /// Stability: development
   ///
   /// Values: [GoMemoryTypeValues].
-  static const goMemoryType = GoAttributes<GoMemoryType>._('go.memory.type');
+  static const goMemoryType = Go<GoMemoryType>._('go.memory.type');
 }
 
-/// A value of [GoAttributes.goCpuState].
+/// A value of [Go.goCpuState].
 ///
 /// The semantic conventions define the values in [GoCpuStateValues]. Other
 /// values, such as `GoCpuState('custom')`, are allowed unless the attribute's
@@ -61,8 +57,7 @@ extension type const GoAttributes<T extends Object>._(String name)
 /// instead).
 extension type const GoCpuState(String value) implements String {}
 
-/// The values of [GoAttributes.goCpuState] defined by the semantic
-/// conventions.
+/// The values of [Go.goCpuState] defined by the semantic conventions.
 abstract final class GoCpuStateValues {
   /// CPU time spent running user Go code.
   static const user = GoCpuState('user');
@@ -81,7 +76,7 @@ abstract final class GoCpuStateValues {
   static const values = <GoCpuState>[user, gc, scavenge, idle];
 }
 
-/// A value of [GoAttributes.goMemoryType].
+/// A value of [Go.goMemoryType].
 ///
 /// The semantic conventions define the values in [GoMemoryTypeValues]. Other
 /// values, such as `GoMemoryType('custom')`, are allowed unless the
@@ -89,8 +84,7 @@ abstract final class GoCpuStateValues {
 /// value to use instead).
 extension type const GoMemoryType(String value) implements String {}
 
-/// The values of [GoAttributes.goMemoryType] defined by the semantic
-/// conventions.
+/// The values of [Go.goMemoryType] defined by the semantic conventions.
 abstract final class GoMemoryTypeValues {
   /// Memory allocated from the heap that is reserved for stack space, whether
   /// or not it is currently in-use.

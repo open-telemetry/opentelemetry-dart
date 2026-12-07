@@ -10,7 +10,7 @@
 /// imported together.
 ///
 /// Client type names have `Client` after the root namespace, such as
-/// `BrowserClientAttributes` (next to the core `BrowserAttributes`) and
+/// `BrowserClient` (next to the core `Browser`) and
 /// `BrowserClientNavigationType`. So an attribute that moves between the
 /// registries gets distinct type names in each.
 ///

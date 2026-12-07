@@ -14,13 +14,13 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AppAttributes<T extends Object>._(String name)
+extension type const App<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Unique identifier for a particular build or compilation of the
   /// application.
   ///
   /// Stability: development
-  static const appBuildId = AppAttributes<String>._('app.build_id');
+  static const appBuildId = App<String>._('app.build_id');
 
   /// A unique identifier representing an instance of an end user facing app
   /// crash.
@@ -34,7 +34,7 @@ extension type const AppAttributes<T extends Object>._(String name)
   /// data from other sources as well as facilitate deduplication.
   ///
   /// Stability: development
-  static const appCrashId = AppAttributes<String>._('app.crash.id');
+  static const appCrashId = App<String>._('app.crash.id');
 
   /// A unique identifier representing the installation of an application on a
   /// specific device
@@ -75,9 +75,7 @@ extension type const AppAttributes<T extends Object>._(String name)
   /// .
   ///
   /// Stability: development
-  static const appInstallationId = AppAttributes<String>._(
-    'app.installation.id',
-  );
+  static const appInstallationId = App<String>._('app.installation.id');
 
   /// A number of frame renders that experienced jank.
   ///
@@ -85,31 +83,27 @@ extension type const AppAttributes<T extends Object>._(String name)
   /// approximation.
   ///
   /// Stability: development
-  static const appJankFrameCount = AppAttributes<int>._('app.jank.frame_count');
+  static const appJankFrameCount = App<int>._('app.jank.frame_count');
 
   /// The time period, in seconds, for which this jank is being reported.
   ///
   /// Stability: development
-  static const appJankPeriod = AppAttributes<double>._('app.jank.period');
+  static const appJankPeriod = App<double>._('app.jank.period');
 
   /// The minimum rendering threshold for this jank, in seconds.
   ///
   /// Stability: development
-  static const appJankThreshold = AppAttributes<double>._('app.jank.threshold');
+  static const appJankThreshold = App<double>._('app.jank.threshold');
 
   /// The x (horizontal) coordinate of a screen coordinate, in screen pixels.
   ///
   /// Stability: development
-  static const appScreenCoordinateX = AppAttributes<int>._(
-    'app.screen.coordinate.x',
-  );
+  static const appScreenCoordinateX = App<int>._('app.screen.coordinate.x');
 
   /// The y (vertical) component of a screen coordinate, in screen pixels.
   ///
   /// Stability: development
-  static const appScreenCoordinateY = AppAttributes<int>._(
-    'app.screen.coordinate.y',
-  );
+  static const appScreenCoordinateY = App<int>._('app.screen.coordinate.y');
 
   /// An identifier that uniquely differentiates this screen from other screens
   /// in the same application.
@@ -120,7 +114,7 @@ extension type const AppAttributes<T extends Object>._(String name)
   /// display simultaneously (e.g., split view on tablets).
   ///
   /// Stability: development
-  static const appScreenId = AppAttributes<String>._('app.screen.id');
+  static const appScreenId = App<String>._('app.screen.id');
 
   /// The name of an application screen.
   ///
@@ -130,7 +124,7 @@ extension type const AppAttributes<T extends Object>._(String name)
   /// display simultaneously (e.g., split view on tablets).
   ///
   /// Stability: development
-  static const appScreenName = AppAttributes<String>._('app.screen.name');
+  static const appScreenName = App<String>._('app.screen.name');
 
   /// An identifier that uniquely differentiates this widget from other widgets
   /// in the same application.
@@ -139,7 +133,7 @@ extension type const AppAttributes<T extends Object>._(String name)
   /// element.
   ///
   /// Stability: development
-  static const appWidgetId = AppAttributes<String>._('app.widget.id');
+  static const appWidgetId = App<String>._('app.widget.id');
 
   /// The name of an application widget.
   ///
@@ -147,5 +141,5 @@ extension type const AppAttributes<T extends Object>._(String name)
   /// element.
   ///
   /// Stability: development
-  static const appWidgetName = AppAttributes<String>._('app.widget.name');
+  static const appWidgetName = App<String>._('app.widget.name');
 }

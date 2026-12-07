@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OtelAttributes<T extends Object>._(String name)
+extension type const Otel<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A name uniquely identifying the instance of the OpenTelemetry component
   /// within its containing SDK instance.
@@ -45,9 +45,7 @@ extension type const OtelAttributes<T extends Object>._(String name)
   /// restart.
   ///
   /// Stability: development
-  static const otelComponentName = OtelAttributes<String>._(
-    'otel.component.name',
-  );
+  static const otelComponentName = Otel<String>._('otel.component.name');
 
   /// A name identifying the type of the OpenTelemetry component.
   ///
@@ -58,7 +56,7 @@ extension type const OtelAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [OtelComponentTypeValues].
-  static const otelComponentType = OtelAttributes<OtelComponentType>._(
+  static const otelComponentType = Otel<OtelComponentType>._(
     'otel.component.type',
   );
 
@@ -70,42 +68,36 @@ extension type const OtelAttributes<T extends Object>._(String name)
   /// to set the `EventName` field by Collector or SDK components.
   ///
   /// Stability: stable
-  static const otelEventName = OtelAttributes<String>._('otel.event.name');
+  static const otelEventName = Otel<String>._('otel.event.name');
 
   /// Deprecated. Use the `otel.scope.name` attribute
   ///
   /// Stability: development
   @Deprecated('Replaced by `otel.scope.name`.')
-  static const otelLibraryName = OtelAttributes<String>._('otel.library.name');
+  static const otelLibraryName = Otel<String>._('otel.library.name');
 
   /// Deprecated. Use the `otel.scope.version` attribute.
   ///
   /// Stability: development
   @Deprecated('Replaced by `otel.scope.version`.')
-  static const otelLibraryVersion = OtelAttributes<String>._(
-    'otel.library.version',
-  );
+  static const otelLibraryVersion = Otel<String>._('otel.library.version');
 
   /// The name of the instrumentation scope - (`InstrumentationScope.Name` in
   /// OTLP).
   ///
   /// Stability: stable
-  static const otelScopeName = OtelAttributes<String>._('otel.scope.name');
+  static const otelScopeName = Otel<String>._('otel.scope.name');
 
   /// The schema URL of the instrumentation scope.
   ///
   /// Stability: development
-  static const otelScopeSchemaUrl = OtelAttributes<String>._(
-    'otel.scope.schema_url',
-  );
+  static const otelScopeSchemaUrl = Otel<String>._('otel.scope.schema_url');
 
   /// The version of the instrumentation scope - (
   /// `InstrumentationScope.Version` in OTLP).
   ///
   /// Stability: stable
-  static const otelScopeVersion = OtelAttributes<String>._(
-    'otel.scope.version',
-  );
+  static const otelScopeVersion = Otel<String>._('otel.scope.version');
 
   /// Determines whether the span has a parent span, and if so,
   /// [whether it is a remote parent](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote)
@@ -113,7 +105,7 @@ extension type const OtelAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [OtelSpanParentOriginValues].
-  static const otelSpanParentOrigin = OtelAttributes<OtelSpanParentOrigin>._(
+  static const otelSpanParentOrigin = Otel<OtelSpanParentOrigin>._(
     'otel.span.parent.origin',
   );
 
@@ -122,8 +114,9 @@ extension type const OtelAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [OtelSpanSamplingResultValues].
-  static const otelSpanSamplingResult =
-      OtelAttributes<OtelSpanSamplingResult>._('otel.span.sampling_result');
+  static const otelSpanSamplingResult = Otel<OtelSpanSamplingResult>._(
+    'otel.span.sampling_result',
+  );
 
   /// Name of the code, either "OK" or "ERROR". MUST NOT be set if the status
   /// code is UNSET.
@@ -131,19 +124,17 @@ extension type const OtelAttributes<T extends Object>._(String name)
   /// Stability: stable
   ///
   /// Values: [OtelStatusCodeValues].
-  static const otelStatusCode = OtelAttributes<OtelStatusCode>._(
-    'otel.status_code',
-  );
+  static const otelStatusCode = Otel<OtelStatusCode>._('otel.status_code');
 
   /// Description of the Status if it has a value, otherwise not set.
   ///
   /// Stability: stable
-  static const otelStatusDescription = OtelAttributes<String>._(
+  static const otelStatusDescription = Otel<String>._(
     'otel.status_description',
   );
 }
 
-/// A value of [OtelAttributes.otelComponentType].
+/// A value of [Otel.otelComponentType].
 ///
 /// The semantic conventions define the values in [OtelComponentTypeValues].
 /// Other values, such as `OtelComponentType('custom')`, are allowed unless the
@@ -151,8 +142,7 @@ extension type const OtelAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const OtelComponentType(String value) implements String {}
 
-/// The values of [OtelAttributes.otelComponentType] defined by the semantic
-/// conventions.
+/// The values of [Otel.otelComponentType] defined by the semantic conventions.
 abstract final class OtelComponentTypeValues {
   /// The built-in SDK batching span processor
   static const batchingSpanProcessor = OtelComponentType(
@@ -252,7 +242,7 @@ abstract final class OtelComponentTypeValues {
   ];
 }
 
-/// A value of [OtelAttributes.otelSpanParentOrigin].
+/// A value of [Otel.otelSpanParentOrigin].
 ///
 /// The semantic conventions define the values in [OtelSpanParentOriginValues].
 /// Other values, such as `OtelSpanParentOrigin('custom')`, are allowed unless
@@ -260,7 +250,7 @@ abstract final class OtelComponentTypeValues {
 /// value to use instead).
 extension type const OtelSpanParentOrigin(String value) implements String {}
 
-/// The values of [OtelAttributes.otelSpanParentOrigin] defined by the semantic
+/// The values of [Otel.otelSpanParentOrigin] defined by the semantic
 /// conventions.
 abstract final class OtelSpanParentOriginValues {
   /// The span does not have a parent, it is a root span
@@ -281,7 +271,7 @@ abstract final class OtelSpanParentOriginValues {
   static const values = <OtelSpanParentOrigin>[none, local, remote];
 }
 
-/// A value of [OtelAttributes.otelSpanSamplingResult].
+/// A value of [Otel.otelSpanSamplingResult].
 ///
 /// The semantic conventions define the values in
 /// [OtelSpanSamplingResultValues]. Other values, such as
@@ -290,8 +280,8 @@ abstract final class OtelSpanParentOriginValues {
 /// instead).
 extension type const OtelSpanSamplingResult(String value) implements String {}
 
-/// The values of [OtelAttributes.otelSpanSamplingResult] defined by the
-/// semantic conventions.
+/// The values of [Otel.otelSpanSamplingResult] defined by the semantic
+/// conventions.
 abstract final class OtelSpanSamplingResultValues {
   /// The span is not sampled and not recording
   static const drop = OtelSpanSamplingResult('DROP');
@@ -311,7 +301,7 @@ abstract final class OtelSpanSamplingResultValues {
   ];
 }
 
-/// A value of [OtelAttributes.otelStatusCode].
+/// A value of [Otel.otelStatusCode].
 ///
 /// The semantic conventions define the values in [OtelStatusCodeValues]. Other
 /// values, such as `OtelStatusCode('custom')`, are allowed unless the
@@ -319,8 +309,7 @@ abstract final class OtelSpanSamplingResultValues {
 /// value to use instead).
 extension type const OtelStatusCode(String value) implements String {}
 
-/// The values of [OtelAttributes.otelStatusCode] defined by the semantic
-/// conventions.
+/// The values of [Otel.otelStatusCode] defined by the semantic conventions.
 abstract final class OtelStatusCodeValues {
   /// The operation has been validated by an Application developer or Operator
   /// to have completed successfully.

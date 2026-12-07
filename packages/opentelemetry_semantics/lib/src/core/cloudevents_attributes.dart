@@ -14,14 +14,14 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CloudeventsAttributes<T extends Object>._(String name)
+extension type const Cloudevents<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The
   /// [event_id](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id)
   ///  uniquely identifies the event.
   ///
   /// Stability: development
-  static const cloudeventsEventId = CloudeventsAttributes<String>._(
+  static const cloudeventsEventId = Cloudevents<String>._(
     'cloudevents.event_id',
   );
 
@@ -30,7 +30,7 @@ extension type const CloudeventsAttributes<T extends Object>._(String name)
   ///  identifies the context in which an event happened.
   ///
   /// Stability: development
-  static const cloudeventsEventSource = CloudeventsAttributes<String>._(
+  static const cloudeventsEventSource = Cloudevents<String>._(
     'cloudevents.event_source',
   );
 
@@ -39,7 +39,7 @@ extension type const CloudeventsAttributes<T extends Object>._(String name)
   ///  which the event uses.
   ///
   /// Stability: development
-  static const cloudeventsEventSpecVersion = CloudeventsAttributes<String>._(
+  static const cloudeventsEventSpecVersion = Cloudevents<String>._(
     'cloudevents.event_spec_version',
   );
 
@@ -49,7 +49,7 @@ extension type const CloudeventsAttributes<T extends Object>._(String name)
   /// source).
   ///
   /// Stability: development
-  static const cloudeventsEventSubject = CloudeventsAttributes<String>._(
+  static const cloudeventsEventSubject = Cloudevents<String>._(
     'cloudevents.event_subject',
   );
 
@@ -59,7 +59,7 @@ extension type const CloudeventsAttributes<T extends Object>._(String name)
   /// occurrence.
   ///
   /// Stability: development
-  static const cloudeventsEventType = CloudeventsAttributes<String>._(
+  static const cloudeventsEventType = Cloudevents<String>._(
     'cloudevents.event_type',
   );
 }

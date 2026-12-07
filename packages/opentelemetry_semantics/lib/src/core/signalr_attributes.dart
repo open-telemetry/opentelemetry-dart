@@ -14,27 +14,28 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const SignalrAttributes<T extends Object>._(String name)
+extension type const Signalr<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// SignalR HTTP connection closure status.
   ///
   /// Stability: stable
   ///
   /// Values: [SignalrConnectionStatusValues].
-  static const signalrConnectionStatus =
-      SignalrAttributes<SignalrConnectionStatus>._('signalr.connection.status');
+  static const signalrConnectionStatus = Signalr<SignalrConnectionStatus>._(
+    'signalr.connection.status',
+  );
 
   /// [SignalR transport type](https://github.com/dotnet/aspnetcore/blob/main/src/SignalR/docs/specs/TransportProtocols.md)
   ///
   /// Stability: stable
   ///
   /// Values: [SignalrTransportValues].
-  static const signalrTransport = SignalrAttributes<SignalrTransport>._(
+  static const signalrTransport = Signalr<SignalrTransport>._(
     'signalr.transport',
   );
 }
 
-/// A value of [SignalrAttributes.signalrConnectionStatus].
+/// A value of [Signalr.signalrConnectionStatus].
 ///
 /// The semantic conventions define the values in
 /// [SignalrConnectionStatusValues]. Other values, such as
@@ -43,8 +44,8 @@ extension type const SignalrAttributes<T extends Object>._(String name)
 /// instead).
 extension type const SignalrConnectionStatus(String value) implements String {}
 
-/// The values of [SignalrAttributes.signalrConnectionStatus] defined by the
-/// semantic conventions.
+/// The values of [Signalr.signalrConnectionStatus] defined by the semantic
+/// conventions.
 abstract final class SignalrConnectionStatusValues {
   /// The connection was closed normally.
   static const normalClosure = SignalrConnectionStatus('normal_closure');
@@ -64,7 +65,7 @@ abstract final class SignalrConnectionStatusValues {
   ];
 }
 
-/// A value of [SignalrAttributes.signalrTransport].
+/// A value of [Signalr.signalrTransport].
 ///
 /// The semantic conventions define the values in [SignalrTransportValues].
 /// Other values, such as `SignalrTransport('custom')`, are allowed unless the
@@ -72,7 +73,7 @@ abstract final class SignalrConnectionStatusValues {
 /// value to use instead).
 extension type const SignalrTransport(String value) implements String {}
 
-/// The values of [SignalrAttributes.signalrTransport] defined by the semantic
+/// The values of [Signalr.signalrTransport] defined by the semantic
 /// conventions.
 abstract final class SignalrTransportValues {
   /// ServerSentEvents protocol
