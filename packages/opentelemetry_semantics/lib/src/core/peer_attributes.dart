@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const PeerAttributes<T extends Object>._(String name)
+extension type const Peer<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The
   /// [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#service)
@@ -32,5 +32,5 @@ extension type const PeerAttributes<T extends Object>._(String name)
   @Deprecated(
     'Use `server.service.name` on the client side or `client.service.name` on the server side.',
   )
-  static const peerService = PeerAttributes<String>._('peer.service');
+  static const peerService = Peer<String>._('peer.service');
 }

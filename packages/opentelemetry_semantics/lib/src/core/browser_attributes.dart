@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const BrowserAttributes<T extends Object>._(String name)
+extension type const Browser<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Array of brand name and version separated by a space
   ///
@@ -23,15 +23,13 @@ extension type const BrowserAttributes<T extends Object>._(String name)
   /// (`navigator.userAgentData.brands`).
   ///
   /// Stability: development
-  static const browserBrands = BrowserAttributes<List<String>>._(
-    'browser.brands',
-  );
+  static const browserBrands = Browser<List<String>>._('browser.brands');
 
   /// Absolute URL of the current browser document according to
   /// [RFC3986](https://www.rfc-editor.org/rfc/rfc3986).
   ///
   /// Stability: development
-  static const browserDocumentUrlFull = BrowserAttributes<String>._(
+  static const browserDocumentUrlFull = Browser<String>._(
     'browser.document.url.full',
   );
 
@@ -41,9 +39,7 @@ extension type const BrowserAttributes<T extends Object>._(String name)
   /// `navigator.language`.
   ///
   /// Stability: development
-  static const browserLanguage = BrowserAttributes<String>._(
-    'browser.language',
-  );
+  static const browserLanguage = Browser<String>._('browser.language');
 
   /// A boolean that is true if the browser is running on a mobile device
   ///
@@ -53,7 +49,7 @@ extension type const BrowserAttributes<T extends Object>._(String name)
   /// be left unset.
   ///
   /// Stability: development
-  static const browserMobile = BrowserAttributes<bool>._('browser.mobile');
+  static const browserMobile = Browser<bool>._('browser.mobile');
 
   /// The platform on which the browser is running
   ///
@@ -71,32 +67,28 @@ extension type const BrowserAttributes<T extends Object>._(String name)
   /// attribute should capture the exact value that the user agent provides.
   ///
   /// Stability: development
-  static const browserPlatform = BrowserAttributes<String>._(
-    'browser.platform',
-  );
+  static const browserPlatform = Browser<String>._('browser.platform');
 
   /// The delta between the current value and the last-reported value. See
   /// [delta](https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes)
   /// .
   ///
   /// Stability: development
-  static const browserWebVitalDelta = BrowserAttributes<double>._(
+  static const browserWebVitalDelta = Browser<double>._(
     'browser.web_vital.delta',
   );
 
   /// A unique ID representing this particular metric instance.
   ///
   /// Stability: development
-  static const browserWebVitalId = BrowserAttributes<String>._(
-    'browser.web_vital.id',
-  );
+  static const browserWebVitalId = Browser<String>._('browser.web_vital.id');
 
   /// Name of the web vital.
   ///
   /// Stability: development
   ///
   /// Values: [BrowserWebVitalNameValues].
-  static const browserWebVitalName = BrowserAttributes<BrowserWebVitalName>._(
+  static const browserWebVitalName = Browser<BrowserWebVitalName>._(
     'browser.web_vital.name',
   );
 
@@ -108,7 +100,7 @@ extension type const BrowserAttributes<T extends Object>._(String name)
   ///
   /// Values: [BrowserWebVitalNavigationTypeValues].
   static const browserWebVitalNavigationType =
-      BrowserAttributes<BrowserWebVitalNavigationType>._(
+      Browser<BrowserWebVitalNavigationType>._(
         'browser.web_vital.navigation_type',
       );
 
@@ -118,18 +110,19 @@ extension type const BrowserAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [BrowserWebVitalRatingValues].
-  static const browserWebVitalRating =
-      BrowserAttributes<BrowserWebVitalRating>._('browser.web_vital.rating');
+  static const browserWebVitalRating = Browser<BrowserWebVitalRating>._(
+    'browser.web_vital.rating',
+  );
 
   /// Value of the web vital.
   ///
   /// Stability: development
-  static const browserWebVitalValue = BrowserAttributes<double>._(
+  static const browserWebVitalValue = Browser<double>._(
     'browser.web_vital.value',
   );
 }
 
-/// A value of [BrowserAttributes.browserWebVitalName].
+/// A value of [Browser.browserWebVitalName].
 ///
 /// The semantic conventions define the values in [BrowserWebVitalNameValues].
 /// Other values, such as `BrowserWebVitalName('custom')`, are allowed unless
@@ -137,8 +130,8 @@ extension type const BrowserAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const BrowserWebVitalName(String value) implements String {}
 
-/// The values of [BrowserAttributes.browserWebVitalName] defined by the
-/// semantic conventions.
+/// The values of [Browser.browserWebVitalName] defined by the semantic
+/// conventions.
 abstract final class BrowserWebVitalNameValues {
   /// Cumulative Layout Shift. See [cls](https://web.dev/articles/cls).
   static const cls = BrowserWebVitalName('cls');
@@ -166,7 +159,7 @@ abstract final class BrowserWebVitalNameValues {
   static const values = <BrowserWebVitalName>[cls, lcp, fcp, inp, ttfb];
 }
 
-/// A value of [BrowserAttributes.browserWebVitalNavigationType].
+/// A value of [Browser.browserWebVitalNavigationType].
 ///
 /// The semantic conventions define the values in
 /// [BrowserWebVitalNavigationTypeValues]. Other values, such as
@@ -176,8 +169,8 @@ abstract final class BrowserWebVitalNameValues {
 extension type const BrowserWebVitalNavigationType(String value)
     implements String {}
 
-/// The values of [BrowserAttributes.browserWebVitalNavigationType] defined by
-/// the semantic conventions.
+/// The values of [Browser.browserWebVitalNavigationType] defined by the
+/// semantic conventions.
 abstract final class BrowserWebVitalNavigationTypeValues {
   /// Navigation started by clicking a link, entering a URL, form submission,
   /// or a script operation.
@@ -213,7 +206,7 @@ abstract final class BrowserWebVitalNavigationTypeValues {
   ];
 }
 
-/// A value of [BrowserAttributes.browserWebVitalRating].
+/// A value of [Browser.browserWebVitalRating].
 ///
 /// The semantic conventions define the values in
 /// [BrowserWebVitalRatingValues]. Other values, such as
@@ -222,8 +215,8 @@ abstract final class BrowserWebVitalNavigationTypeValues {
 /// instead).
 extension type const BrowserWebVitalRating(String value) implements String {}
 
-/// The values of [BrowserAttributes.browserWebVitalRating] defined by the
-/// semantic conventions.
+/// The values of [Browser.browserWebVitalRating] defined by the semantic
+/// conventions.
 abstract final class BrowserWebVitalRatingValues {
   /// The metric value is within the "good" threshold.
   static const good = BrowserWebVitalRating('good');

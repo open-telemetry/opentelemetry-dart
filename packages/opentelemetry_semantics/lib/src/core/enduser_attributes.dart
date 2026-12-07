@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const EnduserAttributes<T extends Object>._(String name)
+extension type const Enduser<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Unique identifier of an end user in the system. It maybe a username,
   /// email address, or other identifier.
@@ -27,7 +27,7 @@ extension type const EnduserAttributes<T extends Object>._(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
   )
-  static const enduserId = EnduserAttributes<String>._('enduser.id');
+  static const enduserId = Enduser<String>._('enduser.id');
 
   /// Pseudonymous identifier of an end user. This identifier should be a
   /// random value that is not directly linked or associated with the end
@@ -41,19 +41,17 @@ extension type const EnduserAttributes<T extends Object>._(String name)
   @Deprecated(
     'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
   )
-  static const enduserPseudoId = EnduserAttributes<String>._(
-    'enduser.pseudo.id',
-  );
+  static const enduserPseudoId = Enduser<String>._('enduser.pseudo.id');
 
   /// Deprecated, use `user.roles` instead.
   ///
   /// Stability: development
   @Deprecated('Use `user.roles` instead.')
-  static const enduserRole = EnduserAttributes<String>._('enduser.role');
+  static const enduserRole = Enduser<String>._('enduser.role');
 
   /// Deprecated, no replacement at this time.
   ///
   /// Stability: development
   @Deprecated('Removed, no replacement at this time.')
-  static const enduserScope = EnduserAttributes<String>._('enduser.scope');
+  static const enduserScope = Enduser<String>._('enduser.scope');
 }

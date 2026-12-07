@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const KafkaAttributes<T extends Object>._(String name)
+extension type const Kafka<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The Kafka cluster ID, obtained from the broker metadata exposed through
   /// the Kafka client (or AdminClient) API.
@@ -25,7 +25,7 @@ extension type const KafkaAttributes<T extends Object>._(String name)
   /// IP addresses, or ports change.
   ///
   /// Stability: development
-  static const kafkaClusterId = KafkaAttributes<String>._('kafka.cluster.id');
+  static const kafkaClusterId = Kafka<String>._('kafka.cluster.id');
 
   /// Message keys in Kafka are used for grouping alike messages to ensure
   /// they're processed on the same partition. They differ from
@@ -37,17 +37,15 @@ extension type const KafkaAttributes<T extends Object>._(String name)
   /// string form, don't include its value.
   ///
   /// Stability: development
-  static const kafkaMessageKey = KafkaAttributes<String>._('kafka.message.key');
+  static const kafkaMessageKey = Kafka<String>._('kafka.message.key');
 
   /// A boolean that is true if the message is a tombstone.
   ///
   /// Stability: development
-  static const kafkaMessageTombstone = KafkaAttributes<bool>._(
-    'kafka.message.tombstone',
-  );
+  static const kafkaMessageTombstone = Kafka<bool>._('kafka.message.tombstone');
 
   /// The offset of a record in the corresponding Kafka partition.
   ///
   /// Stability: development
-  static const kafkaOffset = KafkaAttributes<int>._('kafka.offset');
+  static const kafkaOffset = Kafka<int>._('kafka.offset');
 }

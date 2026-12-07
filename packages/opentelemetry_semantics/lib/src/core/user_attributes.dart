@@ -14,17 +14,17 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const UserAttributes<T extends Object>._(String name)
+extension type const User<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// User email address.
   ///
   /// Stability: development
-  static const userEmail = UserAttributes<String>._('user.email');
+  static const userEmail = User<String>._('user.email');
 
   /// User's full name
   ///
   /// Stability: development
-  static const userFullName = UserAttributes<String>._('user.full_name');
+  static const userFullName = User<String>._('user.full_name');
 
   /// Unique user hash to correlate information for a user in anonymized form.
   ///
@@ -32,20 +32,20 @@ extension type const UserAttributes<T extends Object>._(String name)
   /// cannot be used.
   ///
   /// Stability: development
-  static const userHash = UserAttributes<String>._('user.hash');
+  static const userHash = User<String>._('user.hash');
 
   /// Unique identifier of the user.
   ///
   /// Stability: development
-  static const userId = UserAttributes<String>._('user.id');
+  static const userId = User<String>._('user.id');
 
   /// Short name or login/username of the user.
   ///
   /// Stability: development
-  static const userName = UserAttributes<String>._('user.name');
+  static const userName = User<String>._('user.name');
 
   /// Array of user roles at the time of the event.
   ///
   /// Stability: development
-  static const userRoles = UserAttributes<List<String>>._('user.roles');
+  static const userRoles = User<List<String>>._('user.roles');
 }

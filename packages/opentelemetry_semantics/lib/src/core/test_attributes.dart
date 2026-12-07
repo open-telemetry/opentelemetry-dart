@@ -14,20 +14,20 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const TestAttributes<T extends Object>._(String name)
+extension type const Test<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The fully qualified human readable name of the
   /// [test case](https://wikipedia.org/wiki/Test_case).
   ///
   /// Stability: development
-  static const testCaseName = TestAttributes<String>._('test.case.name');
+  static const testCaseName = Test<String>._('test.case.name');
 
   /// The status of the actual test case result from test execution.
   ///
   /// Stability: development
   ///
   /// Values: [TestCaseResultStatusValues].
-  static const testCaseResultStatus = TestAttributes<TestCaseResultStatus>._(
+  static const testCaseResultStatus = Test<TestCaseResultStatus>._(
     'test.case.result.status',
   );
 
@@ -35,19 +35,19 @@ extension type const TestAttributes<T extends Object>._(String name)
   /// [test suite](https://wikipedia.org/wiki/Test_suite).
   ///
   /// Stability: development
-  static const testSuiteName = TestAttributes<String>._('test.suite.name');
+  static const testSuiteName = Test<String>._('test.suite.name');
 
   /// The status of the test suite run.
   ///
   /// Stability: development
   ///
   /// Values: [TestSuiteRunStatusValues].
-  static const testSuiteRunStatus = TestAttributes<TestSuiteRunStatus>._(
+  static const testSuiteRunStatus = Test<TestSuiteRunStatus>._(
     'test.suite.run.status',
   );
 }
 
-/// A value of [TestAttributes.testCaseResultStatus].
+/// A value of [Test.testCaseResultStatus].
 ///
 /// The semantic conventions define the values in [TestCaseResultStatusValues].
 /// Other values, such as `TestCaseResultStatus('custom')`, are allowed unless
@@ -55,7 +55,7 @@ extension type const TestAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const TestCaseResultStatus(String value) implements String {}
 
-/// The values of [TestAttributes.testCaseResultStatus] defined by the semantic
+/// The values of [Test.testCaseResultStatus] defined by the semantic
 /// conventions.
 abstract final class TestCaseResultStatusValues {
   /// pass
@@ -69,7 +69,7 @@ abstract final class TestCaseResultStatusValues {
   static const values = <TestCaseResultStatus>[pass, fail];
 }
 
-/// A value of [TestAttributes.testSuiteRunStatus].
+/// A value of [Test.testSuiteRunStatus].
 ///
 /// The semantic conventions define the values in [TestSuiteRunStatusValues].
 /// Other values, such as `TestSuiteRunStatus('custom')`, are allowed unless
@@ -77,7 +77,7 @@ abstract final class TestCaseResultStatusValues {
 /// value to use instead).
 extension type const TestSuiteRunStatus(String value) implements String {}
 
-/// The values of [TestAttributes.testSuiteRunStatus] defined by the semantic
+/// The values of [Test.testSuiteRunStatus] defined by the semantic
 /// conventions.
 abstract final class TestSuiteRunStatusValues {
   /// success

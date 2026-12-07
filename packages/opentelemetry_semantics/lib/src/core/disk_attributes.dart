@@ -14,19 +14,17 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DiskAttributes<T extends Object>._(String name)
+extension type const Disk<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The disk IO operation direction.
   ///
   /// Stability: release_candidate
   ///
   /// Values: [DiskIoDirectionValues].
-  static const diskIoDirection = DiskAttributes<DiskIoDirection>._(
-    'disk.io.direction',
-  );
+  static const diskIoDirection = Disk<DiskIoDirection>._('disk.io.direction');
 }
 
-/// A value of [DiskAttributes.diskIoDirection].
+/// A value of [Disk.diskIoDirection].
 ///
 /// The semantic conventions define the values in [DiskIoDirectionValues].
 /// Other values, such as `DiskIoDirection('custom')`, are allowed unless the
@@ -34,8 +32,7 @@ extension type const DiskAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const DiskIoDirection(String value) implements String {}
 
-/// The values of [DiskAttributes.diskIoDirection] defined by the semantic
-/// conventions.
+/// The values of [Disk.diskIoDirection] defined by the semantic conventions.
 abstract final class DiskIoDirectionValues {
   /// `read`
   static const read = DiskIoDirection('read');

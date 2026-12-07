@@ -14,17 +14,15 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const SessionAttributes<T extends Object>._(String name)
+extension type const Session<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A unique ID to identify a session.
   ///
   /// Stability: development
-  static const sessionId = SessionAttributes<String>._('session.id');
+  static const sessionId = Session<String>._('session.id');
 
   /// The previous `session.id` for this user, when known.
   ///
   /// Stability: development
-  static const sessionPreviousId = SessionAttributes<String>._(
-    'session.previous_id',
-  );
+  static const sessionPreviousId = Session<String>._('session.previous_id');
 }

@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ServerAttributes<T extends Object>._(String name)
+extension type const Server<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Server domain name if available without reverse DNS lookup; otherwise, IP
   /// address or UNIX domain socket name.
@@ -24,7 +24,7 @@ extension type const ServerAttributes<T extends Object>._(String name)
   /// any intermediaries, for example proxies, if it's available.
   ///
   /// Stability: stable
-  static const serverAddress = ServerAttributes<String>._('server.address');
+  static const serverAddress = Server<String>._('server.address');
 
   /// The
   /// [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml)
@@ -36,7 +36,7 @@ extension type const ServerAttributes<T extends Object>._(String name)
   /// prefix.
   ///
   /// Stability: development
-  static const serverAsNumber = ServerAttributes<int>._('server.as.number');
+  static const serverAsNumber = Server<int>._('server.as.number');
 
   /// The name of the organization associated with the autonomous system of the
   /// server IP address.
@@ -47,7 +47,7 @@ extension type const ServerAttributes<T extends Object>._(String name)
   /// code.
   ///
   /// Stability: development
-  static const serverAsOrganization = ServerAttributes<String>._(
+  static const serverAsOrganization = Server<String>._(
     'server.as.organization',
   );
 
@@ -70,9 +70,7 @@ extension type const ServerAttributes<T extends Object>._(String name)
   /// **Warning:** This attribute may contain sensitive (PII) information.
   ///
   /// Stability: development
-  static const serverMacAddress = ServerAttributes<String>._(
-    'server.mac.address',
-  );
+  static const serverMacAddress = Server<String>._('server.mac.address');
 
   /// Server port number.
   ///
@@ -81,7 +79,7 @@ extension type const ServerAttributes<T extends Object>._(String name)
   /// intermediaries, for example proxies, if it's available.
   ///
   /// Stability: stable
-  static const serverPort = ServerAttributes<int>._('server.port');
+  static const serverPort = Server<int>._('server.port');
 
   /// The IP prefix associated with the server IP address, in CIDR notation.
   ///
@@ -118,7 +116,7 @@ extension type const ServerAttributes<T extends Object>._(String name)
   /// be contained in it.
   ///
   /// Stability: development
-  static const serverPrefix = ServerAttributes<String>._('server.prefix');
+  static const serverPrefix = Server<String>._('server.prefix');
 
   /// Logical name of the service acting as the server in a connection-based
   /// network interaction.
@@ -130,9 +128,7 @@ extension type const ServerAttributes<T extends Object>._(String name)
   /// server, or another observer.
   ///
   /// Stability: development
-  static const serverServiceName = ServerAttributes<String>._(
-    'server.service.name',
-  );
+  static const serverServiceName = Server<String>._('server.service.name');
 
   /// Logical namespace of the service acting as the server in a
   /// connection-based network interaction.
@@ -146,7 +142,7 @@ extension type const ServerAttributes<T extends Object>._(String name)
   /// namespace is equivalent to an unspecified namespace.
   ///
   /// Stability: development
-  static const serverServiceNamespace = ServerAttributes<String>._(
+  static const serverServiceNamespace = Server<String>._(
     'server.service.namespace',
   );
 }

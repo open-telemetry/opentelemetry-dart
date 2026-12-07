@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AspnetcoreAttributes<T extends Object>._(String name)
+extension type const Aspnetcore<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The result of the authentication operation.
   ///
@@ -22,21 +22,21 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreAuthenticationResultValues].
   static const aspnetcoreAuthenticationResult =
-      AspnetcoreAttributes<AspnetcoreAuthenticationResult>._(
+      Aspnetcore<AspnetcoreAuthenticationResult>._(
         'aspnetcore.authentication.result',
       );
 
   /// The identifier that names a particular authentication handler.
   ///
   /// Stability: development
-  static const aspnetcoreAuthenticationScheme = AspnetcoreAttributes<String>._(
+  static const aspnetcoreAuthenticationScheme = Aspnetcore<String>._(
     'aspnetcore.authentication.scheme',
   );
 
   /// The name of the authorization policy.
   ///
   /// Stability: development
-  static const aspnetcoreAuthorizationPolicy = AspnetcoreAttributes<String>._(
+  static const aspnetcoreAuthorizationPolicy = Aspnetcore<String>._(
     'aspnetcore.authorization.policy',
   );
 
@@ -46,7 +46,7 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreAuthorizationResultValues].
   static const aspnetcoreAuthorizationResult =
-      AspnetcoreAttributes<AspnetcoreAuthorizationResult>._(
+      Aspnetcore<AspnetcoreAuthorizationResult>._(
         'aspnetcore.authorization.result',
       );
 
@@ -56,7 +56,7 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreDiagnosticsExceptionResultValues].
   static const aspnetcoreDiagnosticsExceptionResult =
-      AspnetcoreAttributes<AspnetcoreDiagnosticsExceptionResult>._(
+      Aspnetcore<AspnetcoreDiagnosticsExceptionResult>._(
         'aspnetcore.diagnostics.exception.result',
       );
 
@@ -65,13 +65,14 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///  implementation that handled the exception.
   ///
   /// Stability: stable
-  static const aspnetcoreDiagnosticsHandlerType =
-      AspnetcoreAttributes<String>._('aspnetcore.diagnostics.handler.type');
+  static const aspnetcoreDiagnosticsHandlerType = Aspnetcore<String>._(
+    'aspnetcore.diagnostics.handler.type',
+  );
 
   /// The error code for a failed identity operation.
   ///
   /// Stability: development
-  static const aspnetcoreIdentityErrorCode = AspnetcoreAttributes<String>._(
+  static const aspnetcoreIdentityErrorCode = Aspnetcore<String>._(
     'aspnetcore.identity.error_code',
   );
 
@@ -81,7 +82,7 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreIdentityPasswordCheckResultValues].
   static const aspnetcoreIdentityPasswordCheckResult =
-      AspnetcoreAttributes<AspnetcoreIdentityPasswordCheckResult>._(
+      Aspnetcore<AspnetcoreIdentityPasswordCheckResult>._(
         'aspnetcore.identity.password_check_result',
       );
 
@@ -91,9 +92,7 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreIdentityResultValues].
   static const aspnetcoreIdentityResult =
-      AspnetcoreAttributes<AspnetcoreIdentityResult>._(
-        'aspnetcore.identity.result',
-      );
+      Aspnetcore<AspnetcoreIdentityResult>._('aspnetcore.identity.result');
 
   /// Whether the sign in result was success or failure.
   ///
@@ -101,7 +100,7 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreIdentitySignInResultValues].
   static const aspnetcoreIdentitySignInResult =
-      AspnetcoreAttributes<AspnetcoreIdentitySignInResult>._(
+      Aspnetcore<AspnetcoreIdentitySignInResult>._(
         'aspnetcore.identity.sign_in.result',
       );
 
@@ -111,7 +110,7 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreIdentitySignInTypeValues].
   static const aspnetcoreIdentitySignInType =
-      AspnetcoreAttributes<AspnetcoreIdentitySignInType>._(
+      Aspnetcore<AspnetcoreIdentitySignInType>._(
         'aspnetcore.identity.sign_in.type',
       );
 
@@ -121,7 +120,7 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreIdentityTokenPurposeValues].
   static const aspnetcoreIdentityTokenPurpose =
-      AspnetcoreAttributes<AspnetcoreIdentityTokenPurpose>._(
+      Aspnetcore<AspnetcoreIdentityTokenPurpose>._(
         'aspnetcore.identity.token_purpose',
       );
 
@@ -131,7 +130,7 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreIdentityTokenVerifiedValues].
   static const aspnetcoreIdentityTokenVerified =
-      AspnetcoreAttributes<AspnetcoreIdentityTokenVerified>._(
+      Aspnetcore<AspnetcoreIdentityTokenVerified>._(
         'aspnetcore.identity.token_verified',
       );
 
@@ -141,28 +140,28 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreIdentityUserUpdateTypeValues].
   static const aspnetcoreIdentityUserUpdateType =
-      AspnetcoreAttributes<AspnetcoreIdentityUserUpdateType>._(
+      Aspnetcore<AspnetcoreIdentityUserUpdateType>._(
         'aspnetcore.identity.user.update_type',
       );
 
   /// The full name of the identity user type.
   ///
   /// Stability: development
-  static const aspnetcoreIdentityUserType = AspnetcoreAttributes<String>._(
+  static const aspnetcoreIdentityUserType = Aspnetcore<String>._(
     'aspnetcore.identity.user_type',
   );
 
   /// The name of the library or subsystem using the memory pool instance.
   ///
   /// Stability: development
-  static const aspnetcoreMemoryPoolOwner = AspnetcoreAttributes<String>._(
+  static const aspnetcoreMemoryPoolOwner = Aspnetcore<String>._(
     'aspnetcore.memory_pool.owner',
   );
 
   /// Rate limiting policy name.
   ///
   /// Stability: stable
-  static const aspnetcoreRateLimitingPolicy = AspnetcoreAttributes<String>._(
+  static const aspnetcoreRateLimitingPolicy = Aspnetcore<String>._(
     'aspnetcore.rate_limiting.policy',
   );
 
@@ -173,21 +172,21 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreRateLimitingResultValues].
   static const aspnetcoreRateLimitingResult =
-      AspnetcoreAttributes<AspnetcoreRateLimitingResult>._(
+      Aspnetcore<AspnetcoreRateLimitingResult>._(
         'aspnetcore.rate_limiting.result',
       );
 
   /// Flag indicating if request was handled by the application pipeline.
   ///
   /// Stability: stable
-  static const aspnetcoreRequestIsUnhandled = AspnetcoreAttributes<bool>._(
+  static const aspnetcoreRequestIsUnhandled = Aspnetcore<bool>._(
     'aspnetcore.request.is_unhandled',
   );
 
   /// A value that indicates whether the matched route is a fallback route.
   ///
   /// Stability: stable
-  static const aspnetcoreRoutingIsFallback = AspnetcoreAttributes<bool>._(
+  static const aspnetcoreRoutingIsFallback = Aspnetcore<bool>._(
     'aspnetcore.routing.is_fallback',
   );
 
@@ -197,26 +196,26 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
   ///
   /// Values: [AspnetcoreRoutingMatchStatusValues].
   static const aspnetcoreRoutingMatchStatus =
-      AspnetcoreAttributes<AspnetcoreRoutingMatchStatus>._(
+      Aspnetcore<AspnetcoreRoutingMatchStatus>._(
         'aspnetcore.routing.match_status',
       );
 
   /// A flag indicating whether the sign in is persistent.
   ///
   /// Stability: development
-  static const aspnetcoreSignInIsPersistent = AspnetcoreAttributes<bool>._(
+  static const aspnetcoreSignInIsPersistent = Aspnetcore<bool>._(
     'aspnetcore.sign_in.is_persistent',
   );
 
   /// A value that indicates whether the user is authenticated.
   ///
   /// Stability: stable
-  static const aspnetcoreUserIsAuthenticated = AspnetcoreAttributes<bool>._(
+  static const aspnetcoreUserIsAuthenticated = Aspnetcore<bool>._(
     'aspnetcore.user.is_authenticated',
   );
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreAuthenticationResult].
+/// A value of [Aspnetcore.aspnetcoreAuthenticationResult].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreAuthenticationResultValues]. Other values, such as
@@ -226,8 +225,8 @@ extension type const AspnetcoreAttributes<T extends Object>._(String name)
 extension type const AspnetcoreAuthenticationResult(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreAuthenticationResult] defined
-/// by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreAuthenticationResult] defined by the
+/// semantic conventions.
 abstract final class AspnetcoreAuthenticationResultValues {
   /// Authentication was successful.
   static const success = AspnetcoreAuthenticationResult('success');
@@ -247,7 +246,7 @@ abstract final class AspnetcoreAuthenticationResultValues {
   ];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreAuthorizationResult].
+/// A value of [Aspnetcore.aspnetcoreAuthorizationResult].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreAuthorizationResultValues]. Other values, such as
@@ -257,8 +256,8 @@ abstract final class AspnetcoreAuthenticationResultValues {
 extension type const AspnetcoreAuthorizationResult(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreAuthorizationResult] defined
-/// by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreAuthorizationResult] defined by the
+/// semantic conventions.
 abstract final class AspnetcoreAuthorizationResultValues {
   /// Authorization was successful.
   static const success = AspnetcoreAuthorizationResult('success');
@@ -271,7 +270,7 @@ abstract final class AspnetcoreAuthorizationResultValues {
   static const values = <AspnetcoreAuthorizationResult>[success, failure];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreDiagnosticsExceptionResult].
+/// A value of [Aspnetcore.aspnetcoreDiagnosticsExceptionResult].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreDiagnosticsExceptionResultValues]. Other values, such as
@@ -281,8 +280,8 @@ abstract final class AspnetcoreAuthorizationResultValues {
 extension type const AspnetcoreDiagnosticsExceptionResult(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreDiagnosticsExceptionResult]
-/// defined by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreDiagnosticsExceptionResult] defined by
+/// the semantic conventions.
 abstract final class AspnetcoreDiagnosticsExceptionResultValues {
   /// Exception was handled by the exception handling middleware.
   static const handled = AspnetcoreDiagnosticsExceptionResult('handled');
@@ -306,7 +305,7 @@ abstract final class AspnetcoreDiagnosticsExceptionResultValues {
   ];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreIdentityPasswordCheckResult].
+/// A value of [Aspnetcore.aspnetcoreIdentityPasswordCheckResult].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreIdentityPasswordCheckResultValues]. Other values, such as
@@ -316,8 +315,8 @@ abstract final class AspnetcoreDiagnosticsExceptionResultValues {
 extension type const AspnetcoreIdentityPasswordCheckResult(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreIdentityPasswordCheckResult]
-/// defined by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityPasswordCheckResult] defined by
+/// the semantic conventions.
 abstract final class AspnetcoreIdentityPasswordCheckResultValues {
   /// Password check was successful.
   static const success = AspnetcoreIdentityPasswordCheckResult('success');
@@ -353,7 +352,7 @@ abstract final class AspnetcoreIdentityPasswordCheckResultValues {
   ];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreIdentityResult].
+/// A value of [Aspnetcore.aspnetcoreIdentityResult].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreIdentityResultValues]. Other values, such as
@@ -362,8 +361,8 @@ abstract final class AspnetcoreIdentityPasswordCheckResultValues {
 /// instead).
 extension type const AspnetcoreIdentityResult(String value) implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreIdentityResult] defined by
-/// the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityResult] defined by the semantic
+/// conventions.
 abstract final class AspnetcoreIdentityResultValues {
   /// Identity operation was successful.
   static const success = AspnetcoreIdentityResult('success');
@@ -376,7 +375,7 @@ abstract final class AspnetcoreIdentityResultValues {
   static const values = <AspnetcoreIdentityResult>[success, failure];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreIdentitySignInResult].
+/// A value of [Aspnetcore.aspnetcoreIdentitySignInResult].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreIdentitySignInResultValues]. Other values, such as
@@ -386,8 +385,8 @@ abstract final class AspnetcoreIdentityResultValues {
 extension type const AspnetcoreIdentitySignInResult(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreIdentitySignInResult] defined
-/// by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentitySignInResult] defined by the
+/// semantic conventions.
 abstract final class AspnetcoreIdentitySignInResultValues {
   /// Sign in was successful.
   static const success = AspnetcoreIdentitySignInResult('success');
@@ -417,7 +416,7 @@ abstract final class AspnetcoreIdentitySignInResultValues {
   ];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreIdentitySignInType].
+/// A value of [Aspnetcore.aspnetcoreIdentitySignInType].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreIdentitySignInTypeValues]. Other values, such as
@@ -427,8 +426,8 @@ abstract final class AspnetcoreIdentitySignInResultValues {
 extension type const AspnetcoreIdentitySignInType(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreIdentitySignInType] defined
-/// by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentitySignInType] defined by the
+/// semantic conventions.
 abstract final class AspnetcoreIdentitySignInTypeValues {
   /// Sign in with password.
   static const password = AspnetcoreIdentitySignInType('password');
@@ -464,7 +463,7 @@ abstract final class AspnetcoreIdentitySignInTypeValues {
   ];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreIdentityTokenPurpose].
+/// A value of [Aspnetcore.aspnetcoreIdentityTokenPurpose].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreIdentityTokenPurposeValues]. Other values, such as
@@ -474,8 +473,8 @@ abstract final class AspnetcoreIdentitySignInTypeValues {
 extension type const AspnetcoreIdentityTokenPurpose(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreIdentityTokenPurpose] defined
-/// by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityTokenPurpose] defined by the
+/// semantic conventions.
 abstract final class AspnetcoreIdentityTokenPurposeValues {
   /// The token is for resetting a user password.
   static const resetPassword = AspnetcoreIdentityTokenPurpose('reset_password');
@@ -511,7 +510,7 @@ abstract final class AspnetcoreIdentityTokenPurposeValues {
   ];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreIdentityTokenVerified].
+/// A value of [Aspnetcore.aspnetcoreIdentityTokenVerified].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreIdentityTokenVerifiedValues]. Other values, such as
@@ -521,8 +520,8 @@ abstract final class AspnetcoreIdentityTokenPurposeValues {
 extension type const AspnetcoreIdentityTokenVerified(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreIdentityTokenVerified]
-/// defined by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityTokenVerified] defined by the
+/// semantic conventions.
 abstract final class AspnetcoreIdentityTokenVerifiedValues {
   /// Token verification was successful.
   static const success = AspnetcoreIdentityTokenVerified('success');
@@ -535,7 +534,7 @@ abstract final class AspnetcoreIdentityTokenVerifiedValues {
   static const values = <AspnetcoreIdentityTokenVerified>[success, failure];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreIdentityUserUpdateType].
+/// A value of [Aspnetcore.aspnetcoreIdentityUserUpdateType].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreIdentityUserUpdateTypeValues]. Other values, such as
@@ -545,8 +544,8 @@ abstract final class AspnetcoreIdentityTokenVerifiedValues {
 extension type const AspnetcoreIdentityUserUpdateType(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreIdentityUserUpdateType]
-/// defined by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityUserUpdateType] defined by the
+/// semantic conventions.
 abstract final class AspnetcoreIdentityUserUpdateTypeValues {
   /// Identity user updated.
   static const update = AspnetcoreIdentityUserUpdateType('update');
@@ -723,7 +722,7 @@ abstract final class AspnetcoreIdentityUserUpdateTypeValues {
   ];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreRateLimitingResult].
+/// A value of [Aspnetcore.aspnetcoreRateLimitingResult].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreRateLimitingResultValues]. Other values, such as
@@ -733,8 +732,8 @@ abstract final class AspnetcoreIdentityUserUpdateTypeValues {
 extension type const AspnetcoreRateLimitingResult(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreRateLimitingResult] defined
-/// by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreRateLimitingResult] defined by the
+/// semantic conventions.
 abstract final class AspnetcoreRateLimitingResultValues {
   /// Lease was acquired
   static const acquired = AspnetcoreRateLimitingResult('acquired');
@@ -762,7 +761,7 @@ abstract final class AspnetcoreRateLimitingResultValues {
   ];
 }
 
-/// A value of [AspnetcoreAttributes.aspnetcoreRoutingMatchStatus].
+/// A value of [Aspnetcore.aspnetcoreRoutingMatchStatus].
 ///
 /// The semantic conventions define the values in
 /// [AspnetcoreRoutingMatchStatusValues]. Other values, such as
@@ -772,8 +771,8 @@ abstract final class AspnetcoreRateLimitingResultValues {
 extension type const AspnetcoreRoutingMatchStatus(String value)
     implements String {}
 
-/// The values of [AspnetcoreAttributes.aspnetcoreRoutingMatchStatus] defined
-/// by the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreRoutingMatchStatus] defined by the
+/// semantic conventions.
 abstract final class AspnetcoreRoutingMatchStatusValues {
   /// Match succeeded
   static const success = AspnetcoreRoutingMatchStatus('success');

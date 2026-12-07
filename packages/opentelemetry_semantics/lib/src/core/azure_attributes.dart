@@ -14,12 +14,12 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AzureAttributes<T extends Object>._(String name)
+extension type const Azure<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The unique identifier of the client instance.
   ///
   /// Stability: development
-  static const azureClientId = AzureAttributes<String>._('azure.client.id');
+  static const azureClientId = Azure<String>._('azure.client.id');
 
   /// Cosmos client connection mode.
   ///
@@ -27,9 +27,7 @@ extension type const AzureAttributes<T extends Object>._(String name)
   ///
   /// Values: [AzureCosmosdbConnectionModeValues].
   static const azureCosmosdbConnectionMode =
-      AzureAttributes<AzureCosmosdbConnectionMode>._(
-        'azure.cosmosdb.connection.mode',
-      );
+      Azure<AzureCosmosdbConnectionMode>._('azure.cosmosdb.connection.mode');
 
   /// Account or request
   /// [consistency level](https://learn.microsoft.com/azure/cosmos-db/consistency-levels)
@@ -39,7 +37,7 @@ extension type const AzureAttributes<T extends Object>._(String name)
   ///
   /// Values: [AzureCosmosdbConsistencyLevelValues].
   static const azureCosmosdbConsistencyLevel =
-      AzureAttributes<AzureCosmosdbConsistencyLevel>._(
+      Azure<AzureCosmosdbConsistencyLevel>._(
         'azure.cosmosdb.consistency.level',
       );
 
@@ -51,29 +49,28 @@ extension type const AzureAttributes<T extends Object>._(String name)
   /// [Azure Location API](https://learn.microsoft.com/rest/api/resources/subscriptions/list-locations)
   ///
   /// Stability: development
-  static const azureCosmosdbOperationContactedRegions =
-      AzureAttributes<List<String>>._(
-        'azure.cosmosdb.operation.contacted_regions',
-      );
+  static const azureCosmosdbOperationContactedRegions = Azure<List<String>>._(
+    'azure.cosmosdb.operation.contacted_regions',
+  );
 
   /// The number of request units consumed by the operation.
   ///
   /// Stability: development
-  static const azureCosmosdbOperationRequestCharge = AzureAttributes<double>._(
+  static const azureCosmosdbOperationRequestCharge = Azure<double>._(
     'azure.cosmosdb.operation.request_charge',
   );
 
   /// Request payload size in bytes.
   ///
   /// Stability: development
-  static const azureCosmosdbRequestBodySize = AzureAttributes<int>._(
+  static const azureCosmosdbRequestBodySize = Azure<int>._(
     'azure.cosmosdb.request.body.size',
   );
 
   /// Cosmos DB sub status code.
   ///
   /// Stability: development
-  static const azureCosmosdbResponseSubStatusCode = AzureAttributes<int>._(
+  static const azureCosmosdbResponseSubStatusCode = Azure<int>._(
     'azure.cosmosdb.response.sub_status_code',
   );
 
@@ -81,7 +78,7 @@ extension type const AzureAttributes<T extends Object>._(String name)
   /// in the entity.
   ///
   /// Stability: development
-  static const azureEventhubsMessageEnqueuedTime = AzureAttributes<int>._(
+  static const azureEventhubsMessageEnqueuedTime = Azure<int>._(
     'azure.eventhubs.message.enqueued_time',
   );
 
@@ -90,7 +87,7 @@ extension type const AzureAttributes<T extends Object>._(String name)
   ///  the resource belongs to.
   ///
   /// Stability: development
-  static const azureResourceGroupName = AzureAttributes<String>._(
+  static const azureResourceGroupName = Azure<String>._(
     'azure.resource_group.name',
   );
 
@@ -98,7 +95,7 @@ extension type const AzureAttributes<T extends Object>._(String name)
   ///  as recognized by the client.
   ///
   /// Stability: development
-  static const azureResourceProviderNamespace = AzureAttributes<String>._(
+  static const azureResourceProviderNamespace = Azure<String>._(
     'azure.resource_provider.namespace',
   );
 
@@ -106,7 +103,7 @@ extension type const AzureAttributes<T extends Object>._(String name)
   /// service and returned with the response.
   ///
   /// Stability: development
-  static const azureServiceRequestId = AzureAttributes<String>._(
+  static const azureServiceRequestId = Azure<String>._(
     'azure.service.request.id',
   );
 
@@ -118,14 +115,14 @@ extension type const AzureAttributes<T extends Object>._(String name)
   ///
   /// Values: [AzureServicebusDispositionStatusValues].
   static const azureServicebusDispositionStatus =
-      AzureAttributes<AzureServicebusDispositionStatus>._(
+      Azure<AzureServicebusDispositionStatus>._(
         'azure.servicebus.disposition_status',
       );
 
   /// Number of deliveries that have been attempted for this message.
   ///
   /// Stability: development
-  static const azureServicebusMessageDeliveryCount = AzureAttributes<int>._(
+  static const azureServicebusMessageDeliveryCount = Azure<int>._(
     'azure.servicebus.message.delivery_count',
   );
 
@@ -133,12 +130,12 @@ extension type const AzureAttributes<T extends Object>._(String name)
   /// in the entity.
   ///
   /// Stability: development
-  static const azureServicebusMessageEnqueuedTime = AzureAttributes<int>._(
+  static const azureServicebusMessageEnqueuedTime = Azure<int>._(
     'azure.servicebus.message.enqueued_time',
   );
 }
 
-/// A value of [AzureAttributes.azureCosmosdbConnectionMode].
+/// A value of [Azure.azureCosmosdbConnectionMode].
 ///
 /// The semantic conventions define the values in
 /// [AzureCosmosdbConnectionModeValues]. Other values, such as
@@ -148,8 +145,8 @@ extension type const AzureAttributes<T extends Object>._(String name)
 extension type const AzureCosmosdbConnectionMode(String value)
     implements String {}
 
-/// The values of [AzureAttributes.azureCosmosdbConnectionMode] defined by the
-/// semantic conventions.
+/// The values of [Azure.azureCosmosdbConnectionMode] defined by the semantic
+/// conventions.
 abstract final class AzureCosmosdbConnectionModeValues {
   /// Gateway (HTTP) connection.
   static const gateway = AzureCosmosdbConnectionMode('gateway');
@@ -162,7 +159,7 @@ abstract final class AzureCosmosdbConnectionModeValues {
   static const values = <AzureCosmosdbConnectionMode>[gateway, direct];
 }
 
-/// A value of [AzureAttributes.azureCosmosdbConsistencyLevel].
+/// A value of [Azure.azureCosmosdbConsistencyLevel].
 ///
 /// The semantic conventions define the values in
 /// [AzureCosmosdbConsistencyLevelValues]. Other values, such as
@@ -172,8 +169,8 @@ abstract final class AzureCosmosdbConnectionModeValues {
 extension type const AzureCosmosdbConsistencyLevel(String value)
     implements String {}
 
-/// The values of [AzureAttributes.azureCosmosdbConsistencyLevel] defined by
-/// the semantic conventions.
+/// The values of [Azure.azureCosmosdbConsistencyLevel] defined by the semantic
+/// conventions.
 abstract final class AzureCosmosdbConsistencyLevelValues {
   /// Strong
   static const strong = AzureCosmosdbConsistencyLevel('Strong');
@@ -205,7 +202,7 @@ abstract final class AzureCosmosdbConsistencyLevelValues {
   ];
 }
 
-/// A value of [AzureAttributes.azureServicebusDispositionStatus].
+/// A value of [Azure.azureServicebusDispositionStatus].
 ///
 /// The semantic conventions define the values in
 /// [AzureServicebusDispositionStatusValues]. Other values, such as
@@ -215,8 +212,8 @@ abstract final class AzureCosmosdbConsistencyLevelValues {
 extension type const AzureServicebusDispositionStatus(String value)
     implements String {}
 
-/// The values of [AzureAttributes.azureServicebusDispositionStatus] defined by
-/// the semantic conventions.
+/// The values of [Azure.azureServicebusDispositionStatus] defined by the
+/// semantic conventions.
 abstract final class AzureServicebusDispositionStatusValues {
   /// Message is completed
   static const complete = AzureServicebusDispositionStatus('complete');

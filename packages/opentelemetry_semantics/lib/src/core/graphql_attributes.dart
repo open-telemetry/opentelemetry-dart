@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const GraphqlAttributes<T extends Object>._(String name)
+extension type const Graphql<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The GraphQL document being executed.
   ///
@@ -22,14 +22,12 @@ extension type const GraphqlAttributes<T extends Object>._(String name)
   /// it SHOULD do it.
   ///
   /// Stability: development
-  static const graphqlDocument = GraphqlAttributes<String>._(
-    'graphql.document',
-  );
+  static const graphqlDocument = Graphql<String>._('graphql.document');
 
   /// The name of the operation being executed.
   ///
   /// Stability: development
-  static const graphqlOperationName = GraphqlAttributes<String>._(
+  static const graphqlOperationName = Graphql<String>._(
     'graphql.operation.name',
   );
 
@@ -38,12 +36,12 @@ extension type const GraphqlAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [GraphqlOperationTypeValues].
-  static const graphqlOperationType = GraphqlAttributes<GraphqlOperationType>._(
+  static const graphqlOperationType = Graphql<GraphqlOperationType>._(
     'graphql.operation.type',
   );
 }
 
-/// A value of [GraphqlAttributes.graphqlOperationType].
+/// A value of [Graphql.graphqlOperationType].
 ///
 /// The semantic conventions define the values in [GraphqlOperationTypeValues].
 /// Other values, such as `GraphqlOperationType('custom')`, are allowed unless
@@ -51,8 +49,8 @@ extension type const GraphqlAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const GraphqlOperationType(String value) implements String {}
 
-/// The values of [GraphqlAttributes.graphqlOperationType] defined by the
-/// semantic conventions.
+/// The values of [Graphql.graphqlOperationType] defined by the semantic
+/// conventions.
 abstract final class GraphqlOperationTypeValues {
   /// GraphQL query
   static const query = GraphqlOperationType('query');

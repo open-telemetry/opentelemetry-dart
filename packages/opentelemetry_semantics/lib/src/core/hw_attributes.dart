@@ -14,79 +14,71 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const HwAttributes<T extends Object>._(String name)
+extension type const Hw<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Design capacity in Watts-hours or Ampere-hours
   ///
   /// Stability: development
-  static const hwBatteryCapacity = HwAttributes<String>._(
-    'hw.battery.capacity',
-  );
+  static const hwBatteryCapacity = Hw<String>._('hw.battery.capacity');
 
   /// Battery
   /// [chemistry](https://schemas.dmtf.org/wbem/cim-html/2.31.0/CIM_Battery.html)
   /// , e.g. Lithium-Ion, Nickel-Cadmium, etc.
   ///
   /// Stability: development
-  static const hwBatteryChemistry = HwAttributes<String>._(
-    'hw.battery.chemistry',
-  );
+  static const hwBatteryChemistry = Hw<String>._('hw.battery.chemistry');
 
   /// The current state of the battery
   ///
   /// Stability: development
   ///
   /// Values: [HwBatteryStateValues].
-  static const hwBatteryState = HwAttributes<HwBatteryState>._(
-    'hw.battery.state',
-  );
+  static const hwBatteryState = Hw<HwBatteryState>._('hw.battery.state');
 
   /// BIOS version of the hardware component
   ///
   /// Stability: development
-  static const hwBiosVersion = HwAttributes<String>._('hw.bios_version');
+  static const hwBiosVersion = Hw<String>._('hw.bios_version');
 
   /// Driver version for the hardware component
   ///
   /// Stability: development
-  static const hwDriverVersion = HwAttributes<String>._('hw.driver_version');
+  static const hwDriverVersion = Hw<String>._('hw.driver_version');
 
   /// Type of the enclosure (useful for modular systems)
   ///
   /// Stability: development
-  static const hwEnclosureType = HwAttributes<String>._('hw.enclosure.type');
+  static const hwEnclosureType = Hw<String>._('hw.enclosure.type');
 
   /// Firmware version of the hardware component
   ///
   /// Stability: development
-  static const hwFirmwareVersion = HwAttributes<String>._(
-    'hw.firmware_version',
-  );
+  static const hwFirmwareVersion = Hw<String>._('hw.firmware_version');
 
   /// Type of task the GPU is performing
   ///
   /// Stability: development
   ///
   /// Values: [HwGpuTaskValues].
-  static const hwGpuTask = HwAttributes<HwGpuTask>._('hw.gpu.task');
+  static const hwGpuTask = Hw<HwGpuTask>._('hw.gpu.task');
 
   /// An identifier for the hardware component, unique within the monitored
   /// host
   ///
   /// Stability: development
-  static const hwId = HwAttributes<String>._('hw.id');
+  static const hwId = Hw<String>._('hw.id');
 
   /// Type of limit for hardware components
   ///
   /// Stability: development
   ///
   /// Values: [HwLimitTypeValues].
-  static const hwLimitType = HwAttributes<HwLimitType>._('hw.limit_type');
+  static const hwLimitType = Hw<HwLimitType>._('hw.limit_type');
 
   /// RAID Level of the logical disk
   ///
   /// Stability: development
-  static const hwLogicalDiskRaidLevel = HwAttributes<String>._(
+  static const hwLogicalDiskRaidLevel = Hw<String>._(
     'hw.logical_disk.raid_level',
   );
 
@@ -95,36 +87,36 @@ extension type const HwAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [HwLogicalDiskStateValues].
-  static const hwLogicalDiskState = HwAttributes<HwLogicalDiskState>._(
+  static const hwLogicalDiskState = Hw<HwLogicalDiskState>._(
     'hw.logical_disk.state',
   );
 
   /// Type of the memory module
   ///
   /// Stability: development
-  static const hwMemoryType = HwAttributes<String>._('hw.memory.type');
+  static const hwMemoryType = Hw<String>._('hw.memory.type');
 
   /// Descriptive model name of the hardware component
   ///
   /// Stability: development
-  static const hwModel = HwAttributes<String>._('hw.model');
+  static const hwModel = Hw<String>._('hw.model');
 
   /// An easily-recognizable name for the hardware component
   ///
   /// Stability: development
-  static const hwName = HwAttributes<String>._('hw.name');
+  static const hwName = Hw<String>._('hw.name');
 
   /// Logical addresses of the adapter (e.g. IP address, or WWPN)
   ///
   /// Stability: development
-  static const hwNetworkLogicalAddresses = HwAttributes<List<String>>._(
+  static const hwNetworkLogicalAddresses = Hw<List<String>>._(
     'hw.network.logical_addresses',
   );
 
   /// Physical address of the adapter (e.g. MAC address, or WWNN)
   ///
   /// Stability: development
-  static const hwNetworkPhysicalAddress = HwAttributes<String>._(
+  static const hwNetworkPhysicalAddress = Hw<String>._(
     'hw.network.physical_address',
   );
 
@@ -132,13 +124,13 @@ extension type const HwAttributes<T extends Object>._(String name)
   /// attribute of the enclosure, or disk controller)
   ///
   /// Stability: development
-  static const hwParent = HwAttributes<String>._('hw.parent');
+  static const hwParent = Hw<String>._('hw.parent');
 
   /// [S.M.A.R.T.](https://wikipedia.org/wiki/S.M.A.R.T.) (Self-Monitoring,
   /// Analysis, and Reporting Technology) attribute of the physical disk
   ///
   /// Stability: development
-  static const hwPhysicalDiskSmartAttribute = HwAttributes<String>._(
+  static const hwPhysicalDiskSmartAttribute = Hw<String>._(
     'hw.physical_disk.smart_attribute',
   );
 
@@ -147,41 +139,40 @@ extension type const HwAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [HwPhysicalDiskStateValues].
-  static const hwPhysicalDiskState = HwAttributes<HwPhysicalDiskState>._(
+  static const hwPhysicalDiskState = Hw<HwPhysicalDiskState>._(
     'hw.physical_disk.state',
   );
 
   /// Type of the physical disk
   ///
   /// Stability: development
-  static const hwPhysicalDiskType = HwAttributes<String>._(
-    'hw.physical_disk.type',
-  );
+  static const hwPhysicalDiskType = Hw<String>._('hw.physical_disk.type');
 
   /// Location of the sensor
   ///
   /// Stability: development
-  static const hwSensorLocation = HwAttributes<String>._('hw.sensor_location');
+  static const hwSensorLocation = Hw<String>._('hw.sensor_location');
 
   /// Serial number of the hardware component
   ///
   /// Stability: development
-  static const hwSerialNumber = HwAttributes<String>._('hw.serial_number');
+  static const hwSerialNumber = Hw<String>._('hw.serial_number');
 
   /// The current state of the component
   ///
   /// Stability: development
   ///
   /// Values: [HwStateValues].
-  static const hwState = HwAttributes<HwState>._('hw.state');
+  static const hwState = Hw<HwState>._('hw.state');
 
   /// Type of tape drive operation
   ///
   /// Stability: development
   ///
   /// Values: [HwTapeDriveOperationTypeValues].
-  static const hwTapeDriveOperationType =
-      HwAttributes<HwTapeDriveOperationType>._('hw.tape_drive.operation_type');
+  static const hwTapeDriveOperationType = Hw<HwTapeDriveOperationType>._(
+    'hw.tape_drive.operation_type',
+  );
 
   /// Type of the component
   ///
@@ -193,15 +184,15 @@ extension type const HwAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [HwTypeValues].
-  static const hwType = HwAttributes<HwType>._('hw.type');
+  static const hwType = Hw<HwType>._('hw.type');
 
   /// Vendor name of the hardware component
   ///
   /// Stability: development
-  static const hwVendor = HwAttributes<String>._('hw.vendor');
+  static const hwVendor = Hw<String>._('hw.vendor');
 }
 
-/// A value of [HwAttributes.hwBatteryState].
+/// A value of [Hw.hwBatteryState].
 ///
 /// The semantic conventions define the values in [HwBatteryStateValues]. Other
 /// values, such as `HwBatteryState('custom')`, are allowed unless the
@@ -209,8 +200,7 @@ extension type const HwAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const HwBatteryState(String value) implements String {}
 
-/// The values of [HwAttributes.hwBatteryState] defined by the semantic
-/// conventions.
+/// The values of [Hw.hwBatteryState] defined by the semantic conventions.
 abstract final class HwBatteryStateValues {
   /// Charging
   static const charging = HwBatteryState('charging');
@@ -223,7 +213,7 @@ abstract final class HwBatteryStateValues {
   static const values = <HwBatteryState>[charging, discharging];
 }
 
-/// A value of [HwAttributes.hwGpuTask].
+/// A value of [Hw.hwGpuTask].
 ///
 /// The semantic conventions define the values in [HwGpuTaskValues]. Other
 /// values, such as `HwGpuTask('custom')`, are allowed unless the attribute's
@@ -231,7 +221,7 @@ abstract final class HwBatteryStateValues {
 /// instead).
 extension type const HwGpuTask(String value) implements String {}
 
-/// The values of [HwAttributes.hwGpuTask] defined by the semantic conventions.
+/// The values of [Hw.hwGpuTask] defined by the semantic conventions.
 abstract final class HwGpuTaskValues {
   /// Decoder
   static const decoder = HwGpuTask('decoder');
@@ -247,7 +237,7 @@ abstract final class HwGpuTaskValues {
   static const values = <HwGpuTask>[decoder, encoder, general];
 }
 
-/// A value of [HwAttributes.hwLimitType].
+/// A value of [Hw.hwLimitType].
 ///
 /// The semantic conventions define the values in [HwLimitTypeValues]. Other
 /// values, such as `HwLimitType('custom')`, are allowed unless the attribute's
@@ -255,8 +245,7 @@ abstract final class HwGpuTaskValues {
 /// instead).
 extension type const HwLimitType(String value) implements String {}
 
-/// The values of [HwAttributes.hwLimitType] defined by the semantic
-/// conventions.
+/// The values of [Hw.hwLimitType] defined by the semantic conventions.
 abstract final class HwLimitTypeValues {
   /// Critical
   static const critical = HwLimitType('critical');
@@ -300,7 +289,7 @@ abstract final class HwLimitTypeValues {
   ];
 }
 
-/// A value of [HwAttributes.hwLogicalDiskState].
+/// A value of [Hw.hwLogicalDiskState].
 ///
 /// The semantic conventions define the values in [HwLogicalDiskStateValues].
 /// Other values, such as `HwLogicalDiskState('custom')`, are allowed unless
@@ -308,8 +297,7 @@ abstract final class HwLimitTypeValues {
 /// value to use instead).
 extension type const HwLogicalDiskState(String value) implements String {}
 
-/// The values of [HwAttributes.hwLogicalDiskState] defined by the semantic
-/// conventions.
+/// The values of [Hw.hwLogicalDiskState] defined by the semantic conventions.
 abstract final class HwLogicalDiskStateValues {
   /// Used
   static const used = HwLogicalDiskState('used');
@@ -322,7 +310,7 @@ abstract final class HwLogicalDiskStateValues {
   static const values = <HwLogicalDiskState>[used, free];
 }
 
-/// A value of [HwAttributes.hwPhysicalDiskState].
+/// A value of [Hw.hwPhysicalDiskState].
 ///
 /// The semantic conventions define the values in [HwPhysicalDiskStateValues].
 /// Other values, such as `HwPhysicalDiskState('custom')`, are allowed unless
@@ -330,8 +318,7 @@ abstract final class HwLogicalDiskStateValues {
 /// value to use instead).
 extension type const HwPhysicalDiskState(String value) implements String {}
 
-/// The values of [HwAttributes.hwPhysicalDiskState] defined by the semantic
-/// conventions.
+/// The values of [Hw.hwPhysicalDiskState] defined by the semantic conventions.
 abstract final class HwPhysicalDiskStateValues {
   /// Remaining
   static const remaining = HwPhysicalDiskState('remaining');
@@ -341,7 +328,7 @@ abstract final class HwPhysicalDiskStateValues {
   static const values = <HwPhysicalDiskState>[remaining];
 }
 
-/// A value of [HwAttributes.hwState].
+/// A value of [Hw.hwState].
 ///
 /// The semantic conventions define the values in [HwStateValues]. Other
 /// values, such as `HwState('custom')`, are allowed unless the attribute's
@@ -349,7 +336,7 @@ abstract final class HwPhysicalDiskStateValues {
 /// instead).
 extension type const HwState(String value) implements String {}
 
-/// The values of [HwAttributes.hwState] defined by the semantic conventions.
+/// The values of [Hw.hwState] defined by the semantic conventions.
 abstract final class HwStateValues {
   /// Degraded
   static const degraded = HwState('degraded');
@@ -377,7 +364,7 @@ abstract final class HwStateValues {
   ];
 }
 
-/// A value of [HwAttributes.hwTapeDriveOperationType].
+/// A value of [Hw.hwTapeDriveOperationType].
 ///
 /// The semantic conventions define the values in
 /// [HwTapeDriveOperationTypeValues]. Other values, such as
@@ -386,8 +373,8 @@ abstract final class HwStateValues {
 /// instead).
 extension type const HwTapeDriveOperationType(String value) implements String {}
 
-/// The values of [HwAttributes.hwTapeDriveOperationType] defined by the
-/// semantic conventions.
+/// The values of [Hw.hwTapeDriveOperationType] defined by the semantic
+/// conventions.
 abstract final class HwTapeDriveOperationTypeValues {
   /// Mount
   static const mount = HwTapeDriveOperationType('mount');
@@ -403,7 +390,7 @@ abstract final class HwTapeDriveOperationTypeValues {
   static const values = <HwTapeDriveOperationType>[mount, unmount, clean];
 }
 
-/// A value of [HwAttributes.hwType].
+/// A value of [Hw.hwType].
 ///
 /// The semantic conventions define the values in [HwTypeValues]. Other values,
 /// such as `HwType('custom')`, are allowed unless the attribute's
@@ -411,7 +398,7 @@ abstract final class HwTapeDriveOperationTypeValues {
 /// instead).
 extension type const HwType(String value) implements String {}
 
-/// The values of [HwAttributes.hwType] defined by the semantic conventions.
+/// The values of [Hw.hwType] defined by the semantic conventions.
 abstract final class HwTypeValues {
   /// Battery
   static const battery = HwType('battery');

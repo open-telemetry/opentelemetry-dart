@@ -14,45 +14,42 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CicdAttributes<T extends Object>._(String name)
+extension type const Cicd<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The kind of action a pipeline run is performing.
   ///
   /// Stability: release_candidate
   ///
   /// Values: [CicdPipelineActionNameValues].
-  static const cicdPipelineActionName =
-      CicdAttributes<CicdPipelineActionName>._('cicd.pipeline.action.name');
+  static const cicdPipelineActionName = Cicd<CicdPipelineActionName>._(
+    'cicd.pipeline.action.name',
+  );
 
   /// The human readable name of the pipeline within a CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineName = CicdAttributes<String>._(
-    'cicd.pipeline.name',
-  );
+  static const cicdPipelineName = Cicd<String>._('cicd.pipeline.name');
 
   /// The result of a pipeline run.
   ///
   /// Stability: release_candidate
   ///
   /// Values: [CicdPipelineResultValues].
-  static const cicdPipelineResult = CicdAttributes<CicdPipelineResult>._(
+  static const cicdPipelineResult = Cicd<CicdPipelineResult>._(
     'cicd.pipeline.result',
   );
 
   /// The unique identifier of a pipeline run within a CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineRunId = CicdAttributes<String>._(
-    'cicd.pipeline.run.id',
-  );
+  static const cicdPipelineRunId = Cicd<String>._('cicd.pipeline.run.id');
 
   /// The pipeline run goes through these states during its lifecycle.
   ///
   /// Stability: release_candidate
   ///
   /// Values: [CicdPipelineRunStateValues].
-  static const cicdPipelineRunState = CicdAttributes<CicdPipelineRunState>._(
+  static const cicdPipelineRunState = Cicd<CicdPipelineRunState>._(
     'cicd.pipeline.run.state',
   );
 
@@ -60,7 +57,7 @@ extension type const CicdAttributes<T extends Object>._(String name)
   /// the complete address in order to locate and identify the pipeline run.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineRunUrlFull = CicdAttributes<String>._(
+  static const cicdPipelineRunUrlFull = Cicd<String>._(
     'cicd.pipeline.run.url.full',
   );
 
@@ -70,9 +67,7 @@ extension type const CicdAttributes<T extends Object>._(String name)
   /// pipeline. Other terms for tasks include commands, steps, and procedures.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineTaskName = CicdAttributes<String>._(
-    'cicd.pipeline.task.name',
-  );
+  static const cicdPipelineTaskName = Cicd<String>._('cicd.pipeline.task.name');
 
   /// The unique identifier of a task run within a pipeline.
   ///
@@ -83,7 +78,7 @@ extension type const CicdAttributes<T extends Object>._(String name)
   /// multiple pipeline runs.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineTaskRunId = CicdAttributes<String>._(
+  static const cicdPipelineTaskRunId = Cicd<String>._(
     'cicd.pipeline.task.run.id',
   );
 
@@ -92,17 +87,16 @@ extension type const CicdAttributes<T extends Object>._(String name)
   /// Stability: release_candidate
   ///
   /// Values: [CicdPipelineTaskRunResultValues].
-  static const cicdPipelineTaskRunResult =
-      CicdAttributes<CicdPipelineTaskRunResult>._(
-        'cicd.pipeline.task.run.result',
-      );
+  static const cicdPipelineTaskRunResult = Cicd<CicdPipelineTaskRunResult>._(
+    'cicd.pipeline.task.run.result',
+  );
 
   /// The [URL](https://wikipedia.org/wiki/URL) of the pipeline task run,
   /// providing the complete address in order to locate and identify the
   /// pipeline task run.
   ///
   /// Stability: release_candidate
-  static const cicdPipelineTaskRunUrlFull = CicdAttributes<String>._(
+  static const cicdPipelineTaskRunUrlFull = Cicd<String>._(
     'cicd.pipeline.task.run.url.full',
   );
 
@@ -111,46 +105,40 @@ extension type const CicdAttributes<T extends Object>._(String name)
   /// Stability: release_candidate
   ///
   /// Values: [CicdPipelineTaskTypeValues].
-  static const cicdPipelineTaskType = CicdAttributes<CicdPipelineTaskType>._(
+  static const cicdPipelineTaskType = Cicd<CicdPipelineTaskType>._(
     'cicd.pipeline.task.type',
   );
 
   /// The name of a component of the CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdSystemComponent = CicdAttributes<String>._(
-    'cicd.system.component',
-  );
+  static const cicdSystemComponent = Cicd<String>._('cicd.system.component');
 
   /// The unique identifier of a worker within a CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdWorkerId = CicdAttributes<String>._('cicd.worker.id');
+  static const cicdWorkerId = Cicd<String>._('cicd.worker.id');
 
   /// The name of a worker within a CI/CD system.
   ///
   /// Stability: release_candidate
-  static const cicdWorkerName = CicdAttributes<String>._('cicd.worker.name');
+  static const cicdWorkerName = Cicd<String>._('cicd.worker.name');
 
   /// The state of a CI/CD worker / agent.
   ///
   /// Stability: release_candidate
   ///
   /// Values: [CicdWorkerStateValues].
-  static const cicdWorkerState = CicdAttributes<CicdWorkerState>._(
-    'cicd.worker.state',
-  );
+  static const cicdWorkerState = Cicd<CicdWorkerState>._('cicd.worker.state');
 
   /// The [URL](https://wikipedia.org/wiki/URL) of the worker, providing the
   /// complete address in order to locate and identify the worker.
   ///
   /// Stability: release_candidate
-  static const cicdWorkerUrlFull = CicdAttributes<String>._(
-    'cicd.worker.url.full',
-  );
+  static const cicdWorkerUrlFull = Cicd<String>._('cicd.worker.url.full');
 }
 
-/// A value of [CicdAttributes.cicdPipelineActionName].
+/// A value of [Cicd.cicdPipelineActionName].
 ///
 /// The semantic conventions define the values in
 /// [CicdPipelineActionNameValues]. Other values, such as
@@ -159,8 +147,8 @@ extension type const CicdAttributes<T extends Object>._(String name)
 /// instead).
 extension type const CicdPipelineActionName(String value) implements String {}
 
-/// The values of [CicdAttributes.cicdPipelineActionName] defined by the
-/// semantic conventions.
+/// The values of [Cicd.cicdPipelineActionName] defined by the semantic
+/// conventions.
 abstract final class CicdPipelineActionNameValues {
   /// The pipeline run is executing a build.
   static const build = CicdPipelineActionName('BUILD');
@@ -176,7 +164,7 @@ abstract final class CicdPipelineActionNameValues {
   static const values = <CicdPipelineActionName>[build, run, sync];
 }
 
-/// A value of [CicdAttributes.cicdPipelineResult].
+/// A value of [Cicd.cicdPipelineResult].
 ///
 /// The semantic conventions define the values in [CicdPipelineResultValues].
 /// Other values, such as `CicdPipelineResult('custom')`, are allowed unless
@@ -184,7 +172,7 @@ abstract final class CicdPipelineActionNameValues {
 /// value to use instead).
 extension type const CicdPipelineResult(String value) implements String {}
 
-/// The values of [CicdAttributes.cicdPipelineResult] defined by the semantic
+/// The values of [Cicd.cicdPipelineResult] defined by the semantic
 /// conventions.
 abstract final class CicdPipelineResultValues {
   /// The pipeline run finished successfully.
@@ -221,7 +209,7 @@ abstract final class CicdPipelineResultValues {
   ];
 }
 
-/// A value of [CicdAttributes.cicdPipelineRunState].
+/// A value of [Cicd.cicdPipelineRunState].
 ///
 /// The semantic conventions define the values in [CicdPipelineRunStateValues].
 /// Other values, such as `CicdPipelineRunState('custom')`, are allowed unless
@@ -229,7 +217,7 @@ abstract final class CicdPipelineResultValues {
 /// value to use instead).
 extension type const CicdPipelineRunState(String value) implements String {}
 
-/// The values of [CicdAttributes.cicdPipelineRunState] defined by the semantic
+/// The values of [Cicd.cicdPipelineRunState] defined by the semantic
 /// conventions.
 abstract final class CicdPipelineRunStateValues {
   /// The run pending state spans from the event triggering the pipeline run
@@ -250,7 +238,7 @@ abstract final class CicdPipelineRunStateValues {
   static const values = <CicdPipelineRunState>[pending, executing, finalizing];
 }
 
-/// A value of [CicdAttributes.cicdPipelineTaskRunResult].
+/// A value of [Cicd.cicdPipelineTaskRunResult].
 ///
 /// The semantic conventions define the values in
 /// [CicdPipelineTaskRunResultValues]. Other values, such as
@@ -260,8 +248,8 @@ abstract final class CicdPipelineRunStateValues {
 extension type const CicdPipelineTaskRunResult(String value)
     implements String {}
 
-/// The values of [CicdAttributes.cicdPipelineTaskRunResult] defined by the
-/// semantic conventions.
+/// The values of [Cicd.cicdPipelineTaskRunResult] defined by the semantic
+/// conventions.
 abstract final class CicdPipelineTaskRunResultValues {
   /// The task run finished successfully.
   static const success = CicdPipelineTaskRunResult('success');
@@ -297,7 +285,7 @@ abstract final class CicdPipelineTaskRunResultValues {
   ];
 }
 
-/// A value of [CicdAttributes.cicdPipelineTaskType].
+/// A value of [Cicd.cicdPipelineTaskType].
 ///
 /// The semantic conventions define the values in [CicdPipelineTaskTypeValues].
 /// Other values, such as `CicdPipelineTaskType('custom')`, are allowed unless
@@ -305,7 +293,7 @@ abstract final class CicdPipelineTaskRunResultValues {
 /// value to use instead).
 extension type const CicdPipelineTaskType(String value) implements String {}
 
-/// The values of [CicdAttributes.cicdPipelineTaskType] defined by the semantic
+/// The values of [Cicd.cicdPipelineTaskType] defined by the semantic
 /// conventions.
 abstract final class CicdPipelineTaskTypeValues {
   /// build
@@ -322,7 +310,7 @@ abstract final class CicdPipelineTaskTypeValues {
   static const values = <CicdPipelineTaskType>[build, test, deploy];
 }
 
-/// A value of [CicdAttributes.cicdWorkerState].
+/// A value of [Cicd.cicdWorkerState].
 ///
 /// The semantic conventions define the values in [CicdWorkerStateValues].
 /// Other values, such as `CicdWorkerState('custom')`, are allowed unless the
@@ -330,8 +318,7 @@ abstract final class CicdPipelineTaskTypeValues {
 /// value to use instead).
 extension type const CicdWorkerState(String value) implements String {}
 
-/// The values of [CicdAttributes.cicdWorkerState] defined by the semantic
-/// conventions.
+/// The values of [Cicd.cicdWorkerState] defined by the semantic conventions.
 abstract final class CicdWorkerStateValues {
   /// The worker is not performing work for the CI/CD system. It is available
   /// to the CI/CD system to perform work on (online / idle).

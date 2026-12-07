@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DeviceAttributes<T extends Object>._(String name)
+extension type const Device<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A unique identifier representing the device
   ///
@@ -48,7 +48,7 @@ extension type const DeviceAttributes<T extends Object>._(String name)
   ///  for a more privacy-preserving alternative.
   ///
   /// Stability: development
-  static const deviceId = DeviceAttributes<String>._('device.id');
+  static const deviceId = Device<String>._('device.id');
 
   /// The name of the device manufacturer
   ///
@@ -57,9 +57,7 @@ extension type const DeviceAttributes<T extends Object>._(String name)
   /// . iOS apps SHOULD hardcode the value `Apple`.
   ///
   /// Stability: development
-  static const deviceManufacturer = DeviceAttributes<String>._(
-    'device.manufacturer',
-  );
+  static const deviceManufacturer = Device<String>._('device.manufacturer');
 
   /// The model identifier for the device
   ///
@@ -68,7 +66,7 @@ extension type const DeviceAttributes<T extends Object>._(String name)
   /// device.
   ///
   /// Stability: development
-  static const deviceModelIdentifier = DeviceAttributes<String>._(
+  static const deviceModelIdentifier = Device<String>._(
     'device.model.identifier',
   );
 
@@ -78,7 +76,5 @@ extension type const DeviceAttributes<T extends Object>._(String name)
   /// device model rather than a machine-readable alternative.
   ///
   /// Stability: development
-  static const deviceModelName = DeviceAttributes<String>._(
-    'device.model.name',
-  );
+  static const deviceModelName = Device<String>._('device.model.name');
 }

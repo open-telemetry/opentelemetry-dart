@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const UserAgentAttributes<T extends Object>._(String name)
+extension type const UserAgent<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Name of the user-agent extracted from original. Usually refers to the
   /// browser's name.
@@ -26,16 +26,14 @@ extension type const UserAgentAttributes<T extends Object>._(String name)
   /// such a scenario it should align with `user_agent.version`
   ///
   /// Stability: development
-  static const userAgentName = UserAgentAttributes<String>._('user_agent.name');
+  static const userAgentName = UserAgent<String>._('user_agent.name');
 
   /// Value of the
   /// [HTTP User-Agent](https://www.rfc-editor.org/rfc/rfc9110.html#field.user-agent)
   ///  header sent by the client.
   ///
   /// Stability: stable
-  static const userAgentOriginal = UserAgentAttributes<String>._(
-    'user_agent.original',
-  );
+  static const userAgentOriginal = UserAgent<String>._('user_agent.original');
 
   /// Human readable operating system name.
   ///
@@ -43,9 +41,7 @@ extension type const UserAgentAttributes<T extends Object>._(String name)
   /// [ua-parser](https://github.com/ua-parser) can be utilized.
   ///
   /// Stability: development
-  static const userAgentOsName = UserAgentAttributes<String>._(
-    'user_agent.os.name',
-  );
+  static const userAgentOsName = UserAgent<String>._('user_agent.os.name');
 
   /// The version string of the operating system as defined in
   /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#version-attributes)
@@ -55,7 +51,7 @@ extension type const UserAgentAttributes<T extends Object>._(String name)
   /// [ua-parser](https://github.com/ua-parser) can be utilized.
   ///
   /// Stability: development
-  static const userAgentOsVersion = UserAgentAttributes<String>._(
+  static const userAgentOsVersion = UserAgent<String>._(
     'user_agent.os.version',
   );
 
@@ -72,10 +68,9 @@ extension type const UserAgentAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [UserAgentSyntheticTypeValues].
-  static const userAgentSyntheticType =
-      UserAgentAttributes<UserAgentSyntheticType>._(
-        'user_agent.synthetic.type',
-      );
+  static const userAgentSyntheticType = UserAgent<UserAgentSyntheticType>._(
+    'user_agent.synthetic.type',
+  );
 
   /// Version of the user-agent extracted from original. Usually refers to the
   /// browser's version
@@ -87,12 +82,10 @@ extension type const UserAgentAttributes<T extends Object>._(String name)
   /// In such a scenario it should align with `user_agent.name`
   ///
   /// Stability: development
-  static const userAgentVersion = UserAgentAttributes<String>._(
-    'user_agent.version',
-  );
+  static const userAgentVersion = UserAgent<String>._('user_agent.version');
 }
 
-/// A value of [UserAgentAttributes.userAgentSyntheticType].
+/// A value of [UserAgent.userAgentSyntheticType].
 ///
 /// The semantic conventions define the values in
 /// [UserAgentSyntheticTypeValues]. Other values, such as
@@ -101,8 +94,8 @@ extension type const UserAgentAttributes<T extends Object>._(String name)
 /// instead).
 extension type const UserAgentSyntheticType(String value) implements String {}
 
-/// The values of [UserAgentAttributes.userAgentSyntheticType] defined by the
-/// semantic conventions.
+/// The values of [UserAgent.userAgentSyntheticType] defined by the semantic
+/// conventions.
 abstract final class UserAgentSyntheticTypeValues {
   /// Bot source.
   static const bot = UserAgentSyntheticType('bot');

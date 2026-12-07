@@ -14,14 +14,14 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CloudAttributes<T extends Object>._(String name)
+extension type const Cloud<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The cloud account ID the resource is assigned to.
   ///
   /// For Azure, this is the subscription ID.
   ///
   /// Stability: development
-  static const cloudAccountId = CloudAttributes<String>._('cloud.account.id');
+  static const cloudAccountId = Cloud<String>._('cloud.account.id');
 
   /// Cloud regions often have multiple, isolated locations known as zones to
   /// increase availability. Availability zone represents the zone where the
@@ -30,7 +30,7 @@ extension type const CloudAttributes<T extends Object>._(String name)
   /// Availability zones are called "zones" on Alibaba Cloud and Google Cloud.
   ///
   /// Stability: development
-  static const cloudAvailabilityZone = CloudAttributes<String>._(
+  static const cloudAvailabilityZone = Cloud<String>._(
     'cloud.availability_zone',
   );
 
@@ -42,18 +42,14 @@ extension type const CloudAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [CloudPlatformValues].
-  static const cloudPlatform = CloudAttributes<CloudPlatform>._(
-    'cloud.platform',
-  );
+  static const cloudPlatform = Cloud<CloudPlatform>._('cloud.platform');
 
   /// Name of the cloud provider.
   ///
   /// Stability: development
   ///
   /// Values: [CloudProviderValues].
-  static const cloudProvider = CloudAttributes<CloudProvider>._(
-    'cloud.provider',
-  );
+  static const cloudProvider = Cloud<CloudProvider>._('cloud.provider');
 
   /// The geographical region within a cloud provider. When associated with a
   /// resource, this attribute specifies the region where the resource
@@ -71,7 +67,7 @@ extension type const CloudAttributes<T extends Object>._(String name)
   /// .
   ///
   /// Stability: development
-  static const cloudRegion = CloudAttributes<String>._('cloud.region');
+  static const cloudRegion = Cloud<String>._('cloud.region');
 
   /// Cloud provider-specific native identifier of the monitored cloud resource
   /// (e.g. an
@@ -115,10 +111,10 @@ extension type const CloudAttributes<T extends Object>._(String name)
   ///   a TracerProvider.
   ///
   /// Stability: development
-  static const cloudResourceId = CloudAttributes<String>._('cloud.resource_id');
+  static const cloudResourceId = Cloud<String>._('cloud.resource_id');
 }
 
-/// A value of [CloudAttributes.cloudPlatform].
+/// A value of [Cloud.cloudPlatform].
 ///
 /// The semantic conventions define the values in [CloudPlatformValues]. Other
 /// values, such as `CloudPlatform('custom')`, are allowed unless the
@@ -126,8 +122,7 @@ extension type const CloudAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const CloudPlatform(String value) implements String {}
 
-/// The values of [CloudAttributes.cloudPlatform] defined by the semantic
-/// conventions.
+/// The values of [Cloud.cloudPlatform] defined by the semantic conventions.
 abstract final class CloudPlatformValues {
   /// Akamai Cloud Compute
   static const akamaiCloudCompute = CloudPlatform('akamai_cloud.compute');
@@ -277,7 +272,7 @@ abstract final class CloudPlatformValues {
   ];
 }
 
-/// A value of [CloudAttributes.cloudProvider].
+/// A value of [Cloud.cloudProvider].
 ///
 /// The semantic conventions define the values in [CloudProviderValues]. Other
 /// values, such as `CloudProvider('custom')`, are allowed unless the
@@ -285,8 +280,7 @@ abstract final class CloudPlatformValues {
 /// value to use instead).
 extension type const CloudProvider(String value) implements String {}
 
-/// The values of [CloudAttributes.cloudProvider] defined by the semantic
-/// conventions.
+/// The values of [Cloud.cloudProvider] defined by the semantic conventions.
 abstract final class CloudProviderValues {
   /// Akamai Cloud
   static const akamaiCloud = CloudProvider('akamai_cloud');

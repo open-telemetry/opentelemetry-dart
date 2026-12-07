@@ -14,25 +14,23 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const WebengineAttributes<T extends Object>._(String name)
+extension type const Webengine<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Additional description of the web engine (e.g. detailed version and
   /// edition information).
   ///
   /// Stability: development
-  static const webengineDescription = WebengineAttributes<String>._(
+  static const webengineDescription = Webengine<String>._(
     'webengine.description',
   );
 
   /// The name of the web engine.
   ///
   /// Stability: development
-  static const webengineName = WebengineAttributes<String>._('webengine.name');
+  static const webengineName = Webengine<String>._('webengine.name');
 
   /// The version of the web engine.
   ///
   /// Stability: development
-  static const webengineVersion = WebengineAttributes<String>._(
-    'webengine.version',
-  );
+  static const webengineVersion = Webengine<String>._('webengine.version');
 }

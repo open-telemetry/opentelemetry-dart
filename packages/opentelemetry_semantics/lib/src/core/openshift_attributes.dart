@@ -14,19 +14,19 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OpenshiftAttributes<T extends Object>._(String name)
+extension type const Openshift<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The name of the cluster quota.
   ///
   /// Stability: development
-  static const openshiftClusterquotaName = OpenshiftAttributes<String>._(
+  static const openshiftClusterquotaName = Openshift<String>._(
     'openshift.clusterquota.name',
   );
 
   /// The UID of the cluster quota.
   ///
   /// Stability: development
-  static const openshiftClusterquotaUid = OpenshiftAttributes<String>._(
+  static const openshiftClusterquotaUid = Openshift<String>._(
     'openshift.clusterquota.uid',
   );
 }

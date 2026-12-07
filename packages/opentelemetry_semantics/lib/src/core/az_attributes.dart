@@ -14,19 +14,17 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AzAttributes<T extends Object>._(String name)
+extension type const Az<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `azure.resource_provider.namespace` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.resource_provider.namespace`.')
-  static const azNamespace = AzAttributes<String>._('az.namespace');
+  static const azNamespace = Az<String>._('az.namespace');
 
   /// Deprecated, use `azure.service.request.id` instead.
   ///
   /// Stability: development
   @Deprecated('Replaced by `azure.service.request.id`.')
-  static const azServiceRequestId = AzAttributes<String>._(
-    'az.service_request_id',
-  );
+  static const azServiceRequestId = Az<String>._('az.service_request_id');
 }

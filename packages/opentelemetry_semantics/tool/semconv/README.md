@@ -36,10 +36,13 @@ and fails generation, with a message that names the cause, when:
   get the same Dart name. A deprecated key or value whose name equals an
   active one gets a `Deprecated` suffix instead.
 - a type name would shadow a `dart:core` type, or clash with a common
-  Flutter type (`flutter_types`): a Flutter file that imports both libraries
-  and uses that name would fail with `ambiguous_import`. For a Flutter clash,
-  a deprecated attribute's value type gets a `Deprecated` suffix instead
-  (`state` -> `StateDeprecated`).
+  Flutter, `dart:io` or web type (`flutter_types`, `platform_types`): a file
+  that imports both libraries and uses that name would fail with
+  `ambiguous_import`. Namespace classes listed in
+  `suffixed_namespace_classes` get an `Attributes` suffix instead
+  (`Error` -> `ErrorAttributes`); add a new clashing namespace there. For a
+  Flutter clash, a deprecated attribute's value type gets a `Deprecated`
+  suffix instead (`state` -> `StateDeprecated`).
 - a key or value id cannot become a Dart identifier, or a key name is a Dart
   reserved word.
 - a value list mixes value types, or has boolean or double values.

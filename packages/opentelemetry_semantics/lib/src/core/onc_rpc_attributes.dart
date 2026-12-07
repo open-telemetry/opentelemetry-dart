@@ -14,31 +14,27 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OncRpcAttributes<T extends Object>._(String name)
+extension type const OncRpc<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// ONC/Sun RPC procedure name.
   ///
   /// Stability: development
-  static const oncRpcProcedureName = OncRpcAttributes<String>._(
-    'onc_rpc.procedure.name',
-  );
+  static const oncRpcProcedureName = OncRpc<String>._('onc_rpc.procedure.name');
 
   /// ONC/Sun RPC procedure number.
   ///
   /// Stability: development
-  static const oncRpcProcedureNumber = OncRpcAttributes<int>._(
+  static const oncRpcProcedureNumber = OncRpc<int>._(
     'onc_rpc.procedure.number',
   );
 
   /// ONC/Sun RPC program name.
   ///
   /// Stability: development
-  static const oncRpcProgramName = OncRpcAttributes<String>._(
-    'onc_rpc.program.name',
-  );
+  static const oncRpcProgramName = OncRpc<String>._('onc_rpc.program.name');
 
   /// ONC/Sun RPC program version.
   ///
   /// Stability: development
-  static const oncRpcVersion = OncRpcAttributes<int>._('onc_rpc.version');
+  static const oncRpcVersion = OncRpc<int>._('onc_rpc.version');
 }

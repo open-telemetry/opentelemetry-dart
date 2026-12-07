@@ -14,13 +14,13 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const JsonrpcAttributes<T extends Object>._(String name)
+extension type const Jsonrpc<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Protocol version, as specified in the `jsonrpc` property of the request
   /// and its corresponding response.
   ///
   /// Stability: development
-  static const jsonrpcProtocolVersion = JsonrpcAttributes<String>._(
+  static const jsonrpcProtocolVersion = Jsonrpc<String>._(
     'jsonrpc.protocol.version',
   );
 
@@ -35,7 +35,5 @@ extension type const JsonrpcAttributes<T extends Object>._(String name)
   /// `null` or omitted.
   ///
   /// Stability: development
-  static const jsonrpcRequestId = JsonrpcAttributes<String>._(
-    'jsonrpc.request.id',
-  );
+  static const jsonrpcRequestId = Jsonrpc<String>._('jsonrpc.request.id');
 }

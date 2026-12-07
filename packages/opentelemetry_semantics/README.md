@@ -12,15 +12,18 @@ Not released yet. See the [repository README](../../README.md) and the
 ```dart
 import 'package:opentelemetry_semantics/opentelemetry_semantics.dart';
 
-span.setStringAttribute(DbAttributes.dbSystemName, DbSystemNameValues.postgresql);
-span.setStringAttribute(DbAttributes.dbCollectionName, 'orders');
-span.setIntAttribute(HttpAttributes.httpResponseStatusCode, 200);
+span.setStringAttribute(Db.dbSystemName, DbSystemNameValues.postgresql);
+span.setStringAttribute(Db.dbCollectionName, 'orders');
+span.setIntAttribute(Http.httpResponseStatusCode, 200);
 ```
 
-- **Keys** are grouped by root namespace (`DbAttributes`, `HttpAttributes`,
-  ...). A key is an extension type over `String`, so it can be passed
-  anywhere an attribute name is expected. Its type argument is the type of
-  value it takes: `DbAttributes.dbSystemName` is an
+- **Keys** are grouped by root namespace (`Db`, `Http`, ...). A namespace
+  whose name would clash with a common Dart or Flutter type gets an
+  `Attributes` suffix: `ErrorAttributes`, `ExceptionAttributes`,
+  `FileAttributes`, `ProcessAttributes`, `EventAttributes`,
+  `ContainerAttributes`, `StateAttributes`. A key is an extension type over
+  `String`, so it can be passed anywhere an attribute name is expected. Its
+  type argument is the type of value it takes: `Db.dbSystemName` is an
   `AttributeKey<DbSystemName>`.
 - **Values** of attributes with a list of defined values are in a `...Values`
   class: `DbSystemNameValues.postgresql`. A value is an extension type over
@@ -28,7 +31,7 @@ span.setIntAttribute(HttpAttributes.httpResponseStatusCode, 200);
   or `int` is expected. Other values are allowed, as plain strings or ints, or
   wrapped to show the intent: `DbSystemName('surrealdb')`.
 - **Template keys**, whose name ends with a part you choose, are functions:
-  `HttpAttributes.httpRequestHeader('Content-Type')` is
+  `Http.httpRequestHeader('Content-Type')` is
   `http.request.header.content-type`. Keys that the conventions require in
   lowercase are lowercased.
 - **Custom keys** for attributes outside the conventions:
@@ -42,7 +45,7 @@ import 'package:opentelemetry_semantics/client.dart';
 ```
 
 Client type names have `Client` after the root namespace, such as
-`BrowserClientAttributes` (next to the core `BrowserAttributes`) and
+`BrowserClient` (next to the core `Browser`) and
 `BrowserClientNavigationType`.
 
 Deprecated keys and values are generated with `@Deprecated` and the

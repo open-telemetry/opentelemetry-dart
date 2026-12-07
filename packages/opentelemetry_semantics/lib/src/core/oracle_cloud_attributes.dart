@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const OracleCloudAttributes<T extends Object>._(String name)
+extension type const OracleCloud<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The OCI realm identifier that indicates the isolated partition in which
   /// the tenancy and its resources reside.
@@ -23,7 +23,5 @@ extension type const OracleCloudAttributes<T extends Object>._(String name)
   /// [OCI documentation on realms](https://docs.oracle.com/iaas/Content/General/Concepts/regions.htm)
   ///
   /// Stability: development
-  static const oracleCloudRealm = OracleCloudAttributes<String>._(
-    'oracle_cloud.realm',
-  );
+  static const oracleCloudRealm = OracleCloud<String>._('oracle_cloud.realm');
 }

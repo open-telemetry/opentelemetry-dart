@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ThreadAttributes<T extends Object>._(String name)
+extension type const Thread<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Current "managed" thread ID (as opposed to OS thread ID).
   ///
@@ -30,7 +30,7 @@ extension type const ThreadAttributes<T extends Object>._(String name)
   /// | Erlang | `erlang:self()` |
   ///
   /// Stability: development
-  static const threadId = ThreadAttributes<int>._('thread.id');
+  static const threadId = Thread<int>._('thread.id');
 
   /// Current thread name.
   ///
@@ -45,5 +45,5 @@ extension type const ThreadAttributes<T extends Object>._(String name)
   /// | Erlang | `erlang:process_info(self(), registered_name)` |
   ///
   /// Stability: development
-  static const threadName = ThreadAttributes<String>._('thread.name');
+  static const threadName = Thread<String>._('thread.name');
 }

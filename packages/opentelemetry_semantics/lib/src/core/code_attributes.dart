@@ -14,13 +14,13 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CodeAttributes<T extends Object>._(String name)
+extension type const Code<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `code.column.number`
   ///
   /// Stability: development
   @Deprecated('Replaced by `code.column.number`.')
-  static const codeColumn = CodeAttributes<int>._('code.column');
+  static const codeColumn = Code<int>._('code.column');
 
   /// The column number in `code.file.path` best representing the operation. It
   /// SHOULD point within the code unit named in `code.function.name`. This
@@ -29,7 +29,7 @@ extension type const CodeAttributes<T extends Object>._(String name)
   /// redundancy and maintain data integrity.
   ///
   /// Stability: stable
-  static const codeColumnNumber = CodeAttributes<int>._('code.column.number');
+  static const codeColumnNumber = Code<int>._('code.column.number');
 
   /// The source code filename that identifies the code unit as uniquely as
   /// possible (preferably an absolute file path). This attribute MUST NOT be
@@ -38,13 +38,13 @@ extension type const CodeAttributes<T extends Object>._(String name)
   /// data integrity.
   ///
   /// Stability: stable
-  static const codeFilePath = CodeAttributes<String>._('code.file.path');
+  static const codeFilePath = Code<String>._('code.file.path');
 
   /// Deprecated, use `code.file.path` instead
   ///
   /// Stability: development
   @Deprecated('Replaced by `code.file.path`.')
-  static const codeFilepath = CodeAttributes<String>._('code.filepath');
+  static const codeFilepath = Code<String>._('code.filepath');
 
   /// Deprecated, use `code.function.name` instead
   ///
@@ -52,7 +52,7 @@ extension type const CodeAttributes<T extends Object>._(String name)
   @Deprecated(
     'Value should be included in `code.function.name` which is expected to be a fully-qualified name.',
   )
-  static const codeFunction = CodeAttributes<String>._('code.function');
+  static const codeFunction = Code<String>._('code.function');
 
   /// The method or function fully-qualified name without arguments. The value
   /// should fit the natural representation of the language runtime, which is
@@ -81,9 +81,7 @@ extension type const CodeAttributes<T extends Object>._(String name)
   /// - C function: `fopen`
   ///
   /// Stability: stable
-  static const codeFunctionName = CodeAttributes<String>._(
-    'code.function.name',
-  );
+  static const codeFunctionName = Code<String>._('code.function.name');
 
   /// The line number in `code.file.path` best representing the operation. It
   /// SHOULD point within the code unit named in `code.function.name`. This
@@ -92,13 +90,13 @@ extension type const CodeAttributes<T extends Object>._(String name)
   /// redundancy and maintain data integrity.
   ///
   /// Stability: stable
-  static const codeLineNumber = CodeAttributes<int>._('code.line.number');
+  static const codeLineNumber = Code<int>._('code.line.number');
 
   /// Deprecated, use `code.line.number` instead
   ///
   /// Stability: development
   @Deprecated('Replaced by `code.line.number`.')
-  static const codeLineno = CodeAttributes<int>._('code.lineno');
+  static const codeLineno = Code<int>._('code.lineno');
 
   /// Deprecated, namespace is now included into `code.function.name`
   ///
@@ -106,7 +104,7 @@ extension type const CodeAttributes<T extends Object>._(String name)
   @Deprecated(
     'Value should be included in `code.function.name` which is expected to be a fully-qualified name.',
   )
-  static const codeNamespace = CodeAttributes<String>._('code.namespace');
+  static const codeNamespace = Code<String>._('code.namespace');
 
   /// A stacktrace as a string in the natural representation for the language
   /// runtime. The representation is identical to
@@ -116,5 +114,5 @@ extension type const CodeAttributes<T extends Object>._(String name)
   /// prevent redundancy and maintain data integrity.
   ///
   /// Stability: stable
-  static const codeStacktrace = CodeAttributes<String>._('code.stacktrace');
+  static const codeStacktrace = Code<String>._('code.stacktrace');
 }

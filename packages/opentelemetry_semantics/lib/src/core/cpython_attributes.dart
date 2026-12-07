@@ -14,19 +14,19 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const CpythonAttributes<T extends Object>._(String name)
+extension type const Cpython<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Value of the garbage collector collection generation.
   ///
   /// Stability: development
   ///
   /// Values: [CpythonGcGenerationValues].
-  static const cpythonGcGeneration = CpythonAttributes<CpythonGcGeneration>._(
+  static const cpythonGcGeneration = Cpython<CpythonGcGeneration>._(
     'cpython.gc.generation',
   );
 }
 
-/// A value of [CpythonAttributes.cpythonGcGeneration].
+/// A value of [Cpython.cpythonGcGeneration].
 ///
 /// The semantic conventions define the values in [CpythonGcGenerationValues].
 /// Other values, such as `CpythonGcGeneration(42)`, are allowed unless the
@@ -34,8 +34,8 @@ extension type const CpythonAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const CpythonGcGeneration(int value) implements int {}
 
-/// The values of [CpythonAttributes.cpythonGcGeneration] defined by the
-/// semantic conventions.
+/// The values of [Cpython.cpythonGcGeneration] defined by the semantic
+/// conventions.
 abstract final class CpythonGcGenerationValues {
   /// Generation 0
   static const generation0 = CpythonGcGeneration(0);

@@ -14,13 +14,13 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const ElasticsearchAttributes<T extends Object>._(String name)
+extension type const Elasticsearch<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Represents the human-readable identifier of the node/instance to which a
   /// request was routed.
   ///
   /// Stability: development
-  static const elasticsearchNodeName = ElasticsearchAttributes<String>._(
+  static const elasticsearchNodeName = Elasticsearch<String>._(
     'elasticsearch.node.name',
   );
 }

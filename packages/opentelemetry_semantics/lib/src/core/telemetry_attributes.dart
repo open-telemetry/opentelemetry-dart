@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const TelemetryAttributes<T extends Object>._(String name)
+extension type const Telemetry<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The name of the auto instrumentation agent or distribution, if used.
   ///
@@ -24,7 +24,7 @@ extension type const TelemetryAttributes<T extends Object>._(String name)
   /// `opentelemetry-java-instrumentation`.
   ///
   /// Stability: stable
-  static const telemetryDistroName = TelemetryAttributes<String>._(
+  static const telemetryDistroName = Telemetry<String>._(
     'telemetry.distro.name',
   );
 
@@ -32,7 +32,7 @@ extension type const TelemetryAttributes<T extends Object>._(String name)
   /// used.
   ///
   /// Stability: stable
-  static const telemetryDistroVersion = TelemetryAttributes<String>._(
+  static const telemetryDistroVersion = Telemetry<String>._(
     'telemetry.distro.version',
   );
 
@@ -41,8 +41,9 @@ extension type const TelemetryAttributes<T extends Object>._(String name)
   /// Stability: stable
   ///
   /// Values: [TelemetrySdkLanguageValues].
-  static const telemetrySdkLanguage =
-      TelemetryAttributes<TelemetrySdkLanguage>._('telemetry.sdk.language');
+  static const telemetrySdkLanguage = Telemetry<TelemetrySdkLanguage>._(
+    'telemetry.sdk.language',
+  );
 
   /// The name of the telemetry SDK as defined above.
   ///
@@ -59,19 +60,17 @@ extension type const TelemetryAttributes<T extends Object>._(String name)
   /// implementation.
   ///
   /// Stability: stable
-  static const telemetrySdkName = TelemetryAttributes<String>._(
-    'telemetry.sdk.name',
-  );
+  static const telemetrySdkName = Telemetry<String>._('telemetry.sdk.name');
 
   /// The version string of the telemetry SDK.
   ///
   /// Stability: stable
-  static const telemetrySdkVersion = TelemetryAttributes<String>._(
+  static const telemetrySdkVersion = Telemetry<String>._(
     'telemetry.sdk.version',
   );
 }
 
-/// A value of [TelemetryAttributes.telemetrySdkLanguage].
+/// A value of [Telemetry.telemetrySdkLanguage].
 ///
 /// The semantic conventions define the values in [TelemetrySdkLanguageValues].
 /// Other values, such as `TelemetrySdkLanguage('custom')`, are allowed unless
@@ -79,8 +78,8 @@ extension type const TelemetryAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const TelemetrySdkLanguage(String value) implements String {}
 
-/// The values of [TelemetryAttributes.telemetrySdkLanguage] defined by the
-/// semantic conventions.
+/// The values of [Telemetry.telemetrySdkLanguage] defined by the semantic
+/// conventions.
 abstract final class TelemetrySdkLanguageValues {
   /// [C++](https://opentelemetry.io/docs/languages/cpp/)
   static const cpp = TelemetrySdkLanguage('cpp');

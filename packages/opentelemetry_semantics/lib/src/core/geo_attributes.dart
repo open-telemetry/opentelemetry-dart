@@ -14,59 +14,53 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const GeoAttributes<T extends Object>._(String name)
+extension type const Geo<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Two-letter code representing continent’s name.
   ///
   /// Stability: development
   ///
   /// Values: [GeoContinentCodeValues].
-  static const geoContinentCode = GeoAttributes<GeoContinentCode>._(
-    'geo.continent.code',
-  );
+  static const geoContinentCode = Geo<GeoContinentCode>._('geo.continent.code');
 
   /// Two-letter ISO Country Code (
   /// [ISO 3166-1 alpha2](https://wikipedia.org/wiki/ISO_3166-1#Codes)).
   ///
   /// Stability: development
-  static const geoCountryIsoCode = GeoAttributes<String>._(
-    'geo.country.iso_code',
-  );
+  static const geoCountryIsoCode = Geo<String>._('geo.country.iso_code');
 
   /// Locality name. Represents the name of a city, town, village, or similar
   /// populated place.
   ///
   /// Stability: development
-  static const geoLocalityName = GeoAttributes<String>._('geo.locality.name');
+  static const geoLocalityName = Geo<String>._('geo.locality.name');
 
   /// Latitude of the geo location in
   /// [WGS84](https://wikipedia.org/wiki/World_Geodetic_System#WGS84).
   ///
   /// Stability: development
-  static const geoLocationLat = GeoAttributes<double>._('geo.location.lat');
+  static const geoLocationLat = Geo<double>._('geo.location.lat');
 
   /// Longitude of the geo location in
   /// [WGS84](https://wikipedia.org/wiki/World_Geodetic_System#WGS84).
   ///
   /// Stability: development
-  static const geoLocationLon = GeoAttributes<double>._('geo.location.lon');
+  static const geoLocationLon = Geo<double>._('geo.location.lon');
 
   /// Postal code associated with the location. Values appropriate for this
   /// field may also be known as a postcode or ZIP code and will vary widely
   /// from country to country.
   ///
   /// Stability: development
-  static const geoPostalCode = GeoAttributes<String>._('geo.postal_code');
+  static const geoPostalCode = Geo<String>._('geo.postal_code');
 
   /// Region ISO code ([ISO 3166-2](https://wikipedia.org/wiki/ISO_3166-2)).
   ///
   /// Stability: development
-  static const geoRegionIsoCode = GeoAttributes<String>._(
-    'geo.region.iso_code',
-  );
+  static const geoRegionIsoCode = Geo<String>._('geo.region.iso_code');
 }
 
-/// A value of [GeoAttributes.geoContinentCode].
+/// A value of [Geo.geoContinentCode].
 ///
 /// The semantic conventions define the values in [GeoContinentCodeValues].
 /// Other values, such as `GeoContinentCode('custom')`, are allowed unless the
@@ -74,8 +68,7 @@ extension type const GeoAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const GeoContinentCode(String value) implements String {}
 
-/// The values of [GeoAttributes.geoContinentCode] defined by the semantic
-/// conventions.
+/// The values of [Geo.geoContinentCode] defined by the semantic conventions.
 abstract final class GeoContinentCodeValues {
   /// Africa
   static const af = GeoContinentCode('AF');

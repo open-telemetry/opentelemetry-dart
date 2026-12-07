@@ -14,12 +14,12 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const DnsAttributes<T extends Object>._(String name)
+extension type const Dns<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The list of IPv4 or IPv6 addresses resolved during DNS lookup.
   ///
   /// Stability: development
-  static const dnsAnswers = DnsAttributes<List<String>>._('dns.answers');
+  static const dnsAnswers = Dns<List<String>>._('dns.answers');
 
   /// The name being queried.
   ///
@@ -27,5 +27,5 @@ extension type const DnsAttributes<T extends Object>._(String name)
   /// query without any additional normalization.
   ///
   /// Stability: development
-  static const dnsQuestionName = DnsAttributes<String>._('dns.question.name');
+  static const dnsQuestionName = Dns<String>._('dns.question.name');
 }

@@ -14,7 +14,7 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
-extension type const AndroidAttributes<T extends Object>._(String name)
+extension type const Android<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// This attribute represents the state of the application.
   ///
@@ -25,7 +25,7 @@ extension type const AndroidAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [AndroidAppStateValues].
-  static const androidAppState = AndroidAttributes<AndroidAppState>._(
+  static const androidAppState = Android<AndroidAppState>._(
     'android.app.state',
   );
 
@@ -36,9 +36,7 @@ extension type const AndroidAttributes<T extends Object>._(String name)
   /// .
   ///
   /// Stability: development
-  static const androidOsApiLevel = AndroidAttributes<String>._(
-    'android.os.api_level',
-  );
+  static const androidOsApiLevel = Android<String>._('android.os.api_level');
 
   /// Deprecated. Use `android.app.state` attribute instead.
   ///
@@ -46,12 +44,10 @@ extension type const AndroidAttributes<T extends Object>._(String name)
   ///
   /// Values: [AndroidStateValues].
   @Deprecated('Replaced by `android.app.state`.')
-  static const androidState = AndroidAttributes<AndroidState>._(
-    'android.state',
-  );
+  static const androidState = Android<AndroidState>._('android.state');
 }
 
-/// A value of [AndroidAttributes.androidAppState].
+/// A value of [Android.androidAppState].
 ///
 /// The semantic conventions define the values in [AndroidAppStateValues].
 /// Other values, such as `AndroidAppState('custom')`, are allowed unless the
@@ -59,7 +55,7 @@ extension type const AndroidAttributes<T extends Object>._(String name)
 /// value to use instead).
 extension type const AndroidAppState(String value) implements String {}
 
-/// The values of [AndroidAttributes.androidAppState] defined by the semantic
+/// The values of [Android.androidAppState] defined by the semantic
 /// conventions.
 abstract final class AndroidAppStateValues {
   /// Any time before Activity.onResume() or, if the app has no Activity,
@@ -81,7 +77,7 @@ abstract final class AndroidAppStateValues {
   static const values = <AndroidAppState>[created, background, foreground];
 }
 
-/// A value of [AndroidAttributes.androidState].
+/// A value of [Android.androidState].
 ///
 /// The semantic conventions define the values in [AndroidStateValues]. Other
 /// values, such as `AndroidState('custom')`, are allowed unless the
@@ -90,8 +86,7 @@ abstract final class AndroidAppStateValues {
 @Deprecated('Replaced by `android.app.state`.')
 extension type const AndroidState(String value) implements String {}
 
-/// The values of [AndroidAttributes.androidState] defined by the semantic
-/// conventions.
+/// The values of [Android.androidState] defined by the semantic conventions.
 @Deprecated('Replaced by `android.app.state`.')
 abstract final class AndroidStateValues {
   /// Any time before Activity.onResume() or, if the app has no Activity,
