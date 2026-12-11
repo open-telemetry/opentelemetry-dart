@@ -1,0 +1,289 @@
+# Weaver target `dart`: Dart attribute keys and values for one registry.
+#
+# generate.sh runs this target once per registry and passes:
+#   registry  `core` (open-telemetry/semantic-conventions) or `client`
+#             (open-telemetry/semantic-conventions-client-side)
+#   docs_url  the pinned registry's GitHub tree, for relative `/docs/` links
+#
+# Output, under `<registry>/`: one file per root namespace (`http`, `db`, ...)
+# and `<registry>.dart`, which exports them.
+#
+# The filter computes every Dart name (with the same camel/Pascal case rules
+# as Weaver's `camel_case` / `pascal_case` filters), so the clash checks below
+# see exactly the names the templates write. It fails generation when:
+#   - two keys of a namespace, two values of a value list, or two public types
+#     (across all namespaces, and for `client` also across the core library)
+#     get the same Dart name,
+#   - a type name would shadow a `dart:core` type, or clash with a common
+#     Flutter, `dart:io` or web type (a namespace class in
+#     `suffixed_namespace_classes` gets an `Attributes` suffix instead, and
+#     for a Flutter clash a deprecated attribute's value type a `Deprecated`
+#     suffix),
+#   - a key or value id cannot become a Dart identifier,
+#   - a value list mixes string and int values, or has boolean or double
+#     values,
+#   - the lowercase template key lists below are out of date (core only).
+
+# Drop the newline after a `{% ... %}` line and the indentation before it, so
+# control lines leave no blank lines in the output.
+whitespace_control:
+  trim_blocks: true
+  lstrip_blocks: true
+
+# Doc comments: `{{ text | comment(indent=2) }}` renders Markdown as `///`
+# lines wrapped to fit 80 columns (the line length excludes the indent).
+comment_formats:
+  dart:
+    format: markdown
+    prefix: "/// "
+    trim: true
+    remove_trailing_dots: false
+    word_wrap:
+      line_length: 78
+default_comment_format: dart
+
+params:
+  # Template keys (`http.request.header.<key>`) whose `<key>` the conventions
+  # require in lowercase. Their generated functions lowercase the key.
+  lowercase_template_keys:
+    - http.request.header
+    - http.response.header
+    - rpc.request.header
+    - rpc.response.header
+    - rpc.response.trailer
+    # Deprecated, and their briefs no longer say "(lowercase)", but the
+    # conventions they come from required it (v1.38.0 gRPC / Connect RPC,
+    # v1.40.0 RPC registry).
+    - rpc.grpc.request.metadata
+    - rpc.grpc.response.metadata
+    - rpc.connect_rpc.request.metadata
+    - rpc.connect_rpc.response.metadata
+    - rpc.request.metadata
+    - rpc.response.metadata
+  # Template keys reviewed and kept as they are, although their brief mentions
+  # "(lowercase)". Add a key here, with a comment saying why, to get past the
+  # check when that is expected.
+  case_sensitive_template_keys: []
+
+  # Value constant names that cannot be used as they are get a `$` suffix
+  # (`default$`): Dart reserved words, the `values` list every constants class
+  # has, and the members every class inherits from `Object`. Built-in
+  # identifiers (`get`, `set`, `required`, ...) are valid member names.
+  escaped_value_names: [
+    assert, break, case, catch, class, const, continue, default, do, else,
+    enum, extends, false, final, finally, for, if, in, is, new, null, rethrow,
+    return, super, switch, this, throw, true, try, var, void, while, with,
+    values, hashCode, runtimeType, toString, noSuchMethod,
+  ]
+
+  # Key names are prefixed with their namespace (`dbSystemName`), so they are
+  # not escaped: one of these fails generation instead. A key also cannot be
+  # named like a `String` member (keys are strings); `dart analyze` in
+  # generate.sh reports that.
+  reserved_key_names: [
+    assert, break, case, catch, class, const, continue, default, do, else,
+    enum, extends, false, final, finally, for, if, in, is, new, null, rethrow,
+    return, super, switch, this, throw, true, try, var, void, while, with,
+    name, hashCode, runtimeType, toString, noSuchMethod,
+  ]
+
+  # Namespace classes are named after their root namespace (`Db`, `Http`), or
+  # `<Root>Client` in the client library (`BrowserClient`). Names listed here
+  # would clash with a type in `dart_core_types`, `flutter_types` or
+  # `platform_types`, and get an `Attributes` suffix (`ErrorAttributes`).
+  # Generation fails when a namespace class clashes and is not listed.
+  suffixed_namespace_classes: [Container, Error, Event, Exception, File, Process, State]
+
+  # Common type names from `dart:io` and the web (`package:web`, `dart:html`).
+  # A generated type with one of these names makes a file that imports both
+  # libraries fail with `ambiguous_import` where it uses the name.
+  platform_types: [
+    Directory, Document, Event, File, HttpClient, Location, Platform,
+    Process, Socket, Window,
+  ]
+
+  # Common type names from `package:flutter/widgets.dart` and
+  # `material.dart`. A generated type with one of these names makes every
+  # Flutter file that imports both libraries fail with `ambiguous_import`.
+  # A deprecated attribute's value type gets a `Deprecated` suffix instead
+  # (`state` -> `StateDeprecated`); any other one fails generation.
+  flutter_types: [
+    Action, Align, Animation, AppBar, Border, BorderRadius, Brightness,
+    BuildContext, Card, Center, Color, Colors, Column, Container, Curve,
+    Element, Expanded, Icon, Icons, Image, Intent, Key, Locale, Navigator,
+    Offset, Orientation, Padding, Radius, Rect, Route, Row, Scaffold,
+    Shortcuts, Size, SizedBox, Stack, State, StatefulWidget,
+    StatelessWidget, Text, TextStyle, Theme, Visibility, Widget,
+  ]
+
+  # Public `dart:core` types (the SDK's lib/core declarations, plus `Future`
+  # and `Stream`, which dart:core re-exports). A generated type with one of
+  # these names would silently shadow it in every library that imports
+  # this package.
+  dart_core_types: [
+    ArgumentError, AssertionError, BidirectionalIterator, BigInt,
+    Comparable, Comparator, ConcurrentModificationError, DateTime,
+    Deprecated, Duration, Enum, Error, Exception, Expando, Finalizer,
+    FormatException, Function, Future, IndexError,
+    IntegerDivisionByZeroException, Invocation, Iterable, Iterator, List,
+    Map, MapEntry, Match, Never, NoSuchMethodError, Null, Object,
+    OutOfMemoryError, Pattern, RangeError, Record, RegExp, RegExpMatch,
+    RuneIterator, Runes, Set, Sink, StackOverflowError, StackTrace,
+    StateError, Stopwatch, Stream, String, StringBuffer, StringSink,
+    Symbol, Type, TypeError, UnimplementedError, UnsupportedError, Uri,
+    UriData, WeakReference, bool, double, dynamic, int, num, pragma,
+  ]
+
+templates:
+  # One file per root namespace.
+  #
+  # `docs` makes registry Markdown fit for dartdoc and Weaver's comment
+  # wrapping: absolute `/docs/` links; GitHub alerts (`> [!WARNING]`) and
+  # other quotes as plain paragraphs (Weaver's wrapping garbles `>` lines);
+  # no `[...]` that dartdoc would read as an unresolved reference.
+  #
+  # Keys and values the registry marks `code_generation.exclude` (deprecated
+  # ids that clash with their replacement, such as `cloud.platform`
+  # `azure_vm` vs `azure.vm`) are not generated.
+  - pattern: attributes.dart.j2
+    filter: >
+      def words: [splits("[._-]+") | select(length > 0)];
+      def cap: (.[0:1] | ascii_upcase) + .[1:];
+      def camel: words | .[0] + (.[1:] | map(cap) | add // "");
+      def pascal: words | map(cap) | add;
+      def dups: group_by(.) | map(select(length > 1) | .[0]);
+      def identifier($what):
+        if test("^[a-z][a-z0-9]*([._-]+[a-z0-9]+)*$") then .
+        else error("\($what) \(.) cannot become a Dart identifier.") end;
+      def root: split(".") | .[0];
+      def is_template: (.type | type) == "string" and (.type | startswith("template["));
+      def excluded: (.annotations.code_generation.exclude // false) == true;
+      def generated: map(select(excluded | not)
+        | if (.type | type) == "object" then .type.members |= map(select(excluded | not)) else . end);
+
+      def primitive:
+        { "string": "String", "int": "int", "double": "double",
+          "boolean": "bool", "string[]": "List<String>", "int[]": "List<int>",
+          "double[]": "List<double>", "boolean[]": "List<bool>" }[.]
+        // "Object";
+
+      def docs:
+        if . == null then null
+        else
+          gsub("\\]\\(/docs/"; "](\($docs_url)/docs/")
+          | gsub("\\]\\((\\./)?(?<page>[a-z0-9_-]+\\.md)"; "](\($docs_url)/docs/registry/attributes/\(.page)")
+          | gsub("\\[!(?<kind>[A-Za-z]+)\\][ \\t]*\\n(>[ \\t]*\\n)*>[ \\t]*"; "**\(.kind | ascii_downcase | cap):** ")
+          | gsub("(?m)^>[ \\t]?"; "")
+          | gsub("\\[(?<range>[0-9]+\\.\\.[^\\]]*)\\]"; "`[\(.range)]`")
+          | gsub("\\\\\\[(?<inner>[^\\]\\\\]*)\\\\\\]"; "{\(.inner)}")
+        end;
+
+      def namespaces($registry):
+        (map(.key | identifier("Attribute key")) | empty), (group_by(.key | root)
+        | map(
+            (.[0].key | root) as $root
+            | ($root | pascal) as $root_pascal
+            | ($root_pascal + (if $registry == "client" then "Client" else "" end)) as $short_name
+            | ($short_name + (if ($suffixed_namespace_classes | index($short_name)) != null
+                then "Attributes" else "" end)) as $class_name
+            | (map(select(.deprecated | not) | .key | camel)) as $active
+            | map(
+                (.key | camel) as $camel
+                | ((.deprecated != null) and ($active | index($camel)) != null) as $renamed
+                | . + {
+                    member_name: ($camel + (if $renamed then "Deprecated" else "" end)),
+                    brief: (.brief | docs),
+                    note: (.note | docs),
+                    deprecated: (if .deprecated then .deprecated | .note |= docs else null end),
+                    is_template: is_template,
+                    lowercase: (.key as $k | ($lowercase_template_keys | index($k)) != null),
+                  }
+                | if (.type | type) == "object" then
+                    (if $registry == "client"
+                      then $root_pascal + "Client" + (.key | split(".") | .[1:] | join(".") | pascal // "")
+                      else .key | pascal end) as $pascal
+                    | ($pascal + (if $renamed or ((.deprecated != null)
+                        and ($flutter_types | index($pascal)) != null)
+                        then "Deprecated" else "" end)) as $value_type
+                    | (.type.members | map(.value | type) | unique) as $kinds
+                    | (if $kinds == ["string"] then "String"
+                       elif $kinds == ["number"] and (.type.members | all(.value == (.value | floor))) then "int"
+                       elif ($kinds | length) > 1 then
+                         error("Value list of \(.key) mixes value types: \($kinds | join(", ")).")
+                       else
+                         error("Value list of \(.key) has \(if $kinds == ["number"] then "double" else $kinds[0] end) values; only string and int value lists are supported.")
+                       end) as $base
+                    | (.type.members | map(select(.deprecated | not) | .id | camel)) as $active_ids
+                    | . + {
+                        dart_type: $value_type,
+                        value_type: $value_type,
+                        values_class: ($value_type + "Values"),
+                        base_type: $base,
+                        members: (.type.members | map(
+                          (.id | identifier("Value id of \($root)")) as $id
+                          | ($id | camel) as $c
+                          | ($c + (if (.deprecated != null) and ($active_ids | index($c)) != null
+                              then "Deprecated" else "" end)) as $n
+                          | . + {
+                              name: ($n + (if ($escaped_value_names | index($n)) != null then "$" else "" end)),
+                              brief: (.brief | docs),
+                              deprecated: (if .deprecated then .deprecated | .note |= docs else null end),
+                            })),
+                      }
+                    | (.members | map(.name) | dups) as $d
+                    | if ($d | length) > 0 then
+                        error("Value names of \(.key) clash in Dart: \($d | join(", ")).")
+                      else . end
+                  elif is_template then . + { dart_type: (.type[9:-1] | primitive) }
+                  else . + { dart_type: (.type | primitive) }
+                  end)
+            | (map(.member_name) | dups) as $d
+            | (map(.member_name) | map(select(. as $n | ($reserved_key_names | index($n)) != null))) as $r
+            | if ($d | length) > 0 then
+                error("Key names in \($class_name) clash in Dart: \($d | join(", ")).")
+              elif ($r | length) > 0 then
+                error("Key names in \($class_name) are reserved in Dart: \($r | join(", ")).")
+              else . end
+            | { registry: $registry,
+                root_namespace: $root,
+                class_name: $class_name,
+                attributes: sort_by(.key) }));
+
+      .schema_url as $schema_url
+      | (.registry.attributes // [] | map(select(.provenance.source | not)) | generated) as $own
+      | ([(.dependencies // {})[] | .registry.attributes // [] | .[]] | generated) as $core
+      | ($own | map(select(is_template) | .key)) as $template_keys
+      | ($own | map(select(is_template and ((.brief // "") | test("\\(lowercase\\)"))) | .key)) as $mentions
+      | ($lowercase_template_keys + $case_sensitive_template_keys) as $reviewed
+      | if $registry != "core" then .
+        elif ($mentions - $reviewed | length) > 0 then
+          error("Template keys whose brief says (lowercase) but are in neither lowercase_template_keys nor case_sensitive_template_keys in dart/weaver.yaml: \($mentions - $reviewed | join(", "))")
+        elif ($reviewed - $template_keys | length) > 0 then
+          error("Keys in lowercase_template_keys or case_sensitive_template_keys in dart/weaver.yaml that are not template keys in the registry: \($reviewed - $template_keys | join(", "))")
+        else . end
+
+      | $own | namespaces($registry) | map(. + { schema_url: $schema_url })
+
+      | (map(.class_name) + [.[].attributes[] | select(.value_type) | .value_type, .values_class]
+          + ["AttributeKey"]
+          + (if $registry == "client" then [$core | namespaces("core") | .[] | .class_name, (.attributes[] | select(.value_type) | .value_type, .values_class)] else [] end)) as $types
+      | ($types | dups) as $d
+      | ($types | map(select(. as $n | ($dart_core_types + $flutter_types + $platform_types | index($n)) != null))) as $shadow
+      | if ($d | length) > 0 then
+          error("Generated type names clash in Dart: \($d | join(", ")).")
+        elif ($shadow | length) > 0 then
+          error("Generated type names clash with dart:core or common Flutter, dart:io or web types (see suffixed_namespace_classes in dart/weaver.yaml): \($shadow | join(", ")).")
+        else . end
+    application_mode: each
+    file_name: "{{ ctx.registry }}/{{ ctx.root_namespace }}_attributes.dart"
+
+  # `<registry>.dart`: exports every namespace file.
+  - pattern: library.dart.j2
+    filter: >
+      { registry: $registry,
+        namespaces: ((.registry.attributes // [])
+          | map(select((.provenance.source | not)
+              and ((.annotations.code_generation.exclude // false) | not)) | .key | split(".") | .[0])
+          | unique) }
+    application_mode: single
+    file_name: "{{ ctx.registry }}/{{ ctx.registry }}.dart"
