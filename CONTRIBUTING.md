@@ -35,3 +35,11 @@ In a shell script, use `#` instead of `//`, after the shebang line.
 2. Add `resolution: workspace` to the `pubspec.yaml` file of the package.
 3. Add the directory to the `workspace` list in the root `pubspec.yaml` file.
 4. Run `dart pub get` in the root directory.
+
+## CLA signatories
+
+Temporary list of contributors whose commits moved here from the Dartastic
+repositories and who have yet to sign the CNCF CLA. Remove each name once its
+owner has signed.
+
+- @Akhrameev
