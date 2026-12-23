@@ -4,6 +4,8 @@
 // The tests use deprecated members on purpose. Dart 3.8 reports that.
 // ignore_for_file: deprecated_member_use_from_same_package
 
+import 'dart:io';
+
 import 'package:opentelemetry_semantics/client.dart' as client;
 import 'package:opentelemetry_semantics/opentelemetry_semantics.dart';
 import 'package:test/test.dart';
@@ -123,10 +125,18 @@ void main() {
       // The registry excludes `azure_vm` and `process.context_switch_type`,
       // whose Dart names equal their replacements'. Only these remain.
       expect(CloudPlatformValues.azureVm, 'azure.vm');
-      expect(CloudPlatformValues.values, isNot(contains('azure_vm')));
       expect(
         ProcessAttributes.processContextSwitchType,
         'process.context_switch.type',
+      );
+      // `values` never lists deprecated values, so look in the source.
+      expect(
+        File('lib/src/core/cloud_attributes.dart').readAsStringSync(),
+        isNot(contains("'azure_vm'")),
+      );
+      expect(
+        File('lib/src/core/process_attributes.dart').readAsStringSync(),
+        isNot(contains("'process.context_switch_type'")),
       );
     });
 
