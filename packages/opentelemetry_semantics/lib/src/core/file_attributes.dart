@@ -153,9 +153,13 @@ extension type const FileLockType(String value) implements String {}
 /// The values of [FileAttributes.fileLockType] defined by the semantic conventions.
 abstract final class FileLockTypeValues {
   /// `read`
+  ///
+  /// Stability: development
   static const read = FileLockType('read');
 
   /// `write`
+  ///
+  /// Stability: development
   static const write = FileLockType('write');
 
   /// All values defined by the semantic conventions, without deprecated

@@ -52,40 +52,64 @@ extension type const OsType(String value) implements String {}
 /// The values of [Os.osType] defined by the semantic conventions.
 abstract final class OsTypeValues {
   /// Microsoft Windows
+  ///
+  /// Stability: development
   static const windows = OsType('windows');
 
   /// Linux
+  ///
+  /// Stability: development
   static const linux = OsType('linux');
 
   /// Apple Darwin
+  ///
+  /// Stability: development
   static const darwin = OsType('darwin');
 
   /// FreeBSD
+  ///
+  /// Stability: development
   static const freebsd = OsType('freebsd');
 
   /// NetBSD
+  ///
+  /// Stability: development
   static const netbsd = OsType('netbsd');
 
   /// OpenBSD
+  ///
+  /// Stability: development
   static const openbsd = OsType('openbsd');
 
   /// DragonFly BSD
+  ///
+  /// Stability: development
   static const dragonflybsd = OsType('dragonflybsd');
 
   /// HP-UX (Hewlett Packard UNIX)
+  ///
+  /// Stability: development
   static const hpux = OsType('hpux');
 
   /// AIX (Advanced Interactive eXecutive)
+  ///
+  /// Stability: development
   static const aix = OsType('aix');
 
   /// SunOS, Oracle Solaris
+  ///
+  /// Stability: development
   static const solaris = OsType('solaris');
 
   /// Deprecated. Use `zos` instead.
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `zos`.')
   static const zOs = OsType('z_os');
 
   /// IBM z/OS
+  ///
+  /// Stability: development
   static const zos = OsType('zos');
 
   /// All values defined by the semantic conventions, without deprecated

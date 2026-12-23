@@ -34,9 +34,13 @@ extension type const NodejsEventloopState(String value) implements String {}
 /// The values of [Nodejs.nodejsEventloopState] defined by the semantic conventions.
 abstract final class NodejsEventloopStateValues {
   /// Active time.
+  ///
+  /// Stability: development
   static const active = NodejsEventloopState('active');
 
   /// Idle time.
+  ///
+  /// Stability: development
   static const idle = NodejsEventloopState('idle');
 
   /// All values defined by the semantic conventions, without deprecated

@@ -71,9 +71,13 @@ extension type const UserAgentSyntheticType(String value) implements String {}
 /// The values of [UserAgent.userAgentSyntheticType] defined by the semantic conventions.
 abstract final class UserAgentSyntheticTypeValues {
   /// Bot source.
+  ///
+  /// Stability: development
   static const bot = UserAgentSyntheticType('bot');
 
   /// Synthetic test source.
+  ///
+  /// Stability: development
   static const test = UserAgentSyntheticType('test');
 
   /// All values defined by the semantic conventions, without deprecated

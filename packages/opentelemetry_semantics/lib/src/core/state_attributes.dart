@@ -35,9 +35,13 @@ extension type const StateDeprecated(String value) implements String {}
 @Deprecated('Replaced by `db.client.connection.state`.')
 abstract final class StateDeprecatedValues {
   /// `idle`
+  ///
+  /// Stability: development
   static const idle = StateDeprecated('idle');
 
   /// `used`
+  ///
+  /// Stability: development
   static const used = StateDeprecated('used');
 
   /// All values defined by the semantic conventions, without deprecated

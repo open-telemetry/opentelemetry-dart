@@ -125,12 +125,18 @@ extension type const NetSockFamily(String value) implements String {}
 @Deprecated('Split to `network.transport` and `network.type`.')
 abstract final class NetSockFamilyValues {
   /// IPv4 address
+  ///
+  /// Stability: development
   static const inet = NetSockFamily('inet');
 
   /// IPv6 address
+  ///
+  /// Stability: development
   static const inet6 = NetSockFamily('inet6');
 
   /// UNIX domain socket path
+  ///
+  /// Stability: development
   static const unix = NetSockFamily('unix');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -148,18 +154,28 @@ extension type const NetTransport(String value) implements String {}
 @Deprecated('Replaced by `network.transport`.')
 abstract final class NetTransportValues {
   /// `ip_tcp`
+  ///
+  /// Stability: development
   static const ipTcp = NetTransport('ip_tcp');
 
   /// `ip_udp`
+  ///
+  /// Stability: development
   static const ipUdp = NetTransport('ip_udp');
 
   /// Named or anonymous pipe.
+  ///
+  /// Stability: development
   static const pipe = NetTransport('pipe');
 
   /// In-process communication.
+  ///
+  /// Stability: development
   static const inproc = NetTransport('inproc');
 
   /// Something else (non IP-based).
+  ///
+  /// Stability: development
   static const other = NetTransport('other');
 
   /// All values defined by the semantic conventions, without deprecated

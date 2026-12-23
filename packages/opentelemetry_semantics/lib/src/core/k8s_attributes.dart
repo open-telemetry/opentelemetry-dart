@@ -1027,9 +1027,13 @@ extension type const K8sContainerEphemeralStorageFsType(String value)
 /// The values of [K8s.k8sContainerEphemeralStorageFsType] defined by the semantic conventions.
 abstract final class K8sContainerEphemeralStorageFsTypeValues {
   /// For the container's writable layer usage.
+  ///
+  /// Stability: development
   static const rootfs = K8sContainerEphemeralStorageFsType('rootfs');
 
   /// For the container's log files usage (stdout/stderr).
+  ///
+  /// Stability: development
   static const logs = K8sContainerEphemeralStorageFsType('logs');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1045,34 +1049,52 @@ extension type const K8sContainerStatusReason(String value) implements String {}
 /// The values of [K8s.k8sContainerStatusReason] defined by the semantic conventions.
 abstract final class K8sContainerStatusReasonValues {
   /// The container is being created.
+  ///
+  /// Stability: development
   static const containerCreating = K8sContainerStatusReason(
     'ContainerCreating',
   );
 
   /// The container is in a crash loop back off state.
+  ///
+  /// Stability: development
   static const crashLoopBackOff = K8sContainerStatusReason('CrashLoopBackOff');
 
   /// There was an error creating the container configuration.
+  ///
+  /// Stability: development
   static const createContainerConfigError = K8sContainerStatusReason(
     'CreateContainerConfigError',
   );
 
   /// There was an error pulling the container image.
+  ///
+  /// Stability: development
   static const errImagePull = K8sContainerStatusReason('ErrImagePull');
 
   /// The container image pull is in back off state.
+  ///
+  /// Stability: development
   static const imagePullBackOff = K8sContainerStatusReason('ImagePullBackOff');
 
   /// The container was killed due to out of memory.
+  ///
+  /// Stability: development
   static const oomKilled = K8sContainerStatusReason('OOMKilled');
 
   /// The container has completed execution.
+  ///
+  /// Stability: development
   static const completed = K8sContainerStatusReason('Completed');
 
   /// There was an error with the container.
+  ///
+  /// Stability: development
   static const error = K8sContainerStatusReason('Error');
 
   /// The container cannot run.
+  ///
+  /// Stability: development
   static const containerCannotRun = K8sContainerStatusReason(
     'ContainerCannotRun',
   );
@@ -1100,12 +1122,18 @@ extension type const K8sContainerStatusState(String value) implements String {}
 /// The values of [K8s.k8sContainerStatusState] defined by the semantic conventions.
 abstract final class K8sContainerStatusStateValues {
   /// The container has terminated.
+  ///
+  /// Stability: development
   static const terminated = K8sContainerStatusState('terminated');
 
   /// The container is running.
+  ///
+  /// Stability: development
   static const running = K8sContainerStatusState('running');
 
   /// The container is waiting.
+  ///
+  /// Stability: development
   static const waiting = K8sContainerStatusState('waiting');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1121,9 +1149,13 @@ extension type const K8sNamespacePhase(String value) implements String {}
 /// The values of [K8s.k8sNamespacePhase] defined by the semantic conventions.
 abstract final class K8sNamespacePhaseValues {
   /// Active namespace phase as described by [K8s API](https://pkg.go.dev/k8s.io/api@v0.31.3/core/v1#NamespacePhase)
+  ///
+  /// Stability: development
   static const active = K8sNamespacePhase('active');
 
   /// Terminating namespace phase as described by [K8s API](https://pkg.go.dev/k8s.io/api@v0.31.3/core/v1#NamespacePhase)
+  ///
+  /// Stability: development
   static const terminating = K8sNamespacePhase('terminating');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1139,12 +1171,18 @@ extension type const K8sNodeConditionStatus(String value) implements String {}
 /// The values of [K8s.k8sNodeConditionStatus] defined by the semantic conventions.
 abstract final class K8sNodeConditionStatusValues {
   /// `true`
+  ///
+  /// Stability: development
   static const conditionTrue = K8sNodeConditionStatus('true');
 
   /// `false`
+  ///
+  /// Stability: development
   static const conditionFalse = K8sNodeConditionStatus('false');
 
   /// `unknown`
+  ///
+  /// Stability: development
   static const conditionUnknown = K8sNodeConditionStatus('unknown');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1164,18 +1202,28 @@ extension type const K8sNodeConditionType(String value) implements String {}
 /// The values of [K8s.k8sNodeConditionType] defined by the semantic conventions.
 abstract final class K8sNodeConditionTypeValues {
   /// The node is healthy and ready to accept pods
+  ///
+  /// Stability: development
   static const ready = K8sNodeConditionType('Ready');
 
   /// Pressure exists on the disk size—that is, if the disk capacity is low
+  ///
+  /// Stability: development
   static const diskPressure = K8sNodeConditionType('DiskPressure');
 
   /// Pressure exists on the node memory—that is, if the node memory is low
+  ///
+  /// Stability: development
   static const memoryPressure = K8sNodeConditionType('MemoryPressure');
 
   /// Pressure exists on the processes—that is, if there are too many processes on the node
+  ///
+  /// Stability: development
   static const pidPressure = K8sNodeConditionType('PIDPressure');
 
   /// The network for the node is not correctly configured
+  ///
+  /// Stability: development
   static const networkUnavailable = K8sNodeConditionType('NetworkUnavailable');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1198,12 +1246,18 @@ extension type const K8sPersistentvolumeReclaimPolicy(String value)
 /// The values of [K8s.k8sPersistentvolumeReclaimPolicy] defined by the semantic conventions.
 abstract final class K8sPersistentvolumeReclaimPolicyValues {
   /// The volume will be deleted when released from its claim.
+  ///
+  /// Stability: development
   static const delete = K8sPersistentvolumeReclaimPolicy('Delete');
 
   /// The volume will be recycled (basic scrub) when released from its claim.
+  ///
+  /// Stability: development
   static const recycle = K8sPersistentvolumeReclaimPolicy('Recycle');
 
   /// The volume will be retained when released from its claim.
+  ///
+  /// Stability: development
   static const retain = K8sPersistentvolumeReclaimPolicy('Retain');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1224,18 +1278,28 @@ extension type const K8sPersistentvolumeStatusPhase(String value)
 /// The values of [K8s.k8sPersistentvolumeStatusPhase] defined by the semantic conventions.
 abstract final class K8sPersistentvolumeStatusPhaseValues {
   /// The volume is available and not yet bound to a claim.
+  ///
+  /// Stability: development
   static const available = K8sPersistentvolumeStatusPhase('Available');
 
   /// The volume is bound to a claim.
+  ///
+  /// Stability: development
   static const bound = K8sPersistentvolumeStatusPhase('Bound');
 
   /// The volume has failed its automatic reclamation.
+  ///
+  /// Stability: development
   static const failed = K8sPersistentvolumeStatusPhase('Failed');
 
   /// The volume is being provisioned.
+  ///
+  /// Stability: development
   static const pending = K8sPersistentvolumeStatusPhase('Pending');
 
   /// The claim has been deleted but the volume is not yet available.
+  ///
+  /// Stability: development
   static const released = K8sPersistentvolumeStatusPhase('Released');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1257,21 +1321,33 @@ extension type const K8sPersistentvolumeType(String value) implements String {}
 /// The values of [K8s.k8sPersistentvolumeType] defined by the semantic conventions.
 abstract final class K8sPersistentvolumeTypeValues {
   /// A [CSI](https://kubernetes.io/docs/concepts/storage/volumes/#csi) volume
+  ///
+  /// Stability: development
   static const csi = K8sPersistentvolumeType('csi');
 
   /// A [local](https://kubernetes.io/docs/concepts/storage/volumes/#local) volume
+  ///
+  /// Stability: development
   static const local = K8sPersistentvolumeType('local');
 
   /// A [hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath) volume
+  ///
+  /// Stability: development
   static const hostPath = K8sPersistentvolumeType('hostPath');
 
   /// An [nfs](https://kubernetes.io/docs/concepts/storage/volumes/#nfs) volume
+  ///
+  /// Stability: development
   static const nfs = K8sPersistentvolumeType('nfs');
 
   /// An [iscsi](https://kubernetes.io/docs/concepts/storage/volumes/#iscsi) volume
+  ///
+  /// Stability: development
   static const iscsi = K8sPersistentvolumeType('iscsi');
 
   /// A [fibre channel](https://kubernetes.io/docs/concepts/storage/volumes/#fc) volume
+  ///
+  /// Stability: development
   static const fc = K8sPersistentvolumeType('fc');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1295,12 +1371,18 @@ extension type const K8sPersistentvolumeclaimStatusPhase(String value)
 /// The values of [K8s.k8sPersistentvolumeclaimStatusPhase] defined by the semantic conventions.
 abstract final class K8sPersistentvolumeclaimStatusPhaseValues {
   /// The claim is bound to a volume.
+  ///
+  /// Stability: development
   static const bound = K8sPersistentvolumeclaimStatusPhase('Bound');
 
   /// The claim has lost its underlying volume (the volume does not exist anymore).
+  ///
+  /// Stability: development
   static const lost = K8sPersistentvolumeclaimStatusPhase('Lost');
 
   /// The claim has not yet been bound to a volume.
+  ///
+  /// Stability: development
   static const pending = K8sPersistentvolumeclaimStatusPhase('Pending');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1320,18 +1402,28 @@ extension type const K8sPodStatusPhase(String value) implements String {}
 /// The values of [K8s.k8sPodStatusPhase] defined by the semantic conventions.
 abstract final class K8sPodStatusPhaseValues {
   /// The pod has been accepted by the system, but one or more of the containers has not been started. This includes time before being bound to a node, as well as time spent pulling images onto the host.
+  ///
+  /// Stability: development
   static const pending = K8sPodStatusPhase('Pending');
 
   /// The pod has been bound to a node and all of the containers have been started. At least one container is still running or is in the process of being restarted.
+  ///
+  /// Stability: development
   static const running = K8sPodStatusPhase('Running');
 
   /// All containers in the pod have voluntarily terminated with a container exit code of 0, and the system is not going to restart any of these containers.
+  ///
+  /// Stability: development
   static const succeeded = K8sPodStatusPhase('Succeeded');
 
   /// All containers in the pod have terminated, and at least one container has terminated in a failure (exited with a non-zero exit code or was stopped by the system).
+  ///
+  /// Stability: development
   static const failed = K8sPodStatusPhase('Failed');
 
   /// For some reason the state of the pod could not be obtained, typically due to an error in communicating with the host of the pod.
+  ///
+  /// Stability: development
   static const unknown = K8sPodStatusPhase('Unknown');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1353,18 +1445,28 @@ extension type const K8sPodStatusReason(String value) implements String {}
 /// The values of [K8s.k8sPodStatusReason] defined by the semantic conventions.
 abstract final class K8sPodStatusReasonValues {
   /// The pod is evicted.
+  ///
+  /// Stability: development
   static const evicted = K8sPodStatusReason('Evicted');
 
   /// The pod is in a status because of its node affinity
+  ///
+  /// Stability: development
   static const nodeAffinity = K8sPodStatusReason('NodeAffinity');
 
   /// The reason on a pod when its state cannot be confirmed as kubelet is unresponsive on the node it is (was) running.
+  ///
+  /// Stability: development
   static const nodeLost = K8sPodStatusReason('NodeLost');
 
   /// The node is shutdown
+  ///
+  /// Stability: development
   static const shutdown = K8sPodStatusReason('Shutdown');
 
   /// The pod was rejected admission to the node because of an error during admission that could not be categorized.
+  ///
+  /// Stability: development
   static const unexpectedAdmissionError = K8sPodStatusReason(
     'UnexpectedAdmissionError',
   );
@@ -1388,23 +1490,35 @@ extension type const K8sPodVolumeType(String value) implements String {}
 /// The values of [K8s.k8sPodVolumeType] defined by the semantic conventions.
 abstract final class K8sPodVolumeTypeValues {
   /// A [persistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/volumes/#persistentvolumeclaim) volume
+  ///
+  /// Stability: development
   static const persistentVolumeClaim = K8sPodVolumeType(
     'persistentVolumeClaim',
   );
 
   /// A [configMap](https://kubernetes.io/docs/concepts/storage/volumes/#configmap) volume
+  ///
+  /// Stability: development
   static const configMap = K8sPodVolumeType('configMap');
 
   /// A [downwardAPI](https://kubernetes.io/docs/concepts/storage/volumes/#downwardapi) volume
+  ///
+  /// Stability: development
   static const downwardApi = K8sPodVolumeType('downwardAPI');
 
   /// An [emptyDir](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir) volume
+  ///
+  /// Stability: development
   static const emptyDir = K8sPodVolumeType('emptyDir');
 
   /// A [secret](https://kubernetes.io/docs/concepts/storage/volumes/#secret) volume
+  ///
+  /// Stability: development
   static const secret = K8sPodVolumeType('secret');
 
   /// A [local](https://kubernetes.io/docs/concepts/storage/volumes/#local) volume
+  ///
+  /// Stability: development
   @Deprecated(
     '`local` is a PersistentVolume source, not a Pod volume source. Use `k8s.persistentvolume.type` with the value `local` instead.',
   )
@@ -1430,12 +1544,18 @@ extension type const K8sServiceEndpointAddressType(String value)
 /// The values of [K8s.k8sServiceEndpointAddressType] defined by the semantic conventions.
 abstract final class K8sServiceEndpointAddressTypeValues {
   /// IPv4 address type
+  ///
+  /// Stability: development
   static const ipv4 = K8sServiceEndpointAddressType('IPv4');
 
   /// IPv6 address type
+  ///
+  /// Stability: development
   static const ipv6 = K8sServiceEndpointAddressType('IPv6');
 
   /// FQDN address type
+  ///
+  /// Stability: development
   static const fqdn = K8sServiceEndpointAddressType('FQDN');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1452,12 +1572,18 @@ extension type const K8sServiceEndpointCondition(String value)
 /// The values of [K8s.k8sServiceEndpointCondition] defined by the semantic conventions.
 abstract final class K8sServiceEndpointConditionValues {
   /// The endpoint is ready to receive new connections.
+  ///
+  /// Stability: development
   static const ready = K8sServiceEndpointCondition('ready');
 
   /// The endpoint is currently handling traffic.
+  ///
+  /// Stability: development
   static const serving = K8sServiceEndpointCondition('serving');
 
   /// The endpoint is in the process of shutting down.
+  ///
+  /// Stability: development
   static const terminating = K8sServiceEndpointCondition('terminating');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1477,15 +1603,23 @@ extension type const K8sServiceType(String value) implements String {}
 /// The values of [K8s.k8sServiceType] defined by the semantic conventions.
 abstract final class K8sServiceTypeValues {
   /// ClusterIP service type
+  ///
+  /// Stability: development
   static const clusterIp = K8sServiceType('ClusterIP');
 
   /// NodePort service type
+  ///
+  /// Stability: development
   static const nodePort = K8sServiceType('NodePort');
 
   /// LoadBalancer service type
+  ///
+  /// Stability: development
   static const loadBalancer = K8sServiceType('LoadBalancer');
 
   /// ExternalName service type
+  ///
+  /// Stability: development
   static const externalName = K8sServiceType('ExternalName');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1508,21 +1642,33 @@ extension type const K8sVolumeType(String value) implements String {}
 @Deprecated('Replaced by `k8s.pod.volume.type`.')
 abstract final class K8sVolumeTypeValues {
   /// A [persistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/volumes/#persistentvolumeclaim) volume
+  ///
+  /// Stability: development
   static const persistentVolumeClaim = K8sVolumeType('persistentVolumeClaim');
 
   /// A [configMap](https://kubernetes.io/docs/concepts/storage/volumes/#configmap) volume
+  ///
+  /// Stability: development
   static const configMap = K8sVolumeType('configMap');
 
   /// A [downwardAPI](https://kubernetes.io/docs/concepts/storage/volumes/#downwardapi) volume
+  ///
+  /// Stability: development
   static const downwardApi = K8sVolumeType('downwardAPI');
 
   /// An [emptyDir](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir) volume
+  ///
+  /// Stability: development
   static const emptyDir = K8sVolumeType('emptyDir');
 
   /// A [secret](https://kubernetes.io/docs/concepts/storage/volumes/#secret) volume
+  ///
+  /// Stability: development
   static const secret = K8sVolumeType('secret');
 
   /// A [local](https://kubernetes.io/docs/concepts/storage/volumes/#local) volume
+  ///
+  /// Stability: development
   static const local = K8sVolumeType('local');
 
   /// All values defined by the semantic conventions, without deprecated

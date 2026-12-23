@@ -147,21 +147,33 @@ extension type const BrowserWebVitalName(String value) implements String {}
 )
 abstract final class BrowserWebVitalNameValues {
   /// Cumulative Layout Shift. See [cls](https://web.dev/articles/cls).
+  ///
+  /// Stability: development
   static const cls = BrowserWebVitalName('cls');
 
   /// Largest Contentful Paint. See [lcp](https://web.dev/articles/lcp).
+  ///
+  /// Stability: development
   static const lcp = BrowserWebVitalName('lcp');
 
   /// First Contentful Paint. See [fcp](https://web.dev/articles/fcp).
+  ///
+  /// Stability: development
   static const fcp = BrowserWebVitalName('fcp');
 
   /// Interaction to Next Paint. See [inp](https://web.dev/articles/inp).
+  ///
+  /// Stability: development
   static const inp = BrowserWebVitalName('inp');
 
   /// Time to First Byte. See [ttfb](https://web.dev/articles/ttfb).
+  ///
+  /// Stability: development
   static const ttfb = BrowserWebVitalName('ttfb');
 
   /// First Input Delay. See [fid](https://web.dev/articles/fid).
+  ///
+  /// Stability: development
   @Deprecated(
     'Replaced by Interaction to Next Paint (`inp`), which became a Core Web Vital in March 2024. See [inp](https://web.dev/articles/inp).',
   )
@@ -187,23 +199,35 @@ extension type const BrowserWebVitalNavigationType(String value)
 )
 abstract final class BrowserWebVitalNavigationTypeValues {
   /// Navigation started by clicking a link, entering a URL, form submission, or a script operation.
+  ///
+  /// Stability: development
   static const navigate = BrowserWebVitalNavigationType('navigate');
 
   /// Navigation through a reload operation or a `Location.reload()` call.
+  ///
+  /// Stability: development
   static const reload = BrowserWebVitalNavigationType('reload');
 
   /// Navigation through the browser's history traversal (e.g. back/forward buttons).
+  ///
+  /// Stability: development
   static const backForward = BrowserWebVitalNavigationType('back-forward');
 
   /// Navigation restoring a page from the back/forward cache (bfcache).
+  ///
+  /// Stability: development
   static const backForwardCache = BrowserWebVitalNavigationType(
     'back-forward-cache',
   );
 
   /// Navigation to a page that was prerendered.
+  ///
+  /// Stability: development
   static const prerender = BrowserWebVitalNavigationType('prerender');
 
   /// Navigation restoring a page that was previously discarded by the browser.
+  ///
+  /// Stability: development
   static const restore = BrowserWebVitalNavigationType('restore');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -232,12 +256,18 @@ extension type const BrowserWebVitalRating(String value) implements String {}
 )
 abstract final class BrowserWebVitalRatingValues {
   /// The metric value is within the "good" threshold.
+  ///
+  /// Stability: development
   static const good = BrowserWebVitalRating('good');
 
   /// The metric value is within the "needs improvement" threshold.
+  ///
+  /// Stability: development
   static const needsImprovement = BrowserWebVitalRating('needs-improvement');
 
   /// The metric value is within the "poor" threshold.
+  ///
+  /// Stability: development
   static const poor = BrowserWebVitalRating('poor');
 
   /// All values defined by the semantic conventions, without deprecated

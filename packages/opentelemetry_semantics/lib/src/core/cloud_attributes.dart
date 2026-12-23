@@ -87,110 +87,180 @@ extension type const CloudPlatform(String value) implements String {}
 /// The values of [Cloud.cloudPlatform] defined by the semantic conventions.
 abstract final class CloudPlatformValues {
   /// Akamai Cloud Compute
+  ///
+  /// Stability: development
   static const akamaiCloudCompute = CloudPlatform('akamai_cloud.compute');
 
   /// Alibaba Cloud Elastic Compute Service
+  ///
+  /// Stability: development
   static const alibabaCloudEcs = CloudPlatform('alibaba_cloud_ecs');
 
   /// Alibaba Cloud Function Compute
+  ///
+  /// Stability: development
   static const alibabaCloudFc = CloudPlatform('alibaba_cloud_fc');
 
   /// Red Hat OpenShift on Alibaba Cloud
+  ///
+  /// Stability: development
   static const alibabaCloudOpenshift = CloudPlatform('alibaba_cloud_openshift');
 
   /// AWS Elastic Compute Cloud
+  ///
+  /// Stability: development
   static const awsEc2 = CloudPlatform('aws_ec2');
 
   /// AWS Elastic Container Service
+  ///
+  /// Stability: development
   static const awsEcs = CloudPlatform('aws_ecs');
 
   /// AWS Elastic Kubernetes Service
+  ///
+  /// Stability: development
   static const awsEks = CloudPlatform('aws_eks');
 
   /// AWS Lambda
+  ///
+  /// Stability: development
   static const awsLambda = CloudPlatform('aws_lambda');
 
   /// AWS Elastic Beanstalk
+  ///
+  /// Stability: development
   static const awsElasticBeanstalk = CloudPlatform('aws_elastic_beanstalk');
 
   /// AWS App Runner
+  ///
+  /// Stability: development
   static const awsAppRunner = CloudPlatform('aws_app_runner');
 
   /// Red Hat OpenShift on AWS (ROSA)
+  ///
+  /// Stability: development
   static const awsOpenshift = CloudPlatform('aws_openshift');
 
   /// Azure Virtual Machines
+  ///
+  /// Stability: development
   static const azureVm = CloudPlatform('azure.vm');
 
   /// Azure Container Apps
+  ///
+  /// Stability: development
   static const azureContainerApps = CloudPlatform('azure.container_apps');
 
   /// Azure Container Instances
+  ///
+  /// Stability: development
   static const azureContainerInstances = CloudPlatform(
     'azure.container_instances',
   );
 
   /// Azure Kubernetes Service
+  ///
+  /// Stability: development
   static const azureAks = CloudPlatform('azure.aks');
 
   /// Azure Functions
+  ///
+  /// Stability: development
   static const azureFunctions = CloudPlatform('azure.functions');
 
   /// Azure App Service
+  ///
+  /// Stability: development
   static const azureAppService = CloudPlatform('azure.app_service');
 
   /// Azure Red Hat OpenShift
+  ///
+  /// Stability: development
   static const azureOpenshift = CloudPlatform('azure.openshift');
 
   /// Google Vertex AI Agent Engine
+  ///
+  /// Stability: development
   static const gcpAgentEngine = CloudPlatform('gcp.agent_engine');
 
   /// Google Bare Metal Solution (BMS)
+  ///
+  /// Stability: development
   static const gcpBareMetalSolution = CloudPlatform('gcp_bare_metal_solution');
 
   /// Google Cloud Compute Engine (GCE)
+  ///
+  /// Stability: development
   static const gcpComputeEngine = CloudPlatform('gcp_compute_engine');
 
   /// Google Cloud Run
+  ///
+  /// Stability: development
   static const gcpCloudRun = CloudPlatform('gcp_cloud_run');
 
   /// Google Cloud Kubernetes Engine (GKE)
+  ///
+  /// Stability: development
   static const gcpKubernetesEngine = CloudPlatform('gcp_kubernetes_engine');
 
   /// Google Cloud Functions (GCF)
+  ///
+  /// Stability: development
   static const gcpCloudFunctions = CloudPlatform('gcp_cloud_functions');
 
   /// Google Cloud App Engine (GAE)
+  ///
+  /// Stability: development
   static const gcpAppEngine = CloudPlatform('gcp_app_engine');
 
   /// Red Hat OpenShift on Google Cloud
+  ///
+  /// Stability: development
   static const gcpOpenshift = CloudPlatform('gcp_openshift');
 
   /// Server on Hetzner Cloud
+  ///
+  /// Stability: development
   static const hetznerCloudServer = CloudPlatform('hetzner.cloud_server');
 
   /// Red Hat OpenShift on IBM Cloud
+  ///
+  /// Stability: development
   static const ibmCloudOpenshift = CloudPlatform('ibm_cloud_openshift');
 
   /// Compute on Oracle Cloud Infrastructure (OCI)
+  ///
+  /// Stability: development
   static const oracleCloudCompute = CloudPlatform('oracle_cloud_compute');
 
   /// Kubernetes Engine (OKE) on Oracle Cloud Infrastructure (OCI)
+  ///
+  /// Stability: development
   static const oracleCloudOke = CloudPlatform('oracle_cloud_oke');
 
   /// Compute on Scaleway Cloud
+  ///
+  /// Stability: development
   static const scalewayCloudCompute = CloudPlatform('scaleway_cloud_compute');
 
   /// Tencent Cloud Cloud Virtual Machine (CVM)
+  ///
+  /// Stability: development
   static const tencentCloudCvm = CloudPlatform('tencent_cloud_cvm');
 
   /// Tencent Cloud Elastic Kubernetes Service (EKS)
+  ///
+  /// Stability: development
   static const tencentCloudEks = CloudPlatform('tencent_cloud_eks');
 
   /// Tencent Cloud Serverless Cloud Function (SCF)
+  ///
+  /// Stability: development
   static const tencentCloudScf = CloudPlatform('tencent_cloud_scf');
 
   /// Vultr Cloud Compute
+  ///
+  /// Stability: development
   static const vultrCloudCompute = CloudPlatform('vultr.cloud_compute');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -242,39 +312,63 @@ extension type const CloudProvider(String value) implements String {}
 /// The values of [Cloud.cloudProvider] defined by the semantic conventions.
 abstract final class CloudProviderValues {
   /// Akamai Cloud
+  ///
+  /// Stability: development
   static const akamaiCloud = CloudProvider('akamai_cloud');
 
   /// Alibaba Cloud
+  ///
+  /// Stability: development
   static const alibabaCloud = CloudProvider('alibaba_cloud');
 
   /// Amazon Web Services
+  ///
+  /// Stability: development
   static const aws = CloudProvider('aws');
 
   /// Microsoft Azure
+  ///
+  /// Stability: development
   static const azure = CloudProvider('azure');
 
   /// Google Cloud Platform
+  ///
+  /// Stability: development
   static const gcp = CloudProvider('gcp');
 
   /// Heroku Platform as a Service
+  ///
+  /// Stability: development
   static const heroku = CloudProvider('heroku');
 
   /// Hetzner
+  ///
+  /// Stability: development
   static const hetzner = CloudProvider('hetzner');
 
   /// IBM Cloud
+  ///
+  /// Stability: development
   static const ibmCloud = CloudProvider('ibm_cloud');
 
   /// Oracle Cloud Infrastructure (OCI)
+  ///
+  /// Stability: development
   static const oracleCloud = CloudProvider('oracle_cloud');
 
   /// Scaleway Cloud
+  ///
+  /// Stability: development
   static const scalewayCloud = CloudProvider('scaleway_cloud');
 
   /// Tencent Cloud
+  ///
+  /// Stability: development
   static const tencentCloud = CloudProvider('tencent_cloud');
 
   /// Vultr
+  ///
+  /// Stability: development
   static const vultr = CloudProvider('vultr');
 
   /// All values defined by the semantic conventions, without deprecated

@@ -44,18 +44,28 @@ extension type const IosAppState(String value) implements String {}
 /// The values of [Ios.iosAppState] defined by the semantic conventions.
 abstract final class IosAppStateValues {
   /// The app has become `active`. Associated with UIKit notification `applicationDidBecomeActive`.
+  ///
+  /// Stability: development
   static const active = IosAppState('active');
 
   /// The app is now `inactive`. Associated with UIKit notification `applicationWillResignActive`.
+  ///
+  /// Stability: development
   static const inactive = IosAppState('inactive');
 
   /// The app is now in the background. This value is associated with UIKit notification `applicationDidEnterBackground`.
+  ///
+  /// Stability: development
   static const background = IosAppState('background');
 
   /// The app is now in the foreground. This value is associated with UIKit notification `applicationWillEnterForeground`.
+  ///
+  /// Stability: development
   static const foreground = IosAppState('foreground');
 
   /// The app is about to terminate. Associated with UIKit notification `applicationWillTerminate`.
+  ///
+  /// Stability: development
   static const terminate = IosAppState('terminate');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -79,18 +89,28 @@ extension type const IosState(String value) implements String {}
 @Deprecated('Replaced by `ios.app.state`.')
 abstract final class IosStateValues {
   /// The app has become `active`. Associated with UIKit notification `applicationDidBecomeActive`.
+  ///
+  /// Stability: development
   static const active = IosState('active');
 
   /// The app is now `inactive`. Associated with UIKit notification `applicationWillResignActive`.
+  ///
+  /// Stability: development
   static const inactive = IosState('inactive');
 
   /// The app is now in the background. This value is associated with UIKit notification `applicationDidEnterBackground`.
+  ///
+  /// Stability: development
   static const background = IosState('background');
 
   /// The app is now in the foreground. This value is associated with UIKit notification `applicationWillEnterForeground`.
+  ///
+  /// Stability: development
   static const foreground = IosState('foreground');
 
   /// The app is about to terminate. Associated with UIKit notification `applicationWillTerminate`.
+  ///
+  /// Stability: development
   static const terminate = IosState('terminate');
 
   /// All values defined by the semantic conventions, without deprecated

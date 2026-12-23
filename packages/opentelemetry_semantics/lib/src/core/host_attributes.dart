@@ -167,27 +167,43 @@ extension type const HostArch(String value) implements String {}
 /// The values of [Host.hostArch] defined by the semantic conventions.
 abstract final class HostArchValues {
   /// AMD64
+  ///
+  /// Stability: development
   static const amd64 = HostArch('amd64');
 
   /// ARM32
+  ///
+  /// Stability: development
   static const arm32 = HostArch('arm32');
 
   /// ARM64
+  ///
+  /// Stability: development
   static const arm64 = HostArch('arm64');
 
   /// Itanium
+  ///
+  /// Stability: development
   static const ia64 = HostArch('ia64');
 
   /// 32-bit PowerPC
+  ///
+  /// Stability: development
   static const ppc32 = HostArch('ppc32');
 
   /// 64-bit PowerPC
+  ///
+  /// Stability: development
   static const ppc64 = HostArch('ppc64');
 
   /// IBM z/Architecture
+  ///
+  /// Stability: development
   static const s390x = HostArch('s390x');
 
   /// 32-bit x86
+  ///
+  /// Stability: development
   static const x86 = HostArch('x86');
 
   /// All values defined by the semantic conventions, without deprecated

@@ -73,9 +73,13 @@ extension type const OpenaiApiType(String value) implements String {}
 )
 abstract final class OpenaiApiTypeValues {
   /// The OpenAI [Chat Completions API](https://developers.openai.com/api/reference/chat-completions/overview).
+  ///
+  /// Stability: development
   static const chatCompletions = OpenaiApiType('chat_completions');
 
   /// The OpenAI [Responses API](https://developers.openai.com/api/reference/responses/overview).
+  ///
+  /// Stability: development
   static const responses = OpenaiApiType('responses');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -97,9 +101,13 @@ extension type const OpenaiRequestServiceTier(String value) implements String {}
 )
 abstract final class OpenaiRequestServiceTierValues {
   /// The system will utilize scale tier credits until they are exhausted.
+  ///
+  /// Stability: development
   static const auto = OpenaiRequestServiceTier('auto');
 
   /// The system will utilize the default scale tier.
+  ///
+  /// Stability: development
   static const default$ = OpenaiRequestServiceTier('default');
 
   /// All values defined by the semantic conventions, without deprecated

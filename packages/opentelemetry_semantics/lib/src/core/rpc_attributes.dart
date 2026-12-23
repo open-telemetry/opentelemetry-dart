@@ -315,53 +315,85 @@ extension type const RpcConnectRpcErrorCode(String value) implements String {}
 @Deprecated('Replaced by `rpc.status_code`.')
 abstract final class RpcConnectRpcErrorCodeValues {
   /// `cancelled`
+  ///
+  /// Stability: development
   static const cancelled = RpcConnectRpcErrorCode('cancelled');
 
   /// `unknown`
+  ///
+  /// Stability: development
   static const unknown = RpcConnectRpcErrorCode('unknown');
 
   /// `invalid_argument`
+  ///
+  /// Stability: development
   static const invalidArgument = RpcConnectRpcErrorCode('invalid_argument');
 
   /// `deadline_exceeded`
+  ///
+  /// Stability: development
   static const deadlineExceeded = RpcConnectRpcErrorCode('deadline_exceeded');
 
   /// `not_found`
+  ///
+  /// Stability: development
   static const notFound = RpcConnectRpcErrorCode('not_found');
 
   /// `already_exists`
+  ///
+  /// Stability: development
   static const alreadyExists = RpcConnectRpcErrorCode('already_exists');
 
   /// `permission_denied`
+  ///
+  /// Stability: development
   static const permissionDenied = RpcConnectRpcErrorCode('permission_denied');
 
   /// `resource_exhausted`
+  ///
+  /// Stability: development
   static const resourceExhausted = RpcConnectRpcErrorCode('resource_exhausted');
 
   /// `failed_precondition`
+  ///
+  /// Stability: development
   static const failedPrecondition = RpcConnectRpcErrorCode(
     'failed_precondition',
   );
 
   /// `aborted`
+  ///
+  /// Stability: development
   static const aborted = RpcConnectRpcErrorCode('aborted');
 
   /// `out_of_range`
+  ///
+  /// Stability: development
   static const outOfRange = RpcConnectRpcErrorCode('out_of_range');
 
   /// `unimplemented`
+  ///
+  /// Stability: development
   static const unimplemented = RpcConnectRpcErrorCode('unimplemented');
 
   /// `internal`
+  ///
+  /// Stability: development
   static const internal = RpcConnectRpcErrorCode('internal');
 
   /// `unavailable`
+  ///
+  /// Stability: development
   static const unavailable = RpcConnectRpcErrorCode('unavailable');
 
   /// `data_loss`
+  ///
+  /// Stability: development
   static const dataLoss = RpcConnectRpcErrorCode('data_loss');
 
   /// `unauthenticated`
+  ///
+  /// Stability: development
   static const unauthenticated = RpcConnectRpcErrorCode('unauthenticated');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -400,54 +432,88 @@ extension type const RpcGrpcStatusCode(int value) implements int {}
 )
 abstract final class RpcGrpcStatusCodeValues {
   /// OK
+  ///
+  /// Stability: development
   static const ok = RpcGrpcStatusCode(0);
 
   /// CANCELLED
+  ///
+  /// Stability: development
   static const cancelled = RpcGrpcStatusCode(1);
 
   /// UNKNOWN
+  ///
+  /// Stability: development
   static const unknown = RpcGrpcStatusCode(2);
 
   /// INVALID_ARGUMENT
+  ///
+  /// Stability: development
   static const invalidArgument = RpcGrpcStatusCode(3);
 
   /// DEADLINE_EXCEEDED
+  ///
+  /// Stability: development
   static const deadlineExceeded = RpcGrpcStatusCode(4);
 
   /// NOT_FOUND
+  ///
+  /// Stability: development
   static const notFound = RpcGrpcStatusCode(5);
 
   /// ALREADY_EXISTS
+  ///
+  /// Stability: development
   static const alreadyExists = RpcGrpcStatusCode(6);
 
   /// PERMISSION_DENIED
+  ///
+  /// Stability: development
   static const permissionDenied = RpcGrpcStatusCode(7);
 
   /// RESOURCE_EXHAUSTED
+  ///
+  /// Stability: development
   static const resourceExhausted = RpcGrpcStatusCode(8);
 
   /// FAILED_PRECONDITION
+  ///
+  /// Stability: development
   static const failedPrecondition = RpcGrpcStatusCode(9);
 
   /// ABORTED
+  ///
+  /// Stability: development
   static const aborted = RpcGrpcStatusCode(10);
 
   /// OUT_OF_RANGE
+  ///
+  /// Stability: development
   static const outOfRange = RpcGrpcStatusCode(11);
 
   /// UNIMPLEMENTED
+  ///
+  /// Stability: development
   static const unimplemented = RpcGrpcStatusCode(12);
 
   /// INTERNAL
+  ///
+  /// Stability: development
   static const internal = RpcGrpcStatusCode(13);
 
   /// UNAVAILABLE
+  ///
+  /// Stability: development
   static const unavailable = RpcGrpcStatusCode(14);
 
   /// DATA_LOSS
+  ///
+  /// Stability: development
   static const dataLoss = RpcGrpcStatusCode(15);
 
   /// UNAUTHENTICATED
+  ///
+  /// Stability: development
   static const unauthenticated = RpcGrpcStatusCode(16);
 
   /// All values defined by the semantic conventions, without deprecated
@@ -483,9 +549,13 @@ extension type const RpcMessageType(String value) implements String {}
 @Deprecated('Deprecated, no replacement at this time.')
 abstract final class RpcMessageTypeValues {
   /// `SENT`
+  ///
+  /// Stability: development
   static const sent = RpcMessageType('SENT');
 
   /// `RECEIVED`
+  ///
+  /// Stability: development
   static const received = RpcMessageType('RECEIVED');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -503,24 +573,38 @@ extension type const RpcSystem(String value) implements String {}
 @Deprecated('Replaced by `rpc.system.name`.')
 abstract final class RpcSystemValues {
   /// gRPC
+  ///
+  /// Stability: development
   static const grpc = RpcSystem('grpc');
 
   /// Java RMI
+  ///
+  /// Stability: development
   static const javaRmi = RpcSystem('java_rmi');
 
   /// .NET WCF
+  ///
+  /// Stability: development
   static const dotnetWcf = RpcSystem('dotnet_wcf');
 
   /// Apache Dubbo
+  ///
+  /// Stability: development
   static const apacheDubbo = RpcSystem('apache_dubbo');
 
   /// Connect RPC
+  ///
+  /// Stability: development
   static const connectRpc = RpcSystem('connect_rpc');
 
   /// [ONC RPC (Sun RPC)](https://datatracker.ietf.org/doc/html/rfc5531)
+  ///
+  /// Stability: development
   static const oncRpc = RpcSystem('onc_rpc');
 
   /// JSON-RPC
+  ///
+  /// Stability: development
   static const jsonrpc = RpcSystem('jsonrpc');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -544,15 +628,23 @@ extension type const RpcSystemName(String value) implements String {}
 /// The values of [Rpc.rpcSystemName] defined by the semantic conventions.
 abstract final class RpcSystemNameValues {
   /// [gRPC](https://grpc.io/)
+  ///
+  /// Stability: stable
   static const grpc = RpcSystemName('grpc');
 
   /// [Apache Dubbo](https://dubbo.apache.org/)
+  ///
+  /// Stability: stable
   static const dubbo = RpcSystemName('dubbo');
 
   /// [Connect RPC](https://connectrpc.com/)
+  ///
+  /// Stability: development
   static const connectrpc = RpcSystemName('connectrpc');
 
   /// [JSON-RPC](https://www.jsonrpc.org/)
+  ///
+  /// Stability: development
   static const jsonrpc = RpcSystemName('jsonrpc');
 
   /// All values defined by the semantic conventions, without deprecated

@@ -32,9 +32,13 @@ extension type const DiskIoDirection(String value) implements String {}
 /// The values of [Disk.diskIoDirection] defined by the semantic conventions.
 abstract final class DiskIoDirectionValues {
   /// `read`
+  ///
+  /// Stability: release_candidate
   static const read = DiskIoDirection('read');
 
   /// `write`
+  ///
+  /// Stability: release_candidate
   static const write = DiskIoDirection('write');
 
   /// All values defined by the semantic conventions, without deprecated

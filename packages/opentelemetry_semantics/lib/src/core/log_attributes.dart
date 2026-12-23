@@ -67,9 +67,13 @@ extension type const LogIostream(String value) implements String {}
 /// The values of [Log.logIostream] defined by the semantic conventions.
 abstract final class LogIostreamValues {
   /// Logs from stdout stream
+  ///
+  /// Stability: development
   static const stdout = LogIostream('stdout');
 
   /// Events from stderr stream
+  ///
+  /// Stability: development
   static const stderr = LogIostream('stderr');
 
   /// All values defined by the semantic conventions, without deprecated

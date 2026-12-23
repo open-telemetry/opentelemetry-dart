@@ -107,9 +107,13 @@ extension type const JvmExecutorThreadState(String value) implements String {}
 /// The values of [Jvm.jvmExecutorThreadState] defined by the semantic conventions.
 abstract final class JvmExecutorThreadStateValues {
   /// The thread is currently executing a task.
+  ///
+  /// Stability: development
   static const active = JvmExecutorThreadState('active');
 
   /// The thread currently exists but is not executing a task.
+  ///
+  /// Stability: development
   static const idle = JvmExecutorThreadState('idle');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -125,9 +129,13 @@ extension type const JvmMemoryType(String value) implements String {}
 /// The values of [Jvm.jvmMemoryType] defined by the semantic conventions.
 abstract final class JvmMemoryTypeValues {
   /// Heap memory.
+  ///
+  /// Stability: stable
   static const heap = JvmMemoryType('heap');
 
   /// Non-heap memory
+  ///
+  /// Stability: stable
   static const nonHeap = JvmMemoryType('non_heap');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -143,21 +151,33 @@ extension type const JvmThreadState(String value) implements String {}
 /// The values of [Jvm.jvmThreadState] defined by the semantic conventions.
 abstract final class JvmThreadStateValues {
   /// A thread that has not yet started is in this state.
+  ///
+  /// Stability: stable
   static const new$ = JvmThreadState('new');
 
   /// A thread executing in the Java virtual machine is in this state.
+  ///
+  /// Stability: stable
   static const runnable = JvmThreadState('runnable');
 
   /// A thread that is blocked waiting for a monitor lock is in this state.
+  ///
+  /// Stability: stable
   static const blocked = JvmThreadState('blocked');
 
   /// A thread that is waiting indefinitely for another thread to perform a particular action is in this state.
+  ///
+  /// Stability: stable
   static const waiting = JvmThreadState('waiting');
 
   /// A thread that is waiting for another thread to perform an action for up to a specified waiting time is in this state.
+  ///
+  /// Stability: stable
   static const timedWaiting = JvmThreadState('timed_waiting');
 
   /// A thread that has exited is in this state.
+  ///
+  /// Stability: stable
   static const terminated = JvmThreadState('terminated');
 
   /// All values defined by the semantic conventions, without deprecated

@@ -180,24 +180,38 @@ extension type const SystemCpuState(String value) implements String {}
 @Deprecated('Replaced by `cpu.mode`.')
 abstract final class SystemCpuStateValues {
   /// `user`
+  ///
+  /// Stability: development
   static const user = SystemCpuState('user');
 
   /// `system`
+  ///
+  /// Stability: development
   static const system = SystemCpuState('system');
 
   /// `nice`
+  ///
+  /// Stability: development
   static const nice = SystemCpuState('nice');
 
   /// `idle`
+  ///
+  /// Stability: development
   static const idle = SystemCpuState('idle');
 
   /// `iowait`
+  ///
+  /// Stability: development
   static const iowait = SystemCpuState('iowait');
 
   /// `interrupt`
+  ///
+  /// Stability: development
   static const interrupt = SystemCpuState('interrupt');
 
   /// `steal`
+  ///
+  /// Stability: development
   static const steal = SystemCpuState('steal');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -221,12 +235,18 @@ extension type const SystemFilesystemState(String value) implements String {}
 /// The values of [System.systemFilesystemState] defined by the semantic conventions.
 abstract final class SystemFilesystemStateValues {
   /// `used`
+  ///
+  /// Stability: release_candidate
   static const used = SystemFilesystemState('used');
 
   /// `free`
+  ///
+  /// Stability: release_candidate
   static const free = SystemFilesystemState('free');
 
   /// `reserved`
+  ///
+  /// Stability: release_candidate
   static const reserved = SystemFilesystemState('reserved');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -242,21 +262,33 @@ extension type const SystemFilesystemType(String value) implements String {}
 /// The values of [System.systemFilesystemType] defined by the semantic conventions.
 abstract final class SystemFilesystemTypeValues {
   /// `fat32`
+  ///
+  /// Stability: release_candidate
   static const fat32 = SystemFilesystemType('fat32');
 
   /// `exfat`
+  ///
+  /// Stability: release_candidate
   static const exfat = SystemFilesystemType('exfat');
 
   /// `ntfs`
+  ///
+  /// Stability: release_candidate
   static const ntfs = SystemFilesystemType('ntfs');
 
   /// `refs`
+  ///
+  /// Stability: release_candidate
   static const refs = SystemFilesystemType('refs');
 
   /// `hfsplus`
+  ///
+  /// Stability: release_candidate
   static const hfsplus = SystemFilesystemType('hfsplus');
 
   /// `ext4`
+  ///
+  /// Stability: release_candidate
   static const ext4 = SystemFilesystemType('ext4');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -280,9 +312,13 @@ extension type const SystemMemoryLinuxHugepagesState(String value)
 /// The values of [System.systemMemoryLinuxHugepagesState] defined by the semantic conventions.
 abstract final class SystemMemoryLinuxHugepagesStateValues {
   /// `free`
+  ///
+  /// Stability: release_candidate
   static const free = SystemMemoryLinuxHugepagesState('free');
 
   /// `used`
+  ///
+  /// Stability: release_candidate
   static const used = SystemMemoryLinuxHugepagesState('used');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -299,9 +335,13 @@ extension type const SystemMemoryLinuxSlabState(String value)
 /// The values of [System.systemMemoryLinuxSlabState] defined by the semantic conventions.
 abstract final class SystemMemoryLinuxSlabStateValues {
   /// `reclaimable`
+  ///
+  /// Stability: release_candidate
   static const reclaimable = SystemMemoryLinuxSlabState('reclaimable');
 
   /// `unreclaimable`
+  ///
+  /// Stability: release_candidate
   static const unreclaimable = SystemMemoryLinuxSlabState('unreclaimable');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -320,30 +360,42 @@ extension type const SystemMemoryState(String value) implements String {}
 /// The values of [System.systemMemoryState] defined by the semantic conventions.
 abstract final class SystemMemoryStateValues {
   /// Actual used virtual memory in bytes.
+  ///
+  /// Stability: release_candidate
   static const used = SystemMemoryState('used');
 
   /// An estimate of how much memory is available for starting new applications, without causing swapping.
+  ///
+  /// Stability: release_candidate
   static const available = SystemMemoryState('available');
 
   /// `free`
+  ///
+  /// Stability: development
   @Deprecated(
     'Removed, report memory usage with the `used` and `available` states instead, or the Linux-specific `system.memory.linux.free` metric.',
   )
   static const free = SystemMemoryState('free');
 
   /// `shared`
+  ///
+  /// Stability: development
   @Deprecated(
     'Removed, report shared memory usage with `metric.system.memory.linux.shared` metric',
   )
   static const shared = SystemMemoryState('shared');
 
   /// `buffers`
+  ///
+  /// Stability: development
   @Deprecated(
     'Removed, report memory usage with the `used` and `available` states instead, or the Linux-specific `system.memory.linux.buffers` metric.',
   )
   static const buffers = SystemMemoryState('buffers');
 
   /// `cached`
+  ///
+  /// Stability: development
   @Deprecated(
     'Removed, report memory usage with the `used` and `available` states instead, or the Linux-specific `system.memory.linux.cached` metric.',
   )
@@ -364,39 +416,63 @@ extension type const SystemNetworkState(String value) implements String {}
 @Deprecated('Replaced by `network.connection.state`.')
 abstract final class SystemNetworkStateValues {
   /// `close`
+  ///
+  /// Stability: development
   static const close = SystemNetworkState('close');
 
   /// `close_wait`
+  ///
+  /// Stability: development
   static const closeWait = SystemNetworkState('close_wait');
 
   /// `closing`
+  ///
+  /// Stability: development
   static const closing = SystemNetworkState('closing');
 
   /// `delete`
+  ///
+  /// Stability: development
   static const delete = SystemNetworkState('delete');
 
   /// `established`
+  ///
+  /// Stability: development
   static const established = SystemNetworkState('established');
 
   /// `fin_wait_1`
+  ///
+  /// Stability: development
   static const finWait1 = SystemNetworkState('fin_wait_1');
 
   /// `fin_wait_2`
+  ///
+  /// Stability: development
   static const finWait2 = SystemNetworkState('fin_wait_2');
 
   /// `last_ack`
+  ///
+  /// Stability: development
   static const lastAck = SystemNetworkState('last_ack');
 
   /// `listen`
+  ///
+  /// Stability: development
   static const listen = SystemNetworkState('listen');
 
   /// `syn_recv`
+  ///
+  /// Stability: development
   static const synRecv = SystemNetworkState('syn_recv');
 
   /// `syn_sent`
+  ///
+  /// Stability: development
   static const synSent = SystemNetworkState('syn_sent');
 
   /// `time_wait`
+  ///
+  /// Stability: development
   static const timeWait = SystemNetworkState('time_wait');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -425,9 +501,13 @@ extension type const SystemPagingDirection(String value) implements String {}
 /// The values of [System.systemPagingDirection] defined by the semantic conventions.
 abstract final class SystemPagingDirectionValues {
   /// `in`
+  ///
+  /// Stability: release_candidate
   static const in$ = SystemPagingDirection('in');
 
   /// `out`
+  ///
+  /// Stability: release_candidate
   static const out = SystemPagingDirection('out');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -443,9 +523,13 @@ extension type const SystemPagingFaultType(String value) implements String {}
 /// The values of [System.systemPagingFaultType] defined by the semantic conventions.
 abstract final class SystemPagingFaultTypeValues {
   /// `major`
+  ///
+  /// Stability: release_candidate
   static const major = SystemPagingFaultType('major');
 
   /// `minor`
+  ///
+  /// Stability: release_candidate
   static const minor = SystemPagingFaultType('minor');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -461,9 +545,13 @@ extension type const SystemPagingState(String value) implements String {}
 /// The values of [System.systemPagingState] defined by the semantic conventions.
 abstract final class SystemPagingStateValues {
   /// `used`
+  ///
+  /// Stability: release_candidate
   static const used = SystemPagingState('used');
 
   /// `free`
+  ///
+  /// Stability: release_candidate
   static const free = SystemPagingState('free');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -481,9 +569,13 @@ extension type const SystemPagingType(String value) implements String {}
 @Deprecated('Replaced by `system.paging.fault.type`.')
 abstract final class SystemPagingTypeValues {
   /// `major`
+  ///
+  /// Stability: development
   static const major = SystemPagingType('major');
 
   /// `minor`
+  ///
+  /// Stability: development
   static const minor = SystemPagingType('minor');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -501,15 +593,23 @@ extension type const SystemProcessStatus(String value) implements String {}
 @Deprecated('Replaced by `process.state`.')
 abstract final class SystemProcessStatusValues {
   /// `running`
+  ///
+  /// Stability: development
   static const running = SystemProcessStatus('running');
 
   /// `sleeping`
+  ///
+  /// Stability: development
   static const sleeping = SystemProcessStatus('sleeping');
 
   /// `stopped`
+  ///
+  /// Stability: development
   static const stopped = SystemProcessStatus('stopped');
 
   /// `defunct`
+  ///
+  /// Stability: development
   static const defunct = SystemProcessStatus('defunct');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -532,15 +632,23 @@ extension type const SystemProcessesStatus(String value) implements String {}
 @Deprecated('Replaced by `process.state`.')
 abstract final class SystemProcessesStatusValues {
   /// `running`
+  ///
+  /// Stability: development
   static const running = SystemProcessesStatus('running');
 
   /// `sleeping`
+  ///
+  /// Stability: development
   static const sleeping = SystemProcessesStatus('sleeping');
 
   /// `stopped`
+  ///
+  /// Stability: development
   static const stopped = SystemProcessesStatus('stopped');
 
   /// `defunct`
+  ///
+  /// Stability: development
   static const defunct = SystemProcessesStatus('defunct');
 
   /// All values defined by the semantic conventions, without deprecated

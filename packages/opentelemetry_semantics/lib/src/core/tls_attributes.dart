@@ -181,9 +181,13 @@ extension type const TlsProtocolName(String value) implements String {}
 /// The values of [Tls.tlsProtocolName] defined by the semantic conventions.
 abstract final class TlsProtocolNameValues {
   /// SSL
+  ///
+  /// Stability: development
   static const ssl = TlsProtocolName('ssl');
 
   /// TLS
+  ///
+  /// Stability: development
   static const tls = TlsProtocolName('tls');
 
   /// All values defined by the semantic conventions, without deprecated

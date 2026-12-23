@@ -131,9 +131,13 @@ extension type const AzureCosmosdbConnectionMode(String value)
 /// The values of [Azure.azureCosmosdbConnectionMode] defined by the semantic conventions.
 abstract final class AzureCosmosdbConnectionModeValues {
   /// Gateway (HTTP) connection.
+  ///
+  /// Stability: development
   static const gateway = AzureCosmosdbConnectionMode('gateway');
 
   /// Direct connection.
+  ///
+  /// Stability: development
   static const direct = AzureCosmosdbConnectionMode('direct');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -150,20 +154,30 @@ extension type const AzureCosmosdbConsistencyLevel(String value)
 /// The values of [Azure.azureCosmosdbConsistencyLevel] defined by the semantic conventions.
 abstract final class AzureCosmosdbConsistencyLevelValues {
   /// Strong
+  ///
+  /// Stability: development
   static const strong = AzureCosmosdbConsistencyLevel('Strong');
 
   /// Bounded Staleness
+  ///
+  /// Stability: development
   static const boundedStaleness = AzureCosmosdbConsistencyLevel(
     'BoundedStaleness',
   );
 
   /// Session
+  ///
+  /// Stability: development
   static const session = AzureCosmosdbConsistencyLevel('Session');
 
   /// Eventual
+  ///
+  /// Stability: development
   static const eventual = AzureCosmosdbConsistencyLevel('Eventual');
 
   /// Consistent Prefix
+  ///
+  /// Stability: development
   static const consistentPrefix = AzureCosmosdbConsistencyLevel(
     'ConsistentPrefix',
   );
@@ -188,15 +202,23 @@ extension type const AzureServicebusDispositionStatus(String value)
 /// The values of [Azure.azureServicebusDispositionStatus] defined by the semantic conventions.
 abstract final class AzureServicebusDispositionStatusValues {
   /// Message is completed
+  ///
+  /// Stability: development
   static const complete = AzureServicebusDispositionStatus('complete');
 
   /// Message is abandoned
+  ///
+  /// Stability: development
   static const abandon = AzureServicebusDispositionStatus('abandon');
 
   /// Message is sent to dead letter queue
+  ///
+  /// Stability: development
   static const deadLetter = AzureServicebusDispositionStatus('dead_letter');
 
   /// Message is deferred
+  ///
+  /// Stability: development
   static const defer = AzureServicebusDispositionStatus('defer');
 
   /// All values defined by the semantic conventions, without deprecated

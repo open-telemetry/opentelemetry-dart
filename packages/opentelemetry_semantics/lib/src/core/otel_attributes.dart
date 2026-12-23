@@ -122,77 +122,109 @@ extension type const OtelComponentType(String value) implements String {}
 /// The values of [Otel.otelComponentType] defined by the semantic conventions.
 abstract final class OtelComponentTypeValues {
   /// The built-in SDK batching span processor
+  ///
+  /// Stability: development
   static const batchingSpanProcessor = OtelComponentType(
     'batching_span_processor',
   );
 
   /// The built-in SDK simple span processor
+  ///
+  /// Stability: development
   static const simpleSpanProcessor = OtelComponentType('simple_span_processor');
 
   /// The built-in SDK batching log record processor
+  ///
+  /// Stability: development
   static const batchingLogProcessor = OtelComponentType(
     'batching_log_processor',
   );
 
   /// The built-in SDK simple log record processor
+  ///
+  /// Stability: development
   static const simpleLogProcessor = OtelComponentType('simple_log_processor');
 
   /// OTLP span exporter over gRPC with protobuf serialization
+  ///
+  /// Stability: development
   static const otlpGrpcSpanExporter = OtelComponentType(
     'otlp_grpc_span_exporter',
   );
 
   /// OTLP span exporter over HTTP with protobuf serialization
+  ///
+  /// Stability: development
   static const otlpHttpSpanExporter = OtelComponentType(
     'otlp_http_span_exporter',
   );
 
   /// OTLP span exporter over HTTP with JSON serialization
+  ///
+  /// Stability: development
   static const otlpHttpJsonSpanExporter = OtelComponentType(
     'otlp_http_json_span_exporter',
   );
 
   /// Zipkin span exporter over HTTP
+  ///
+  /// Stability: development
   static const zipkinHttpSpanExporter = OtelComponentType(
     'zipkin_http_span_exporter',
   );
 
   /// OTLP log record exporter over gRPC with protobuf serialization
+  ///
+  /// Stability: development
   static const otlpGrpcLogExporter = OtelComponentType(
     'otlp_grpc_log_exporter',
   );
 
   /// OTLP log record exporter over HTTP with protobuf serialization
+  ///
+  /// Stability: development
   static const otlpHttpLogExporter = OtelComponentType(
     'otlp_http_log_exporter',
   );
 
   /// OTLP log record exporter over HTTP with JSON serialization
+  ///
+  /// Stability: development
   static const otlpHttpJsonLogExporter = OtelComponentType(
     'otlp_http_json_log_exporter',
   );
 
   /// The built-in SDK periodically exporting metric reader
+  ///
+  /// Stability: development
   static const periodicMetricReader = OtelComponentType(
     'periodic_metric_reader',
   );
 
   /// OTLP metric exporter over gRPC with protobuf serialization
+  ///
+  /// Stability: development
   static const otlpGrpcMetricExporter = OtelComponentType(
     'otlp_grpc_metric_exporter',
   );
 
   /// OTLP metric exporter over HTTP with protobuf serialization
+  ///
+  /// Stability: development
   static const otlpHttpMetricExporter = OtelComponentType(
     'otlp_http_metric_exporter',
   );
 
   /// OTLP metric exporter over HTTP with JSON serialization
+  ///
+  /// Stability: development
   static const otlpHttpJsonMetricExporter = OtelComponentType(
     'otlp_http_json_metric_exporter',
   );
 
   /// Prometheus metric exporter over HTTP with the default text-based format
+  ///
+  /// Stability: development
   static const prometheusHttpTextMetricExporter = OtelComponentType(
     'prometheus_http_text_metric_exporter',
   );
@@ -227,12 +259,18 @@ extension type const OtelSpanParentOrigin(String value) implements String {}
 /// The values of [Otel.otelSpanParentOrigin] defined by the semantic conventions.
 abstract final class OtelSpanParentOriginValues {
   /// The span does not have a parent, it is a root span
+  ///
+  /// Stability: development
   static const none = OtelSpanParentOrigin('none');
 
   /// The span has a parent and the parent's span context [isRemote()](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote) is false
+  ///
+  /// Stability: development
   static const local = OtelSpanParentOrigin('local');
 
   /// The span has a parent and the parent's span context [isRemote()](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote) is true
+  ///
+  /// Stability: development
   static const remote = OtelSpanParentOrigin('remote');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -248,12 +286,18 @@ extension type const OtelSpanSamplingResult(String value) implements String {}
 /// The values of [Otel.otelSpanSamplingResult] defined by the semantic conventions.
 abstract final class OtelSpanSamplingResultValues {
   /// The span is not sampled and not recording
+  ///
+  /// Stability: development
   static const drop = OtelSpanSamplingResult('DROP');
 
   /// The span is not sampled, but recording
+  ///
+  /// Stability: development
   static const recordOnly = OtelSpanSamplingResult('RECORD_ONLY');
 
   /// The span is sampled and recording
+  ///
+  /// Stability: development
   static const recordAndSample = OtelSpanSamplingResult('RECORD_AND_SAMPLE');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -273,9 +317,13 @@ extension type const OtelStatusCode(String value) implements String {}
 /// The values of [Otel.otelStatusCode] defined by the semantic conventions.
 abstract final class OtelStatusCodeValues {
   /// The operation has been validated by an Application developer or Operator to have completed successfully.
+  ///
+  /// Stability: stable
   static const ok = OtelStatusCode('OK');
 
   /// The operation contains an error.
+  ///
+  /// Stability: stable
   static const error = OtelStatusCode('ERROR');
 
   /// All values defined by the semantic conventions, without deprecated

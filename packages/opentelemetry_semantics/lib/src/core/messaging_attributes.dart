@@ -444,25 +444,39 @@ extension type const MessagingOperationType(String value) implements String {}
 /// The values of [Messaging.messagingOperationType] defined by the semantic conventions.
 abstract final class MessagingOperationTypeValues {
   /// A message is created. "Create" spans always refer to a single message and are used to provide a unique creation context for messages in batch sending scenarios.
+  ///
+  /// Stability: development
   static const create = MessagingOperationType('create');
 
   /// One or more messages are provided for sending to an intermediary. If a single message is sent, the context of the "Send" span can be used as the creation context and no "Create" span needs to be created.
+  ///
+  /// Stability: development
   static const send = MessagingOperationType('send');
 
   /// One or more messages are requested by a consumer. This operation refers to pull-based scenarios, where consumers explicitly call methods of messaging SDKs to receive messages.
+  ///
+  /// Stability: development
   static const receive = MessagingOperationType('receive');
 
   /// One or more messages are processed by a consumer.
+  ///
+  /// Stability: development
   static const process = MessagingOperationType('process');
 
   /// One or more messages are settled.
+  ///
+  /// Stability: development
   static const settle = MessagingOperationType('settle');
 
   /// Deprecated. Use `process` instead.
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `process`.')
   static const deliver = MessagingOperationType('deliver');
 
   /// Deprecated. Use `send` instead.
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `send`.')
   static const publish = MessagingOperationType('publish');
 
@@ -488,9 +502,13 @@ extension type const MessagingRocketmqConsumptionModel(String value)
 @Deprecated('Replaced by `rocketmq.consumption_model`.')
 abstract final class MessagingRocketmqConsumptionModelValues {
   /// Clustering consumption model
+  ///
+  /// Stability: development
   static const clustering = MessagingRocketmqConsumptionModel('clustering');
 
   /// Broadcasting consumption model
+  ///
+  /// Stability: development
   static const broadcasting = MessagingRocketmqConsumptionModel('broadcasting');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -512,15 +530,23 @@ extension type const MessagingRocketmqMessageType(String value)
 @Deprecated('Replaced by `rocketmq.message.type`.')
 abstract final class MessagingRocketmqMessageTypeValues {
   /// Normal message
+  ///
+  /// Stability: development
   static const normal = MessagingRocketmqMessageType('normal');
 
   /// FIFO message
+  ///
+  /// Stability: development
   static const fifo = MessagingRocketmqMessageType('fifo');
 
   /// Delay message
+  ///
+  /// Stability: development
   static const delay = MessagingRocketmqMessageType('delay');
 
   /// Transaction message
+  ///
+  /// Stability: development
   static const transaction = MessagingRocketmqMessageType('transaction');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -544,15 +570,23 @@ extension type const MessagingServicebusDispositionStatus(String value)
 @Deprecated('Replaced by `azure.servicebus.disposition_status`.')
 abstract final class MessagingServicebusDispositionStatusValues {
   /// Message is completed
+  ///
+  /// Stability: development
   static const complete = MessagingServicebusDispositionStatus('complete');
 
   /// Message is abandoned
+  ///
+  /// Stability: development
   static const abandon = MessagingServicebusDispositionStatus('abandon');
 
   /// Message is sent to dead letter queue
+  ///
+  /// Stability: development
   static const deadLetter = MessagingServicebusDispositionStatus('dead_letter');
 
   /// Message is deferred
+  ///
+  /// Stability: development
   static const defer = MessagingServicebusDispositionStatus('defer');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -575,39 +609,63 @@ extension type const MessagingSystem(String value) implements String {}
 @Deprecated('Replaced by `messaging.system.name`.')
 abstract final class MessagingSystemValues {
   /// Apache ActiveMQ
+  ///
+  /// Stability: development
   static const activemq = MessagingSystem('activemq');
 
   /// Amazon Simple Notification Service (SNS)
+  ///
+  /// Stability: development
   static const awsSns = MessagingSystem('aws.sns');
 
   /// Amazon Simple Queue Service (SQS)
+  ///
+  /// Stability: development
   static const awsSqs = MessagingSystem('aws_sqs');
 
   /// Azure Event Grid
+  ///
+  /// Stability: development
   static const eventgrid = MessagingSystem('eventgrid');
 
   /// Azure Event Hubs
+  ///
+  /// Stability: development
   static const eventhubs = MessagingSystem('eventhubs');
 
   /// Azure Service Bus
+  ///
+  /// Stability: development
   static const servicebus = MessagingSystem('servicebus');
 
   /// Google Cloud Pub/Sub
+  ///
+  /// Stability: development
   static const gcpPubsub = MessagingSystem('gcp_pubsub');
 
   /// Java Message Service
+  ///
+  /// Stability: development
   static const jms = MessagingSystem('jms');
 
   /// Apache Kafka
+  ///
+  /// Stability: development
   static const kafka = MessagingSystem('kafka');
 
   /// RabbitMQ
+  ///
+  /// Stability: development
   static const rabbitmq = MessagingSystem('rabbitmq');
 
   /// Apache RocketMQ
+  ///
+  /// Stability: development
   static const rocketmq = MessagingSystem('rocketmq');
 
   /// Apache Pulsar
+  ///
+  /// Stability: development
   static const pulsar = MessagingSystem('pulsar');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -636,39 +694,63 @@ extension type const MessagingSystemName(String value) implements String {}
 /// The values of [Messaging.messagingSystemName] defined by the semantic conventions.
 abstract final class MessagingSystemNameValues {
   /// Apache ActiveMQ
+  ///
+  /// Stability: development
   static const activemq = MessagingSystemName('activemq');
 
   /// Amazon Simple Notification Service (SNS)
+  ///
+  /// Stability: development
   static const awsSns = MessagingSystemName('aws.sns');
 
   /// Amazon Simple Queue Service (SQS)
+  ///
+  /// Stability: development
   static const awsSqs = MessagingSystemName('aws.sqs');
 
   /// Azure Event Grid
+  ///
+  /// Stability: development
   static const azureEventgrid = MessagingSystemName('azure.eventgrid');
 
   /// Azure Event Hubs
+  ///
+  /// Stability: development
   static const azureEventhubs = MessagingSystemName('azure.eventhubs');
 
   /// Azure Service Bus
+  ///
+  /// Stability: development
   static const azureServicebus = MessagingSystemName('azure.servicebus');
 
   /// Google Cloud Pub/Sub
+  ///
+  /// Stability: development
   static const gcpPubsub = MessagingSystemName('gcp.pubsub');
 
   /// Java Message Service
+  ///
+  /// Stability: development
   static const jms = MessagingSystemName('jms');
 
   /// Apache Kafka
+  ///
+  /// Stability: development
   static const kafka = MessagingSystemName('kafka');
 
   /// RabbitMQ
+  ///
+  /// Stability: development
   static const rabbitmq = MessagingSystemName('rabbitmq');
 
   /// Apache RocketMQ
+  ///
+  /// Stability: development
   static const rocketmq = MessagingSystemName('rocketmq');
 
   /// Apache Pulsar
+  ///
+  /// Stability: development
   static const pulsar = MessagingSystemName('pulsar');
 
   /// All values defined by the semantic conventions, without deprecated

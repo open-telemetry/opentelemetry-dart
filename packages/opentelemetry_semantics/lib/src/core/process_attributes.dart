@@ -311,9 +311,13 @@ extension type const ProcessContextSwitchType(String value) implements String {}
 /// The values of [ProcessAttributes.processContextSwitchType] defined by the semantic conventions.
 abstract final class ProcessContextSwitchTypeValues {
   /// `voluntary`
+  ///
+  /// Stability: release_candidate
   static const voluntary = ProcessContextSwitchType('voluntary');
 
   /// `involuntary`
+  ///
+  /// Stability: release_candidate
   static const involuntary = ProcessContextSwitchType('involuntary');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -331,12 +335,18 @@ extension type const ProcessCpuState(String value) implements String {}
 @Deprecated('Replaced by `cpu.mode`.')
 abstract final class ProcessCpuStateValues {
   /// `system`
+  ///
+  /// Stability: development
   static const system = ProcessCpuState('system');
 
   /// `user`
+  ///
+  /// Stability: development
   static const user = ProcessCpuState('user');
 
   /// `wait`
+  ///
+  /// Stability: development
   static const wait = ProcessCpuState('wait');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -354,9 +364,13 @@ extension type const ProcessPagingFaultType(String value) implements String {}
 @Deprecated('Replaced by `system.paging.fault.type`.')
 abstract final class ProcessPagingFaultTypeValues {
   /// `major`
+  ///
+  /// Stability: development
   static const major = ProcessPagingFaultType('major');
 
   /// `minor`
+  ///
+  /// Stability: development
   static const minor = ProcessPagingFaultType('minor');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -372,15 +386,23 @@ extension type const ProcessState(String value) implements String {}
 /// The values of [ProcessAttributes.processState] defined by the semantic conventions.
 abstract final class ProcessStateValues {
   /// `running`
+  ///
+  /// Stability: release_candidate
   static const running = ProcessState('running');
 
   /// `sleeping`
+  ///
+  /// Stability: release_candidate
   static const sleeping = ProcessState('sleeping');
 
   /// `stopped`
+  ///
+  /// Stability: release_candidate
   static const stopped = ProcessState('stopped');
 
   /// `defunct`
+  ///
+  /// Stability: release_candidate
   static const defunct = ProcessState('defunct');
 
   /// All values defined by the semantic conventions, without deprecated

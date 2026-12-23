@@ -45,9 +45,13 @@ extension type const OpentracingRefType(String value) implements String {}
 )
 abstract final class OpentracingRefTypeValues {
   /// The parent Span depends on the child Span in some capacity
+  ///
+  /// Stability: development
   static const childOf = OpentracingRefType('child_of');
 
   /// The parent Span doesn't depend in any way on the result of the child Span
+  ///
+  /// Stability: development
   static const followsFrom = OpentracingRefType('follows_from');
 
   /// All values defined by the semantic conventions, without deprecated

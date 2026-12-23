@@ -127,30 +127,48 @@ extension type const FeatureFlagEvaluationReason(String value)
 @Deprecated('Replaced by `feature_flag.result.reason`.')
 abstract final class FeatureFlagEvaluationReasonValues {
   /// The resolved value is static (no dynamic evaluation).
+  ///
+  /// Stability: development
   static const static = FeatureFlagEvaluationReason('static');
 
   /// The resolved value fell back to a pre-configured value (no dynamic evaluation occurred or dynamic evaluation yielded no result).
+  ///
+  /// Stability: development
   static const default$ = FeatureFlagEvaluationReason('default');
 
   /// The resolved value was the result of a dynamic evaluation, such as a rule or specific user-targeting.
+  ///
+  /// Stability: development
   static const targetingMatch = FeatureFlagEvaluationReason('targeting_match');
 
   /// The resolved value was the result of pseudorandom assignment.
+  ///
+  /// Stability: development
   static const split = FeatureFlagEvaluationReason('split');
 
   /// The resolved value was retrieved from cache.
+  ///
+  /// Stability: development
   static const cached = FeatureFlagEvaluationReason('cached');
 
   /// The resolved value was the result of the flag being disabled in the management system.
+  ///
+  /// Stability: development
   static const disabled = FeatureFlagEvaluationReason('disabled');
 
   /// The reason for the resolved value could not be determined.
+  ///
+  /// Stability: development
   static const unknown = FeatureFlagEvaluationReason('unknown');
 
   /// The resolved value is non-authoritative or possibly out of date
+  ///
+  /// Stability: development
   static const stale = FeatureFlagEvaluationReason('stale');
 
   /// The resolved value was the result of an error.
+  ///
+  /// Stability: development
   static const error = FeatureFlagEvaluationReason('error');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -176,30 +194,48 @@ extension type const FeatureFlagResultReason(String value) implements String {}
 /// The values of [FeatureFlag.featureFlagResultReason] defined by the semantic conventions.
 abstract final class FeatureFlagResultReasonValues {
   /// The resolved value is static (no dynamic evaluation).
+  ///
+  /// Stability: release_candidate
   static const static = FeatureFlagResultReason('static');
 
   /// The resolved value fell back to a pre-configured value (no dynamic evaluation occurred or dynamic evaluation yielded no result).
+  ///
+  /// Stability: release_candidate
   static const default$ = FeatureFlagResultReason('default');
 
   /// The resolved value was the result of a dynamic evaluation, such as a rule or specific user-targeting.
+  ///
+  /// Stability: release_candidate
   static const targetingMatch = FeatureFlagResultReason('targeting_match');
 
   /// The resolved value was the result of pseudorandom assignment.
+  ///
+  /// Stability: release_candidate
   static const split = FeatureFlagResultReason('split');
 
   /// The resolved value was retrieved from cache.
+  ///
+  /// Stability: release_candidate
   static const cached = FeatureFlagResultReason('cached');
 
   /// The resolved value was the result of the flag being disabled in the management system.
+  ///
+  /// Stability: release_candidate
   static const disabled = FeatureFlagResultReason('disabled');
 
   /// The reason for the resolved value could not be determined.
+  ///
+  /// Stability: release_candidate
   static const unknown = FeatureFlagResultReason('unknown');
 
   /// The resolved value is non-authoritative or possibly out of date
+  ///
+  /// Stability: release_candidate
   static const stale = FeatureFlagResultReason('stale');
 
   /// The resolved value was the result of an error.
+  ///
+  /// Stability: release_candidate
   static const error = FeatureFlagResultReason('error');
 
   /// All values defined by the semantic conventions, without deprecated

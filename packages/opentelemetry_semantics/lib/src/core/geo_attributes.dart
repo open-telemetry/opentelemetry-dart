@@ -72,24 +72,38 @@ extension type const GeoContinentCode(String value) implements String {}
 /// The values of [Geo.geoContinentCode] defined by the semantic conventions.
 abstract final class GeoContinentCodeValues {
   /// Africa
+  ///
+  /// Stability: development
   static const af = GeoContinentCode('AF');
 
   /// Antarctica
+  ///
+  /// Stability: development
   static const an = GeoContinentCode('AN');
 
   /// Asia
+  ///
+  /// Stability: development
   static const as = GeoContinentCode('AS');
 
   /// Europe
+  ///
+  /// Stability: development
   static const eu = GeoContinentCode('EU');
 
   /// North America
+  ///
+  /// Stability: development
   static const na = GeoContinentCode('NA');
 
   /// Oceania
+  ///
+  /// Stability: development
   static const oc = GeoContinentCode('OC');
 
   /// South America
+  ///
+  /// Stability: development
   static const sa = GeoContinentCode('SA');
 
   /// All values defined by the semantic conventions, without deprecated

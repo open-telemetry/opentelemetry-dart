@@ -57,9 +57,13 @@ extension type const MessageType(String value) implements String {}
 @Deprecated('Deprecated, no replacement at this time.')
 abstract final class MessageTypeValues {
   /// `SENT`
+  ///
+  /// Stability: development
   static const sent = MessageType('SENT');
 
   /// `RECEIVED`
+  ///
+  /// Stability: development
   static const received = MessageType('RECEIVED');
 
   /// All values defined by the semantic conventions, without deprecated

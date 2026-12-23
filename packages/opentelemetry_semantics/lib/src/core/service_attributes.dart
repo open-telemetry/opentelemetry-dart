@@ -124,15 +124,23 @@ extension type const ServiceCriticality(String value) implements String {}
 /// The values of [Service.serviceCriticality] defined by the semantic conventions.
 abstract final class ServiceCriticalityValues {
   /// Service is business-critical; downtime directly impacts revenue, user experience, or core functionality.
+  ///
+  /// Stability: stable
   static const critical = ServiceCriticality('critical');
 
   /// Service is important but has degradation tolerance or fallback mechanisms.
+  ///
+  /// Stability: stable
   static const high = ServiceCriticality('high');
 
   /// Service provides supplementary functionality; degradation has limited user impact.
+  ///
+  /// Stability: stable
   static const medium = ServiceCriticality('medium');
 
   /// Service is non-essential to core operations; used for background tasks or internal tools.
+  ///
+  /// Stability: stable
   static const low = ServiceCriticality('low');
 
   /// All values defined by the semantic conventions, without deprecated

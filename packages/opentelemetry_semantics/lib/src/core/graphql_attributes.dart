@@ -48,12 +48,18 @@ extension type const GraphqlOperationType(String value) implements String {}
 /// The values of [Graphql.graphqlOperationType] defined by the semantic conventions.
 abstract final class GraphqlOperationTypeValues {
   /// GraphQL query
+  ///
+  /// Stability: development
   static const query = GraphqlOperationType('query');
 
   /// GraphQL mutation
+  ///
+  /// Stability: development
   static const mutation = GraphqlOperationType('mutation');
 
   /// GraphQL subscription
+  ///
+  /// Stability: development
   static const subscription = GraphqlOperationType('subscription');
 
   /// All values defined by the semantic conventions, without deprecated

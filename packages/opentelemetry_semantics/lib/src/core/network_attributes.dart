@@ -282,36 +282,58 @@ extension type const NetworkConnectionState(String value) implements String {}
 /// The values of [Network.networkConnectionState] defined by the semantic conventions.
 abstract final class NetworkConnectionStateValues {
   /// `closed`
+  ///
+  /// Stability: release_candidate
   static const closed = NetworkConnectionState('closed');
 
   /// `close_wait`
+  ///
+  /// Stability: release_candidate
   static const closeWait = NetworkConnectionState('close_wait');
 
   /// `closing`
+  ///
+  /// Stability: release_candidate
   static const closing = NetworkConnectionState('closing');
 
   /// `established`
+  ///
+  /// Stability: release_candidate
   static const established = NetworkConnectionState('established');
 
   /// `fin_wait_1`
+  ///
+  /// Stability: release_candidate
   static const finWait1 = NetworkConnectionState('fin_wait_1');
 
   /// `fin_wait_2`
+  ///
+  /// Stability: release_candidate
   static const finWait2 = NetworkConnectionState('fin_wait_2');
 
   /// `last_ack`
+  ///
+  /// Stability: release_candidate
   static const lastAck = NetworkConnectionState('last_ack');
 
   /// `listen`
+  ///
+  /// Stability: release_candidate
   static const listen = NetworkConnectionState('listen');
 
   /// `syn_received`
+  ///
+  /// Stability: release_candidate
   static const synReceived = NetworkConnectionState('syn_received');
 
   /// `syn_sent`
+  ///
+  /// Stability: release_candidate
   static const synSent = NetworkConnectionState('syn_sent');
 
   /// `time_wait`
+  ///
+  /// Stability: release_candidate
   static const timeWait = NetworkConnectionState('time_wait');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -339,66 +361,108 @@ extension type const NetworkConnectionSubtype(String value) implements String {}
 /// The values of [Network.networkConnectionSubtype] defined by the semantic conventions.
 abstract final class NetworkConnectionSubtypeValues {
   /// GPRS
+  ///
+  /// Stability: development
   static const gprs = NetworkConnectionSubtype('gprs');
 
   /// EDGE
+  ///
+  /// Stability: development
   static const edge = NetworkConnectionSubtype('edge');
 
   /// UMTS
+  ///
+  /// Stability: development
   static const umts = NetworkConnectionSubtype('umts');
 
   /// CDMA
+  ///
+  /// Stability: development
   static const cdma = NetworkConnectionSubtype('cdma');
 
   /// EVDO Rel. 0
+  ///
+  /// Stability: development
   static const evdo0 = NetworkConnectionSubtype('evdo_0');
 
   /// EVDO Rev. A
+  ///
+  /// Stability: development
   static const evdoA = NetworkConnectionSubtype('evdo_a');
 
   /// CDMA2000 1XRTT
+  ///
+  /// Stability: development
   static const cdma20001xrtt = NetworkConnectionSubtype('cdma2000_1xrtt');
 
   /// HSDPA
+  ///
+  /// Stability: development
   static const hsdpa = NetworkConnectionSubtype('hsdpa');
 
   /// HSUPA
+  ///
+  /// Stability: development
   static const hsupa = NetworkConnectionSubtype('hsupa');
 
   /// HSPA
+  ///
+  /// Stability: development
   static const hspa = NetworkConnectionSubtype('hspa');
 
   /// IDEN
+  ///
+  /// Stability: development
   static const iden = NetworkConnectionSubtype('iden');
 
   /// EVDO Rev. B
+  ///
+  /// Stability: development
   static const evdoB = NetworkConnectionSubtype('evdo_b');
 
   /// LTE
+  ///
+  /// Stability: development
   static const lte = NetworkConnectionSubtype('lte');
 
   /// EHRPD
+  ///
+  /// Stability: development
   static const ehrpd = NetworkConnectionSubtype('ehrpd');
 
   /// HSPAP
+  ///
+  /// Stability: development
   static const hspap = NetworkConnectionSubtype('hspap');
 
   /// GSM
+  ///
+  /// Stability: development
   static const gsm = NetworkConnectionSubtype('gsm');
 
   /// TD-SCDMA
+  ///
+  /// Stability: development
   static const tdScdma = NetworkConnectionSubtype('td_scdma');
 
   /// IWLAN
+  ///
+  /// Stability: development
   static const iwlan = NetworkConnectionSubtype('iwlan');
 
   /// 5G NR (New Radio)
+  ///
+  /// Stability: development
   static const nr = NetworkConnectionSubtype('nr');
 
   /// 5G NRNSA (New Radio Non-Standalone)
+  ///
+  /// Stability: development
   static const nrnsa = NetworkConnectionSubtype('nrnsa');
 
   /// LTE CA
+  ///
+  /// Stability: development
   static const lteCa = NetworkConnectionSubtype('lte_ca');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -436,18 +500,28 @@ extension type const NetworkConnectionType(String value) implements String {}
 /// The values of [Network.networkConnectionType] defined by the semantic conventions.
 abstract final class NetworkConnectionTypeValues {
   /// Wi-Fi
+  ///
+  /// Stability: development
   static const wifi = NetworkConnectionType('wifi');
 
   /// `wired`
+  ///
+  /// Stability: development
   static const wired = NetworkConnectionType('wired');
 
   /// `cell`
+  ///
+  /// Stability: development
   static const cell = NetworkConnectionType('cell');
 
   /// `unavailable`
+  ///
+  /// Stability: development
   static const unavailable = NetworkConnectionType('unavailable');
 
   /// `unknown`
+  ///
+  /// Stability: development
   static const unknown = NetworkConnectionType('unknown');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -469,9 +543,13 @@ extension type const NetworkIoDirection(String value) implements String {}
 /// The values of [Network.networkIoDirection] defined by the semantic conventions.
 abstract final class NetworkIoDirectionValues {
   /// `transmit`
+  ///
+  /// Stability: release_candidate
   static const transmit = NetworkIoDirection('transmit');
 
   /// `receive`
+  ///
+  /// Stability: release_candidate
   static const receive = NetworkIoDirection('receive');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -487,60 +565,98 @@ extension type const NetworkTransport(String value) implements String {}
 /// The values of [Network.networkTransport] defined by the semantic conventions.
 abstract final class NetworkTransportValues {
   /// ICMP (IANA protocol 1)
+  ///
+  /// Stability: development
   static const icmp = NetworkTransport('icmp');
 
   /// IGMP (IANA protocol 2)
+  ///
+  /// Stability: development
   static const igmp = NetworkTransport('igmp');
 
   /// IPv4 encapsulation / IP-in-IP (IANA protocol 4).
+  ///
+  /// Stability: development
   static const ipv4 = NetworkTransport('ipv4');
 
   /// TCP (IANA protocol 6)
+  ///
+  /// Stability: stable
   static const tcp = NetworkTransport('tcp');
 
   /// UDP (IANA protocol 17)
+  ///
+  /// Stability: stable
   static const udp = NetworkTransport('udp');
 
   /// DCCP (IANA protocol 33)
+  ///
+  /// Stability: development
   static const dccp = NetworkTransport('dccp');
 
   /// IPv6 encapsulation (IANA protocol 41).
+  ///
+  /// Stability: development
   static const ipv6 = NetworkTransport('ipv6');
 
   /// GRE (IANA protocol 47)
+  ///
+  /// Stability: development
   static const gre = NetworkTransport('gre');
 
   /// IPsec ESP (IANA protocol 50)
+  ///
+  /// Stability: development
   static const esp = NetworkTransport('esp');
 
   /// IPsec AH (IANA protocol 51)
+  ///
+  /// Stability: development
   static const ah = NetworkTransport('ah');
 
   /// ICMPv6 (IANA protocol 58, keyword IPv6-ICMP)
+  ///
+  /// Stability: development
   static const ipv6Icmp = NetworkTransport('ipv6-icmp');
 
   /// EIGRP (IANA protocol 88)
+  ///
+  /// Stability: development
   static const eigrp = NetworkTransport('eigrp');
 
   /// OSPF (IANA protocol 89, keyword OSPFIGP)
+  ///
+  /// Stability: development
   static const ospfigp = NetworkTransport('ospfigp');
 
   /// PIM (IANA protocol 103)
+  ///
+  /// Stability: development
   static const pim = NetworkTransport('pim');
 
   /// VRRP (IANA protocol 112)
+  ///
+  /// Stability: development
   static const vrrp = NetworkTransport('vrrp');
 
   /// SCTP (IANA protocol 132)
+  ///
+  /// Stability: development
   static const sctp = NetworkTransport('sctp');
 
   /// Named or anonymous pipe. Not IANA protocol 131 (Private IP Encapsulation within IP).
+  ///
+  /// Stability: stable
   static const pipe = NetworkTransport('pipe');
 
   /// UNIX domain socket
+  ///
+  /// Stability: stable
   static const unix = NetworkTransport('unix');
 
   /// QUIC transport protocol. Not an IANA protocol number; QUIC typically runs over UDP.
+  ///
+  /// Stability: stable
   static const quic = NetworkTransport('quic');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -576,39 +692,63 @@ extension type const NetworkType(String value) implements String {}
 /// The values of [Network.networkType] defined by the semantic conventions.
 abstract final class NetworkTypeValues {
   /// IPv4 (EtherType 0x0800)
+  ///
+  /// Stability: stable
   static const ipv4 = NetworkType('ipv4');
 
   /// Address Resolution Protocol (ARP). EtherType 0x0806.
+  ///
+  /// Stability: development
   static const arp = NetworkType('arp');
 
   /// Transparent Ethernet Bridging. EtherType 0x6558.
+  ///
+  /// Stability: development
   static const ethernet = NetworkType('ethernet');
 
   /// IEEE 802.1Q Customer VLAN Tag (C-Tag). EtherType 0x8100.
+  ///
+  /// Stability: development
   static const vlan = NetworkType('vlan');
 
   /// IPv6 (EtherType 0x86DD)
+  ///
+  /// Stability: stable
   static const ipv6 = NetworkType('ipv6');
 
   /// IEEE 802.1ad / 802.1Q Service VLAN Tag (S-Tag). EtherType 0x88A8.
+  ///
+  /// Stability: development
   static const qinq = NetworkType('qinq');
 
   /// IEEE 802.1AE MACsec. EtherType 0x88E5.
+  ///
+  /// Stability: development
   static const macsec = NetworkType('macsec');
 
   /// Provider Backbone Bridging instance tag. EtherType 0x88E7.
+  ///
+  /// Stability: development
   static const pbb = NetworkType('pbb');
 
   /// Multiple VLAN Registration Protocol (MVRP). EtherType 0x88F5.
+  ///
+  /// Stability: development
   static const mvrp = NetworkType('mvrp');
 
   /// Fibre Channel over Ethernet (FCoE). EtherType 0x8906.
+  ///
+  /// Stability: development
   static const fcoe = NetworkType('fcoe');
 
   /// RDMA over Converged Ethernet (RoCE). EtherType 0x8915.
+  ///
+  /// Stability: development
   static const roce = NetworkType('roce');
 
   /// Loopback. EtherType 0x9000.
+  ///
+  /// Stability: development
   static const loopback = NetworkType('loopback');
 
   /// All values defined by the semantic conventions, without deprecated

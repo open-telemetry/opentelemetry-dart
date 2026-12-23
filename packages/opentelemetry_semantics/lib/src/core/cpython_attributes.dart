@@ -34,12 +34,18 @@ extension type const CpythonGcGeneration(int value) implements int {}
 /// The values of [Cpython.cpythonGcGeneration] defined by the semantic conventions.
 abstract final class CpythonGcGenerationValues {
   /// Generation 0
+  ///
+  /// Stability: development
   static const generation0 = CpythonGcGeneration(0);
 
   /// Generation 1
+  ///
+  /// Stability: development
   static const generation1 = CpythonGcGeneration(1);
 
   /// Generation 2
+  ///
+  /// Stability: development
   static const generation2 = CpythonGcGeneration(2);
 
   /// All values defined by the semantic conventions, without deprecated

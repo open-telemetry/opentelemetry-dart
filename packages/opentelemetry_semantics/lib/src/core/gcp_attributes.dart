@@ -272,17 +272,25 @@ extension type const GcpApphubServiceCriticalityType(String value)
 /// The values of [Gcp.gcpApphubServiceCriticalityType] defined by the semantic conventions.
 abstract final class GcpApphubServiceCriticalityTypeValues {
   /// Mission critical service.
+  ///
+  /// Stability: development
   static const missionCritical = GcpApphubServiceCriticalityType(
     'MISSION_CRITICAL',
   );
 
   /// High impact.
+  ///
+  /// Stability: development
   static const high = GcpApphubServiceCriticalityType('HIGH');
 
   /// Medium impact.
+  ///
+  /// Stability: development
   static const medium = GcpApphubServiceCriticalityType('MEDIUM');
 
   /// Low impact.
+  ///
+  /// Stability: development
   static const low = GcpApphubServiceCriticalityType('LOW');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -304,15 +312,23 @@ extension type const GcpApphubServiceEnvironmentType(String value)
 /// The values of [Gcp.gcpApphubServiceEnvironmentType] defined by the semantic conventions.
 abstract final class GcpApphubServiceEnvironmentTypeValues {
   /// Production environment.
+  ///
+  /// Stability: development
   static const production = GcpApphubServiceEnvironmentType('PRODUCTION');
 
   /// Staging environment.
+  ///
+  /// Stability: development
   static const staging = GcpApphubServiceEnvironmentType('STAGING');
 
   /// Test environment.
+  ///
+  /// Stability: development
   static const test = GcpApphubServiceEnvironmentType('TEST');
 
   /// Development environment.
+  ///
+  /// Stability: development
   static const development = GcpApphubServiceEnvironmentType('DEVELOPMENT');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -334,17 +350,25 @@ extension type const GcpApphubWorkloadCriticalityType(String value)
 /// The values of [Gcp.gcpApphubWorkloadCriticalityType] defined by the semantic conventions.
 abstract final class GcpApphubWorkloadCriticalityTypeValues {
   /// Mission critical service.
+  ///
+  /// Stability: development
   static const missionCritical = GcpApphubWorkloadCriticalityType(
     'MISSION_CRITICAL',
   );
 
   /// High impact.
+  ///
+  /// Stability: development
   static const high = GcpApphubWorkloadCriticalityType('HIGH');
 
   /// Medium impact.
+  ///
+  /// Stability: development
   static const medium = GcpApphubWorkloadCriticalityType('MEDIUM');
 
   /// Low impact.
+  ///
+  /// Stability: development
   static const low = GcpApphubWorkloadCriticalityType('LOW');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -366,15 +390,23 @@ extension type const GcpApphubWorkloadEnvironmentType(String value)
 /// The values of [Gcp.gcpApphubWorkloadEnvironmentType] defined by the semantic conventions.
 abstract final class GcpApphubWorkloadEnvironmentTypeValues {
   /// Production environment.
+  ///
+  /// Stability: development
   static const production = GcpApphubWorkloadEnvironmentType('PRODUCTION');
 
   /// Staging environment.
+  ///
+  /// Stability: development
   static const staging = GcpApphubWorkloadEnvironmentType('STAGING');
 
   /// Test environment.
+  ///
+  /// Stability: development
   static const test = GcpApphubWorkloadEnvironmentType('TEST');
 
   /// Development environment.
+  ///
+  /// Stability: development
   static const development = GcpApphubWorkloadEnvironmentType('DEVELOPMENT');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -396,17 +428,25 @@ extension type const GcpApphubDestinationServiceCriticalityType(String value)
 /// The values of [Gcp.gcpApphubDestinationServiceCriticalityType] defined by the semantic conventions.
 abstract final class GcpApphubDestinationServiceCriticalityTypeValues {
   /// Mission critical service.
+  ///
+  /// Stability: development
   static const missionCritical = GcpApphubDestinationServiceCriticalityType(
     'MISSION_CRITICAL',
   );
 
   /// High impact.
+  ///
+  /// Stability: development
   static const high = GcpApphubDestinationServiceCriticalityType('HIGH');
 
   /// Medium impact.
+  ///
+  /// Stability: development
   static const medium = GcpApphubDestinationServiceCriticalityType('MEDIUM');
 
   /// Low impact.
+  ///
+  /// Stability: development
   static const low = GcpApphubDestinationServiceCriticalityType('LOW');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -428,17 +468,25 @@ extension type const GcpApphubDestinationServiceEnvironmentType(String value)
 /// The values of [Gcp.gcpApphubDestinationServiceEnvironmentType] defined by the semantic conventions.
 abstract final class GcpApphubDestinationServiceEnvironmentTypeValues {
   /// Production environment.
+  ///
+  /// Stability: development
   static const production = GcpApphubDestinationServiceEnvironmentType(
     'PRODUCTION',
   );
 
   /// Staging environment.
+  ///
+  /// Stability: development
   static const staging = GcpApphubDestinationServiceEnvironmentType('STAGING');
 
   /// Test environment.
+  ///
+  /// Stability: development
   static const test = GcpApphubDestinationServiceEnvironmentType('TEST');
 
   /// Development environment.
+  ///
+  /// Stability: development
   static const development = GcpApphubDestinationServiceEnvironmentType(
     'DEVELOPMENT',
   );
@@ -462,17 +510,25 @@ extension type const GcpApphubDestinationWorkloadCriticalityType(String value)
 /// The values of [Gcp.gcpApphubDestinationWorkloadCriticalityType] defined by the semantic conventions.
 abstract final class GcpApphubDestinationWorkloadCriticalityTypeValues {
   /// Mission critical service.
+  ///
+  /// Stability: development
   static const missionCritical = GcpApphubDestinationWorkloadCriticalityType(
     'MISSION_CRITICAL',
   );
 
   /// High impact.
+  ///
+  /// Stability: development
   static const high = GcpApphubDestinationWorkloadCriticalityType('HIGH');
 
   /// Medium impact.
+  ///
+  /// Stability: development
   static const medium = GcpApphubDestinationWorkloadCriticalityType('MEDIUM');
 
   /// Low impact.
+  ///
+  /// Stability: development
   static const low = GcpApphubDestinationWorkloadCriticalityType('LOW');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -494,17 +550,25 @@ extension type const GcpApphubDestinationWorkloadEnvironmentType(String value)
 /// The values of [Gcp.gcpApphubDestinationWorkloadEnvironmentType] defined by the semantic conventions.
 abstract final class GcpApphubDestinationWorkloadEnvironmentTypeValues {
   /// Production environment.
+  ///
+  /// Stability: development
   static const production = GcpApphubDestinationWorkloadEnvironmentType(
     'PRODUCTION',
   );
 
   /// Staging environment.
+  ///
+  /// Stability: development
   static const staging = GcpApphubDestinationWorkloadEnvironmentType('STAGING');
 
   /// Test environment.
+  ///
+  /// Stability: development
   static const test = GcpApphubDestinationWorkloadEnvironmentType('TEST');
 
   /// Development environment.
+  ///
+  /// Stability: development
   static const development = GcpApphubDestinationWorkloadEnvironmentType(
     'DEVELOPMENT',
   );

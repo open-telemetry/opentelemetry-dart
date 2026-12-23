@@ -335,9 +335,13 @@ extension type const HttpConnectionState(String value) implements String {}
 /// The values of [Http.httpConnectionState] defined by the semantic conventions.
 abstract final class HttpConnectionStateValues {
   /// active state.
+  ///
+  /// Stability: development
   static const active = HttpConnectionState('active');
 
   /// idle state.
+  ///
+  /// Stability: development
   static const idle = HttpConnectionState('idle');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -355,21 +359,33 @@ extension type const HttpFlavor(String value) implements String {}
 @Deprecated('Split into `network.protocol.name` and `network.protocol.version`')
 abstract final class HttpFlavorValues {
   /// HTTP/1.0
+  ///
+  /// Stability: development
   static const http10 = HttpFlavor('1.0');
 
   /// HTTP/1.1
+  ///
+  /// Stability: development
   static const http11 = HttpFlavor('1.1');
 
   /// HTTP/2
+  ///
+  /// Stability: development
   static const http20 = HttpFlavor('2.0');
 
   /// HTTP/3
+  ///
+  /// Stability: development
   static const http30 = HttpFlavor('3.0');
 
   /// SPDY protocol.
+  ///
+  /// Stability: development
   static const spdy = HttpFlavor('SPDY');
 
   /// QUIC protocol.
+  ///
+  /// Stability: development
   static const quic = HttpFlavor('QUIC');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -392,36 +408,58 @@ extension type const HttpRequestMethod(String value) implements String {}
 /// The values of [Http.httpRequestMethod] defined by the semantic conventions.
 abstract final class HttpRequestMethodValues {
   /// CONNECT method.
+  ///
+  /// Stability: stable
   static const connect = HttpRequestMethod('CONNECT');
 
   /// DELETE method.
+  ///
+  /// Stability: stable
   static const delete = HttpRequestMethod('DELETE');
 
   /// GET method.
+  ///
+  /// Stability: stable
   static const get = HttpRequestMethod('GET');
 
   /// HEAD method.
+  ///
+  /// Stability: stable
   static const head = HttpRequestMethod('HEAD');
 
   /// OPTIONS method.
+  ///
+  /// Stability: stable
   static const options = HttpRequestMethod('OPTIONS');
 
   /// PATCH method.
+  ///
+  /// Stability: stable
   static const patch = HttpRequestMethod('PATCH');
 
   /// POST method.
+  ///
+  /// Stability: stable
   static const post = HttpRequestMethod('POST');
 
   /// PUT method.
+  ///
+  /// Stability: stable
   static const put = HttpRequestMethod('PUT');
 
   /// TRACE method.
+  ///
+  /// Stability: stable
   static const trace = HttpRequestMethod('TRACE');
 
   /// QUERY method.
+  ///
+  /// Stability: stable
   static const query = HttpRequestMethod('QUERY');
 
   /// Any HTTP method that the instrumentation has no prior knowledge of.
+  ///
+  /// Stability: stable
   static const other = HttpRequestMethod('_OTHER');
 
   /// All values defined by the semantic conventions, without deprecated

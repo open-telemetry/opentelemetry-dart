@@ -95,7 +95,12 @@ extension type const {{ attribute.value_type }}({{ attribute.base_type }} value)
 {% endif %}
 abstract final class {{ attribute.values_class }} {
 {% for member in attribute.members %}
-  {{ (member.brief or ("`" ~ member.value ~ "`")) | comment(indent=2) }}
+{% set text %}
+{{ member.brief or ("`" ~ member.value ~ "`") }}
+
+Stability: {{ member.stability }}
+{% endset %}
+  {{ text | comment(indent=2) }}
 {% if member.deprecated %}
   {{ deprecated(member) }}
 {% endif %}

@@ -53,15 +53,23 @@ extension type const GoCpuState(String value) implements String {}
 /// The values of [Go.goCpuState] defined by the semantic conventions.
 abstract final class GoCpuStateValues {
   /// CPU time spent running user Go code.
+  ///
+  /// Stability: development
   static const user = GoCpuState('user');
 
   /// CPU time spent performing garbage collection tasks.
+  ///
+  /// Stability: development
   static const gc = GoCpuState('gc');
 
   /// CPU time spent returning unused memory to the underlying platform.
+  ///
+  /// Stability: development
   static const scavenge = GoCpuState('scavenge');
 
   /// Available CPU time not spent executing any Go or Go runtime code.
+  ///
+  /// Stability: development
   static const idle = GoCpuState('idle');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -77,9 +85,13 @@ extension type const GoMemoryType(String value) implements String {}
 /// The values of [Go.goMemoryType] defined by the semantic conventions.
 abstract final class GoMemoryTypeValues {
   /// Memory allocated from the heap that is reserved for stack space, whether or not it is currently in-use.
+  ///
+  /// Stability: development
   static const stack = GoMemoryType('stack');
 
   /// Memory used by the Go runtime, excluding other categories of memory usage described in this enumeration.
+  ///
+  /// Stability: development
   static const other = GoMemoryType('other');
 
   /// All values defined by the semantic conventions, without deprecated

@@ -481,36 +481,58 @@ extension type const DbCassandraConsistencyLevel(String value)
 @Deprecated('Replaced by `cassandra.consistency.level`.')
 abstract final class DbCassandraConsistencyLevelValues {
   /// `all`
+  ///
+  /// Stability: development
   static const all = DbCassandraConsistencyLevel('all');
 
   /// `each_quorum`
+  ///
+  /// Stability: development
   static const eachQuorum = DbCassandraConsistencyLevel('each_quorum');
 
   /// `quorum`
+  ///
+  /// Stability: development
   static const quorum = DbCassandraConsistencyLevel('quorum');
 
   /// `local_quorum`
+  ///
+  /// Stability: development
   static const localQuorum = DbCassandraConsistencyLevel('local_quorum');
 
   /// `one`
+  ///
+  /// Stability: development
   static const one = DbCassandraConsistencyLevel('one');
 
   /// `two`
+  ///
+  /// Stability: development
   static const two = DbCassandraConsistencyLevel('two');
 
   /// `three`
+  ///
+  /// Stability: development
   static const three = DbCassandraConsistencyLevel('three');
 
   /// `local_one`
+  ///
+  /// Stability: development
   static const localOne = DbCassandraConsistencyLevel('local_one');
 
   /// `any`
+  ///
+  /// Stability: development
   static const any = DbCassandraConsistencyLevel('any');
 
   /// `serial`
+  ///
+  /// Stability: development
   static const serial = DbCassandraConsistencyLevel('serial');
 
   /// `local_serial`
+  ///
+  /// Stability: development
   static const localSerial = DbCassandraConsistencyLevel('local_serial');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -538,9 +560,13 @@ extension type const DbClientConnectionState(String value) implements String {}
 /// The values of [Db.dbClientConnectionState] defined by the semantic conventions.
 abstract final class DbClientConnectionStateValues {
   /// `idle`
+  ///
+  /// Stability: development
   static const idle = DbClientConnectionState('idle');
 
   /// `used`
+  ///
+  /// Stability: development
   static const used = DbClientConnectionState('used');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -558,9 +584,13 @@ extension type const DbClientConnectionsState(String value) implements String {}
 @Deprecated('Replaced by `db.client.connection.state`.')
 abstract final class DbClientConnectionsStateValues {
   /// `idle`
+  ///
+  /// Stability: development
   static const idle = DbClientConnectionsState('idle');
 
   /// `used`
+  ///
+  /// Stability: development
   static const used = DbClientConnectionsState('used');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -578,9 +608,13 @@ extension type const DbCosmosdbConnectionMode(String value) implements String {}
 @Deprecated('Replaced by `azure.cosmosdb.connection.mode`.')
 abstract final class DbCosmosdbConnectionModeValues {
   /// Gateway (HTTP) connection.
+  ///
+  /// Stability: development
   static const gateway = DbCosmosdbConnectionMode('gateway');
 
   /// Direct connection.
+  ///
+  /// Stability: development
   static const direct = DbCosmosdbConnectionMode('direct');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -599,20 +633,30 @@ extension type const DbCosmosdbConsistencyLevel(String value)
 @Deprecated('Replaced by `azure.cosmosdb.consistency.level`.')
 abstract final class DbCosmosdbConsistencyLevelValues {
   /// `Strong`
+  ///
+  /// Stability: development
   static const strong = DbCosmosdbConsistencyLevel('Strong');
 
   /// `BoundedStaleness`
+  ///
+  /// Stability: development
   static const boundedStaleness = DbCosmosdbConsistencyLevel(
     'BoundedStaleness',
   );
 
   /// `Session`
+  ///
+  /// Stability: development
   static const session = DbCosmosdbConsistencyLevel('Session');
 
   /// `Eventual`
+  ///
+  /// Stability: development
   static const eventual = DbCosmosdbConsistencyLevel('Eventual');
 
   /// `ConsistentPrefix`
+  ///
+  /// Stability: development
   static const consistentPrefix = DbCosmosdbConsistencyLevel(
     'ConsistentPrefix',
   );
@@ -638,50 +682,80 @@ extension type const DbCosmosdbOperationType(String value) implements String {}
 @Deprecated('Removed, no replacement at this time.')
 abstract final class DbCosmosdbOperationTypeValues {
   /// `batch`
+  ///
+  /// Stability: development
   static const batch = DbCosmosdbOperationType('batch');
 
   /// `create`
+  ///
+  /// Stability: development
   static const create = DbCosmosdbOperationType('create');
 
   /// `delete`
+  ///
+  /// Stability: development
   static const delete = DbCosmosdbOperationType('delete');
 
   /// `execute`
+  ///
+  /// Stability: development
   static const execute = DbCosmosdbOperationType('execute');
 
   /// `execute_javascript`
+  ///
+  /// Stability: development
   static const executeJavascript = DbCosmosdbOperationType(
     'execute_javascript',
   );
 
   /// `invalid`
+  ///
+  /// Stability: development
   static const invalid = DbCosmosdbOperationType('invalid');
 
   /// `head`
+  ///
+  /// Stability: development
   static const head = DbCosmosdbOperationType('head');
 
   /// `head_feed`
+  ///
+  /// Stability: development
   static const headFeed = DbCosmosdbOperationType('head_feed');
 
   /// `patch`
+  ///
+  /// Stability: development
   static const patch = DbCosmosdbOperationType('patch');
 
   /// `query`
+  ///
+  /// Stability: development
   static const query = DbCosmosdbOperationType('query');
 
   /// `query_plan`
+  ///
+  /// Stability: development
   static const queryPlan = DbCosmosdbOperationType('query_plan');
 
   /// `read`
+  ///
+  /// Stability: development
   static const read = DbCosmosdbOperationType('read');
 
   /// `read_feed`
+  ///
+  /// Stability: development
   static const readFeed = DbCosmosdbOperationType('read_feed');
 
   /// `replace`
+  ///
+  /// Stability: development
   static const replace = DbCosmosdbOperationType('replace');
 
   /// `upsert`
+  ///
+  /// Stability: development
   static const upsert = DbCosmosdbOperationType('upsert');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -715,170 +789,278 @@ extension type const DbSystem(String value) implements String {}
 @Deprecated('Replaced by `db.system.name`.')
 abstract final class DbSystemValues {
   /// Some other SQL database. Fallback only. See notes.
+  ///
+  /// Stability: development
   static const otherSql = DbSystem('other_sql');
 
   /// Adabas (Adaptable Database System)
+  ///
+  /// Stability: development
   static const adabas = DbSystem('adabas');
 
   /// Deprecated, use `intersystems_cache` instead.
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `intersystems_cache`.')
   static const cache = DbSystem('cache');
 
   /// InterSystems Caché
+  ///
+  /// Stability: development
   static const intersystemsCache = DbSystem('intersystems_cache');
 
   /// Apache Cassandra
+  ///
+  /// Stability: development
   static const cassandra = DbSystem('cassandra');
 
   /// ClickHouse
+  ///
+  /// Stability: development
   static const clickhouse = DbSystem('clickhouse');
 
   /// Deprecated, use `other_sql` instead.
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `other_sql`.')
   static const cloudscape = DbSystem('cloudscape');
 
   /// CockroachDB
+  ///
+  /// Stability: development
   static const cockroachdb = DbSystem('cockroachdb');
 
   /// Deprecated, no replacement at this time.
+  ///
+  /// Stability: development
   @Deprecated('Obsoleted.')
   static const coldfusion = DbSystem('coldfusion');
 
   /// Microsoft Azure Cosmos DB
+  ///
+  /// Stability: development
   static const cosmosdb = DbSystem('cosmosdb');
 
   /// Couchbase
+  ///
+  /// Stability: development
   static const couchbase = DbSystem('couchbase');
 
   /// CouchDB
+  ///
+  /// Stability: development
   static const couchdb = DbSystem('couchdb');
 
   /// IBM Db2
+  ///
+  /// Stability: development
   static const db2 = DbSystem('db2');
 
   /// Apache Derby
+  ///
+  /// Stability: development
   static const derby = DbSystem('derby');
 
   /// Amazon DynamoDB
+  ///
+  /// Stability: development
   static const dynamodb = DbSystem('dynamodb');
 
   /// EnterpriseDB
+  ///
+  /// Stability: development
   static const edb = DbSystem('edb');
 
   /// Elasticsearch
+  ///
+  /// Stability: development
   static const elasticsearch = DbSystem('elasticsearch');
 
   /// FileMaker
+  ///
+  /// Stability: development
   static const filemaker = DbSystem('filemaker');
 
   /// Firebird
+  ///
+  /// Stability: development
   static const firebird = DbSystem('firebird');
 
   /// Deprecated, use `other_sql` instead.
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `other_sql`.')
   static const firstsql = DbSystem('firstsql');
 
   /// Apache Geode
+  ///
+  /// Stability: development
   static const geode = DbSystem('geode');
 
   /// H2
+  ///
+  /// Stability: development
   static const h2 = DbSystem('h2');
 
   /// SAP HANA
+  ///
+  /// Stability: development
   static const hanadb = DbSystem('hanadb');
 
   /// Apache HBase
+  ///
+  /// Stability: development
   static const hbase = DbSystem('hbase');
 
   /// Apache Hive
+  ///
+  /// Stability: development
   static const hive = DbSystem('hive');
 
   /// HyperSQL DataBase
+  ///
+  /// Stability: development
   static const hsqldb = DbSystem('hsqldb');
 
   /// InfluxDB
+  ///
+  /// Stability: development
   static const influxdb = DbSystem('influxdb');
 
   /// Informix
+  ///
+  /// Stability: development
   static const informix = DbSystem('informix');
 
   /// Ingres
+  ///
+  /// Stability: development
   static const ingres = DbSystem('ingres');
 
   /// InstantDB
+  ///
+  /// Stability: development
   static const instantdb = DbSystem('instantdb');
 
   /// InterBase
+  ///
+  /// Stability: development
   static const interbase = DbSystem('interbase');
 
   /// MariaDB
+  ///
+  /// Stability: development
   static const mariadb = DbSystem('mariadb');
 
   /// SAP MaxDB
+  ///
+  /// Stability: development
   static const maxdb = DbSystem('maxdb');
 
   /// Memcached
+  ///
+  /// Stability: development
   static const memcached = DbSystem('memcached');
 
   /// MongoDB
+  ///
+  /// Stability: development
   static const mongodb = DbSystem('mongodb');
 
   /// Microsoft SQL Server
+  ///
+  /// Stability: development
   static const mssql = DbSystem('mssql');
 
   /// Deprecated, Microsoft SQL Server Compact is discontinued.
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `other_sql`.')
   static const mssqlcompact = DbSystem('mssqlcompact');
 
   /// MySQL
+  ///
+  /// Stability: development
   static const mysql = DbSystem('mysql');
 
   /// Neo4j
+  ///
+  /// Stability: development
   static const neo4j = DbSystem('neo4j');
 
   /// Netezza
+  ///
+  /// Stability: development
   static const netezza = DbSystem('netezza');
 
   /// OpenSearch
+  ///
+  /// Stability: development
   static const opensearch = DbSystem('opensearch');
 
   /// Oracle Database
+  ///
+  /// Stability: development
   static const oracle = DbSystem('oracle');
 
   /// Pervasive PSQL
+  ///
+  /// Stability: development
   static const pervasive = DbSystem('pervasive');
 
   /// PointBase
+  ///
+  /// Stability: development
   static const pointbase = DbSystem('pointbase');
 
   /// PostgreSQL
+  ///
+  /// Stability: development
   static const postgresql = DbSystem('postgresql');
 
   /// Progress Database
+  ///
+  /// Stability: development
   static const progress = DbSystem('progress');
 
   /// Redis
+  ///
+  /// Stability: development
   static const redis = DbSystem('redis');
 
   /// Amazon Redshift
+  ///
+  /// Stability: development
   static const redshift = DbSystem('redshift');
 
   /// Cloud Spanner
+  ///
+  /// Stability: development
   static const spanner = DbSystem('spanner');
 
   /// SQLite
+  ///
+  /// Stability: development
   static const sqlite = DbSystem('sqlite');
 
   /// Sybase
+  ///
+  /// Stability: development
   static const sybase = DbSystem('sybase');
 
   /// Teradata
+  ///
+  /// Stability: development
   static const teradata = DbSystem('teradata');
 
   /// Trino
+  ///
+  /// Stability: development
   static const trino = DbSystem('trino');
 
   /// Vertica
+  ///
+  /// Stability: development
   static const vertica = DbSystem('vertica');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -944,126 +1126,208 @@ extension type const DbSystemName(String value) implements String {}
 /// The values of [Db.dbSystemName] defined by the semantic conventions.
 abstract final class DbSystemNameValues {
   /// Some other SQL database. Fallback only.
+  ///
+  /// Stability: development
   static const otherSql = DbSystemName('other_sql');
 
   /// [Adabas (Adaptable Database System)](https://documentation.softwareag.com/?pf=adabas)
+  ///
+  /// Stability: development
   static const softwareagAdabas = DbSystemName('softwareag.adabas');
 
   /// [Actian Ingres](https://www.actian.com/databases/ingres/)
+  ///
+  /// Stability: development
   static const actianIngres = DbSystemName('actian.ingres');
 
   /// [Amazon DynamoDB](https://aws.amazon.com/pm/dynamodb/)
+  ///
+  /// Stability: development
   static const awsDynamodb = DbSystemName('aws.dynamodb');
 
   /// [Amazon Redshift](https://aws.amazon.com/redshift/)
+  ///
+  /// Stability: development
   static const awsRedshift = DbSystemName('aws.redshift');
 
   /// [Azure Cosmos DB](https://learn.microsoft.com/azure/cosmos-db)
+  ///
+  /// Stability: development
   static const azureCosmosdb = DbSystemName('azure.cosmosdb');
 
   /// [InterSystems Caché](https://www.intersystems.com/products/cache/)
+  ///
+  /// Stability: development
   static const intersystemsCache = DbSystemName('intersystems.cache');
 
   /// [Apache Cassandra](https://cassandra.apache.org/)
+  ///
+  /// Stability: development
   static const cassandra = DbSystemName('cassandra');
 
   /// [ClickHouse](https://clickhouse.com/)
+  ///
+  /// Stability: development
   static const clickhouse = DbSystemName('clickhouse');
 
   /// [CockroachDB](https://www.cockroachlabs.com/)
+  ///
+  /// Stability: development
   static const cockroachdb = DbSystemName('cockroachdb');
 
   /// [Couchbase](https://www.couchbase.com/)
+  ///
+  /// Stability: development
   static const couchbase = DbSystemName('couchbase');
 
   /// [Apache CouchDB](https://couchdb.apache.org/)
+  ///
+  /// Stability: development
   static const couchdb = DbSystemName('couchdb');
 
   /// [Apache Derby](https://db.apache.org/derby/)
+  ///
+  /// Stability: development
   static const derby = DbSystemName('derby');
 
   /// [Elasticsearch](https://www.elastic.co/elasticsearch)
+  ///
+  /// Stability: development
   static const elasticsearch = DbSystemName('elasticsearch');
 
   /// [Firebird](https://www.firebirdsql.org/)
+  ///
+  /// Stability: development
   static const firebirdsql = DbSystemName('firebirdsql');
 
   /// [Google Cloud Spanner](https://cloud.google.com/spanner)
+  ///
+  /// Stability: development
   static const gcpSpanner = DbSystemName('gcp.spanner');
 
   /// [Apache Geode](https://geode.apache.org/)
+  ///
+  /// Stability: development
   static const geode = DbSystemName('geode');
 
   /// [H2 Database](https://h2database.com/)
+  ///
+  /// Stability: development
   static const h2database = DbSystemName('h2database');
 
   /// [Apache HBase](https://hbase.apache.org/)
+  ///
+  /// Stability: development
   static const hbase = DbSystemName('hbase');
 
   /// [Apache Hive](https://hive.apache.org/)
+  ///
+  /// Stability: development
   static const hive = DbSystemName('hive');
 
   /// [HyperSQL Database](https://hsqldb.org/)
+  ///
+  /// Stability: development
   static const hsqldb = DbSystemName('hsqldb');
 
   /// [IBM Db2](https://www.ibm.com/products/db2)
+  ///
+  /// Stability: development
   static const ibmDb2 = DbSystemName('ibm.db2');
 
   /// [IBM Informix](https://www.ibm.com/products/informix)
+  ///
+  /// Stability: development
   static const ibmInformix = DbSystemName('ibm.informix');
 
   /// [IBM Netezza](https://www.ibm.com/products/netezza)
+  ///
+  /// Stability: development
   static const ibmNetezza = DbSystemName('ibm.netezza');
 
   /// [InfluxDB](https://www.influxdata.com/)
+  ///
+  /// Stability: development
   static const influxdb = DbSystemName('influxdb');
 
   /// [Instant](https://www.instantdb.com/)
+  ///
+  /// Stability: development
   static const instantdb = DbSystemName('instantdb');
 
   /// [MariaDB](https://mariadb.org/)
+  ///
+  /// Stability: stable
   static const mariadb = DbSystemName('mariadb');
 
   /// [Memcached](https://memcached.org/)
+  ///
+  /// Stability: development
   static const memcached = DbSystemName('memcached');
 
   /// [MongoDB](https://www.mongodb.com/)
+  ///
+  /// Stability: development
   static const mongodb = DbSystemName('mongodb');
 
   /// [Microsoft SQL Server](https://www.microsoft.com/sql-server)
+  ///
+  /// Stability: stable
   static const microsoftSqlServer = DbSystemName('microsoft.sql_server');
 
   /// [MySQL](https://www.mysql.com/)
+  ///
+  /// Stability: stable
   static const mysql = DbSystemName('mysql');
 
   /// [Neo4j](https://neo4j.com/)
+  ///
+  /// Stability: development
   static const neo4j = DbSystemName('neo4j');
 
   /// [OpenSearch](https://opensearch.org/)
+  ///
+  /// Stability: development
   static const opensearch = DbSystemName('opensearch');
 
   /// [Oracle Database](https://www.oracle.com/database/)
+  ///
+  /// Stability: development
   static const oracleDb = DbSystemName('oracle.db');
 
   /// [PostgreSQL](https://www.postgresql.org/)
+  ///
+  /// Stability: stable
   static const postgresql = DbSystemName('postgresql');
 
   /// [Redis](https://redis.io/)
+  ///
+  /// Stability: development
   static const redis = DbSystemName('redis');
 
   /// [SAP HANA](https://www.sap.com/products/technology-platform/hana/what-is-sap-hana.html)
+  ///
+  /// Stability: development
   static const sapHana = DbSystemName('sap.hana');
 
   /// [SAP MaxDB](https://maxdb.sap.com/)
+  ///
+  /// Stability: development
   static const sapMaxdb = DbSystemName('sap.maxdb');
 
   /// [SQLite](https://www.sqlite.org/)
+  ///
+  /// Stability: development
   static const sqlite = DbSystemName('sqlite');
 
   /// [Teradata](https://www.teradata.com/)
+  ///
+  /// Stability: development
   static const teradata = DbSystemName('teradata');
 
   /// [Trino](https://trino.io/)
+  ///
+  /// Stability: development
   static const trino = DbSystemName('trino');
 
   /// All values defined by the semantic conventions, without deprecated

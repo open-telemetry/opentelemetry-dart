@@ -69,15 +69,23 @@ extension type const DeploymentEnvironmentName(String value)
 /// The values of [Deployment.deploymentEnvironmentName] defined by the semantic conventions.
 abstract final class DeploymentEnvironmentNameValues {
   /// Production environment
+  ///
+  /// Stability: stable
   static const production = DeploymentEnvironmentName('production');
 
   /// Staging environment
+  ///
+  /// Stability: stable
   static const staging = DeploymentEnvironmentName('staging');
 
   /// Testing environment
+  ///
+  /// Stability: stable
   static const test = DeploymentEnvironmentName('test');
 
   /// Development environment
+  ///
+  /// Stability: stable
   static const development = DeploymentEnvironmentName('development');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -98,9 +106,13 @@ extension type const DeploymentStatus(String value) implements String {}
 /// The values of [Deployment.deploymentStatus] defined by the semantic conventions.
 abstract final class DeploymentStatusValues {
   /// failed
+  ///
+  /// Stability: development
   static const failed = DeploymentStatus('failed');
 
   /// succeeded
+  ///
+  /// Stability: development
   static const succeeded = DeploymentStatus('succeeded');
 
   /// All values defined by the semantic conventions, without deprecated

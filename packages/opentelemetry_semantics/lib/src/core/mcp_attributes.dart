@@ -67,94 +67,144 @@ extension type const McpMethodName(String value) implements String {}
 )
 abstract final class McpMethodNameValues {
   /// Notification cancelling a previously-issued request.
+  ///
+  /// Stability: development
   static const notificationsCancelled = McpMethodName(
     'notifications/cancelled',
   );
 
   /// Request to initialize the MCP client.
+  ///
+  /// Stability: development
   static const initialize = McpMethodName('initialize');
 
   /// Notification indicating that the MCP client has been initialized.
+  ///
+  /// Stability: development
   static const notificationsInitialized = McpMethodName(
     'notifications/initialized',
   );
 
   /// Notification indicating the progress for a long-running operation.
+  ///
+  /// Stability: development
   static const notificationsProgress = McpMethodName('notifications/progress');
 
   /// Request to check that the other party is still alive.
+  ///
+  /// Stability: development
   static const ping = McpMethodName('ping');
 
   /// Request to list resources available on server.
+  ///
+  /// Stability: development
   static const resourcesList = McpMethodName('resources/list');
 
   /// Request to list resource templates available on server.
+  ///
+  /// Stability: development
   static const resourcesTemplatesList = McpMethodName(
     'resources/templates/list',
   );
 
   /// Request to read a resource.
+  ///
+  /// Stability: development
   static const resourcesRead = McpMethodName('resources/read');
 
   /// Notification indicating that the list of resources has changed.
+  ///
+  /// Stability: development
   static const notificationsResourcesListChanged = McpMethodName(
     'notifications/resources/list_changed',
   );
 
   /// Request to subscribe to a resource.
+  ///
+  /// Stability: development
   static const resourcesSubscribe = McpMethodName('resources/subscribe');
 
   /// Request to unsubscribe from resource updates.
+  ///
+  /// Stability: development
   static const resourcesUnsubscribe = McpMethodName('resources/unsubscribe');
 
   /// Notification indicating that a resource has been updated.
+  ///
+  /// Stability: development
   static const notificationsResourcesUpdated = McpMethodName(
     'notifications/resources/updated',
   );
 
   /// Request to list prompts available on server.
+  ///
+  /// Stability: development
   static const promptsList = McpMethodName('prompts/list');
 
   /// Request to get a prompt.
+  ///
+  /// Stability: development
   static const promptsGet = McpMethodName('prompts/get');
 
   /// Notification indicating that the list of prompts has changed.
+  ///
+  /// Stability: development
   static const notificationsPromptsListChanged = McpMethodName(
     'notifications/prompts/list_changed',
   );
 
   /// Request to list tools available on server.
+  ///
+  /// Stability: development
   static const toolsList = McpMethodName('tools/list');
 
   /// Request to call a tool.
+  ///
+  /// Stability: development
   static const toolsCall = McpMethodName('tools/call');
 
   /// Notification indicating that the list of tools has changed.
+  ///
+  /// Stability: development
   static const notificationsToolsListChanged = McpMethodName(
     'notifications/tools/list_changed',
   );
 
   /// Request to set the logging level.
+  ///
+  /// Stability: development
   static const loggingSetLevel = McpMethodName('logging/setLevel');
 
   /// Notification indicating that a message has been received.
+  ///
+  /// Stability: development
   static const notificationsMessage = McpMethodName('notifications/message');
 
   /// Request to create a sampling message.
+  ///
+  /// Stability: development
   static const samplingCreateMessage = McpMethodName('sampling/createMessage');
 
   /// Request to complete a prompt.
+  ///
+  /// Stability: development
   static const completionComplete = McpMethodName('completion/complete');
 
   /// Request to list roots available on server.
+  ///
+  /// Stability: development
   static const rootsList = McpMethodName('roots/list');
 
   /// Notification indicating that the list of roots has changed.
+  ///
+  /// Stability: development
   static const notificationsRootsListChanged = McpMethodName(
     'notifications/roots/list_changed',
   );
 
   /// Request from the server to elicit additional information from the user via the client
+  ///
+  /// Stability: development
   static const elicitationCreate = McpMethodName('elicitation/create');
 
   /// All values defined by the semantic conventions, without deprecated

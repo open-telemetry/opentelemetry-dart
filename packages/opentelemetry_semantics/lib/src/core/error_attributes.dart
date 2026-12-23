@@ -72,6 +72,8 @@ extension type const ErrorType(String value) implements String {}
 /// The values of [ErrorAttributes.errorType] defined by the semantic conventions.
 abstract final class ErrorTypeValues {
   /// A fallback error value to be used when the instrumentation doesn't define a custom value.
+  ///
+  /// Stability: stable
   static const other = ErrorType('_OTHER');
 
   /// All values defined by the semantic conventions, without deprecated

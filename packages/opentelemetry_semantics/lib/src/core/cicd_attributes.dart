@@ -135,12 +135,18 @@ extension type const CicdPipelineActionName(String value) implements String {}
 /// The values of [Cicd.cicdPipelineActionName] defined by the semantic conventions.
 abstract final class CicdPipelineActionNameValues {
   /// The pipeline run is executing a build.
+  ///
+  /// Stability: release_candidate
   static const build = CicdPipelineActionName('BUILD');
 
   /// The pipeline run is executing.
+  ///
+  /// Stability: release_candidate
   static const run = CicdPipelineActionName('RUN');
 
   /// The pipeline run is executing a sync.
+  ///
+  /// Stability: release_candidate
   static const sync = CicdPipelineActionName('SYNC');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -156,21 +162,33 @@ extension type const CicdPipelineResult(String value) implements String {}
 /// The values of [Cicd.cicdPipelineResult] defined by the semantic conventions.
 abstract final class CicdPipelineResultValues {
   /// The pipeline run finished successfully.
+  ///
+  /// Stability: release_candidate
   static const success = CicdPipelineResult('success');
 
   /// The pipeline run did not finish successfully, eg. due to a compile error or a failing test. Such failures are usually detected by non-zero exit codes of the tools executed in the pipeline run.
+  ///
+  /// Stability: release_candidate
   static const failure = CicdPipelineResult('failure');
 
   /// The pipeline run failed due to an error in the CI/CD system, eg. due to the worker being killed.
+  ///
+  /// Stability: release_candidate
   static const error = CicdPipelineResult('error');
 
   /// A timeout caused the pipeline run to be interrupted.
+  ///
+  /// Stability: release_candidate
   static const timeout = CicdPipelineResult('timeout');
 
   /// The pipeline run was cancelled, eg. by a user manually cancelling the pipeline run.
+  ///
+  /// Stability: release_candidate
   static const cancellation = CicdPipelineResult('cancellation');
 
   /// The pipeline run was skipped, eg. due to a precondition not being met.
+  ///
+  /// Stability: release_candidate
   static const skip = CicdPipelineResult('skip');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -193,12 +211,18 @@ extension type const CicdPipelineRunState(String value) implements String {}
 /// The values of [Cicd.cicdPipelineRunState] defined by the semantic conventions.
 abstract final class CicdPipelineRunStateValues {
   /// The run pending state spans from the event triggering the pipeline run until the execution of the run starts (eg. time spent in a queue, provisioning agents, creating run resources).
+  ///
+  /// Stability: release_candidate
   static const pending = CicdPipelineRunState('pending');
 
   /// The executing state spans the execution of any run tasks (eg. build, test).
+  ///
+  /// Stability: release_candidate
   static const executing = CicdPipelineRunState('executing');
 
   /// The finalizing state spans from when the run has finished executing (eg. cleanup of run resources).
+  ///
+  /// Stability: release_candidate
   static const finalizing = CicdPipelineRunState('finalizing');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -215,21 +239,33 @@ extension type const CicdPipelineTaskRunResult(String value)
 /// The values of [Cicd.cicdPipelineTaskRunResult] defined by the semantic conventions.
 abstract final class CicdPipelineTaskRunResultValues {
   /// The task run finished successfully.
+  ///
+  /// Stability: release_candidate
   static const success = CicdPipelineTaskRunResult('success');
 
   /// The task run did not finish successfully, eg. due to a compile error or a failing test. Such failures are usually detected by non-zero exit codes of the tools executed in the task run.
+  ///
+  /// Stability: release_candidate
   static const failure = CicdPipelineTaskRunResult('failure');
 
   /// The task run failed due to an error in the CI/CD system, eg. due to the worker being killed.
+  ///
+  /// Stability: release_candidate
   static const error = CicdPipelineTaskRunResult('error');
 
   /// A timeout caused the task run to be interrupted.
+  ///
+  /// Stability: release_candidate
   static const timeout = CicdPipelineTaskRunResult('timeout');
 
   /// The task run was cancelled, eg. by a user manually cancelling the task run.
+  ///
+  /// Stability: release_candidate
   static const cancellation = CicdPipelineTaskRunResult('cancellation');
 
   /// The task run was skipped, eg. due to a precondition not being met.
+  ///
+  /// Stability: release_candidate
   static const skip = CicdPipelineTaskRunResult('skip');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -252,12 +288,18 @@ extension type const CicdPipelineTaskType(String value) implements String {}
 /// The values of [Cicd.cicdPipelineTaskType] defined by the semantic conventions.
 abstract final class CicdPipelineTaskTypeValues {
   /// build
+  ///
+  /// Stability: release_candidate
   static const build = CicdPipelineTaskType('build');
 
   /// test
+  ///
+  /// Stability: release_candidate
   static const test = CicdPipelineTaskType('test');
 
   /// deploy
+  ///
+  /// Stability: release_candidate
   static const deploy = CicdPipelineTaskType('deploy');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -273,12 +315,18 @@ extension type const CicdWorkerState(String value) implements String {}
 /// The values of [Cicd.cicdWorkerState] defined by the semantic conventions.
 abstract final class CicdWorkerStateValues {
   /// The worker is not performing work for the CI/CD system. It is available to the CI/CD system to perform work on (online / idle).
+  ///
+  /// Stability: release_candidate
   static const available = CicdWorkerState('available');
 
   /// The worker is performing work for the CI/CD system.
+  ///
+  /// Stability: release_candidate
   static const busy = CicdWorkerState('busy');
 
   /// The worker is not available to the CI/CD system (disconnected / down).
+  ///
+  /// Stability: release_candidate
   static const offline = CicdWorkerState('offline');
 
   /// All values defined by the semantic conventions, without deprecated

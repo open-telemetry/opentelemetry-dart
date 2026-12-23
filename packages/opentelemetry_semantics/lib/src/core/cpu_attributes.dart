@@ -39,27 +39,43 @@ extension type const CpuMode(String value) implements String {}
 /// The values of [Cpu.cpuMode] defined by the semantic conventions.
 abstract final class CpuModeValues {
   /// User
+  ///
+  /// Stability: release_candidate
   static const user = CpuMode('user');
 
   /// System
+  ///
+  /// Stability: release_candidate
   static const system = CpuMode('system');
 
   /// Nice
+  ///
+  /// Stability: release_candidate
   static const nice = CpuMode('nice');
 
   /// Idle
+  ///
+  /// Stability: release_candidate
   static const idle = CpuMode('idle');
 
   /// IO Wait
+  ///
+  /// Stability: release_candidate
   static const iowait = CpuMode('iowait');
 
   /// Interrupt
+  ///
+  /// Stability: release_candidate
   static const interrupt = CpuMode('interrupt');
 
   /// Steal
+  ///
+  /// Stability: release_candidate
   static const steal = CpuMode('steal');
 
   /// Deprecated. Use `system` instead.
+  ///
+  /// Stability: release_candidate
   @Deprecated('Replaced by `system`.')
   static const kernel = CpuMode('kernel');
 

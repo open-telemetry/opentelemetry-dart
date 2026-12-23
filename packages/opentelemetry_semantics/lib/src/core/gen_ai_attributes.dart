@@ -727,12 +727,18 @@ extension type const GenAiOpenaiRequestResponseFormat(String value)
 )
 abstract final class GenAiOpenaiRequestResponseFormatValues {
   /// Text response format
+  ///
+  /// Stability: development
   static const text = GenAiOpenaiRequestResponseFormat('text');
 
   /// JSON object response format
+  ///
+  /// Stability: development
   static const jsonObject = GenAiOpenaiRequestResponseFormat('json_object');
 
   /// JSON schema response format
+  ///
+  /// Stability: development
   static const jsonSchema = GenAiOpenaiRequestResponseFormat('json_schema');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -759,9 +765,13 @@ extension type const GenAiOpenaiRequestServiceTier(String value)
 )
 abstract final class GenAiOpenaiRequestServiceTierValues {
   /// The system will utilize scale tier credits until they are exhausted.
+  ///
+  /// Stability: development
   static const auto = GenAiOpenaiRequestServiceTier('auto');
 
   /// The system will utilize the default scale tier.
+  ///
+  /// Stability: development
   static const default$ = GenAiOpenaiRequestServiceTier('default');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -783,30 +793,48 @@ extension type const GenAiOperationName(String value) implements String {}
 )
 abstract final class GenAiOperationNameValues {
   /// Chat completion operation such as [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat)
+  ///
+  /// Stability: development
   static const chat = GenAiOperationName('chat');
 
   /// Multimodal content generation operation such as [Gemini Generate Content](https://ai.google.dev/api/generate-content)
+  ///
+  /// Stability: development
   static const generateContent = GenAiOperationName('generate_content');
 
   /// Text completions operation such as [OpenAI Completions API (Legacy)](https://platform.openai.com/docs/api-reference/completions)
+  ///
+  /// Stability: development
   static const textCompletion = GenAiOperationName('text_completion');
 
   /// Embeddings operation such as [OpenAI Create embeddings API](https://platform.openai.com/docs/api-reference/embeddings/create)
+  ///
+  /// Stability: development
   static const embeddings = GenAiOperationName('embeddings');
 
   /// Retrieval operation such as [OpenAI Search Vector Store API](https://platform.openai.com/docs/api-reference/vector-stores/search)
+  ///
+  /// Stability: development
   static const retrieval = GenAiOperationName('retrieval');
 
   /// Create GenAI agent
+  ///
+  /// Stability: development
   static const createAgent = GenAiOperationName('create_agent');
 
   /// Invoke GenAI agent
+  ///
+  /// Stability: development
   static const invokeAgent = GenAiOperationName('invoke_agent');
 
   /// Execute a tool
+  ///
+  /// Stability: development
   static const executeTool = GenAiOperationName('execute_tool');
 
   /// Invoke GenAI workflow
+  ///
+  /// Stability: development
   static const invokeWorkflow = GenAiOperationName('invoke_workflow');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -838,15 +866,23 @@ extension type const GenAiOutputType(String value) implements String {}
 )
 abstract final class GenAiOutputTypeValues {
   /// Plain text
+  ///
+  /// Stability: development
   static const text = GenAiOutputType('text');
 
   /// JSON object with known or unknown schema
+  ///
+  /// Stability: development
   static const json = GenAiOutputType('json');
 
   /// Image
+  ///
+  /// Stability: development
   static const image = GenAiOutputType('image');
 
   /// Speech
+  ///
+  /// Stability: development
   static const speech = GenAiOutputType('speech');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -868,48 +904,78 @@ extension type const GenAiProviderName(String value) implements String {}
 )
 abstract final class GenAiProviderNameValues {
   /// [OpenAI](https://openai.com/)
+  ///
+  /// Stability: development
   static const openai = GenAiProviderName('openai');
 
   /// Any Google generative AI endpoint
+  ///
+  /// Stability: development
   static const gcpGenAi = GenAiProviderName('gcp.gen_ai');
 
   /// [Vertex AI](https://cloud.google.com/vertex-ai)
+  ///
+  /// Stability: development
   static const gcpVertexAi = GenAiProviderName('gcp.vertex_ai');
 
   /// [Gemini](https://cloud.google.com/products/gemini)
+  ///
+  /// Stability: development
   static const gcpGemini = GenAiProviderName('gcp.gemini');
 
   /// [Anthropic](https://www.anthropic.com/)
+  ///
+  /// Stability: development
   static const anthropic = GenAiProviderName('anthropic');
 
   /// [Cohere](https://cohere.com/)
+  ///
+  /// Stability: development
   static const cohere = GenAiProviderName('cohere');
 
   /// Azure AI Inference
+  ///
+  /// Stability: development
   static const azureAiInference = GenAiProviderName('azure.ai.inference');
 
   /// [Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-services/openai/overview)
+  ///
+  /// Stability: development
   static const azureAiOpenai = GenAiProviderName('azure.ai.openai');
 
   /// [IBM Watsonx AI](https://www.ibm.com/products/watsonx-ai)
+  ///
+  /// Stability: development
   static const ibmWatsonxAi = GenAiProviderName('ibm.watsonx.ai');
 
   /// [AWS Bedrock](https://aws.amazon.com/bedrock)
+  ///
+  /// Stability: development
   static const awsBedrock = GenAiProviderName('aws.bedrock');
 
   /// [Perplexity](https://www.perplexity.ai/)
+  ///
+  /// Stability: development
   static const perplexity = GenAiProviderName('perplexity');
 
   /// [xAI](https://x.ai/)
+  ///
+  /// Stability: development
   static const xAi = GenAiProviderName('x_ai');
 
   /// [DeepSeek](https://www.deepseek.com/)
+  ///
+  /// Stability: development
   static const deepseek = GenAiProviderName('deepseek');
 
   /// [Groq](https://groq.com/)
+  ///
+  /// Stability: development
   static const groq = GenAiProviderName('groq');
 
   /// [Mistral AI](https://mistral.ai/)
+  ///
+  /// Stability: development
   static const mistralAi = GenAiProviderName('mistral_ai');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -947,64 +1013,102 @@ extension type const GenAiSystem(String value) implements String {}
 )
 abstract final class GenAiSystemValues {
   /// OpenAI
+  ///
+  /// Stability: development
   static const openai = GenAiSystem('openai');
 
   /// Any Google generative AI endpoint
+  ///
+  /// Stability: development
   static const gcpGenAi = GenAiSystem('gcp.gen_ai');
 
   /// Vertex AI
+  ///
+  /// Stability: development
   static const gcpVertexAi = GenAiSystem('gcp.vertex_ai');
 
   /// Gemini
+  ///
+  /// Stability: development
   static const gcpGemini = GenAiSystem('gcp.gemini');
 
   /// Vertex AI
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `gcp.vertex_ai`.')
   static const vertexAi = GenAiSystem('vertex_ai');
 
   /// Gemini
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `gcp.gemini`.')
   static const gemini = GenAiSystem('gemini');
 
   /// Anthropic
+  ///
+  /// Stability: development
   static const anthropic = GenAiSystem('anthropic');
 
   /// Cohere
+  ///
+  /// Stability: development
   static const cohere = GenAiSystem('cohere');
 
   /// Azure AI Inference
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `azure.ai.inference`.')
   static const azAiInference = GenAiSystem('az.ai.inference');
 
   /// Azure OpenAI
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `azure.ai.openai`.')
   static const azAiOpenai = GenAiSystem('az.ai.openai');
 
   /// Azure AI Inference
+  ///
+  /// Stability: development
   static const azureAiInference = GenAiSystem('azure.ai.inference');
 
   /// Azure OpenAI
+  ///
+  /// Stability: development
   static const azureAiOpenai = GenAiSystem('azure.ai.openai');
 
   /// IBM Watsonx AI
+  ///
+  /// Stability: development
   static const ibmWatsonxAi = GenAiSystem('ibm.watsonx.ai');
 
   /// AWS Bedrock
+  ///
+  /// Stability: development
   static const awsBedrock = GenAiSystem('aws.bedrock');
 
   /// Perplexity
+  ///
+  /// Stability: development
   static const perplexity = GenAiSystem('perplexity');
 
   /// xAI
+  ///
+  /// Stability: development
   static const xai = GenAiSystem('xai');
 
   /// DeepSeek
+  ///
+  /// Stability: development
   static const deepseek = GenAiSystem('deepseek');
 
   /// Groq
+  ///
+  /// Stability: development
   static const groq = GenAiSystem('groq');
 
   /// Mistral AI
+  ///
+  /// Stability: development
   static const mistralAi = GenAiSystem('mistral_ai');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -1042,13 +1146,19 @@ extension type const GenAiTokenType(String value) implements String {}
 )
 abstract final class GenAiTokenTypeValues {
   /// Input tokens (prompt, input, etc.)
+  ///
+  /// Stability: development
   static const input = GenAiTokenType('input');
 
   /// Output tokens (completion, response, etc.)
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `output`.')
   static const completion = GenAiTokenType('output');
 
   /// Output tokens (completion, response, etc.)
+  ///
+  /// Stability: development
   static const output = GenAiTokenType('output');
 
   /// All values defined by the semantic conventions, without deprecated

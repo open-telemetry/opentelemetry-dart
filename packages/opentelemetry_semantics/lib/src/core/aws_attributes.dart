@@ -383,9 +383,13 @@ extension type const AwsEcsLaunchtype(String value) implements String {}
 /// The values of [Aws.awsEcsLaunchtype] defined by the semantic conventions.
 abstract final class AwsEcsLaunchtypeValues {
   /// Amazon EC2
+  ///
+  /// Stability: development
   static const ec2 = AwsEcsLaunchtype('ec2');
 
   /// Amazon Fargate
+  ///
+  /// Stability: development
   static const fargate = AwsEcsLaunchtype('fargate');
 
   /// All values defined by the semantic conventions, without deprecated

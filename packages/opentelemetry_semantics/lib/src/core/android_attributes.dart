@@ -49,12 +49,18 @@ extension type const AndroidAppState(String value) implements String {}
 /// The values of [Android.androidAppState] defined by the semantic conventions.
 abstract final class AndroidAppStateValues {
   /// Any time before Activity.onResume() or, if the app has no Activity, Context.startService() has been called in the app for the first time.
+  ///
+  /// Stability: development
   static const created = AndroidAppState('created');
 
   /// Any time after Activity.onPause() or, if the app has no Activity, Context.stopService() has been called when the app was in the foreground state.
+  ///
+  /// Stability: development
   static const background = AndroidAppState('background');
 
   /// Any time after Activity.onResume() or, if the app has no Activity, Context.startService() has been called when the app was in either the created or background states.
+  ///
+  /// Stability: development
   static const foreground = AndroidAppState('foreground');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -72,12 +78,18 @@ extension type const AndroidState(String value) implements String {}
 @Deprecated('Replaced by `android.app.state`.')
 abstract final class AndroidStateValues {
   /// Any time before Activity.onResume() or, if the app has no Activity, Context.startService() has been called in the app for the first time.
+  ///
+  /// Stability: development
   static const created = AndroidState('created');
 
   /// Any time after Activity.onPause() or, if the app has no Activity, Context.stopService() has been called when the app was in the foreground state.
+  ///
+  /// Stability: development
   static const background = AndroidState('background');
 
   /// Any time after Activity.onResume() or, if the app has no Activity, Context.startService() has been called when the app was in either the created or background states.
+  ///
+  /// Stability: development
   static const foreground = AndroidState('foreground');
 
   /// All values defined by the semantic conventions, without deprecated

@@ -67,36 +67,58 @@ extension type const CassandraConsistencyLevel(String value)
 /// The values of [Cassandra.cassandraConsistencyLevel] defined by the semantic conventions.
 abstract final class CassandraConsistencyLevelValues {
   /// All
+  ///
+  /// Stability: development
   static const all = CassandraConsistencyLevel('all');
 
   /// Each Quorum
+  ///
+  /// Stability: development
   static const eachQuorum = CassandraConsistencyLevel('each_quorum');
 
   /// Quorum
+  ///
+  /// Stability: development
   static const quorum = CassandraConsistencyLevel('quorum');
 
   /// Local Quorum
+  ///
+  /// Stability: development
   static const localQuorum = CassandraConsistencyLevel('local_quorum');
 
   /// One
+  ///
+  /// Stability: development
   static const one = CassandraConsistencyLevel('one');
 
   /// Two
+  ///
+  /// Stability: development
   static const two = CassandraConsistencyLevel('two');
 
   /// Three
+  ///
+  /// Stability: development
   static const three = CassandraConsistencyLevel('three');
 
   /// Local One
+  ///
+  /// Stability: development
   static const localOne = CassandraConsistencyLevel('local_one');
 
   /// Any
+  ///
+  /// Stability: development
   static const any = CassandraConsistencyLevel('any');
 
   /// Serial
+  ///
+  /// Stability: development
   static const serial = CassandraConsistencyLevel('serial');
 
   /// Local Serial
+  ///
+  /// Stability: development
   static const localSerial = CassandraConsistencyLevel('local_serial');
 
   /// All values defined by the semantic conventions, without deprecated

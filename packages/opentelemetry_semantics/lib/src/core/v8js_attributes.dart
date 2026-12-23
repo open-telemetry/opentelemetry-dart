@@ -53,15 +53,23 @@ extension type const V8jsGcType(String value) implements String {}
 /// The values of [V8js.v8jsGcType] defined by the semantic conventions.
 abstract final class V8jsGcTypeValues {
   /// Major (Mark Sweep Compact).
+  ///
+  /// Stability: development
   static const major = V8jsGcType('major');
 
   /// Minor (Scavenge).
+  ///
+  /// Stability: development
   static const minor = V8jsGcType('minor');
 
   /// Incremental (Incremental Marking).
+  ///
+  /// Stability: development
   static const incremental = V8jsGcType('incremental');
 
   /// Weak Callbacks (Process Weak Callbacks).
+  ///
+  /// Stability: development
   static const weakcb = V8jsGcType('weakcb');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -77,53 +85,81 @@ extension type const V8jsHeapSpaceName(String value) implements String {}
 /// The values of [V8js.v8jsHeapSpaceName] defined by the semantic conventions.
 abstract final class V8jsHeapSpaceNameValues {
   /// New memory space.
+  ///
+  /// Stability: development
   static const newSpace = V8jsHeapSpaceName('new_space');
 
   /// Old memory space.
+  ///
+  /// Stability: development
   static const oldSpace = V8jsHeapSpaceName('old_space');
 
   /// Code memory space.
+  ///
+  /// Stability: development
   static const codeSpace = V8jsHeapSpaceName('code_space');
 
   /// Map memory space.
+  ///
+  /// Stability: development
   static const mapSpace = V8jsHeapSpaceName('map_space');
 
   /// Large object memory space.
+  ///
+  /// Stability: development
   static const largeObjectSpace = V8jsHeapSpaceName('large_object_space');
 
   /// Read-only memory space, holding immutable objects created at startup.
+  ///
+  /// Stability: development
   static const readOnlySpace = V8jsHeapSpaceName('read_only_space');
 
   /// Memory space for objects shared across isolates (e.g. shared strings and structs).
+  ///
+  /// Stability: development
   static const sharedSpace = V8jsHeapSpaceName('shared_space');
 
   /// Memory space for trusted objects kept outside the V8 sandbox (e.g. bytecode).
+  ///
+  /// Stability: development
   static const trustedSpace = V8jsHeapSpaceName('trusted_space');
 
   /// Shared variant of the trusted memory space.
+  ///
+  /// Stability: development
   static const sharedTrustedSpace = V8jsHeapSpaceName('shared_trusted_space');
 
   /// Large object space for young-generation objects.
+  ///
+  /// Stability: development
   static const newLargeObjectSpace = V8jsHeapSpaceName(
     'new_large_object_space',
   );
 
   /// Large object space for code objects.
+  ///
+  /// Stability: development
   static const codeLargeObjectSpace = V8jsHeapSpaceName(
     'code_large_object_space',
   );
 
   /// Large object space for shared objects.
+  ///
+  /// Stability: development
   static const sharedLargeObjectSpace = V8jsHeapSpaceName(
     'shared_large_object_space',
   );
 
   /// Large object space for shared trusted objects.
+  ///
+  /// Stability: development
   static const sharedTrustedLargeObjectSpace = V8jsHeapSpaceName(
     'shared_trusted_large_object_space',
   );
 
   /// Large object space for trusted objects.
+  ///
+  /// Stability: development
   static const trustedLargeObjectSpace = V8jsHeapSpaceName(
     'trusted_large_object_space',
   );
@@ -156,22 +192,34 @@ extension type const V8jsResourceType(String value) implements String {}
 /// The values of [V8js.v8jsResourceType] defined by the semantic conventions.
 abstract final class V8jsResourceTypeValues {
   /// Active `setImmediate` callbacks.
+  ///
+  /// Stability: development
   static const immediate = V8jsResourceType('Immediate');
 
   /// Active TCP Servers.
+  ///
+  /// Stability: development
   static const tcpserverwrap = V8jsResourceType('TCPServerWrap');
 
   /// Active TCP connections.
+  ///
+  /// Stability: development
   static const tcpsocketwrap = V8jsResourceType('TCPSocketWrap');
 
   /// Deprecated. Use `TCPSocketWrap` instead.
+  ///
+  /// Stability: development
   @Deprecated('Replaced by `tcpsocketwrap`.')
   static const tcpwrap = V8jsResourceType('TCPWrap');
 
   /// Active `setTimeout` or `setInterval` timers.
+  ///
+  /// Stability: development
   static const timeout = V8jsResourceType('Timeout');
 
   /// Active Terminal I/O (stdin/stdout).
+  ///
+  /// Stability: development
   static const ttywrap = V8jsResourceType('TTYWrap');
 
   /// All values defined by the semantic conventions, without deprecated

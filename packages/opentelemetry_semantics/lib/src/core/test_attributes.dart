@@ -53,9 +53,13 @@ extension type const TestCaseResultStatus(String value) implements String {}
 /// The values of [Test.testCaseResultStatus] defined by the semantic conventions.
 abstract final class TestCaseResultStatusValues {
   /// pass
+  ///
+  /// Stability: development
   static const pass = TestCaseResultStatus('pass');
 
   /// fail
+  ///
+  /// Stability: development
   static const fail = TestCaseResultStatus('fail');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -71,21 +75,33 @@ extension type const TestSuiteRunStatus(String value) implements String {}
 /// The values of [Test.testSuiteRunStatus] defined by the semantic conventions.
 abstract final class TestSuiteRunStatusValues {
   /// success
+  ///
+  /// Stability: development
   static const success = TestSuiteRunStatus('success');
 
   /// failure
+  ///
+  /// Stability: development
   static const failure = TestSuiteRunStatus('failure');
 
   /// skipped
+  ///
+  /// Stability: development
   static const skipped = TestSuiteRunStatus('skipped');
 
   /// aborted
+  ///
+  /// Stability: development
   static const aborted = TestSuiteRunStatus('aborted');
 
   /// timed_out
+  ///
+  /// Stability: development
   static const timedOut = TestSuiteRunStatus('timed_out');
 
   /// in_progress
+  ///
+  /// Stability: development
   static const inProgress = TestSuiteRunStatus('in_progress');
 
   /// All values defined by the semantic conventions, without deprecated

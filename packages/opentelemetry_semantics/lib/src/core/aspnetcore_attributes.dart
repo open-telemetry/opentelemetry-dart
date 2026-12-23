@@ -229,12 +229,18 @@ extension type const AspnetcoreAuthenticationResult(String value)
 /// The values of [Aspnetcore.aspnetcoreAuthenticationResult] defined by the semantic conventions.
 abstract final class AspnetcoreAuthenticationResultValues {
   /// Authentication was successful.
+  ///
+  /// Stability: development
   static const success = AspnetcoreAuthenticationResult('success');
 
   /// Authentication failed.
+  ///
+  /// Stability: development
   static const failure = AspnetcoreAuthenticationResult('failure');
 
   /// No authentication information returned.
+  ///
+  /// Stability: development
   static const none = AspnetcoreAuthenticationResult('none');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -255,9 +261,13 @@ extension type const AspnetcoreAuthorizationResult(String value)
 /// The values of [Aspnetcore.aspnetcoreAuthorizationResult] defined by the semantic conventions.
 abstract final class AspnetcoreAuthorizationResultValues {
   /// Authorization was successful.
+  ///
+  /// Stability: development
   static const success = AspnetcoreAuthorizationResult('success');
 
   /// Authorization failed.
+  ///
+  /// Stability: development
   static const failure = AspnetcoreAuthorizationResult('failure');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -274,15 +284,23 @@ extension type const AspnetcoreDiagnosticsExceptionResult(String value)
 /// The values of [Aspnetcore.aspnetcoreDiagnosticsExceptionResult] defined by the semantic conventions.
 abstract final class AspnetcoreDiagnosticsExceptionResultValues {
   /// Exception was handled by the exception handling middleware.
+  ///
+  /// Stability: stable
   static const handled = AspnetcoreDiagnosticsExceptionResult('handled');
 
   /// Exception was not handled by the exception handling middleware.
+  ///
+  /// Stability: stable
   static const unhandled = AspnetcoreDiagnosticsExceptionResult('unhandled');
 
   /// Exception handling was skipped because the response had started.
+  ///
+  /// Stability: stable
   static const skipped = AspnetcoreDiagnosticsExceptionResult('skipped');
 
   /// Exception handling didn't run because the request was aborted.
+  ///
+  /// Stability: stable
   static const aborted = AspnetcoreDiagnosticsExceptionResult('aborted');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -304,22 +322,32 @@ extension type const AspnetcoreIdentityPasswordCheckResult(String value)
 /// The values of [Aspnetcore.aspnetcoreIdentityPasswordCheckResult] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityPasswordCheckResultValues {
   /// Password check was successful.
+  ///
+  /// Stability: development
   static const success = AspnetcoreIdentityPasswordCheckResult('success');
 
   /// Password check was successful however the password was encoded using a deprecated algorithm and should be rehashed and updated.
+  ///
+  /// Stability: development
   static const successRehashNeeded = AspnetcoreIdentityPasswordCheckResult(
     'success_rehash_needed',
   );
 
   /// Password check failed.
+  ///
+  /// Stability: development
   static const failure = AspnetcoreIdentityPasswordCheckResult('failure');
 
   /// Password check couldn't proceed because the password was missing from the user.
+  ///
+  /// Stability: development
   static const passwordMissing = AspnetcoreIdentityPasswordCheckResult(
     'password_missing',
   );
 
   /// Password check couldn't proceed because the user was missing.
+  ///
+  /// Stability: development
   static const userMissing = AspnetcoreIdentityPasswordCheckResult(
     'user_missing',
   );
@@ -343,9 +371,13 @@ extension type const AspnetcoreIdentityResult(String value) implements String {}
 /// The values of [Aspnetcore.aspnetcoreIdentityResult] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityResultValues {
   /// Identity operation was successful.
+  ///
+  /// Stability: development
   static const success = AspnetcoreIdentityResult('success');
 
   /// Identity operation failed.
+  ///
+  /// Stability: development
   static const failure = AspnetcoreIdentityResult('failure');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -362,20 +394,30 @@ extension type const AspnetcoreIdentitySignInResult(String value)
 /// The values of [Aspnetcore.aspnetcoreIdentitySignInResult] defined by the semantic conventions.
 abstract final class AspnetcoreIdentitySignInResultValues {
   /// Sign in was successful.
+  ///
+  /// Stability: development
   static const success = AspnetcoreIdentitySignInResult('success');
 
   /// User is locked out.
+  ///
+  /// Stability: development
   static const lockedOut = AspnetcoreIdentitySignInResult('locked_out');
 
   /// User is not allowed to sign in.
+  ///
+  /// Stability: development
   static const notAllowed = AspnetcoreIdentitySignInResult('not_allowed');
 
   /// User requires two factory authentication to sign in.
+  ///
+  /// Stability: development
   static const requiresTwoFactor = AspnetcoreIdentitySignInResult(
     'requires_two_factor',
   );
 
   /// Sign in failed.
+  ///
+  /// Stability: development
   static const failure = AspnetcoreIdentitySignInResult('failure');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -398,25 +440,37 @@ extension type const AspnetcoreIdentitySignInType(String value)
 /// The values of [Aspnetcore.aspnetcoreIdentitySignInType] defined by the semantic conventions.
 abstract final class AspnetcoreIdentitySignInTypeValues {
   /// Sign in with password.
+  ///
+  /// Stability: development
   static const password = AspnetcoreIdentitySignInType('password');
 
   /// Sign in with two factory recovery code.
+  ///
+  /// Stability: development
   static const twoFactorRecoveryCode = AspnetcoreIdentitySignInType(
     'two_factor_recovery_code',
   );
 
   /// Sign in with two factor authenticator app.
+  ///
+  /// Stability: development
   static const twoFactorAuthenticator = AspnetcoreIdentitySignInType(
     'two_factor_authenticator',
   );
 
   /// Sign in with a two factor provider.
+  ///
+  /// Stability: development
   static const twoFactor = AspnetcoreIdentitySignInType('two_factor');
 
   /// Sign in with a previously registered third-party login.
+  ///
+  /// Stability: development
   static const external = AspnetcoreIdentitySignInType('external');
 
   /// Sign in with passkey.
+  ///
+  /// Stability: development
   static const passkey = AspnetcoreIdentitySignInType('passkey');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -440,25 +494,37 @@ extension type const AspnetcoreIdentityTokenPurpose(String value)
 /// The values of [Aspnetcore.aspnetcoreIdentityTokenPurpose] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityTokenPurposeValues {
   /// The token is for resetting a user password.
+  ///
+  /// Stability: development
   static const resetPassword = AspnetcoreIdentityTokenPurpose('reset_password');
 
   /// The token is for changing a user phone number.
+  ///
+  /// Stability: development
   static const changePhoneNumber = AspnetcoreIdentityTokenPurpose(
     'change_phone_number',
   );
 
   /// The token is for confirming user email address.
+  ///
+  /// Stability: development
   static const emailConfirmation = AspnetcoreIdentityTokenPurpose(
     'email_confirmation',
   );
 
   /// The token is for changing the user email address.
+  ///
+  /// Stability: development
   static const changeEmail = AspnetcoreIdentityTokenPurpose('change_email');
 
   /// The token is for changing user two factor settings.
+  ///
+  /// Stability: development
   static const twoFactor = AspnetcoreIdentityTokenPurpose('two_factor');
 
   /// Any token purpose that the instrumentation has no prior knowledge of.
+  ///
+  /// Stability: development
   static const other = AspnetcoreIdentityTokenPurpose('_OTHER');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -482,9 +548,13 @@ extension type const AspnetcoreIdentityTokenVerified(String value)
 /// The values of [Aspnetcore.aspnetcoreIdentityTokenVerified] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityTokenVerifiedValues {
   /// Token verification was successful.
+  ///
+  /// Stability: development
   static const success = AspnetcoreIdentityTokenVerified('success');
 
   /// Token verification failed.
+  ///
+  /// Stability: development
   static const failure = AspnetcoreIdentityTokenVerified('failure');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -501,143 +571,209 @@ extension type const AspnetcoreIdentityUserUpdateType(String value)
 /// The values of [Aspnetcore.aspnetcoreIdentityUserUpdateType] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityUserUpdateTypeValues {
   /// Identity user updated.
+  ///
+  /// Stability: development
   static const update = AspnetcoreIdentityUserUpdateType('update');
 
   /// Identity username set.
+  ///
+  /// Stability: development
   static const setUserName = AspnetcoreIdentityUserUpdateType('set_user_name');
 
   /// Identity user password added.
+  ///
+  /// Stability: development
   static const addPassword = AspnetcoreIdentityUserUpdateType('add_password');
 
   /// Identity user password changed.
+  ///
+  /// Stability: development
   static const changePassword = AspnetcoreIdentityUserUpdateType(
     'change_password',
   );
 
   /// Identity user security stamp updated.
+  ///
+  /// Stability: development
   static const updateSecurityStamp = AspnetcoreIdentityUserUpdateType(
     'update_security_stamp',
   );
 
   /// Identity user password reset.
+  ///
+  /// Stability: development
   static const resetPassword = AspnetcoreIdentityUserUpdateType(
     'reset_password',
   );
 
   /// Identity user login removed.
+  ///
+  /// Stability: development
   static const removeLogin = AspnetcoreIdentityUserUpdateType('remove_login');
 
   /// Identity user login added.
+  ///
+  /// Stability: development
   static const addLogin = AspnetcoreIdentityUserUpdateType('add_login');
 
   /// Identity user claims added.
+  ///
+  /// Stability: development
   static const addClaims = AspnetcoreIdentityUserUpdateType('add_claims');
 
   /// Identity user claim replaced.
+  ///
+  /// Stability: development
   static const replaceClaim = AspnetcoreIdentityUserUpdateType('replace_claim');
 
   /// Identity user claims removed.
+  ///
+  /// Stability: development
   static const removeClaims = AspnetcoreIdentityUserUpdateType('remove_claims');
 
   /// Identity user added to roles.
+  ///
+  /// Stability: development
   static const addToRoles = AspnetcoreIdentityUserUpdateType('add_to_roles');
 
   /// Identity user removed from roles.
+  ///
+  /// Stability: development
   static const removeFromRoles = AspnetcoreIdentityUserUpdateType(
     'remove_from_roles',
   );
 
   /// Identity user email set.
+  ///
+  /// Stability: development
   static const setEmail = AspnetcoreIdentityUserUpdateType('set_email');
 
   /// Identity user email confirmed.
+  ///
+  /// Stability: development
   static const confirmEmail = AspnetcoreIdentityUserUpdateType('confirm_email');
 
   /// Identity user password rehashed.
+  ///
+  /// Stability: development
   static const passwordRehash = AspnetcoreIdentityUserUpdateType(
     'password_rehash',
   );
 
   /// Identity user password removed.
+  ///
+  /// Stability: development
   static const removePassword = AspnetcoreIdentityUserUpdateType(
     'remove_password',
   );
 
   /// Identity user email changed.
+  ///
+  /// Stability: development
   static const changeEmail = AspnetcoreIdentityUserUpdateType('change_email');
 
   /// Identity user phone number set.
+  ///
+  /// Stability: development
   static const setPhoneNumber = AspnetcoreIdentityUserUpdateType(
     'set_phone_number',
   );
 
   /// Identity user phone number changed.
+  ///
+  /// Stability: development
   static const changePhoneNumber = AspnetcoreIdentityUserUpdateType(
     'change_phone_number',
   );
 
   /// Identity user two-factor authentication enabled or disabled.
+  ///
+  /// Stability: development
   static const setTwoFactorEnabled = AspnetcoreIdentityUserUpdateType(
     'set_two_factor_enabled',
   );
 
   /// Identity user lockout enabled or disabled.
+  ///
+  /// Stability: development
   static const setLockoutEnabled = AspnetcoreIdentityUserUpdateType(
     'set_lockout_enabled',
   );
 
   /// Identity user lockout end date set.
+  ///
+  /// Stability: development
   static const setLockoutEndDate = AspnetcoreIdentityUserUpdateType(
     'set_lockout_end_date',
   );
 
   /// Identity user access failure count incremented.
+  ///
+  /// Stability: development
   static const incrementAccessFailed = AspnetcoreIdentityUserUpdateType(
     'increment_access_failed',
   );
 
   /// Identity user access failure count reset.
+  ///
+  /// Stability: development
   static const resetAccessFailedCount = AspnetcoreIdentityUserUpdateType(
     'reset_access_failed_count',
   );
 
   /// Identity user authentication token set.
+  ///
+  /// Stability: development
   static const setAuthenticationToken = AspnetcoreIdentityUserUpdateType(
     'set_authentication_token',
   );
 
   /// Identity user authentication token removed.
+  ///
+  /// Stability: development
   static const removeAuthenticationToken = AspnetcoreIdentityUserUpdateType(
     'remove_authentication_token',
   );
 
   /// Identity user authenticator key reset.
+  ///
+  /// Stability: development
   static const resetAuthenticatorKey = AspnetcoreIdentityUserUpdateType(
     'reset_authenticator_key',
   );
 
   /// Identity user new two-factor recovery codes generated.
+  ///
+  /// Stability: development
   static const generateNewTwoFactorRecoveryCodes =
       AspnetcoreIdentityUserUpdateType(
         'generate_new_two_factor_recovery_codes',
       );
 
   /// Identity user two-factor recovery code redeemed.
+  ///
+  /// Stability: development
   static const redeemTwoFactorRecoveryCode = AspnetcoreIdentityUserUpdateType(
     'redeem_two_factor_recovery_code',
   );
 
   /// Identity user passkey added or updated.
+  ///
+  /// Stability: development
   static const addOrUpdatePasskey = AspnetcoreIdentityUserUpdateType(
     'add_or_update_passkey',
   );
 
   /// Identity user passkey removed.
+  ///
+  /// Stability: development
   static const removePasskey = AspnetcoreIdentityUserUpdateType(
     'remove_passkey',
   );
 
   /// Any update type that the instrumentation has no prior knowledge of.
+  ///
+  /// Stability: development
   static const other = AspnetcoreIdentityUserUpdateType('_OTHER');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -688,17 +824,25 @@ extension type const AspnetcoreRateLimitingResult(String value)
 /// The values of [Aspnetcore.aspnetcoreRateLimitingResult] defined by the semantic conventions.
 abstract final class AspnetcoreRateLimitingResultValues {
   /// Lease was acquired
+  ///
+  /// Stability: stable
   static const acquired = AspnetcoreRateLimitingResult('acquired');
 
   /// Lease request was rejected by the endpoint limiter
+  ///
+  /// Stability: stable
   static const endpointLimiter = AspnetcoreRateLimitingResult(
     'endpoint_limiter',
   );
 
   /// Lease request was rejected by the global limiter
+  ///
+  /// Stability: stable
   static const globalLimiter = AspnetcoreRateLimitingResult('global_limiter');
 
   /// Lease request was canceled
+  ///
+  /// Stability: stable
   static const requestCanceled = AspnetcoreRateLimitingResult(
     'request_canceled',
   );
@@ -722,9 +866,13 @@ extension type const AspnetcoreRoutingMatchStatus(String value)
 /// The values of [Aspnetcore.aspnetcoreRoutingMatchStatus] defined by the semantic conventions.
 abstract final class AspnetcoreRoutingMatchStatusValues {
   /// Match succeeded
+  ///
+  /// Stability: stable
   static const success = AspnetcoreRoutingMatchStatus('success');
 
   /// Match failed
+  ///
+  /// Stability: stable
   static const failure = AspnetcoreRoutingMatchStatus('failure');
 
   /// All values defined by the semantic conventions, without deprecated

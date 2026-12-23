@@ -37,9 +37,13 @@ extension type const LinuxMemorySlabState(String value) implements String {}
 @Deprecated('Replaced by `system.memory.linux.slab.state`.')
 abstract final class LinuxMemorySlabStateValues {
   /// `reclaimable`
+  ///
+  /// Stability: development
   static const reclaimable = LinuxMemorySlabState('reclaimable');
 
   /// `unreclaimable`
+  ///
+  /// Stability: development
   static const unreclaimable = LinuxMemorySlabState('unreclaimable');
 
   /// All values defined by the semantic conventions, without deprecated

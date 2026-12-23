@@ -170,12 +170,18 @@ extension type const ContainerCpuState(String value) implements String {}
 @Deprecated('Replaced by `cpu.mode`.')
 abstract final class ContainerCpuStateValues {
   /// When tasks of the cgroup are in user mode (Linux). When all container processes are in user mode (Windows).
+  ///
+  /// Stability: development
   static const user = ContainerCpuState('user');
 
   /// When CPU is used by the system (host OS)
+  ///
+  /// Stability: development
   static const system = ContainerCpuState('system');
 
   /// When tasks of the cgroup are in kernel mode (Linux). When all container processes are in kernel mode (Windows).
+  ///
+  /// Stability: development
   static const kernel = ContainerCpuState('kernel');
 
   /// All values defined by the semantic conventions, without deprecated

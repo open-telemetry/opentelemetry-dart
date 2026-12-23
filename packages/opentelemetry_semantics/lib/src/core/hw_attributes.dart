@@ -192,9 +192,13 @@ extension type const HwBatteryState(String value) implements String {}
 /// The values of [Hw.hwBatteryState] defined by the semantic conventions.
 abstract final class HwBatteryStateValues {
   /// Charging
+  ///
+  /// Stability: development
   static const charging = HwBatteryState('charging');
 
   /// Discharging
+  ///
+  /// Stability: development
   static const discharging = HwBatteryState('discharging');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -210,12 +214,18 @@ extension type const HwGpuTask(String value) implements String {}
 /// The values of [Hw.hwGpuTask] defined by the semantic conventions.
 abstract final class HwGpuTaskValues {
   /// Decoder
+  ///
+  /// Stability: development
   static const decoder = HwGpuTask('decoder');
 
   /// Encoder
+  ///
+  /// Stability: development
   static const encoder = HwGpuTask('encoder');
 
   /// General
+  ///
+  /// Stability: development
   static const general = HwGpuTask('general');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -231,30 +241,48 @@ extension type const HwLimitType(String value) implements String {}
 /// The values of [Hw.hwLimitType] defined by the semantic conventions.
 abstract final class HwLimitTypeValues {
   /// Critical
+  ///
+  /// Stability: development
   static const critical = HwLimitType('critical');
 
   /// Degraded
+  ///
+  /// Stability: development
   static const degraded = HwLimitType('degraded');
 
   /// High Critical
+  ///
+  /// Stability: development
   static const highCritical = HwLimitType('high.critical');
 
   /// High Degraded
+  ///
+  /// Stability: development
   static const highDegraded = HwLimitType('high.degraded');
 
   /// Low Critical
+  ///
+  /// Stability: development
   static const lowCritical = HwLimitType('low.critical');
 
   /// Low Degraded
+  ///
+  /// Stability: development
   static const lowDegraded = HwLimitType('low.degraded');
 
   /// Maximum
+  ///
+  /// Stability: development
   static const max = HwLimitType('max');
 
   /// Throttled
+  ///
+  /// Stability: development
   static const throttled = HwLimitType('throttled');
 
   /// Turbo
+  ///
+  /// Stability: development
   static const turbo = HwLimitType('turbo');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -280,9 +308,13 @@ extension type const HwLogicalDiskState(String value) implements String {}
 /// The values of [Hw.hwLogicalDiskState] defined by the semantic conventions.
 abstract final class HwLogicalDiskStateValues {
   /// Used
+  ///
+  /// Stability: development
   static const used = HwLogicalDiskState('used');
 
   /// Free
+  ///
+  /// Stability: development
   static const free = HwLogicalDiskState('free');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -298,6 +330,8 @@ extension type const HwPhysicalDiskState(String value) implements String {}
 /// The values of [Hw.hwPhysicalDiskState] defined by the semantic conventions.
 abstract final class HwPhysicalDiskStateValues {
   /// Remaining
+  ///
+  /// Stability: development
   static const remaining = HwPhysicalDiskState('remaining');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -313,18 +347,28 @@ extension type const HwState(String value) implements String {}
 /// The values of [Hw.hwState] defined by the semantic conventions.
 abstract final class HwStateValues {
   /// Degraded
+  ///
+  /// Stability: development
   static const degraded = HwState('degraded');
 
   /// Failed
+  ///
+  /// Stability: development
   static const failed = HwState('failed');
 
   /// Needs Cleaning
+  ///
+  /// Stability: development
   static const needsCleaning = HwState('needs_cleaning');
 
   /// OK
+  ///
+  /// Stability: development
   static const ok = HwState('ok');
 
   /// Predicted Failure
+  ///
+  /// Stability: development
   static const predictedFailure = HwState('predicted_failure');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -346,12 +390,18 @@ extension type const HwTapeDriveOperationType(String value) implements String {}
 /// The values of [Hw.hwTapeDriveOperationType] defined by the semantic conventions.
 abstract final class HwTapeDriveOperationTypeValues {
   /// Mount
+  ///
+  /// Stability: development
   static const mount = HwTapeDriveOperationType('mount');
 
   /// Unmount
+  ///
+  /// Stability: development
   static const unmount = HwTapeDriveOperationType('unmount');
 
   /// Clean
+  ///
+  /// Stability: development
   static const clean = HwTapeDriveOperationType('clean');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -367,45 +417,73 @@ extension type const HwType(String value) implements String {}
 /// The values of [Hw.hwType] defined by the semantic conventions.
 abstract final class HwTypeValues {
   /// Battery
+  ///
+  /// Stability: development
   static const battery = HwType('battery');
 
   /// CPU
+  ///
+  /// Stability: development
   static const cpu = HwType('cpu');
 
   /// Disk controller
+  ///
+  /// Stability: development
   static const diskController = HwType('disk_controller');
 
   /// Enclosure
+  ///
+  /// Stability: development
   static const enclosure = HwType('enclosure');
 
   /// Fan
+  ///
+  /// Stability: development
   static const fan = HwType('fan');
 
   /// GPU
+  ///
+  /// Stability: development
   static const gpu = HwType('gpu');
 
   /// Logical disk
+  ///
+  /// Stability: development
   static const logicalDisk = HwType('logical_disk');
 
   /// Memory
+  ///
+  /// Stability: development
   static const memory = HwType('memory');
 
   /// Network
+  ///
+  /// Stability: development
   static const network = HwType('network');
 
   /// Physical disk
+  ///
+  /// Stability: development
   static const physicalDisk = HwType('physical_disk');
 
   /// Power supply
+  ///
+  /// Stability: development
   static const powerSupply = HwType('power_supply');
 
   /// Tape drive
+  ///
+  /// Stability: development
   static const tapeDrive = HwType('tape_drive');
 
   /// Temperature
+  ///
+  /// Stability: development
   static const temperature = HwType('temperature');
 
   /// Voltage
+  ///
+  /// Stability: development
   static const voltage = HwType('voltage');
 
   /// All values defined by the semantic conventions, without deprecated

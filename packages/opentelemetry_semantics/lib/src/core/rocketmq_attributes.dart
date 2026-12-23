@@ -81,9 +81,13 @@ extension type const RocketmqConsumptionModel(String value) implements String {}
 /// The values of [Rocketmq.rocketmqConsumptionModel] defined by the semantic conventions.
 abstract final class RocketmqConsumptionModelValues {
   /// Clustering consumption model
+  ///
+  /// Stability: development
   static const clustering = RocketmqConsumptionModel('clustering');
 
   /// Broadcasting consumption model
+  ///
+  /// Stability: development
   static const broadcasting = RocketmqConsumptionModel('broadcasting');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -99,21 +103,33 @@ extension type const RocketmqMessageType(String value) implements String {}
 /// The values of [Rocketmq.rocketmqMessageType] defined by the semantic conventions.
 abstract final class RocketmqMessageTypeValues {
   /// Normal message
+  ///
+  /// Stability: development
   static const normal = RocketmqMessageType('normal');
 
   /// FIFO message
+  ///
+  /// Stability: development
   static const fifo = RocketmqMessageType('fifo');
 
   /// Delay message
+  ///
+  /// Stability: development
   static const delay = RocketmqMessageType('delay');
 
   /// Transaction message
+  ///
+  /// Stability: development
   static const transaction = RocketmqMessageType('transaction');
 
   /// Lite message
+  ///
+  /// Stability: development
   static const lite = RocketmqMessageType('lite');
 
   /// Priority message
+  ///
+  /// Stability: development
   static const priority = RocketmqMessageType('priority');
 
   /// All values defined by the semantic conventions, without deprecated

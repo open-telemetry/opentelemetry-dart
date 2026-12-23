@@ -43,12 +43,18 @@ extension type const SignalrConnectionStatus(String value) implements String {}
 /// The values of [Signalr.signalrConnectionStatus] defined by the semantic conventions.
 abstract final class SignalrConnectionStatusValues {
   /// The connection was closed normally.
+  ///
+  /// Stability: stable
   static const normalClosure = SignalrConnectionStatus('normal_closure');
 
   /// The connection was closed due to a timeout.
+  ///
+  /// Stability: stable
   static const timeout = SignalrConnectionStatus('timeout');
 
   /// The connection was closed because the app is shutting down.
+  ///
+  /// Stability: stable
   static const appShutdown = SignalrConnectionStatus('app_shutdown');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -68,12 +74,18 @@ extension type const SignalrTransport(String value) implements String {}
 /// The values of [Signalr.signalrTransport] defined by the semantic conventions.
 abstract final class SignalrTransportValues {
   /// ServerSentEvents protocol
+  ///
+  /// Stability: stable
   static const serverSentEvents = SignalrTransport('server_sent_events');
 
   /// LongPolling protocol
+  ///
+  /// Stability: stable
   static const longPolling = SignalrTransport('long_polling');
 
   /// WebSockets protocol
+  ///
+  /// Stability: stable
   static const webSockets = SignalrTransport('web_sockets');
 
   /// All values defined by the semantic conventions, without deprecated

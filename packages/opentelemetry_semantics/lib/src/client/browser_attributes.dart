@@ -381,18 +381,28 @@ extension type const BrowserClientConsoleMethod(String value)
 /// The values of [BrowserClient.browserConsoleMethod] defined by the semantic conventions.
 abstract final class BrowserClientConsoleMethodValues {
   /// `console.log` was called.
+  ///
+  /// Stability: development
   static const log = BrowserClientConsoleMethod('log');
 
   /// `console.info` was called.
+  ///
+  /// Stability: development
   static const info = BrowserClientConsoleMethod('info');
 
   /// `console.warn` was called.
+  ///
+  /// Stability: development
   static const warn = BrowserClientConsoleMethod('warn');
 
   /// `console.error` was called.
+  ///
+  /// Stability: development
   static const error = BrowserClientConsoleMethod('error');
 
   /// `console.debug` was called.
+  ///
+  /// Stability: development
   static const debug = BrowserClientConsoleMethod('debug');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -415,15 +425,23 @@ extension type const BrowserClientNavigationType(String value)
 /// The values of [BrowserClient.browserNavigationType] defined by the semantic conventions.
 abstract final class BrowserClientNavigationTypeValues {
   /// A new entry was added to the history, e.g. by `history.pushState()`.
+  ///
+  /// Stability: development
   static const push = BrowserClientNavigationType('push');
 
   /// The current history entry was replaced, e.g. by `history.replaceState()`.
+  ///
+  /// Stability: development
   static const replace = BrowserClientNavigationType('replace');
 
   /// The current history entry was reloaded.
+  ///
+  /// Stability: development
   static const reload = BrowserClientNavigationType('reload');
 
   /// An existing history entry was navigated to, e.g. by the back or forward button.
+  ///
+  /// Stability: development
   static const traverse = BrowserClientNavigationType('traverse');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -445,12 +463,18 @@ extension type const BrowserClientNavigationTimingType(String value)
 /// The values of [BrowserClient.browserNavigationTimingType] defined by the semantic conventions.
 abstract final class BrowserClientNavigationTimingTypeValues {
   /// Navigation started by clicking a link, entering a URL, a form submission, or a script operation.
+  ///
+  /// Stability: development
   static const navigate = BrowserClientNavigationTimingType('navigate');
 
   /// Navigation through a reload operation or a `Location.reload()` call.
+  ///
+  /// Stability: development
   static const reload = BrowserClientNavigationTimingType('reload');
 
   /// Navigation through the browser's history traversal, e.g. the back or forward button.
+  ///
+  /// Stability: development
   static const backForward = BrowserClientNavigationTimingType('back_forward');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -473,11 +497,15 @@ extension type const BrowserClientResourceTimingRenderBlockingStatus(
 /// The values of [BrowserClient.browserResourceTimingRenderBlockingStatus] defined by the semantic conventions.
 abstract final class BrowserClientResourceTimingRenderBlockingStatusValues {
   /// The resource blocked rendering.
+  ///
+  /// Stability: development
   static const blocking = BrowserClientResourceTimingRenderBlockingStatus(
     'blocking',
   );
 
   /// The resource did not block rendering.
+  ///
+  /// Stability: development
   static const nonBlocking = BrowserClientResourceTimingRenderBlockingStatus(
     'non-blocking',
   );
@@ -499,21 +527,33 @@ extension type const BrowserClientWebVitalName(String value)
 /// The values of [BrowserClient.browserWebVitalName] defined by the semantic conventions.
 abstract final class BrowserClientWebVitalNameValues {
   /// Cumulative Layout Shift. See [cls](https://web.dev/articles/cls).
+  ///
+  /// Stability: development
   static const cls = BrowserClientWebVitalName('cls');
 
   /// Largest Contentful Paint. See [lcp](https://web.dev/articles/lcp).
+  ///
+  /// Stability: development
   static const lcp = BrowserClientWebVitalName('lcp');
 
   /// First Contentful Paint. See [fcp](https://web.dev/articles/fcp).
+  ///
+  /// Stability: development
   static const fcp = BrowserClientWebVitalName('fcp');
 
   /// Interaction to Next Paint. See [inp](https://web.dev/articles/inp).
+  ///
+  /// Stability: development
   static const inp = BrowserClientWebVitalName('inp');
 
   /// Time to First Byte. See [ttfb](https://web.dev/articles/ttfb).
+  ///
+  /// Stability: development
   static const ttfb = BrowserClientWebVitalName('ttfb');
 
   /// First Input Delay. See [fid](https://web.dev/articles/fid).
+  ///
+  /// Stability: development
   @Deprecated(
     'Replaced by Interaction to Next Paint (`inp`), which became a Core Web Vital in March 2024. See [inp](https://web.dev/articles/inp).',
   )
@@ -533,25 +573,37 @@ extension type const BrowserClientWebVitalNavigationType(String value)
 /// The values of [BrowserClient.browserWebVitalNavigationType] defined by the semantic conventions.
 abstract final class BrowserClientWebVitalNavigationTypeValues {
   /// Navigation started by clicking a link, entering a URL, form submission, or a script operation.
+  ///
+  /// Stability: development
   static const navigate = BrowserClientWebVitalNavigationType('navigate');
 
   /// Navigation through a reload operation or a `Location.reload()` call.
+  ///
+  /// Stability: development
   static const reload = BrowserClientWebVitalNavigationType('reload');
 
   /// Navigation through the browser's history traversal (e.g. back/forward buttons).
+  ///
+  /// Stability: development
   static const backForward = BrowserClientWebVitalNavigationType(
     'back-forward',
   );
 
   /// Navigation restoring a page from the back/forward cache (bfcache).
+  ///
+  /// Stability: development
   static const backForwardCache = BrowserClientWebVitalNavigationType(
     'back-forward-cache',
   );
 
   /// Navigation to a page that was prerendered.
+  ///
+  /// Stability: development
   static const prerender = BrowserClientWebVitalNavigationType('prerender');
 
   /// Navigation restoring a page that was previously discarded by the browser.
+  ///
+  /// Stability: development
   static const restore = BrowserClientWebVitalNavigationType('restore');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -575,14 +627,20 @@ extension type const BrowserClientWebVitalRating(String value)
 /// The values of [BrowserClient.browserWebVitalRating] defined by the semantic conventions.
 abstract final class BrowserClientWebVitalRatingValues {
   /// The metric value is within the "good" threshold.
+  ///
+  /// Stability: development
   static const good = BrowserClientWebVitalRating('good');
 
   /// The metric value is within the "needs improvement" threshold.
+  ///
+  /// Stability: development
   static const needsImprovement = BrowserClientWebVitalRating(
     'needs-improvement',
   );
 
   /// The metric value is within the "poor" threshold.
+  ///
+  /// Stability: development
   static const poor = BrowserClientWebVitalRating('poor');
 
   /// All values defined by the semantic conventions, without deprecated

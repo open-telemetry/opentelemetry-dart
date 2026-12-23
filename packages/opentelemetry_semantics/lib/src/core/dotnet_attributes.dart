@@ -34,18 +34,28 @@ extension type const DotnetGcHeapGeneration(String value) implements String {}
 /// The values of [Dotnet.dotnetGcHeapGeneration] defined by the semantic conventions.
 abstract final class DotnetGcHeapGenerationValues {
   /// Generation 0
+  ///
+  /// Stability: stable
   static const gen0 = DotnetGcHeapGeneration('gen0');
 
   /// Generation 1
+  ///
+  /// Stability: stable
   static const gen1 = DotnetGcHeapGeneration('gen1');
 
   /// Generation 2
+  ///
+  /// Stability: stable
   static const gen2 = DotnetGcHeapGeneration('gen2');
 
   /// Large Object Heap
+  ///
+  /// Stability: stable
   static const loh = DotnetGcHeapGeneration('loh');
 
   /// Pinned Object Heap
+  ///
+  /// Stability: stable
   static const poh = DotnetGcHeapGeneration('poh');
 
   /// All values defined by the semantic conventions, without deprecated

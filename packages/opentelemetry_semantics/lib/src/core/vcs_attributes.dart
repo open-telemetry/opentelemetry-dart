@@ -210,15 +210,23 @@ extension type const VcsChangeState(String value) implements String {}
 /// The values of [Vcs.vcsChangeState] defined by the semantic conventions.
 abstract final class VcsChangeStateValues {
   /// Open means the change is currently active and under review. It hasn't been merged into the target branch yet, and it's still possible to make changes or add comments.
+  ///
+  /// Stability: release_candidate
   static const open = VcsChangeState('open');
 
   /// WIP (work-in-progress, draft) means the change is still in progress and not yet ready for a full review. It might still undergo significant changes.
+  ///
+  /// Stability: release_candidate
   static const wip = VcsChangeState('wip');
 
   /// Closed means the merge request has been closed without merging. This can happen for various reasons, such as the changes being deemed unnecessary, the issue being resolved in another way, or the author deciding to withdraw the request.
+  ///
+  /// Stability: release_candidate
   static const closed = VcsChangeState('closed');
 
   /// Merged indicates that the change has been successfully integrated into the target codebase.
+  ///
+  /// Stability: release_candidate
   static const merged = VcsChangeState('merged');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -234,9 +242,13 @@ extension type const VcsLineChangeType(String value) implements String {}
 /// The values of [Vcs.vcsLineChangeType] defined by the semantic conventions.
 abstract final class VcsLineChangeTypeValues {
   /// How many lines were added.
+  ///
+  /// Stability: release_candidate
   static const added = VcsLineChangeType('added');
 
   /// How many lines were removed.
+  ///
+  /// Stability: release_candidate
   static const removed = VcsLineChangeType('removed');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -252,19 +264,29 @@ extension type const VcsProviderName(String value) implements String {}
 /// The values of [Vcs.vcsProviderName] defined by the semantic conventions.
 abstract final class VcsProviderNameValues {
   /// [GitHub](https://github.com)
+  ///
+  /// Stability: release_candidate
   static const github = VcsProviderName('github');
 
   /// [GitLab](https://gitlab.com)
+  ///
+  /// Stability: release_candidate
   static const gitlab = VcsProviderName('gitlab');
 
   /// Deprecated, use `gitea` instead.
+  ///
+  /// Stability: release_candidate
   @Deprecated('Replaced by `gitea`.')
   static const gittea = VcsProviderName('gittea');
 
   /// [Gitea](https://gitea.io)
+  ///
+  /// Stability: release_candidate
   static const gitea = VcsProviderName('gitea');
 
   /// [Bitbucket](https://bitbucket.org)
+  ///
+  /// Stability: release_candidate
   static const bitbucket = VcsProviderName('bitbucket');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -280,9 +302,13 @@ extension type const VcsRefBaseType(String value) implements String {}
 /// The values of [Vcs.vcsRefBaseType] defined by the semantic conventions.
 abstract final class VcsRefBaseTypeValues {
   /// [branch](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddefbranchabranch)
+  ///
+  /// Stability: release_candidate
   static const branch = VcsRefBaseType('branch');
 
   /// [tag](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddeftagatag)
+  ///
+  /// Stability: release_candidate
   static const tag = VcsRefBaseType('tag');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -298,9 +324,13 @@ extension type const VcsRefHeadType(String value) implements String {}
 /// The values of [Vcs.vcsRefHeadType] defined by the semantic conventions.
 abstract final class VcsRefHeadTypeValues {
   /// [branch](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddefbranchabranch)
+  ///
+  /// Stability: release_candidate
   static const branch = VcsRefHeadType('branch');
 
   /// [tag](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddeftagatag)
+  ///
+  /// Stability: release_candidate
   static const tag = VcsRefHeadType('tag');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -316,9 +346,13 @@ extension type const VcsRefType(String value) implements String {}
 /// The values of [Vcs.vcsRefType] defined by the semantic conventions.
 abstract final class VcsRefTypeValues {
   /// [branch](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddefbranchabranch)
+  ///
+  /// Stability: release_candidate
   static const branch = VcsRefType('branch');
 
   /// [tag](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddeftagatag)
+  ///
+  /// Stability: release_candidate
   static const tag = VcsRefType('tag');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -336,9 +370,13 @@ extension type const VcsRepositoryRefType(String value) implements String {}
 @Deprecated('Replaced by `vcs.ref.head.type`.')
 abstract final class VcsRepositoryRefTypeValues {
   /// [branch](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddefbranchabranch)
+  ///
+  /// Stability: development
   static const branch = VcsRepositoryRefType('branch');
 
   /// [tag](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddeftagatag)
+  ///
+  /// Stability: development
   static const tag = VcsRepositoryRefType('tag');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -355,9 +393,13 @@ extension type const VcsRevisionDeltaDirection(String value)
 /// The values of [Vcs.vcsRevisionDeltaDirection] defined by the semantic conventions.
 abstract final class VcsRevisionDeltaDirectionValues {
   /// How many revisions the change is behind the target ref.
+  ///
+  /// Stability: release_candidate
   static const behind = VcsRevisionDeltaDirection('behind');
 
   /// How many revisions the change is ahead of the target ref.
+  ///
+  /// Stability: release_candidate
   static const ahead = VcsRevisionDeltaDirection('ahead');
 
   /// All values defined by the semantic conventions, without deprecated

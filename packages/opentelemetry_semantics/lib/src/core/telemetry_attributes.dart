@@ -70,42 +70,68 @@ extension type const TelemetrySdkLanguage(String value) implements String {}
 /// The values of [Telemetry.telemetrySdkLanguage] defined by the semantic conventions.
 abstract final class TelemetrySdkLanguageValues {
   /// [C++](https://opentelemetry.io/docs/languages/cpp/)
+  ///
+  /// Stability: stable
   static const cpp = TelemetrySdkLanguage('cpp');
 
   /// [.NET](https://opentelemetry.io/docs/languages/dotnet/)
+  ///
+  /// Stability: stable
   static const dotnet = TelemetrySdkLanguage('dotnet');
 
   /// [Erlang/Elixir](https://opentelemetry.io/docs/languages/erlang/)
+  ///
+  /// Stability: stable
   static const erlang = TelemetrySdkLanguage('erlang');
 
   /// [Go](https://opentelemetry.io/docs/languages/go/)
+  ///
+  /// Stability: stable
   static const go = TelemetrySdkLanguage('go');
 
   /// [Java](https://opentelemetry.io/docs/languages/java/)
+  ///
+  /// Stability: stable
   static const java = TelemetrySdkLanguage('java');
 
   /// [Kotlin](https://opentelemetry.io/docs/languages/kotlin/)
+  ///
+  /// Stability: stable
   static const kotlin = TelemetrySdkLanguage('kotlin');
 
   /// [Node.js](https://opentelemetry.io/docs/languages/js/)
+  ///
+  /// Stability: stable
   static const nodejs = TelemetrySdkLanguage('nodejs');
 
   /// [PHP](https://opentelemetry.io/docs/languages/php/)
+  ///
+  /// Stability: stable
   static const php = TelemetrySdkLanguage('php');
 
   /// [Python](https://opentelemetry.io/docs/languages/python/)
+  ///
+  /// Stability: stable
   static const python = TelemetrySdkLanguage('python');
 
   /// [Ruby](https://opentelemetry.io/docs/languages/ruby/)
+  ///
+  /// Stability: stable
   static const ruby = TelemetrySdkLanguage('ruby');
 
   /// [Rust](https://opentelemetry.io/docs/languages/rust/)
+  ///
+  /// Stability: stable
   static const rust = TelemetrySdkLanguage('rust');
 
   /// [Swift](https://opentelemetry.io/docs/languages/swift/)
+  ///
+  /// Stability: stable
   static const swift = TelemetrySdkLanguage('swift');
 
   /// [Browser](https://opentelemetry.io/docs/languages/js/)
+  ///
+  /// Stability: stable
   static const webjs = TelemetrySdkLanguage('webjs');
 
   /// All values defined by the semantic conventions, without deprecated

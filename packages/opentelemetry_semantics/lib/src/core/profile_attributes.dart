@@ -34,45 +34,73 @@ extension type const ProfileFrameType(String value) implements String {}
 /// The values of [Profile.profileFrameType] defined by the semantic conventions.
 abstract final class ProfileFrameTypeValues {
   /// [.NET](https://wikipedia.org/wiki/.NET)
+  ///
+  /// Stability: development
   static const dotnet = ProfileFrameType('dotnet');
 
   /// [JVM](https://wikipedia.org/wiki/Java_virtual_machine)
+  ///
+  /// Stability: development
   static const jvm = ProfileFrameType('jvm');
 
   /// [Kernel](https://wikipedia.org/wiki/Kernel_(operating_system))
+  ///
+  /// Stability: development
   static const kernel = ProfileFrameType('kernel');
 
   /// Can be one of but not limited to [C](https://wikipedia.org/wiki/C_(programming_language)), [C++](https://wikipedia.org/wiki/C%2B%2B), [Go](https://wikipedia.org/wiki/Go_(programming_language)) or [Rust](https://wikipedia.org/wiki/Rust_(programming_language)). If possible, a more precise value MUST be used.
+  ///
+  /// Stability: development
   static const native = ProfileFrameType('native');
 
   /// [Perl](https://wikipedia.org/wiki/Perl)
+  ///
+  /// Stability: development
   static const perl = ProfileFrameType('perl');
 
   /// [PHP](https://wikipedia.org/wiki/PHP)
+  ///
+  /// Stability: development
   static const php = ProfileFrameType('php');
 
   /// [Python](https://wikipedia.org/wiki/Python_(programming_language))
+  ///
+  /// Stability: development
   static const cpython = ProfileFrameType('cpython');
 
   /// [Ruby](https://wikipedia.org/wiki/Ruby_(programming_language))
+  ///
+  /// Stability: development
   static const ruby = ProfileFrameType('ruby');
 
   /// [V8JS](https://wikipedia.org/wiki/V8_(JavaScript_engine))
+  ///
+  /// Stability: development
   static const v8js = ProfileFrameType('v8js');
 
   /// [Erlang](https://en.wikipedia.org/wiki/BEAM_(Erlang_virtual_machine))
+  ///
+  /// Stability: development
   static const beam = ProfileFrameType('beam');
 
   /// [Go](https://wikipedia.org/wiki/Go_(programming_language)),
+  ///
+  /// Stability: development
   static const go = ProfileFrameType('go');
 
   /// [Rust](https://wikipedia.org/wiki/Rust_(programming_language))
+  ///
+  /// Stability: development
   static const rust = ProfileFrameType('rust');
 
   /// [LuaJIT](https://en.wikipedia.org/wiki/LuaJIT)
+  ///
+  /// Stability: development
   static const luajit = ProfileFrameType('luajit');
 
   /// [CUDA](https://wikipedia.org/wiki/CUDA)
+  ///
+  /// Stability: development
   static const cuda = ProfileFrameType('cuda');
 
   /// All values defined by the semantic conventions, without deprecated

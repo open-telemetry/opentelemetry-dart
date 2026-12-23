@@ -178,12 +178,18 @@ extension type const FaasDocumentOperation(String value) implements String {}
 /// The values of [Faas.faasDocumentOperation] defined by the semantic conventions.
 abstract final class FaasDocumentOperationValues {
   /// When a new object is created.
+  ///
+  /// Stability: development
   static const insert = FaasDocumentOperation('insert');
 
   /// When an object is modified.
+  ///
+  /// Stability: development
   static const edit = FaasDocumentOperation('edit');
 
   /// When an object is deleted.
+  ///
+  /// Stability: development
   static const delete = FaasDocumentOperation('delete');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -199,18 +205,28 @@ extension type const FaasInvokedProvider(String value) implements String {}
 /// The values of [Faas.faasInvokedProvider] defined by the semantic conventions.
 abstract final class FaasInvokedProviderValues {
   /// Alibaba Cloud
+  ///
+  /// Stability: development
   static const alibabaCloud = FaasInvokedProvider('alibaba_cloud');
 
   /// Amazon Web Services
+  ///
+  /// Stability: development
   static const aws = FaasInvokedProvider('aws');
 
   /// Microsoft Azure
+  ///
+  /// Stability: development
   static const azure = FaasInvokedProvider('azure');
 
   /// Google Cloud Platform
+  ///
+  /// Stability: development
   static const gcp = FaasInvokedProvider('gcp');
 
   /// Tencent Cloud
+  ///
+  /// Stability: development
   static const tencentCloud = FaasInvokedProvider('tencent_cloud');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -232,18 +248,28 @@ extension type const FaasTrigger(String value) implements String {}
 /// The values of [Faas.faasTrigger] defined by the semantic conventions.
 abstract final class FaasTriggerValues {
   /// A response to some data source operation such as a database or filesystem read/write
+  ///
+  /// Stability: development
   static const datasource = FaasTrigger('datasource');
 
   /// To provide an answer to an inbound HTTP request
+  ///
+  /// Stability: development
   static const http = FaasTrigger('http');
 
   /// A function is set to be executed when messages are sent to a messaging system
+  ///
+  /// Stability: development
   static const pubsub = FaasTrigger('pubsub');
 
   /// A function is scheduled to be executed regularly
+  ///
+  /// Stability: development
   static const timer = FaasTrigger('timer');
 
   /// If none of the others apply
+  ///
+  /// Stability: development
   static const other = FaasTrigger('other');
 
   /// All values defined by the semantic conventions, without deprecated
