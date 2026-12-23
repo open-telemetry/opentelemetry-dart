@@ -60,6 +60,25 @@ jobs:
       - name: Check license headers
         run: tool/check_license_header.sh
 
+  semconv:
+    name: semconv generated code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@6afc89df92d6eb3834022f73cd65adc8cdfcb92d # v1.8.1
+
+      - name: Install dependencies
+        run: dart pub get
+
+      # Regenerates with Weaver (Docker) and fails if lib/src/ differs.
+      - name: Check generated code
+        run: packages/opentelemetry_semantics/tool/semconv/generate.sh --check
+
   test:
     name: ${{ matrix.package }} (Dart ${{ matrix.sdk }})
     needs: packages
