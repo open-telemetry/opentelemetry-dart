@@ -25,6 +25,9 @@ span.setIntAttribute(Http.httpResponseStatusCode, 200);
   `String`, so it can be passed anywhere an attribute name is expected. Its
   type argument is the type of value it takes: `Db.dbSystemName` is an
   `AttributeKey<DbSystemName>`.
+- **Name clashes** with other packages (`Service` in `package:grpc`) are solved
+  with an import prefix:
+  `import 'package:opentelemetry_semantics/opentelemetry_semantics.dart' as semconv;`
 - **Values** of attributes with a list of defined values are in a `...Values`
   class: `DbSystemNameValues.postgresql`. A value is an extension type over
   `String` or `int` (`DbSystemName`), so it can be passed anywhere a `String`
