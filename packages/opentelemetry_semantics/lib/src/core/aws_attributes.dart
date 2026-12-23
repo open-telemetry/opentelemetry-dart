@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
+/// Registry identifier: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Aws<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The unique identifier of the AWS Bedrock Guardrail. A [guardrail](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) helps safeguard and prevent unwanted behavior from model responses or user messages.

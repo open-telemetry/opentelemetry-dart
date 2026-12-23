@@ -36,7 +36,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `{{ ctx.schema_url }}`
+/// Registry identifier: `{{ ctx.schema_url }}`
 extension type const {{ class_name }}<T extends Object>._(String name)
     implements AttributeKey<T> {
 {% for attribute in ctx.attributes %}

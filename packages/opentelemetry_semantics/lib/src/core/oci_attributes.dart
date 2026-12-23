@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
+/// Registry identifier: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Oci<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The digest of the OCI image manifest. For container images specifically is the digest by which the container image is known.

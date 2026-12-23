@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
+/// Registry identifier: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Cloudevents<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The [event_id](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md#id) uniquely identifies the event.

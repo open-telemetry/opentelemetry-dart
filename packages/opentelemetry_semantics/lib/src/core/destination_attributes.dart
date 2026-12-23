@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
+/// Registry identifier: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Destination<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Destination address as observed at the point of instrumentation - typically an IP address, or a UNIX domain socket name; a domain name only when the receiver was addressed by name (for example a peer-to-peer node dialed by hostname), never obtained via reverse DNS lookup.

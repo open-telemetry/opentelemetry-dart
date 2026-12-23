@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
+/// Registry identifier: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Peer<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#service) of the remote service. SHOULD be equal to the actual `service.name` resource attribute of the remote service if any.

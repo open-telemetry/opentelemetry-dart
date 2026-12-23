@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
+/// Registry identifier: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const ClientAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Client address - domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name.

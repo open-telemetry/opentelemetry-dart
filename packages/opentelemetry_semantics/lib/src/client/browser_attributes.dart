@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/client-side-dev/0.2.0-dev`
+/// Registry identifier: `https://opentelemetry.io/schemas/client-side-dev/0.2.0-dev`
 extension type const BrowserClient<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Array of brand name and version separated by a space.

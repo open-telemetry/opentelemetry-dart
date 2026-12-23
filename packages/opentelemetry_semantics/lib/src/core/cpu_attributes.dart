@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
+/// Registry identifier: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Cpu<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The identifier of a logical execution target (CPU) as seen by the operating system, in the range `[0..n-1]`.
