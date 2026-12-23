@@ -14,28 +14,28 @@ import '../attribute_key.dart';
 /// [AttributeKey].
 ///
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
-extension type const Client<T extends Object>._(String name)
+extension type const ClientAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Client address - domain name if available without reverse DNS lookup; otherwise, IP address or UNIX domain socket name.
   ///
   /// When observed from the server side, and when communicating through an intermediary, `client.address` SHOULD represent the client address behind any intermediaries, for example proxies, if it's available.
   ///
   /// Stability: stable
-  static const clientAddress = Client<String>._('client.address');
+  static const clientAddress = ClientAttributes<String>._('client.address');
 
   /// The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the client IP address.
   ///
   /// This attribute SHOULD only be set when the client address is an IP address and the ASN is available from routing, enrichment, or lookup data. The value SHOULD be represented as an integer without the `AS` prefix.
   ///
   /// Stability: development
-  static const clientAsNumber = Client<int>._('client.as.number');
+  static const clientAsNumber = ClientAttributes<int>._('client.as.number');
 
   /// The name of the organization associated with the autonomous system of the client IP address.
   ///
   /// This attribute SHOULD only be set when `client.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
   ///
   /// Stability: development
-  static const clientAsOrganization = Client<String>._(
+  static const clientAsOrganization = ClientAttributes<String>._(
     'client.as.organization',
   );
 
@@ -52,14 +52,16 @@ extension type const Client<T extends Object>._(String name)
   /// **Warning:** This attribute may contain sensitive (PII) information.
   ///
   /// Stability: development
-  static const clientMacAddress = Client<String>._('client.mac.address');
+  static const clientMacAddress = ClientAttributes<String>._(
+    'client.mac.address',
+  );
 
   /// Client port number.
   ///
   /// When observed from the server side, and when communicating through an intermediary, `client.port` SHOULD represent the client port behind any intermediaries, for example proxies, if it's available.
   ///
   /// Stability: stable
-  static const clientPort = Client<int>._('client.port');
+  static const clientPort = ClientAttributes<int>._('client.port');
 
   /// The IP prefix associated with the client IP address, in CIDR notation.
   ///
@@ -86,21 +88,23 @@ extension type const Client<T extends Object>._(String name)
   /// be contained in it.
   ///
   /// Stability: development
-  static const clientPrefix = Client<String>._('client.prefix');
+  static const clientPrefix = ClientAttributes<String>._('client.prefix');
 
   /// Logical name of the service acting as the client in a connection-based network interaction.
   ///
   /// SHOULD be equal to the actual [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service whether the telemetry is recorded by the client, the server, or another observer.
   ///
   /// Stability: development
-  static const clientServiceName = Client<String>._('client.service.name');
+  static const clientServiceName = ClientAttributes<String>._(
+    'client.service.name',
+  );
 
   /// Logical namespace of the service acting as the client in a connection-based network interaction.
   ///
   /// SHOULD be equal to the actual [`service.namespace`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#service) resource attribute of the logical client, if any. This identifies the client service's namespace whether the telemetry is recorded by the client, the server, or another observer. Together with `client.service.name`, this identifies the client service. An empty namespace is equivalent to an unspecified namespace.
   ///
   /// Stability: development
-  static const clientServiceNamespace = Client<String>._(
+  static const clientServiceNamespace = ClientAttributes<String>._(
     'client.service.namespace',
   );
 }

@@ -21,15 +21,16 @@ span.setIntAttribute(Http.httpResponseStatusCode, 200);
   whose name would clash with a common Dart or Flutter type gets an
   `Attributes` suffix: `ErrorAttributes`, `ExceptionAttributes`,
   `FileAttributes`, `ProcessAttributes`, `EventAttributes`,
-  `ContainerAttributes`, `StateAttributes`. A key is an extension type over
+  `ClientAttributes`, `ContainerAttributes`, `StateAttributes`. A key is an extension type over
   `String`, so it can be passed anywhere an attribute name is expected. Its
   type argument is the type of value it takes: `Db.dbSystemName` is an
   `AttributeKey<DbSystemName>`.
 - **Values** of attributes with a list of defined values are in a `...Values`
   class: `DbSystemNameValues.postgresql`. A value is an extension type over
   `String` or `int` (`DbSystemName`), so it can be passed anywhere a `String`
-  or `int` is expected. Other values are allowed, as plain strings or ints, or
-  wrapped to show the intent: `DbSystemName('surrealdb')`.
+  or `int` is expected. Other values are allowed unless the attribute's
+  documentation says otherwise, as plain strings or ints, or wrapped to show
+  the intent: `DbSystemName('surrealdb')`.
 - **Template keys**, whose name ends with a part you choose, are functions:
   `Http.httpRequestHeader('Content-Type')` is
   `http.request.header.content-type`. Keys that the conventions require in

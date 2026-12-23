@@ -31,7 +31,8 @@ whitespace_control:
   lstrip_blocks: true
 
 # Doc comments: `{{ text | comment(indent=2) }}` renders Markdown as `///`
-# lines wrapped to fit 80 columns (the line length excludes the indent).
+# lines. No `word_wrap`: it breaks table rows and splits sentences at long
+# links.
 comment_formats:
   dart:
     format: markdown
@@ -90,13 +91,13 @@ params:
   # would clash with a type in `dart_core_types`, `flutter_types` or
   # `platform_types`, and get an `Attributes` suffix (`ErrorAttributes`).
   # Generation fails when a namespace class clashes and is not listed.
-  suffixed_namespace_classes: [Container, Error, Event, Exception, File, Process, State]
+  suffixed_namespace_classes: [Client, Container, Error, Event, Exception, File, Process, State]
 
   # Common type names from `dart:io` and the web (`package:web`, `dart:html`).
   # A generated type with one of these names makes a file that imports both
   # libraries fail with `ambiguous_import` where it uses the name.
   platform_types: [
-    Directory, Document, Event, File, HttpClient, Location, Platform,
+    Client, Directory, Document, Event, File, HttpClient, Location, Platform,
     Process, Socket, Window,
   ]
 
@@ -135,9 +136,9 @@ params:
 templates:
   # One file per root namespace.
   #
-  # `docs` makes registry Markdown fit for dartdoc and Weaver's comment
-  # wrapping: absolute `/docs/` links; GitHub alerts (`> [!WARNING]`) and
-  # other quotes as plain paragraphs (Weaver's wrapping garbles `>` lines);
+  # `docs` makes registry Markdown fit for dartdoc and Weaver's `comment`
+  # filter: absolute `/docs/` links; GitHub alerts (`> [!WARNING]`) and
+  # other quotes as plain paragraphs (the filter garbles `>` lines);
   # no `[...]` that dartdoc would read as an unresolved reference.
   #
   # Keys and values the registry marks `code_generation.exclude` (deprecated

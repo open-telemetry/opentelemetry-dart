@@ -40,7 +40,9 @@ void main() {
 
     test('keep an Attributes suffix on namespaces that clash with common '
         'types', () {
-      // `Error` and `Exception` are dart:core types, `File` a dart:io one.
+      // `Error` and `Exception` are dart:core types, `File` a dart:io one,
+      // `Client` one in package:web and package:http.
+      expect(ClientAttributes.clientAddress, 'client.address');
       expect(ErrorAttributes.errorType, 'error.type');
       expect(ExceptionAttributes.exceptionMessage, 'exception.message');
       expect(FileAttributes.filePath, 'file.path');
