@@ -44,9 +44,6 @@ in a separate library:
 import 'package:opentelemetry_semantics/client.dart';
 ```
 
-Use it for `app`, `browser`, `device` and `session` attributes: the core
-versions of those keys are deprecated.
-
 Client type names have `Client` after the root namespace, such as
 `BrowserClient` (next to the core `Browser`) and
 `BrowserClientNavigationType`.
