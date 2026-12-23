@@ -1067,11 +1067,11 @@ abstract final class GenAiSystemValues {
   static const gcpGemini = GenAiSystem('gcp.gemini');
 
   /// Vertex AI
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `gcp.vertex_ai`.')
   static const vertexAi = GenAiSystem('vertex_ai');
 
   /// Gemini
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `gcp.gemini`.')
   static const gemini = GenAiSystem('gemini');
 
   /// Anthropic
@@ -1081,11 +1081,11 @@ abstract final class GenAiSystemValues {
   static const cohere = GenAiSystem('cohere');
 
   /// Azure AI Inference
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `azure.ai.inference`.')
   static const azAiInference = GenAiSystem('az.ai.inference');
 
   /// Azure OpenAI
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `azure.ai.openai`.')
   static const azAiOpenai = GenAiSystem('az.ai.openai');
 
   /// Azure AI Inference
@@ -1156,7 +1156,7 @@ abstract final class GenAiTokenTypeValues {
   static const input = GenAiTokenType('input');
 
   /// Output tokens (completion, response, etc.)
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `output`.')
   static const completion = GenAiTokenType('output');
 
   /// Output tokens (completion, response, etc.)

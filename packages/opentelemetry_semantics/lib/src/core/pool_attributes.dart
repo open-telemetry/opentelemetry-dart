@@ -19,6 +19,6 @@ extension type const Pool<T extends Object>._(String name)
   /// Deprecated, use `db.client.connection.pool.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `db.client.connection.pool.name`.')
   static const poolName = Pool<String>._('pool.name');
 }

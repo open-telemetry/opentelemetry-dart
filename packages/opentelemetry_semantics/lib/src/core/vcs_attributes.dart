@@ -159,7 +159,7 @@ extension type const Vcs<T extends Object>._(String name)
   /// Deprecated, use `vcs.change.id` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `vcs.change.id`.')
   static const vcsRepositoryChangeId = Vcs<String>._(
     'vcs.repository.change.id',
   );
@@ -167,7 +167,7 @@ extension type const Vcs<T extends Object>._(String name)
   /// Deprecated, use `vcs.change.title` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `vcs.change.title`.')
   static const vcsRepositoryChangeTitle = Vcs<String>._(
     'vcs.repository.change.title',
   );
@@ -186,13 +186,13 @@ extension type const Vcs<T extends Object>._(String name)
   /// Deprecated, use `vcs.ref.head.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `vcs.ref.head.name`.')
   static const vcsRepositoryRefName = Vcs<String>._('vcs.repository.ref.name');
 
   /// Deprecated, use `vcs.ref.head.revision` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `vcs.ref.head.revision`.')
   static const vcsRepositoryRefRevision = Vcs<String>._(
     'vcs.repository.ref.revision',
   );
@@ -202,7 +202,7 @@ extension type const Vcs<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [VcsRepositoryRefTypeValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `vcs.ref.head.type`.')
   static const vcsRepositoryRefType = Vcs<VcsRepositoryRefType>._(
     'vcs.repository.ref.type',
   );
@@ -301,7 +301,7 @@ abstract final class VcsProviderNameValues {
   static const gitlab = VcsProviderName('gitlab');
 
   /// Deprecated, use `gitea` instead.
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `gitea`.')
   static const gittea = VcsProviderName('gittea');
 
   /// [Gitea](https://gitea.io)
@@ -384,12 +384,12 @@ abstract final class VcsRefTypeValues {
 /// Other values, such as `VcsRepositoryRefType('custom')`, are allowed unless
 /// the attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `vcs.ref.head.type`.')
 extension type const VcsRepositoryRefType(String value) implements String {}
 
 /// The values of [Vcs.vcsRepositoryRefType] defined by the semantic
 /// conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `vcs.ref.head.type`.')
 abstract final class VcsRepositoryRefTypeValues {
   /// [branch](https://git-scm.com/docs/gitglossary#Documentation/gitglossary.txt-aiddefbranchabranch)
   static const branch = VcsRepositoryRefType('branch');

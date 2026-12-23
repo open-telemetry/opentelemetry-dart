@@ -20,7 +20,7 @@ extension type const Faas<T extends Object>._(String name)
   /// fresh/new instance (aka cold start).
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `faas.invocation.cold_start`.')
   static const faasColdstart = Faas<bool>._('faas.coldstart');
 
   /// A string containing the schedule period as
@@ -67,7 +67,7 @@ extension type const Faas<T extends Object>._(String name)
   /// - **AWS Lambda:** Use the (full) log stream name.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `faas.instance.id`.')
   static const faasInstance = Faas<String>._('faas.instance');
 
   /// The execution environment ID as a string, that will be potentially reused
@@ -168,7 +168,7 @@ extension type const Faas<T extends Object>._(String name)
   /// expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `faas.invocation.start_time`.')
   static const faasTime = Faas<String>._('faas.time');
 
   /// Type of the trigger which caused this function invocation.

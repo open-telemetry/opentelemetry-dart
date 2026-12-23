@@ -35,7 +35,7 @@ extension type const FeatureFlag<T extends Object>._(String name)
   /// Deprecated, use `feature_flag.error.message` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `feature_flag.error.message`.')
   static const featureFlagEvaluationErrorMessage = FeatureFlag<String>._(
     'feature_flag.evaluation.error.message',
   );
@@ -45,7 +45,7 @@ extension type const FeatureFlag<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [FeatureFlagEvaluationReasonValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `feature_flag.result.reason`.')
   static const featureFlagEvaluationReason =
       FeatureFlag<FeatureFlagEvaluationReason>._(
         'feature_flag.evaluation.reason',
@@ -113,7 +113,7 @@ extension type const FeatureFlag<T extends Object>._(String name)
   /// Deprecated, use `feature_flag.result.variant` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `feature_flag.result.variant`.')
   static const featureFlagVariant = FeatureFlag<String>._(
     'feature_flag.variant',
   );
@@ -134,13 +134,13 @@ extension type const FeatureFlag<T extends Object>._(String name)
 /// `FeatureFlagEvaluationReason('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `feature_flag.result.reason`.')
 extension type const FeatureFlagEvaluationReason(String value)
     implements String {}
 
 /// The values of [FeatureFlag.featureFlagEvaluationReason] defined by the
 /// semantic conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `feature_flag.result.reason`.')
 abstract final class FeatureFlagEvaluationReasonValues {
   /// The resolved value is static (no dynamic evaluation).
   static const static = FeatureFlagEvaluationReason('static');

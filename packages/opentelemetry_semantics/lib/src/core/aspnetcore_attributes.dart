@@ -210,7 +210,7 @@ extension type const Aspnetcore<T extends Object>._(String name)
   /// Deprecated, use `aspnetcore.authentication.is_persistent` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `aspnetcore.authentication.is_persistent`.')
   static const aspnetcoreSignInIsPersistent = Aspnetcore<bool>._(
     'aspnetcore.sign_in.is_persistent',
   );

@@ -89,7 +89,7 @@ abstract final class OsTypeValues {
   static const solaris = OsType('solaris');
 
   /// Deprecated. Use `zos` instead.
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `zos`.')
   static const zOs = OsType('z_os');
 
   /// IBM z/OS

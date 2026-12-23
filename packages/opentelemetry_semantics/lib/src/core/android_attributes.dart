@@ -43,7 +43,7 @@ extension type const Android<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [AndroidStateValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `android.app.state`.')
   static const androidState = Android<AndroidState>._('android.state');
 }
 
@@ -83,11 +83,11 @@ abstract final class AndroidAppStateValues {
 /// values, such as `AndroidState('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `android.app.state`.')
 extension type const AndroidState(String value) implements String {}
 
 /// The values of [Android.androidState] defined by the semantic conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `android.app.state`.')
 abstract final class AndroidStateValues {
   /// Any time before Activity.onResume() or, if the app has no Activity,
   /// Context.startService() has been called in the app for the first time.

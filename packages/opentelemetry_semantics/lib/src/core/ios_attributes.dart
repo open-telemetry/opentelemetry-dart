@@ -36,7 +36,7 @@ extension type const Ios<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [IosStateValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `ios.app.state`.')
   static const iosState = Ios<IosState>._('ios.state');
 }
 
@@ -87,11 +87,11 @@ abstract final class IosAppStateValues {
 /// values, such as `IosState('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `ios.app.state`.')
 extension type const IosState(String value) implements String {}
 
 /// The values of [Ios.iosState] defined by the semantic conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `ios.app.state`.')
 abstract final class IosStateValues {
   /// The app has become `active`. Associated with UIKit notification
   /// `applicationDidBecomeActive`.

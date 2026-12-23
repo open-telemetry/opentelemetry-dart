@@ -73,13 +73,13 @@ extension type const Otel<T extends Object>._(String name)
   /// Deprecated. Use the `otel.scope.name` attribute
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `otel.scope.name`.')
   static const otelLibraryName = Otel<String>._('otel.library.name');
 
   /// Deprecated. Use the `otel.scope.version` attribute.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `otel.scope.version`.')
   static const otelLibraryVersion = Otel<String>._('otel.library.version');
 
   /// The name of the instrumentation scope - (`InstrumentationScope.Name` in

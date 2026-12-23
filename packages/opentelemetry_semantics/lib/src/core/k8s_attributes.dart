@@ -332,7 +332,7 @@ extension type const K8s<T extends Object>._(String name)
   /// Deprecated, use `k8s.hpa.scale_target_ref.api_version` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `k8s.hpa.scale_target_ref.api_version`.')
   static const k8sHpaScaletargetrefApiVersion = K8s<String>._(
     'k8s.hpa.scaletargetref.api_version',
   );
@@ -340,7 +340,7 @@ extension type const K8s<T extends Object>._(String name)
   /// Deprecated, use `k8s.hpa.scale_target_ref.kind` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `k8s.hpa.scale_target_ref.kind`.')
   static const k8sHpaScaletargetrefKind = K8s<String>._(
     'k8s.hpa.scaletargetref.kind',
   );
@@ -348,7 +348,7 @@ extension type const K8s<T extends Object>._(String name)
   /// Deprecated, use `k8s.hpa.scale_target_ref.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `k8s.hpa.scale_target_ref.name`.')
   static const k8sHpaScaletargetrefName = K8s<String>._(
     'k8s.hpa.scaletargetref.name',
   );
@@ -788,7 +788,7 @@ extension type const K8s<T extends Object>._(String name)
   /// Stability: development
   ///
   /// A template attribute: [key] completes the name, `k8s.pod.labels.<key>`.
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `k8s.pod.label`.')
   static K8s<String> k8sPodLabels(String key) => K8s._('k8s.pod.labels.$key');
 
   /// The name of the Pod.
@@ -1166,7 +1166,7 @@ extension type const K8s<T extends Object>._(String name)
   /// Deprecated, use `k8s.pod.volume.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `k8s.pod.volume.name`.')
   static const k8sVolumeName = K8s<String>._('k8s.volume.name');
 
   /// Deprecated, use `k8s.pod.volume.type` instead.
@@ -1174,7 +1174,7 @@ extension type const K8s<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [K8sVolumeTypeValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `k8s.pod.volume.type`.')
   static const k8sVolumeType = K8s<K8sVolumeType>._('k8s.volume.type');
 }
 
@@ -1764,11 +1764,11 @@ abstract final class K8sServiceTypeValues {
 /// values, such as `K8sVolumeType('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `k8s.pod.volume.type`.')
 extension type const K8sVolumeType(String value) implements String {}
 
 /// The values of [K8s.k8sVolumeType] defined by the semantic conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `k8s.pod.volume.type`.')
 abstract final class K8sVolumeTypeValues {
   /// A
   /// [persistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/volumes/#persistentvolumeclaim)

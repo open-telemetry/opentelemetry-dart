@@ -178,7 +178,7 @@ abstract final class V8jsResourceTypeValues {
   static const tcpsocketwrap = V8jsResourceType('TCPSocketWrap');
 
   /// Deprecated. Use `TCPSocketWrap` instead.
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `tcpsocketwrap`.')
   static const tcpwrap = V8jsResourceType('TCPWrap');
 
   /// Active `setTimeout` or `setInterval` timers.

@@ -19,7 +19,7 @@ extension type const System<T extends Object>._(String name)
   /// Deprecated, use `cpu.logical_number` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `cpu.logical_number`.')
   static const systemCpuLogicalNumber = System<int>._(
     'system.cpu.logical_number',
   );
@@ -29,13 +29,13 @@ extension type const System<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [SystemCpuStateValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `cpu.mode`.')
   static const systemCpuState = System<SystemCpuState>._('system.cpu.state');
 
   /// Deprecated, use `system.device.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `system.device.name`.')
   static const systemDevice = System<String>._('system.device');
 
   /// The OS level identifier for a device, such as disk, partition or network
@@ -108,7 +108,7 @@ extension type const System<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [SystemNetworkStateValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `network.connection.state`.')
   static const systemNetworkState = System<SystemNetworkState>._(
     'system.network.state',
   );
@@ -145,7 +145,7 @@ extension type const System<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [SystemPagingTypeValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `system.paging.fault.type`.')
   static const systemPagingType = System<SystemPagingType>._(
     'system.paging.type',
   );
@@ -155,7 +155,7 @@ extension type const System<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [SystemProcessStatusValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `process.state`.')
   static const systemProcessStatus = System<SystemProcessStatus>._(
     'system.process.status',
   );
@@ -165,7 +165,7 @@ extension type const System<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [SystemProcessesStatusValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `process.state`.')
   static const systemProcessesStatus = System<SystemProcessesStatus>._(
     'system.processes.status',
   );
@@ -177,11 +177,11 @@ extension type const System<T extends Object>._(String name)
 /// values, such as `SystemCpuState('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `cpu.mode`.')
 extension type const SystemCpuState(String value) implements String {}
 
 /// The values of [System.systemCpuState] defined by the semantic conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `cpu.mode`.')
 abstract final class SystemCpuStateValues {
   /// `user`
   static const user = SystemCpuState('user');
@@ -388,12 +388,12 @@ abstract final class SystemMemoryStateValues {
 /// Other values, such as `SystemNetworkState('custom')`, are allowed unless
 /// the attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `network.connection.state`.')
 extension type const SystemNetworkState(String value) implements String {}
 
 /// The values of [System.systemNetworkState] defined by the semantic
 /// conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `network.connection.state`.')
 abstract final class SystemNetworkStateValues {
   /// `close`
   static const close = SystemNetworkState('close');
@@ -523,12 +523,12 @@ abstract final class SystemPagingStateValues {
 /// Other values, such as `SystemPagingType('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `system.paging.fault.type`.')
 extension type const SystemPagingType(String value) implements String {}
 
 /// The values of [System.systemPagingType] defined by the semantic
 /// conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `system.paging.fault.type`.')
 abstract final class SystemPagingTypeValues {
   /// `major`
   static const major = SystemPagingType('major');
@@ -547,12 +547,12 @@ abstract final class SystemPagingTypeValues {
 /// Other values, such as `SystemProcessStatus('custom')`, are allowed unless
 /// the attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `process.state`.')
 extension type const SystemProcessStatus(String value) implements String {}
 
 /// The values of [System.systemProcessStatus] defined by the semantic
 /// conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `process.state`.')
 abstract final class SystemProcessStatusValues {
   /// `running`
   static const running = SystemProcessStatus('running');
@@ -583,12 +583,12 @@ abstract final class SystemProcessStatusValues {
 /// `SystemProcessesStatus('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `process.state`.')
 extension type const SystemProcessesStatus(String value) implements String {}
 
 /// The values of [System.systemProcessesStatus] defined by the semantic
 /// conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `process.state`.')
 abstract final class SystemProcessesStatusValues {
   /// `running`
   static const running = SystemProcessesStatus('running');

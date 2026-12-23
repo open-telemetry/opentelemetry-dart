@@ -47,7 +47,7 @@ extension type const ContainerAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [ContainerCpuStateValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `cpu.mode`.')
   static const containerCpuState = ContainerAttributes<ContainerCpuState>._(
     'container.cpu.state',
   );
@@ -152,7 +152,7 @@ extension type const ContainerAttributes<T extends Object>._(String name)
   ///
   /// A template attribute: [key] completes the name, `container.labels.<key>`
   /// .
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `container.label`.')
   static ContainerAttributes<String> containerLabels(String key) =>
       ContainerAttributes._('container.labels.$key');
 
@@ -164,7 +164,7 @@ extension type const ContainerAttributes<T extends Object>._(String name)
   /// The container runtime managing this container.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `container.runtime.name`.')
   static const containerRuntime = ContainerAttributes<String>._(
     'container.runtime',
   );
@@ -199,12 +199,12 @@ extension type const ContainerAttributes<T extends Object>._(String name)
 /// Other values, such as `ContainerCpuState('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `cpu.mode`.')
 extension type const ContainerCpuState(String value) implements String {}
 
 /// The values of [ContainerAttributes.containerCpuState] defined by the
 /// semantic conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `cpu.mode`.')
 abstract final class ContainerCpuStateValues {
   /// When tasks of the cgroup are in user mode (Linux). When all container
   /// processes are in user mode (Windows).

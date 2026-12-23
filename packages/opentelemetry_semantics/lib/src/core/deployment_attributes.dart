@@ -19,7 +19,7 @@ extension type const Deployment<T extends Object>._(String name)
   /// Deprecated, use `deployment.environment.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `deployment.environment.name`.')
   static const deploymentEnvironment = Deployment<String>._(
     'deployment.environment',
   );

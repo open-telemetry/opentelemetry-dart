@@ -67,7 +67,7 @@ abstract final class CpuModeValues {
   static const steal = CpuMode('steal');
 
   /// Deprecated. Use `system` instead.
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `system`.')
   static const kernel = CpuMode('kernel');
 
   /// All values defined by the semantic conventions, without deprecated

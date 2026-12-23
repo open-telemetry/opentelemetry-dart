@@ -19,7 +19,7 @@ extension type const Code<T extends Object>._(String name)
   /// Deprecated, use `code.column.number`
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `code.column.number`.')
   static const codeColumn = Code<int>._('code.column');
 
   /// The column number in `code.file.path` best representing the operation. It
@@ -43,7 +43,7 @@ extension type const Code<T extends Object>._(String name)
   /// Deprecated, use `code.file.path` instead
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `code.file.path`.')
   static const codeFilepath = Code<String>._('code.filepath');
 
   /// Deprecated, use `code.function.name` instead
@@ -95,7 +95,7 @@ extension type const Code<T extends Object>._(String name)
   /// Deprecated, use `code.line.number` instead
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `code.line.number`.')
   static const codeLineno = Code<int>._('code.lineno');
 
   /// Deprecated, namespace is now included into `code.function.name`

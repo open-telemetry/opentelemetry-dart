@@ -21,7 +21,7 @@ extension type const StateAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [StateDeprecatedValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `db.client.connection.state`.')
   static const state = StateAttributes<StateDeprecated>._('state');
 }
 
@@ -31,11 +31,11 @@ extension type const StateAttributes<T extends Object>._(String name)
 /// Other values, such as `StateDeprecated('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `db.client.connection.state`.')
 extension type const StateDeprecated(String value) implements String {}
 
 /// The values of [StateAttributes.state] defined by the semantic conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `db.client.connection.state`.')
 abstract final class StateDeprecatedValues {
   /// `idle`
   static const idle = StateDeprecated('idle');

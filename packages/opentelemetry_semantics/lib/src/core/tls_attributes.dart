@@ -93,7 +93,7 @@ extension type const Tls<T extends Object>._(String name)
   /// Deprecated, use `server.address` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `server.address`.')
   static const tlsClientServerName = Tls<String>._('tls.client.server_name');
 
   /// Distinguished name of subject of the x.509 certificate presented by the

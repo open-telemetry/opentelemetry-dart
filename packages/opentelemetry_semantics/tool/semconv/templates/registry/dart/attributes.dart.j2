@@ -25,7 +25,7 @@
 '{{ text | replace("\\", "\\\\") | replace("'", "\\'") | replace("$", "\\$") | replace("\n", "\\n") | replace("\r", "\\r") | replace("\t", "\\t") }}'
 {%- endmacro -%}
 {%- macro deprecated(item) -%}
-@Deprecated({{ dart_string(item.deprecated.note or ("Deprecated in the " ~ registry_name ~ ".")) }})
+@Deprecated({{ dart_string(item.deprecated.note or ("Replaced by `" ~ item.deprecated.renamed_to ~ "`." if item.deprecated.renamed_to else "Deprecated in the " ~ registry_name ~ ".")) }})
 {%- endmacro -%}
 {%- set class_name = ctx.class_name -%}
 // Copyright The OpenTelemetry Authors

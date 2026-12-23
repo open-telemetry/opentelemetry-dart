@@ -19,12 +19,12 @@ extension type const Az<T extends Object>._(String name)
   /// Deprecated, use `azure.resource_provider.namespace` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `azure.resource_provider.namespace`.')
   static const azNamespace = Az<String>._('az.namespace');
 
   /// Deprecated, use `azure.service.request.id` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `azure.service.request.id`.')
   static const azServiceRequestId = Az<String>._('az.service_request_id');
 }

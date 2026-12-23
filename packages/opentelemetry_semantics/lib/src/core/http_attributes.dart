@@ -19,7 +19,7 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `client.address` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `client.address`.')
   static const httpClientIp = Http<String>._('http.client_ip');
 
   /// State of the HTTP connection in the HTTP connection pool.
@@ -54,7 +54,7 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `http.request.method` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `http.request.method`.')
   static const httpMethod = Http<String>._('http.method');
 
   /// The content of the HTTP request body, with any content coding indicated
@@ -233,7 +233,7 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `http.request.body.size` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `http.request.body.size`.')
   static const httpRequestContentLengthUncompressed = Http<int>._(
     'http.request_content_length_uncompressed',
   );
@@ -362,7 +362,7 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `http.response.body.size` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `http.response.body.size`.')
   static const httpResponseContentLengthUncompressed = Http<int>._(
     'http.response_content_length_uncompressed',
   );
@@ -400,19 +400,19 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `url.scheme` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `url.scheme`.')
   static const httpScheme = Http<String>._('http.scheme');
 
   /// Deprecated, use `server.address` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `server.address`.')
   static const httpServerName = Http<String>._('http.server_name');
 
   /// Deprecated, use `http.response.status_code` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `http.response.status_code`.')
   static const httpStatusCode = Http<int>._('http.status_code');
 
   /// Deprecated, use `url.path` and `url.query` instead.
@@ -424,13 +424,13 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `url.full` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `url.full`.')
   static const httpUrl = Http<String>._('http.url');
 
   /// Deprecated, use `user_agent.original` instead.
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `user_agent.original`.')
   static const httpUserAgent = Http<String>._('http.user_agent');
 }
 

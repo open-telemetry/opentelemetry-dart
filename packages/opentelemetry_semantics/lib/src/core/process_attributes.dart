@@ -75,7 +75,7 @@ extension type const ProcessAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [ProcessCpuStateValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `cpu.mode`.')
   static const processCpuState = ProcessAttributes<ProcessCpuState>._(
     'process.cpu.state',
   );
@@ -146,7 +146,7 @@ extension type const ProcessAttributes<T extends Object>._(String name)
   /// "Deprecated, use `process.executable.build_id.htlhash` instead."
   ///
   /// Stability: development
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `process.executable.build_id.htlhash`.')
   static const processExecutableBuildIdProfiling = ProcessAttributes<String>._(
     'process.executable.build_id.profiling',
   );
@@ -219,7 +219,7 @@ extension type const ProcessAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [ProcessPagingFaultTypeValues].
-  @Deprecated('Deprecated in the core semantic conventions registry.')
+  @Deprecated('Replaced by `system.paging.fault.type`.')
   static const processPagingFaultType =
       ProcessAttributes<ProcessPagingFaultType>._('process.paging.fault_type');
 
@@ -371,12 +371,12 @@ abstract final class ProcessContextSwitchTypeValues {
 /// Other values, such as `ProcessCpuState('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `cpu.mode`.')
 extension type const ProcessCpuState(String value) implements String {}
 
 /// The values of [ProcessAttributes.processCpuState] defined by the semantic
 /// conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `cpu.mode`.')
 abstract final class ProcessCpuStateValues {
   /// `system`
   static const system = ProcessCpuState('system');
@@ -399,12 +399,12 @@ abstract final class ProcessCpuStateValues {
 /// `ProcessPagingFaultType('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `system.paging.fault.type`.')
 extension type const ProcessPagingFaultType(String value) implements String {}
 
 /// The values of [ProcessAttributes.processPagingFaultType] defined by the
 /// semantic conventions.
-@Deprecated('Deprecated in the core semantic conventions registry.')
+@Deprecated('Replaced by `system.paging.fault.type`.')
 abstract final class ProcessPagingFaultTypeValues {
   /// `major`
   static const major = ProcessPagingFaultType('major');
