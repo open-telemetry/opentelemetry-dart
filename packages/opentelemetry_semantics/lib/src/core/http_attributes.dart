@@ -13,13 +13,13 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Http<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `client.address` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `client.address`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const httpClientIp = Http<String>._('http.client_ip');
 
   /// State of the HTTP connection in the HTTP connection pool.
@@ -54,7 +54,7 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `http.request.method` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `http.request.method`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const httpMethod = Http<String>._('http.method');
 
   /// The content of the HTTP request body, with any content coding indicated
@@ -158,8 +158,7 @@ extension type const Http<T extends Object>._(String name)
   /// the PATCH method defined in
   /// [RFC5789](https://www.rfc-editor.org/rfc/rfc5789.html)
   /// and the QUERY method defined in
-  /// [httpbis-safe-method-w-body](https://datatracker.ietf.org/doc/draft-ietf-httpbis-safe-method-w-body/?include_text=1)
-  /// .
+  /// [RFC10008](https://www.rfc-editor.org/rfc/rfc10008.html).
   ///
   /// If the HTTP request method is not known to instrumentation, it MUST set
   /// the `http.request.method` attribute to `_OTHER`.
@@ -234,7 +233,7 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `http.request.body.size` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `http.request.body.size`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const httpRequestContentLengthUncompressed = Http<int>._(
     'http.request_content_length_uncompressed',
   );
@@ -277,7 +276,7 @@ extension type const Http<T extends Object>._(String name)
   /// When body is recorded, the instrumentation SHOULD record part of the body
   /// that was sent or received at the time HTTP call has ended.
   /// Note that HTTP client spans
-  /// [SHOULD end sometime after the response headers are fully read](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/http/http-spans.md#http-client-span-duration)
+  /// [SHOULD end sometime after the response headers are fully read](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/http/http-spans.md#http-client-span-duration)
   /// ,
   /// which may or may not include reading the response body, so on client
   /// spans this attribute is often absent or holds only part of the body.
@@ -363,7 +362,7 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `http.response.body.size` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `http.response.body.size`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const httpResponseContentLengthUncompressed = Http<int>._(
     'http.response_content_length_uncompressed',
   );
@@ -376,7 +375,7 @@ extension type const Http<T extends Object>._(String name)
   /// framework as the route attribute should have low-cardinality and the URI
   /// path can NOT substitute it.
   /// SHOULD include the
-  /// [application root](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/http/http-spans.md#http-server-definitions)
+  /// [application root](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/http/http-spans.md#http-server-definitions)
   ///  if there is one.
   ///
   /// A static path segment is a part of the route template with a fixed,
@@ -401,19 +400,19 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `url.scheme` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `url.scheme`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const httpScheme = Http<String>._('http.scheme');
 
   /// Deprecated, use `server.address` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `server.address`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const httpServerName = Http<String>._('http.server_name');
 
   /// Deprecated, use `http.response.status_code` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `http.response.status_code`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const httpStatusCode = Http<int>._('http.status_code');
 
   /// Deprecated, use `url.path` and `url.query` instead.
@@ -425,13 +424,13 @@ extension type const Http<T extends Object>._(String name)
   /// Deprecated, use `url.full` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `url.full`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const httpUrl = Http<String>._('http.url');
 
   /// Deprecated, use `user_agent.original` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `user_agent.original`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const httpUserAgent = Http<String>._('http.user_agent');
 }
 

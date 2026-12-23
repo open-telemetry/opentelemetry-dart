@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const GenAi<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Free-form description of the GenAI agent provided by the application.
@@ -1067,11 +1067,11 @@ abstract final class GenAiSystemValues {
   static const gcpGemini = GenAiSystem('gcp.gemini');
 
   /// Vertex AI
-  @Deprecated('Replaced by `gcp.vertex_ai`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const vertexAi = GenAiSystem('vertex_ai');
 
   /// Gemini
-  @Deprecated('Replaced by `gcp.gemini`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const gemini = GenAiSystem('gemini');
 
   /// Anthropic
@@ -1081,11 +1081,11 @@ abstract final class GenAiSystemValues {
   static const cohere = GenAiSystem('cohere');
 
   /// Azure AI Inference
-  @Deprecated('Replaced by `azure.ai.inference`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const azAiInference = GenAiSystem('az.ai.inference');
 
   /// Azure OpenAI
-  @Deprecated('Replaced by `azure.ai.openai`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const azAiOpenai = GenAiSystem('az.ai.openai');
 
   /// Azure AI Inference
@@ -1156,7 +1156,7 @@ abstract final class GenAiTokenTypeValues {
   static const input = GenAiTokenType('input');
 
   /// Output tokens (completion, response, etc.)
-  @Deprecated('Replaced by `output`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const completion = GenAiTokenType('output');
 
   /// Output tokens (completion, response, etc.)

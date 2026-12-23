@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Db<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `cassandra.consistency.level` instead.
@@ -21,7 +21,7 @@ extension type const Db<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [DbCassandraConsistencyLevelValues].
-  @Deprecated('Replaced by `cassandra.consistency.level`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCassandraConsistencyLevel = Db<DbCassandraConsistencyLevel>._(
     'db.cassandra.consistency_level',
   );
@@ -29,7 +29,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `cassandra.coordinator.dc` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `cassandra.coordinator.dc`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCassandraCoordinatorDc = Db<String>._(
     'db.cassandra.coordinator.dc',
   );
@@ -37,7 +37,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `cassandra.coordinator.id` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `cassandra.coordinator.id`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCassandraCoordinatorId = Db<String>._(
     'db.cassandra.coordinator.id',
   );
@@ -45,19 +45,19 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `cassandra.query.idempotent` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `cassandra.query.idempotent`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCassandraIdempotence = Db<bool>._('db.cassandra.idempotence');
 
   /// Deprecated, use `cassandra.page.size` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `cassandra.page.size`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCassandraPageSize = Db<int>._('db.cassandra.page_size');
 
   /// Deprecated, use `cassandra.speculative_execution.count` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `cassandra.speculative_execution.count`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCassandraSpeculativeExecutionCount = Db<int>._(
     'db.cassandra.speculative_execution_count',
   );
@@ -65,7 +65,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `db.collection.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `db.collection.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCassandraTable = Db<String>._('db.cassandra.table');
 
   /// The name of the connection pool. If the connection pool does not have a
@@ -93,7 +93,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `db.client.connection.pool.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `db.client.connection.pool.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbClientConnectionsPoolName = Db<String>._(
     'db.client.connections.pool.name',
   );
@@ -103,7 +103,7 @@ extension type const Db<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [DbClientConnectionsStateValues].
-  @Deprecated('Replaced by `db.client.connection.state`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbClientConnectionsState = Db<DbClientConnectionsState>._(
     'db.client.connections.state',
   );
@@ -134,7 +134,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `azure.client.id` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `azure.client.id`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCosmosdbClientId = Db<String>._('db.cosmosdb.client_id');
 
   /// Deprecated, use `azure.cosmosdb.connection.mode` instead.
@@ -142,7 +142,7 @@ extension type const Db<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [DbCosmosdbConnectionModeValues].
-  @Deprecated('Replaced by `azure.cosmosdb.connection.mode`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCosmosdbConnectionMode = Db<DbCosmosdbConnectionMode>._(
     'db.cosmosdb.connection_mode',
   );
@@ -152,7 +152,7 @@ extension type const Db<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [DbCosmosdbConsistencyLevelValues].
-  @Deprecated('Replaced by `azure.cosmosdb.consistency.level`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCosmosdbConsistencyLevel = Db<DbCosmosdbConsistencyLevel>._(
     'db.cosmosdb.consistency_level',
   );
@@ -160,7 +160,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `db.collection.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `db.collection.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCosmosdbContainer = Db<String>._('db.cosmosdb.container');
 
   /// Deprecated, no replacement at this time.
@@ -176,7 +176,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `azure.cosmosdb.operation.contacted_regions` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `azure.cosmosdb.operation.contacted_regions`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCosmosdbRegionsContacted = Db<List<String>>._(
     'db.cosmosdb.regions_contacted',
   );
@@ -184,7 +184,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `azure.cosmosdb.operation.request_charge` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `azure.cosmosdb.operation.request_charge`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCosmosdbRequestCharge = Db<double>._(
     'db.cosmosdb.request_charge',
   );
@@ -192,7 +192,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `azure.cosmosdb.request.body.size` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `azure.cosmosdb.request.body.size`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCosmosdbRequestContentLength = Db<int>._(
     'db.cosmosdb.request_content_length',
   );
@@ -206,7 +206,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `azure.cosmosdb.response.sub_status_code` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `azure.cosmosdb.response.sub_status_code`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbCosmosdbSubStatusCode = Db<int>._(
     'db.cosmosdb.sub_status_code',
   );
@@ -214,7 +214,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `db.namespace` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `db.namespace`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbElasticsearchClusterName = Db<String>._(
     'db.elasticsearch.cluster.name',
   );
@@ -222,7 +222,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `elasticsearch.node.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `elasticsearch.node.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbElasticsearchNodeName = Db<String>._(
     'db.elasticsearch.node.name',
   );
@@ -233,7 +233,7 @@ extension type const Db<T extends Object>._(String name)
   ///
   /// A template attribute: [key] completes the name,
   /// `db.elasticsearch.path_parts.<key>`.
-  @Deprecated('Replaced by `db.operation.parameter`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static Db<String> dbElasticsearchPathParts(String key) =>
       Db._('db.elasticsearch.path_parts.$key');
 
@@ -255,7 +255,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `db.collection.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `db.collection.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbMongodbCollection = Db<String>._('db.mongodb.collection');
 
   /// Deprecated, SQL Server instance is now populated as a part of
@@ -268,7 +268,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `db.namespace` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `db.namespace`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbName = Db<String>._('db.name');
 
   /// The name of the database, fully qualified within the server address and
@@ -289,7 +289,7 @@ extension type const Db<T extends Object>._(String name)
   /// Deprecated, use `db.operation.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `db.operation.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbOperation = Db<String>._('db.operation');
 
   /// The number of database operations included in a batch operation.
@@ -420,7 +420,7 @@ extension type const Db<T extends Object>._(String name)
   /// instrumentations
   /// that support query parsing SHOULD generate a summary following
   ///
-  /// [Generating query summary](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/db/database-spans.md#generating-a-summary-of-the-query)
+  /// [Generating query summary](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/db/database-spans.md#generating-a-summary-of-the-query)
   /// section.
   ///
   /// For batch operations, if the individual operations would all have the
@@ -436,7 +436,7 @@ extension type const Db<T extends Object>._(String name)
   /// The database query being executed.
   ///
   /// For sanitization see
-  /// [Sanitization of `db.query.text`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/db/database-spans.md#sanitization-of-dbquerytext)
+  /// [Sanitization of `db.query.text`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/db/database-spans.md#sanitization-of-dbquerytext)
   /// .
   /// For batch operations, if the individual operations would all have the
   /// same `db.query.text` when executed as non-batch operations, then that
@@ -490,7 +490,7 @@ extension type const Db<T extends Object>._(String name)
   /// The database statement being executed.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `db.query.text`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbStatement = Db<String>._('db.statement');
 
   /// The name of a stored procedure within the database.
@@ -511,7 +511,7 @@ extension type const Db<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [DbSystemValues].
-  @Deprecated('Replaced by `db.system.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const dbSystem = Db<DbSystem>._('db.system');
 
   /// The database management system (DBMS) product as identified by the client
@@ -541,13 +541,13 @@ extension type const Db<T extends Object>._(String name)
 /// `DbCassandraConsistencyLevel('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Replaced by `cassandra.consistency.level`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const DbCassandraConsistencyLevel(String value)
     implements String {}
 
 /// The values of [Db.dbCassandraConsistencyLevel] defined by the semantic
 /// conventions.
-@Deprecated('Replaced by `cassandra.consistency.level`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class DbCassandraConsistencyLevelValues {
   /// `all`
   static const all = DbCassandraConsistencyLevel('all');
@@ -629,12 +629,12 @@ abstract final class DbClientConnectionStateValues {
 /// `DbClientConnectionsState('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Replaced by `db.client.connection.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const DbClientConnectionsState(String value) implements String {}
 
 /// The values of [Db.dbClientConnectionsState] defined by the semantic
 /// conventions.
-@Deprecated('Replaced by `db.client.connection.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class DbClientConnectionsStateValues {
   /// `idle`
   static const idle = DbClientConnectionsState('idle');
@@ -654,12 +654,12 @@ abstract final class DbClientConnectionsStateValues {
 /// `DbCosmosdbConnectionMode('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Replaced by `azure.cosmosdb.connection.mode`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const DbCosmosdbConnectionMode(String value) implements String {}
 
 /// The values of [Db.dbCosmosdbConnectionMode] defined by the semantic
 /// conventions.
-@Deprecated('Replaced by `azure.cosmosdb.connection.mode`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class DbCosmosdbConnectionModeValues {
   /// Gateway (HTTP) connection.
   static const gateway = DbCosmosdbConnectionMode('gateway');
@@ -679,13 +679,13 @@ abstract final class DbCosmosdbConnectionModeValues {
 /// `DbCosmosdbConsistencyLevel('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Replaced by `azure.cosmosdb.consistency.level`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const DbCosmosdbConsistencyLevel(String value)
     implements String {}
 
 /// The values of [Db.dbCosmosdbConsistencyLevel] defined by the semantic
 /// conventions.
-@Deprecated('Replaced by `azure.cosmosdb.consistency.level`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class DbCosmosdbConsistencyLevelValues {
   /// `Strong`
   static const strong = DbCosmosdbConsistencyLevel('Strong');
@@ -805,11 +805,11 @@ abstract final class DbCosmosdbOperationTypeValues {
 /// values, such as `DbSystem('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Replaced by `db.system.name`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const DbSystem(String value) implements String {}
 
 /// The values of [Db.dbSystem] defined by the semantic conventions.
-@Deprecated('Replaced by `db.system.name`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class DbSystemValues {
   /// Some other SQL database. Fallback only. See notes.
   static const otherSql = DbSystem('other_sql');
@@ -818,7 +818,7 @@ abstract final class DbSystemValues {
   static const adabas = DbSystem('adabas');
 
   /// Deprecated, use `intersystems_cache` instead.
-  @Deprecated('Replaced by `intersystems_cache`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const cache = DbSystem('cache');
 
   /// InterSystems Caché
@@ -831,7 +831,7 @@ abstract final class DbSystemValues {
   static const clickhouse = DbSystem('clickhouse');
 
   /// Deprecated, use `other_sql` instead.
-  @Deprecated('Replaced by `other_sql`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const cloudscape = DbSystem('cloudscape');
 
   /// CockroachDB
@@ -872,7 +872,7 @@ abstract final class DbSystemValues {
   static const firebird = DbSystem('firebird');
 
   /// Deprecated, use `other_sql` instead.
-  @Deprecated('Replaced by `other_sql`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const firstsql = DbSystem('firstsql');
 
   /// Apache Geode
@@ -924,7 +924,7 @@ abstract final class DbSystemValues {
   static const mssql = DbSystem('mssql');
 
   /// Deprecated, Microsoft SQL Server Compact is discontinued.
-  @Deprecated('Replaced by `other_sql`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const mssqlcompact = DbSystem('mssqlcompact');
 
   /// MySQL

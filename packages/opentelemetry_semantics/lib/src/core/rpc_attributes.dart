@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Rpc<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `rpc.status_code` attribute instead.
@@ -21,7 +21,7 @@ extension type const Rpc<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [RpcConnectRpcErrorCodeValues].
-  @Deprecated('Replaced by `rpc.status_code`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const rpcConnectRpcErrorCode = Rpc<RpcConnectRpcErrorCode>._(
     'rpc.connect_rpc.error_code',
   );
@@ -33,7 +33,7 @@ extension type const Rpc<T extends Object>._(String name)
   /// A template attribute: [key] completes the name,
   /// `rpc.connect_rpc.request.metadata.<key>`.
   /// [key] is lowercased, as the conventions require.
-  @Deprecated('Replaced by `rpc.request.header`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static Rpc<List<String>> rpcConnectRpcRequestMetadata(String key) =>
       Rpc._('rpc.connect_rpc.request.metadata.${key.toLowerCase()}');
 
@@ -57,7 +57,7 @@ extension type const Rpc<T extends Object>._(String name)
   /// A template attribute: [key] completes the name,
   /// `rpc.grpc.request.metadata.<key>`.
   /// [key] is lowercased, as the conventions require.
-  @Deprecated('Replaced by `rpc.request.header`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static Rpc<List<String>> rpcGrpcRequestMetadata(String key) =>
       Rpc._('rpc.grpc.request.metadata.${key.toLowerCase()}');
 
@@ -108,13 +108,13 @@ extension type const Rpc<T extends Object>._(String name)
   /// Deprecated, use `jsonrpc.request.id` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `jsonrpc.request.id`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const rpcJsonrpcRequestId = Rpc<String>._('rpc.jsonrpc.request_id');
 
   /// Deprecated, use `jsonrpc.protocol.version` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `jsonrpc.protocol.version`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const rpcJsonrpcVersion = Rpc<String>._('rpc.jsonrpc.version');
 
   /// Compressed size of the message in bytes.
@@ -226,7 +226,7 @@ extension type const Rpc<T extends Object>._(String name)
   /// A template attribute: [key] completes the name,
   /// `rpc.request.metadata.<key>`.
   /// [key] is lowercased, as the conventions require.
-  @Deprecated('Replaced by `rpc.request.header`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static Rpc<List<String>> rpcRequestMetadata(String key) =>
       Rpc._('rpc.request.metadata.${key.toLowerCase()}');
 
@@ -278,7 +278,7 @@ extension type const Rpc<T extends Object>._(String name)
   /// Deprecated, use `rpc.status_code` instead.
   ///
   /// Stability: release_candidate
-  @Deprecated('Replaced by `rpc.status_code`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const rpcResponseStatusCode = Rpc<String>._(
     'rpc.response.status_code',
   );
@@ -345,7 +345,7 @@ extension type const Rpc<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [RpcSystemValues].
-  @Deprecated('Replaced by `rpc.system.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const rpcSystem = Rpc<RpcSystem>._('rpc.system');
 
   /// The Remote Procedure Call (RPC) system.
@@ -368,12 +368,12 @@ extension type const Rpc<T extends Object>._(String name)
 /// `RpcConnectRpcErrorCode('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Replaced by `rpc.status_code`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const RpcConnectRpcErrorCode(String value) implements String {}
 
 /// The values of [Rpc.rpcConnectRpcErrorCode] defined by the semantic
 /// conventions.
-@Deprecated('Replaced by `rpc.status_code`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class RpcConnectRpcErrorCodeValues {
   /// `cancelled`
   static const cancelled = RpcConnectRpcErrorCode('cancelled');
@@ -566,11 +566,11 @@ abstract final class RpcMessageTypeValues {
 /// values, such as `RpcSystem('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Replaced by `rpc.system.name`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const RpcSystem(String value) implements String {}
 
 /// The values of [Rpc.rpcSystem] defined by the semantic conventions.
-@Deprecated('Replaced by `rpc.system.name`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class RpcSystemValues {
   /// gRPC
   static const grpc = RpcSystem('grpc');

@@ -13,16 +13,22 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Session<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A unique ID to identify a session.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const sessionId = Session<String>._('session.id');
 
   /// The previous `session.id` for this user, when known.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const sessionPreviousId = Session<String>._('session.previous_id');
 }

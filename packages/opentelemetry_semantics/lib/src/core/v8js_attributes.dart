@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const V8js<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The type of garbage collection.
@@ -175,6 +175,10 @@ abstract final class V8jsResourceTypeValues {
   static const tcpserverwrap = V8jsResourceType('TCPServerWrap');
 
   /// Active TCP connections.
+  static const tcpsocketwrap = V8jsResourceType('TCPSocketWrap');
+
+  /// Deprecated. Use `TCPSocketWrap` instead.
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const tcpwrap = V8jsResourceType('TCPWrap');
 
   /// Active `setTimeout` or `setInterval` timers.
@@ -188,7 +192,7 @@ abstract final class V8jsResourceTypeValues {
   static const values = <V8jsResourceType>[
     immediate,
     tcpserverwrap,
-    tcpwrap,
+    tcpsocketwrap,
     timeout,
     ttywrap,
   ];

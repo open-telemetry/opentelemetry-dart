@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Android<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// This attribute represents the state of the application.
@@ -43,7 +43,7 @@ extension type const Android<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [AndroidStateValues].
-  @Deprecated('Replaced by `android.app.state`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const androidState = Android<AndroidState>._('android.state');
 }
 
@@ -83,11 +83,11 @@ abstract final class AndroidAppStateValues {
 /// values, such as `AndroidState('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Replaced by `android.app.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const AndroidState(String value) implements String {}
 
 /// The values of [Android.androidState] defined by the semantic conventions.
-@Deprecated('Replaced by `android.app.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class AndroidStateValues {
   /// Any time before Activity.onResume() or, if the app has no Activity,
   /// Context.startService() has been called in the app for the first time.

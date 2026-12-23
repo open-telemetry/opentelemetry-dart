@@ -13,12 +13,12 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Pool<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `db.client.connection.pool.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `db.client.connection.pool.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const poolName = Pool<String>._('pool.name');
 }

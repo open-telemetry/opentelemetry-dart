@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Tls<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// String indicating the
@@ -93,7 +93,7 @@ extension type const Tls<T extends Object>._(String name)
   /// Deprecated, use `server.address` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `server.address`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const tlsClientServerName = Tls<String>._('tls.client.server_name');
 
   /// Distinguished name of subject of the x.509 certificate presented by the

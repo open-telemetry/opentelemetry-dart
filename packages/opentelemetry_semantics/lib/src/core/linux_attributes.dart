@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Linux<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The Linux Slab memory state
@@ -21,7 +21,7 @@ extension type const Linux<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [LinuxMemorySlabStateValues].
-  @Deprecated('Replaced by `system.memory.linux.slab.state`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const linuxMemorySlabState = Linux<LinuxMemorySlabState>._(
     'linux.memory.slab.state',
   );
@@ -33,12 +33,12 @@ extension type const Linux<T extends Object>._(String name)
 /// Other values, such as `LinuxMemorySlabState('custom')`, are allowed unless
 /// the attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Replaced by `system.memory.linux.slab.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const LinuxMemorySlabState(String value) implements String {}
 
 /// The values of [Linux.linuxMemorySlabState] defined by the semantic
 /// conventions.
-@Deprecated('Replaced by `system.memory.linux.slab.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class LinuxMemorySlabStateValues {
   /// `reclaimable`
   static const reclaimable = LinuxMemorySlabState('reclaimable');

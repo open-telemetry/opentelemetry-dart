@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Network<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The ISO 3166-1 alpha-2 2-character country code associated with the
@@ -283,16 +283,31 @@ extension type const Network<T extends Object>._(String name)
     'network.protocol.version',
   );
 
-  /// [OSI transport layer](https://wikipedia.org/wiki/Transport_layer) or
+  /// [OSI transport layer](https://wikipedia.org/wiki/Transport_layer),
+  /// [IANA protocol number](https://www.iana.org/assignments/protocol-numbers)
+  ///  keyword for IP packets, or
   /// [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication)
   /// .
   ///
   /// The value SHOULD be normalized to lowercase.
   ///
+  /// For IP packets, well-known values are IANA protocol-number
+  /// keywords, lowercased
+  /// (
+  /// [Assigned Internet Protocol Numbers](https://www.iana.org/assignments/protocol-numbers)
+  /// )
+  /// from the IPv4 `Protocol` or IPv6 `Next Header` field. `ipv4` and
+  /// `ipv6` mean IP-in-IP encapsulation, not `network.type`. `pipe`,
+  /// `unix`, and `quic` are not IANA protocol numbers.
+  ///
   /// Consider always setting the transport when setting a port number, since
   /// a port number is ambiguous without knowing the transport. For example
   /// different processes could be listening on TCP port 12345 and UDP port
   /// 12345.
+  ///
+  /// If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set
+  /// `network.transport` to the inner protocol. Otherwise it MAY emit
+  /// `ipv4`, `ipv6`, `gre`, or `esp`.
   ///
   /// Stability: stable
   ///
@@ -301,10 +316,24 @@ extension type const Network<T extends Object>._(String name)
     'network.transport',
   );
 
-  /// [OSI network layer](https://wikipedia.org/wiki/Network_layer) or non-OSI
-  /// equivalent.
+  /// [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame,
+  /// or [OSI network layer](https://wikipedia.org/wiki/Network_layer) /
+  /// non-OSI equivalent for non-Ethernet networks.
   ///
   /// The value SHOULD be normalized to lowercase.
+  ///
+  /// Well-known values are IEEE 802 EtherTypes. See
+  ///
+  /// [IANA IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1)
+  /// .
+  /// An EtherType may name an L2 encapsulation (`vlan`) or an L3 payload
+  /// (`ipv4`).
+  ///
+  /// If the instrumentation unwraps L2 encapsulations (`vlan`, `qinq`,
+  /// `macsec`, `pbb`), it SHOULD set `network.type` to the inner EtherType.
+  /// Otherwise it MAY emit the encapsulation type.
+  ///
+  /// `ipv4` and `ipv6` here are EtherTypes, not IANA protocol numbers.
   ///
   /// Stability: stable
   ///
@@ -547,24 +576,88 @@ extension type const NetworkTransport(String value) implements String {}
 /// The values of [Network.networkTransport] defined by the semantic
 /// conventions.
 abstract final class NetworkTransportValues {
-  /// TCP
+  /// ICMP (IANA protocol 1)
+  static const icmp = NetworkTransport('icmp');
+
+  /// IGMP (IANA protocol 2)
+  static const igmp = NetworkTransport('igmp');
+
+  /// IPv4 encapsulation / IP-in-IP (IANA protocol 4).
+  static const ipv4 = NetworkTransport('ipv4');
+
+  /// TCP (IANA protocol 6)
   static const tcp = NetworkTransport('tcp');
 
-  /// UDP
+  /// UDP (IANA protocol 17)
   static const udp = NetworkTransport('udp');
 
-  /// Named or anonymous pipe.
+  /// DCCP (IANA protocol 33)
+  static const dccp = NetworkTransport('dccp');
+
+  /// IPv6 encapsulation (IANA protocol 41).
+  static const ipv6 = NetworkTransport('ipv6');
+
+  /// GRE (IANA protocol 47)
+  static const gre = NetworkTransport('gre');
+
+  /// IPsec ESP (IANA protocol 50)
+  static const esp = NetworkTransport('esp');
+
+  /// IPsec AH (IANA protocol 51)
+  static const ah = NetworkTransport('ah');
+
+  /// ICMPv6 (IANA protocol 58, keyword IPv6-ICMP)
+  static const ipv6Icmp = NetworkTransport('ipv6-icmp');
+
+  /// EIGRP (IANA protocol 88)
+  static const eigrp = NetworkTransport('eigrp');
+
+  /// OSPF (IANA protocol 89, keyword OSPFIGP)
+  static const ospfigp = NetworkTransport('ospfigp');
+
+  /// PIM (IANA protocol 103)
+  static const pim = NetworkTransport('pim');
+
+  /// VRRP (IANA protocol 112)
+  static const vrrp = NetworkTransport('vrrp');
+
+  /// SCTP (IANA protocol 132)
+  static const sctp = NetworkTransport('sctp');
+
+  /// Named or anonymous pipe. Not IANA protocol 131 (Private IP Encapsulation
+  /// within IP).
   static const pipe = NetworkTransport('pipe');
 
   /// UNIX domain socket
   static const unix = NetworkTransport('unix');
 
-  /// QUIC
+  /// QUIC transport protocol. Not an IANA protocol number; QUIC typically runs
+  /// over UDP.
   static const quic = NetworkTransport('quic');
 
   /// All values defined by the semantic conventions, without deprecated
   /// values. Custom values are not included.
-  static const values = <NetworkTransport>[tcp, udp, pipe, unix, quic];
+  static const values = <NetworkTransport>[
+    icmp,
+    igmp,
+    ipv4,
+    tcp,
+    udp,
+    dccp,
+    ipv6,
+    gre,
+    esp,
+    ah,
+    ipv6Icmp,
+    eigrp,
+    ospfigp,
+    pim,
+    vrrp,
+    sctp,
+    pipe,
+    unix,
+    quic,
+  ];
 }
 
 /// A value of [Network.networkType].
@@ -577,13 +670,56 @@ extension type const NetworkType(String value) implements String {}
 
 /// The values of [Network.networkType] defined by the semantic conventions.
 abstract final class NetworkTypeValues {
-  /// IPv4
+  /// IPv4 (EtherType 0x0800)
   static const ipv4 = NetworkType('ipv4');
 
-  /// IPv6
+  /// Address Resolution Protocol (ARP). EtherType 0x0806.
+  static const arp = NetworkType('arp');
+
+  /// Transparent Ethernet Bridging. EtherType 0x6558.
+  static const ethernet = NetworkType('ethernet');
+
+  /// IEEE 802.1Q Customer VLAN Tag (C-Tag). EtherType 0x8100.
+  static const vlan = NetworkType('vlan');
+
+  /// IPv6 (EtherType 0x86DD)
   static const ipv6 = NetworkType('ipv6');
+
+  /// IEEE 802.1ad / 802.1Q Service VLAN Tag (S-Tag). EtherType 0x88A8.
+  static const qinq = NetworkType('qinq');
+
+  /// IEEE 802.1AE MACsec. EtherType 0x88E5.
+  static const macsec = NetworkType('macsec');
+
+  /// Provider Backbone Bridging instance tag. EtherType 0x88E7.
+  static const pbb = NetworkType('pbb');
+
+  /// Multiple VLAN Registration Protocol (MVRP). EtherType 0x88F5.
+  static const mvrp = NetworkType('mvrp');
+
+  /// Fibre Channel over Ethernet (FCoE). EtherType 0x8906.
+  static const fcoe = NetworkType('fcoe');
+
+  /// RDMA over Converged Ethernet (RoCE). EtherType 0x8915.
+  static const roce = NetworkType('roce');
+
+  /// Loopback. EtherType 0x9000.
+  static const loopback = NetworkType('loopback');
 
   /// All values defined by the semantic conventions, without deprecated
   /// values. Custom values are not included.
-  static const values = <NetworkType>[ipv4, ipv6];
+  static const values = <NetworkType>[
+    ipv4,
+    arp,
+    ethernet,
+    vlan,
+    ipv6,
+    qinq,
+    macsec,
+    pbb,
+    mvrp,
+    fcoe,
+    roce,
+    loopback,
+  ];
 }

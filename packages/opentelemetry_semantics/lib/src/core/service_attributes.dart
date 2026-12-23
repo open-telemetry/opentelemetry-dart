@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Service<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The operational criticality of the service.
@@ -23,7 +23,7 @@ extension type const Service<T extends Object>._(String name)
   /// MAY use this attribute to optimize telemetry collection or improve user
   /// experience.
   ///
-  /// Stability: alpha
+  /// Stability: stable
   ///
   /// Values: [ServiceCriticalityValues].
   static const serviceCriticality = Service<ServiceCriticality>._(
@@ -111,7 +111,7 @@ extension type const Service<T extends Object>._(String name)
   /// the value MUST be set to `unknown_service`.
   /// The process executable name is the name of the process executable, the
   /// same value as described by the
-  /// [`process.executable.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/registry/attributes/process.md)
+  /// [`process.executable.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/registry/attributes/process.md)
   ///  resource attribute.
   ///
   /// Stability: stable
@@ -133,7 +133,7 @@ extension type const Service<T extends Object>._(String name)
 
   /// Logical name of the service on the other side of the connection. SHOULD
   /// be equal to the actual
-  /// [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#service)
+  /// [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#service)
   ///  resource attribute of the remote service if any.
   ///
   /// Stability: development
@@ -144,7 +144,7 @@ extension type const Service<T extends Object>._(String name)
 
   /// Logical namespace of the service on the other side of the connection.
   /// SHOULD be equal to the actual
-  /// [`service.namespace`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#service)
+  /// [`service.namespace`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#service)
   ///  resource attribute of the remote service if any.
   ///
   /// Stability: development

@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const K8s<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The name of the cluster.
@@ -244,6 +244,50 @@ extension type const K8s<T extends Object>._(String name)
   /// Stability: stable
   static const k8sDeploymentUid = K8s<String>._('k8s.deployment.uid');
 
+  /// The annotation placed on the HorizontalPodAutoscaler, the `<key>` being
+  /// the annotation name, the value being the annotation value, even if the
+  /// value is empty.
+  ///
+  /// Examples:
+  ///
+  /// - An annotation `kubectl.kubernetes.io/last-applied-configuration` with
+  ///   value
+  ///   `{"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler"}`
+  ///   SHOULD be recorded as
+  ///   the
+  ///   `k8s.hpa.annotation.kubectl.kubernetes.io/last-applied-configuration`
+  ///   attribute with the same value.
+  /// - An annotation `data` with empty string value SHOULD be recorded as
+  ///   the `k8s.hpa.annotation.data` attribute with value `""`.
+  ///
+  /// **Warning:** Annotation values are user-defined and may contain sensitive
+  /// (PII) data.
+  ///
+  /// Stability: development
+  ///
+  /// A template attribute: [key] completes the name,
+  /// `k8s.hpa.annotation.<key>`.
+  static K8s<String> k8sHpaAnnotation(String key) =>
+      K8s._('k8s.hpa.annotation.$key');
+
+  /// The label placed on the HorizontalPodAutoscaler, the `<key>` being the
+  /// label name, the value being the label value, even if the value is empty.
+  ///
+  /// Examples:
+  ///
+  /// - A label `team` with value `checkout` SHOULD be recorded as
+  ///   the `k8s.hpa.label.team` attribute with value `"checkout"`.
+  /// - A label `data` with empty string value SHOULD be recorded as
+  ///   the `k8s.hpa.label.data` attribute with value `""`.
+  ///
+  /// **Warning:** Label values are user-defined and may contain sensitive
+  /// (PII) data.
+  ///
+  /// Stability: development
+  ///
+  /// A template attribute: [key] completes the name, `k8s.hpa.label.<key>`.
+  static K8s<String> k8sHpaLabel(String key) => K8s._('k8s.hpa.label.$key');
+
   /// The type of metric source for the horizontal pod autoscaler.
   ///
   /// This attribute reflects the `type` field of spec.metrics[] in the HPA.
@@ -263,8 +307,8 @@ extension type const K8s<T extends Object>._(String name)
   /// spec.
   ///
   /// Stability: development
-  static const k8sHpaScaletargetrefApiVersion = K8s<String>._(
-    'k8s.hpa.scaletargetref.api_version',
+  static const k8sHpaScaleTargetRefApiVersion = K8s<String>._(
+    'k8s.hpa.scale_target_ref.api_version',
   );
 
   /// The kind of the target resource to scale for the HorizontalPodAutoscaler.
@@ -272,8 +316,8 @@ extension type const K8s<T extends Object>._(String name)
   /// This maps to the `kind` field in the `scaleTargetRef` of the HPA spec.
   ///
   /// Stability: development
-  static const k8sHpaScaletargetrefKind = K8s<String>._(
-    'k8s.hpa.scaletargetref.kind',
+  static const k8sHpaScaleTargetRefKind = K8s<String>._(
+    'k8s.hpa.scale_target_ref.kind',
   );
 
   /// The name of the target resource to scale for the HorizontalPodAutoscaler.
@@ -281,6 +325,30 @@ extension type const K8s<T extends Object>._(String name)
   /// This maps to the `name` field in the `scaleTargetRef` of the HPA spec.
   ///
   /// Stability: development
+  static const k8sHpaScaleTargetRefName = K8s<String>._(
+    'k8s.hpa.scale_target_ref.name',
+  );
+
+  /// Deprecated, use `k8s.hpa.scale_target_ref.api_version` instead.
+  ///
+  /// Stability: development
+  @Deprecated('Deprecated in the core semantic conventions registry.')
+  static const k8sHpaScaletargetrefApiVersion = K8s<String>._(
+    'k8s.hpa.scaletargetref.api_version',
+  );
+
+  /// Deprecated, use `k8s.hpa.scale_target_ref.kind` instead.
+  ///
+  /// Stability: development
+  @Deprecated('Deprecated in the core semantic conventions registry.')
+  static const k8sHpaScaletargetrefKind = K8s<String>._(
+    'k8s.hpa.scaletargetref.kind',
+  );
+
+  /// Deprecated, use `k8s.hpa.scale_target_ref.name` instead.
+  ///
+  /// Stability: development
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const k8sHpaScaletargetrefName = K8s<String>._(
     'k8s.hpa.scaletargetref.name',
   );
@@ -555,6 +623,24 @@ extension type const K8s<T extends Object>._(String name)
         'k8s.persistentvolume.status.phase',
       );
 
+  /// The type (volume source) of the PersistentVolume.
+  ///
+  /// This attribute aligns with the volume source field set in the
+  ///
+  /// [K8s PersistentVolumeSpec](https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-v1/#PersistentVolumeSpec)
+  /// .
+  ///
+  /// The set of possible values is not limited to those listed here.
+  /// When another volume source is used, the exact field name as reported by
+  /// the Kubernetes API SHOULD be used.
+  ///
+  /// Stability: development
+  ///
+  /// Values: [K8sPersistentvolumeTypeValues].
+  static const k8sPersistentvolumeType = K8s<K8sPersistentvolumeType>._(
+    'k8s.persistentvolume.type',
+  );
+
   /// The UID of the PersistentVolume.
   ///
   /// Stability: development
@@ -702,7 +788,7 @@ extension type const K8s<T extends Object>._(String name)
   /// Stability: development
   ///
   /// A template attribute: [key] completes the name, `k8s.pod.labels.<key>`.
-  @Deprecated('Replaced by `k8s.pod.label`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static K8s<String> k8sPodLabels(String key) => K8s._('k8s.pod.labels.$key');
 
   /// The name of the Pod.
@@ -748,6 +834,24 @@ extension type const K8s<T extends Object>._(String name)
   ///
   /// Stability: stable
   static const k8sPodUid = K8s<String>._('k8s.pod.uid');
+
+  /// The name of the K8s Pod volume.
+  ///
+  /// Stability: development
+  static const k8sPodVolumeName = K8s<String>._('k8s.pod.volume.name');
+
+  /// The type of the K8s Pod volume.
+  ///
+  /// The volume source declared in the Pod spec, e.g. `persistentVolumeClaim`
+  /// . The type of the backing
+  /// PersistentVolume is recorded in `k8s.persistentvolume.type`.
+  ///
+  /// Stability: development
+  ///
+  /// Values: [K8sPodVolumeTypeValues].
+  static const k8sPodVolumeType = K8s<K8sPodVolumeType>._(
+    'k8s.pod.volume.type',
+  );
 
   /// The annotation placed on the ReplicaSet, the `<key>` being the annotation
   /// name, the value being the annotation value, even if the value is empty.
@@ -1059,16 +1163,18 @@ extension type const K8s<T extends Object>._(String name)
   /// Stability: development
   static const k8sStorageclassName = K8s<String>._('k8s.storageclass.name');
 
-  /// The name of the K8s volume.
+  /// Deprecated, use `k8s.pod.volume.name` instead.
   ///
   /// Stability: development
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const k8sVolumeName = K8s<String>._('k8s.volume.name');
 
-  /// The type of the K8s volume.
+  /// Deprecated, use `k8s.pod.volume.type` instead.
   ///
   /// Stability: development
   ///
   /// Values: [K8sVolumeTypeValues].
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const k8sVolumeType = K8s<K8sVolumeType>._('k8s.volume.type');
 }
 
@@ -1343,6 +1449,54 @@ abstract final class K8sPersistentvolumeStatusPhaseValues {
   ];
 }
 
+/// A value of [K8s.k8sPersistentvolumeType].
+///
+/// The semantic conventions define the values in
+/// [K8sPersistentvolumeTypeValues]. Other values, such as
+/// `K8sPersistentvolumeType('custom')`, are allowed unless the attribute's
+/// documentation sets rules for them (for example, a fallback value to use
+/// instead).
+extension type const K8sPersistentvolumeType(String value) implements String {}
+
+/// The values of [K8s.k8sPersistentvolumeType] defined by the semantic
+/// conventions.
+abstract final class K8sPersistentvolumeTypeValues {
+  /// A [CSI](https://kubernetes.io/docs/concepts/storage/volumes/#csi) volume
+  static const csi = K8sPersistentvolumeType('csi');
+
+  /// A [local](https://kubernetes.io/docs/concepts/storage/volumes/#local)
+  /// volume
+  static const local = K8sPersistentvolumeType('local');
+
+  /// A
+  /// [hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath)
+  ///  volume
+  static const hostPath = K8sPersistentvolumeType('hostPath');
+
+  /// An [nfs](https://kubernetes.io/docs/concepts/storage/volumes/#nfs) volume
+  static const nfs = K8sPersistentvolumeType('nfs');
+
+  /// An [iscsi](https://kubernetes.io/docs/concepts/storage/volumes/#iscsi)
+  /// volume
+  static const iscsi = K8sPersistentvolumeType('iscsi');
+
+  /// A
+  /// [fibre channel](https://kubernetes.io/docs/concepts/storage/volumes/#fc)
+  /// volume
+  static const fc = K8sPersistentvolumeType('fc');
+
+  /// All values defined by the semantic conventions, without deprecated
+  /// values. Custom values are not included.
+  static const values = <K8sPersistentvolumeType>[
+    csi,
+    local,
+    hostPath,
+    nfs,
+    iscsi,
+    fc,
+  ];
+}
+
 /// A value of [K8s.k8sPersistentvolumeclaimStatusPhase].
 ///
 /// The semantic conventions define the values in
@@ -1460,6 +1614,60 @@ abstract final class K8sPodStatusReasonValues {
   ];
 }
 
+/// A value of [K8s.k8sPodVolumeType].
+///
+/// The semantic conventions define the values in [K8sPodVolumeTypeValues].
+/// Other values, such as `K8sPodVolumeType('custom')`, are allowed unless the
+/// attribute's documentation sets rules for them (for example, a fallback
+/// value to use instead).
+extension type const K8sPodVolumeType(String value) implements String {}
+
+/// The values of [K8s.k8sPodVolumeType] defined by the semantic conventions.
+abstract final class K8sPodVolumeTypeValues {
+  /// A
+  /// [persistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/volumes/#persistentvolumeclaim)
+  ///  volume
+  static const persistentVolumeClaim = K8sPodVolumeType(
+    'persistentVolumeClaim',
+  );
+
+  /// A
+  /// [configMap](https://kubernetes.io/docs/concepts/storage/volumes/#configmap)
+  ///  volume
+  static const configMap = K8sPodVolumeType('configMap');
+
+  /// A
+  /// [downwardAPI](https://kubernetes.io/docs/concepts/storage/volumes/#downwardapi)
+  ///  volume
+  static const downwardApi = K8sPodVolumeType('downwardAPI');
+
+  /// An
+  /// [emptyDir](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir)
+  ///  volume
+  static const emptyDir = K8sPodVolumeType('emptyDir');
+
+  /// A [secret](https://kubernetes.io/docs/concepts/storage/volumes/#secret)
+  /// volume
+  static const secret = K8sPodVolumeType('secret');
+
+  /// A [local](https://kubernetes.io/docs/concepts/storage/volumes/#local)
+  /// volume
+  @Deprecated(
+    '`local` is a PersistentVolume source, not a Pod volume source. Use `k8s.persistentvolume.type` with the value `local` instead.',
+  )
+  static const local = K8sPodVolumeType('local');
+
+  /// All values defined by the semantic conventions, without deprecated
+  /// values. Custom values are not included.
+  static const values = <K8sPodVolumeType>[
+    persistentVolumeClaim,
+    configMap,
+    downwardApi,
+    emptyDir,
+    secret,
+  ];
+}
+
 /// A value of [K8s.k8sServiceEndpointAddressType].
 ///
 /// The semantic conventions define the values in
@@ -1556,9 +1764,11 @@ abstract final class K8sServiceTypeValues {
 /// values, such as `K8sVolumeType('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const K8sVolumeType(String value) implements String {}
 
 /// The values of [K8s.k8sVolumeType] defined by the semantic conventions.
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class K8sVolumeTypeValues {
   /// A
   /// [persistentVolumeClaim](https://kubernetes.io/docs/concepts/storage/volumes/#persistentvolumeclaim)

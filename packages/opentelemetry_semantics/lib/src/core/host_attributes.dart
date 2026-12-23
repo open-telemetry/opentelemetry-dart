@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Host<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The CPU architecture the host system is running on.
@@ -98,7 +98,7 @@ extension type const Host<T extends Object>._(String name)
   /// The listed `cloud.provider`/`cloud.platform` values are for example only.
   /// Refer to the
   ///
-  /// [`cloud`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/registry/attributes/cloud.md)
+  /// [`cloud`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/registry/attributes/cloud.md)
   ///  attribute definitions for the relevant set of values.
   ///
   /// **Non-privileged Machine ID Lookup:** When collecting `host.id` for
@@ -161,7 +161,7 @@ extension type const Host<T extends Object>._(String name)
   static const hostImageName = Host<String>._('host.image.name');
 
   /// The version string of the VM image or host OS as defined in
-  /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#version-attributes)
+  /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#version-attributes)
   /// .
   ///
   /// Stability: development

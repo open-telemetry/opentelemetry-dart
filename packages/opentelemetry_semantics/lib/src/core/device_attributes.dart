@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Device<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A unique identifier representing the device
@@ -44,10 +44,13 @@ extension type const Device<T extends Object>._(String name)
   /// opt-in feature.
   ///
   /// See
-  /// [`app.installation.id`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/registry/attributes/app.md#app-installation-id)
+  /// [`app.installation.id`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/registry/attributes/app.md#app-installation-id)
   ///  for a more privacy-preserving alternative.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const deviceId = Device<String>._('device.id');
 
   /// The name of the device manufacturer
@@ -57,6 +60,9 @@ extension type const Device<T extends Object>._(String name)
   /// . iOS apps SHOULD hardcode the value `Apple`.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const deviceManufacturer = Device<String>._('device.manufacturer');
 
   /// The model identifier for the device
@@ -66,6 +72,9 @@ extension type const Device<T extends Object>._(String name)
   /// device.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const deviceModelIdentifier = Device<String>._(
     'device.model.identifier',
   );
@@ -76,5 +85,8 @@ extension type const Device<T extends Object>._(String name)
   /// device model rather than a machine-readable alternative.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const deviceModelName = Device<String>._('device.model.name');
 }

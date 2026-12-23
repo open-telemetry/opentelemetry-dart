@@ -13,18 +13,18 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Az<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `azure.resource_provider.namespace` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `azure.resource_provider.namespace`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const azNamespace = Az<String>._('az.namespace');
 
   /// Deprecated, use `azure.service.request.id` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `azure.service.request.id`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const azServiceRequestId = Az<String>._('az.service_request_id');
 }

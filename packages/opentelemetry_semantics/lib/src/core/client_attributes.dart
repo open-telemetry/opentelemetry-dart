@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Client<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Client address - domain name if available without reverse DNS lookup;
@@ -122,7 +122,7 @@ extension type const Client<T extends Object>._(String name)
   /// network interaction.
   ///
   /// SHOULD be equal to the actual
-  /// [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#service)
+  /// [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#service)
   ///  resource attribute of the logical client, if any. This identifies the
   /// client service whether the telemetry is recorded by the client, the
   /// server, or another observer.
@@ -134,7 +134,7 @@ extension type const Client<T extends Object>._(String name)
   /// connection-based network interaction.
   ///
   /// SHOULD be equal to the actual
-  /// [`service.namespace`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#service)
+  /// [`service.namespace`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#service)
   ///  resource attribute of the logical client, if any. This identifies the
   /// client service's namespace whether the telemetry is recorded by the
   /// client, the server, or another observer. Together with

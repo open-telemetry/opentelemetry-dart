@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Os<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Unique identifier for a particular build or compilation of the operating
@@ -41,7 +41,7 @@ extension type const Os<T extends Object>._(String name)
   static const osType = Os<OsType>._('os.type');
 
   /// The version string of the operating system as defined in
-  /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#version-attributes)
+  /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#version-attributes)
   /// .
   ///
   /// Stability: development
@@ -89,7 +89,7 @@ abstract final class OsTypeValues {
   static const solaris = OsType('solaris');
 
   /// Deprecated. Use `zos` instead.
-  @Deprecated('Replaced by `zos`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const zOs = OsType('z_os');
 
   /// IBM z/OS

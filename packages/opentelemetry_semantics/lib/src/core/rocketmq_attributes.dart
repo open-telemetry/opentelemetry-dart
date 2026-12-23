@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Rocketmq<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Model of message consumption. This only applies to consumer spans.
@@ -62,7 +62,9 @@ extension type const Rocketmq<T extends Object>._(String name)
   /// Stability: development
   static const rocketmqMessageTag = Rocketmq<String>._('rocketmq.message.tag');
 
-  /// Type of message.
+  /// The
+  /// [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155)
+  ///  as classified by RocketMQ.
   ///
   /// Stability: development
   ///
@@ -124,7 +126,20 @@ abstract final class RocketmqMessageTypeValues {
   /// Transaction message
   static const transaction = RocketmqMessageType('transaction');
 
+  /// Lite message
+  static const lite = RocketmqMessageType('lite');
+
+  /// Priority message
+  static const priority = RocketmqMessageType('priority');
+
   /// All values defined by the semantic conventions, without deprecated
   /// values. Custom values are not included.
-  static const values = <RocketmqMessageType>[normal, fifo, delay, transaction];
+  static const values = <RocketmqMessageType>[
+    normal,
+    fifo,
+    delay,
+    transaction,
+    lite,
+    priority,
+  ];
 }

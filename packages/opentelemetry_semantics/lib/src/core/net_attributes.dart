@@ -13,31 +13,31 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Net<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `network.local.address`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `network.local.address`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netHostIp = Net<String>._('net.host.ip');
 
   /// Deprecated, use `server.address`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `server.address`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netHostName = Net<String>._('net.host.name');
 
   /// Deprecated, use `server.port`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `server.port`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netHostPort = Net<int>._('net.host.port');
 
   /// Deprecated, use `network.peer.address`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `network.peer.address`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netPeerIp = Net<String>._('net.peer.ip');
 
   /// Deprecated, use `server.address` on client spans and `client.address` on
@@ -61,13 +61,13 @@ extension type const Net<T extends Object>._(String name)
   /// Deprecated, use `network.protocol.name`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `network.protocol.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netProtocolName = Net<String>._('net.protocol.name');
 
   /// Deprecated, use `network.protocol.version`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `network.protocol.version`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netProtocolVersion = Net<String>._('net.protocol.version');
 
   /// Deprecated, use `network.transport` and `network.type`.
@@ -81,19 +81,19 @@ extension type const Net<T extends Object>._(String name)
   /// Deprecated, use `network.local.address`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `network.local.address`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netSockHostAddr = Net<String>._('net.sock.host.addr');
 
   /// Deprecated, use `network.local.port`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `network.local.port`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netSockHostPort = Net<int>._('net.sock.host.port');
 
   /// Deprecated, use `network.peer.address`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `network.peer.address`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netSockPeerAddr = Net<String>._('net.sock.peer.addr');
 
   /// Deprecated, no replacement at this time.
@@ -105,7 +105,7 @@ extension type const Net<T extends Object>._(String name)
   /// Deprecated, use `network.peer.port`.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `network.peer.port`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netSockPeerPort = Net<int>._('net.sock.peer.port');
 
   /// Deprecated, use `network.transport`.
@@ -113,7 +113,7 @@ extension type const Net<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [NetTransportValues].
-  @Deprecated('Replaced by `network.transport`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const netTransport = Net<NetTransport>._('net.transport');
 }
 
@@ -149,11 +149,11 @@ abstract final class NetSockFamilyValues {
 /// values, such as `NetTransport('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Replaced by `network.transport`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const NetTransport(String value) implements String {}
 
 /// The values of [Net.netTransport] defined by the semantic conventions.
-@Deprecated('Replaced by `network.transport`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class NetTransportValues {
   /// `ip_tcp`
   static const ipTcp = NetTransport('ip_tcp');

@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Ios<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// This attribute represents the state of the application.
@@ -36,7 +36,7 @@ extension type const Ios<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [IosStateValues].
-  @Deprecated('Replaced by `ios.app.state`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const iosState = Ios<IosState>._('ios.state');
 }
 
@@ -87,11 +87,11 @@ abstract final class IosAppStateValues {
 /// values, such as `IosState('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
-@Deprecated('Replaced by `ios.app.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const IosState(String value) implements String {}
 
 /// The values of [Ios.iosState] defined by the semantic conventions.
-@Deprecated('Replaced by `ios.app.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class IosStateValues {
   /// The app has become `active`. Associated with UIKit notification
   /// `applicationDidBecomeActive`.

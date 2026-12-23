@@ -13,13 +13,16 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const App<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Unique identifier for a particular build or compilation of the
   /// application.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appBuildId = App<String>._('app.build_id');
 
   /// A unique identifier representing an instance of an end user facing app
@@ -34,6 +37,9 @@ extension type const App<T extends Object>._(String name)
   /// data from other sources as well as facilitate deduplication.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appCrashId = App<String>._('app.crash.id');
 
   /// A unique identifier representing the installation of an application on a
@@ -75,6 +81,9 @@ extension type const App<T extends Object>._(String name)
   /// .
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appInstallationId = App<String>._('app.installation.id');
 
   /// A number of frame renders that experienced jank.
@@ -83,26 +92,41 @@ extension type const App<T extends Object>._(String name)
   /// approximation.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appJankFrameCount = App<int>._('app.jank.frame_count');
 
   /// The time period, in seconds, for which this jank is being reported.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appJankPeriod = App<double>._('app.jank.period');
 
   /// The minimum rendering threshold for this jank, in seconds.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appJankThreshold = App<double>._('app.jank.threshold');
 
   /// The x (horizontal) coordinate of a screen coordinate, in screen pixels.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appScreenCoordinateX = App<int>._('app.screen.coordinate.x');
 
   /// The y (vertical) component of a screen coordinate, in screen pixels.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appScreenCoordinateY = App<int>._('app.screen.coordinate.y');
 
   /// An identifier that uniquely differentiates this screen from other screens
@@ -114,6 +138,9 @@ extension type const App<T extends Object>._(String name)
   /// display simultaneously (e.g., split view on tablets).
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appScreenId = App<String>._('app.screen.id');
 
   /// The name of an application screen.
@@ -124,6 +151,9 @@ extension type const App<T extends Object>._(String name)
   /// display simultaneously (e.g., split view on tablets).
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appScreenName = App<String>._('app.screen.name');
 
   /// An identifier that uniquely differentiates this widget from other widgets
@@ -133,6 +163,9 @@ extension type const App<T extends Object>._(String name)
   /// element.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appWidgetId = App<String>._('app.widget.id');
 
   /// The name of an application widget.
@@ -141,5 +174,8 @@ extension type const App<T extends Object>._(String name)
   /// element.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const appWidgetName = App<String>._('app.widget.name');
 }

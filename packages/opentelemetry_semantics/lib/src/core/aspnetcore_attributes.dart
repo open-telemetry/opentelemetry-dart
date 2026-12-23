@@ -13,9 +13,16 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Aspnetcore<T extends Object>._(String name)
     implements AttributeKey<T> {
+  /// A flag indicating whether the sign in is persistent.
+  ///
+  /// Stability: development
+  static const aspnetcoreAuthenticationIsPersistent = Aspnetcore<bool>._(
+    'aspnetcore.authentication.is_persistent',
+  );
+
   /// The result of the authentication operation.
   ///
   /// Stability: development
@@ -200,9 +207,10 @@ extension type const Aspnetcore<T extends Object>._(String name)
         'aspnetcore.routing.match_status',
       );
 
-  /// A flag indicating whether the sign in is persistent.
+  /// Deprecated, use `aspnetcore.authentication.is_persistent` instead.
   ///
   /// Stability: development
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const aspnetcoreSignInIsPersistent = Aspnetcore<bool>._(
     'aspnetcore.sign_in.is_persistent',
   );
@@ -550,8 +558,8 @@ abstract final class AspnetcoreIdentityUserUpdateTypeValues {
   /// Identity user updated.
   static const update = AspnetcoreIdentityUserUpdateType('update');
 
-  /// Identity username updated.
-  static const userName = AspnetcoreIdentityUserUpdateType('user_name');
+  /// Identity username set.
+  static const setUserName = AspnetcoreIdentityUserUpdateType('set_user_name');
 
   /// Identity user password added.
   static const addPassword = AspnetcoreIdentityUserUpdateType('add_password');
@@ -562,8 +570,8 @@ abstract final class AspnetcoreIdentityUserUpdateTypeValues {
   );
 
   /// Identity user security stamp updated.
-  static const securityStamp = AspnetcoreIdentityUserUpdateType(
-    'security_stamp',
+  static const updateSecurityStamp = AspnetcoreIdentityUserUpdateType(
+    'update_security_stamp',
   );
 
   /// Identity user password reset.
@@ -638,8 +646,10 @@ abstract final class AspnetcoreIdentityUserUpdateTypeValues {
     'set_lockout_end_date',
   );
 
-  /// Identity user access failure recorded.
-  static const accessFailed = AspnetcoreIdentityUserUpdateType('access_failed');
+  /// Identity user access failure count incremented.
+  static const incrementAccessFailed = AspnetcoreIdentityUserUpdateType(
+    'increment_access_failed',
+  );
 
   /// Identity user access failure count reset.
   static const resetAccessFailedCount = AspnetcoreIdentityUserUpdateType(
@@ -672,8 +682,10 @@ abstract final class AspnetcoreIdentityUserUpdateTypeValues {
     'redeem_two_factor_recovery_code',
   );
 
-  /// Identity user passkey set.
-  static const setPasskey = AspnetcoreIdentityUserUpdateType('set_passkey');
+  /// Identity user passkey added or updated.
+  static const addOrUpdatePasskey = AspnetcoreIdentityUserUpdateType(
+    'add_or_update_passkey',
+  );
 
   /// Identity user passkey removed.
   static const removePasskey = AspnetcoreIdentityUserUpdateType(
@@ -687,10 +699,10 @@ abstract final class AspnetcoreIdentityUserUpdateTypeValues {
   /// values. Custom values are not included.
   static const values = <AspnetcoreIdentityUserUpdateType>[
     update,
-    userName,
+    setUserName,
     addPassword,
     changePassword,
-    securityStamp,
+    updateSecurityStamp,
     resetPassword,
     removeLogin,
     addLogin,
@@ -709,14 +721,14 @@ abstract final class AspnetcoreIdentityUserUpdateTypeValues {
     setTwoFactorEnabled,
     setLockoutEnabled,
     setLockoutEndDate,
-    accessFailed,
+    incrementAccessFailed,
     resetAccessFailedCount,
     setAuthenticationToken,
     removeAuthenticationToken,
     resetAuthenticatorKey,
     generateNewTwoFactorRecoveryCodes,
     redeemTwoFactorRecoveryCode,
-    setPasskey,
+    addOrUpdatePasskey,
     removePasskey,
     other,
   ];

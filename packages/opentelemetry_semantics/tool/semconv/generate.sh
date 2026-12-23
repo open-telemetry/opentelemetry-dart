@@ -22,18 +22,16 @@ set -euo pipefail
 # --- Pins -------------------------------------------------------------------
 
 # Weaver, pinned by digest: a tag can be moved to another image, a digest cannot.
-WEAVER_IMAGE="otel/weaver:v0.28.0@sha256:5857bb81d8cc7ed608cdcae37c4b459eb020f21dd4acade35f7933cd6762fbcc"
+WEAVER_IMAGE="otel/weaver:v0.30.0@sha256:1a9837faa7794f8a69f2bfe1f79be5cf5bd0055a07d4b38b8b4ec4cb961070e2"
 
 # Core registry.
 CORE_REPO="https://github.com/open-telemetry/semantic-conventions"
-CORE_REF="v1.45.0"
+CORE_REF="v1.46.0"
 
-# Client registry, pinned to a main commit instead of a release tag. The only
-# release, v0.1.0-dev, depends on an unreleased core commit; main depends on
-# core v1.45.0, the same core we generate above. Switch to a tag once the
-# client registry releases one that depends on a core release.
+# Client registry. Attributes move from core to this registry, so keep the two
+# versions in step: v0.2.0-dev depends on a core commit that is in v1.46.0.
 CLIENT_REPO="https://github.com/open-telemetry/semantic-conventions-client-side"
-CLIENT_REF="e04c139e3b093c37496e8a820f3a2eb514c87ce5"
+CLIENT_REF="v0.2.0-dev"
 
 # --- Setup ------------------------------------------------------------------
 

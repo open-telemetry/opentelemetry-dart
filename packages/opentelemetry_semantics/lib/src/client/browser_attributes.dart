@@ -13,9 +13,18 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/client-side-dev/0.1.0-dev`
+/// Schema URL: `https://opentelemetry.io/schemas/client-side-dev/0.2.0-dev`
 extension type const BrowserClient<T extends Object>._(String name)
     implements AttributeKey<T> {
+  /// Array of brand name and version separated by a space.
+  ///
+  /// This value is intended to be taken from the
+  /// [UA client hints API](https://wicg.github.io/ua-client-hints/#interface)
+  /// (`navigator.userAgentData.brands`).
+  ///
+  /// Stability: development
+  static const browserBrands = BrowserClient<List<String>>._('browser.brands');
+
   /// The console method that was called.
   ///
   /// Stability: development
@@ -23,6 +32,32 @@ extension type const BrowserClient<T extends Object>._(String name)
   /// Values: [BrowserClientConsoleMethodValues].
   static const browserConsoleMethod =
       BrowserClient<BrowserClientConsoleMethod>._('browser.console.method');
+
+  /// Absolute URL of the current browser document according to
+  /// [RFC3986](https://www.rfc-editor.org/rfc/rfc3986).
+  ///
+  /// Stability: development
+  static const browserDocumentUrlFull = BrowserClient<String>._(
+    'browser.document.url.full',
+  );
+
+  /// Preferred language of the user using the browser.
+  ///
+  /// This value is intended to be taken from the Navigator API
+  /// `navigator.language`.
+  ///
+  /// Stability: development
+  static const browserLanguage = BrowserClient<String>._('browser.language');
+
+  /// A boolean that is true if the browser is running on a mobile device.
+  ///
+  /// This value is intended to be taken from the
+  /// [UA client hints API](https://wicg.github.io/ua-client-hints/#interface)
+  /// (`navigator.userAgentData.mobile`). If unavailable, this attribute SHOULD
+  /// be left unset.
+  ///
+  /// Stability: development
+  static const browserMobile = BrowserClient<bool>._('browser.mobile');
 
   /// Whether the navigation added or changed the fragment of the URL.
   ///
@@ -152,6 +187,28 @@ extension type const BrowserClient<T extends Object>._(String name)
   /// Stability: development
   static const browserNavigationTimingUnloadEventStart =
       BrowserClient<double>._('browser.navigation_timing.unload_event_start');
+
+  /// The platform on which the browser is running.
+  ///
+  /// This value is intended to be taken from the
+  /// [UA client hints API](https://wicg.github.io/ua-client-hints/#interface)
+  /// (`navigator.userAgentData.platform`). If unavailable, the legacy
+  /// `navigator.platform` API SHOULD NOT be used instead and this attribute
+  /// SHOULD be left unset in order for the values to be consistent.
+  ///
+  /// The list of possible values is defined in the
+  ///
+  /// [W3C User-Agent Client Hints specification](https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform)
+  /// .
+  /// Note that some (but not all) of these values can overlap with values
+  /// in the
+  /// [`os.type` and `os.name` attributes](https://opentelemetry.io/docs/specs/semconv/registry/attributes/os/)
+  /// .
+  /// However, for consistency, the values in the `browser.platform` attribute
+  /// should capture the exact value that the user agent provides.
+  ///
+  /// Stability: development
+  static const browserPlatform = BrowserClient<String>._('browser.platform');
 
   /// Time, in milliseconds relative to the time origin of the document,
   /// immediately after the browser finishes establishing the connection to the
@@ -329,13 +386,71 @@ extension type const BrowserClient<T extends Object>._(String name)
   );
 
   /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately before the request is dispatched to a service worker.
+  /// immediately before starting the service worker, or dispatching the fetch
+  /// event if it is already running.
   ///
-  /// Zero if the request is not intercepted by a service worker.
+  /// Corresponds to
+  /// [`PerformanceResourceTiming.workerStart`](https://www.w3.org/TR/resource-timing/#dom-performanceresourcetiming-workerstart)
+  /// . This timestamp includes service worker startup time when the worker is
+  /// not already running. Zero if the request is not intercepted by a service
+  /// worker, or if the timing-allow checks fail.
   ///
   /// Stability: development
   static const browserResourceTimingWorkerStart = BrowserClient<double>._(
     'browser.resource_timing.worker_start',
+  );
+
+  /// The delta between the current value and the last-reported value. See
+  /// [delta](https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes)
+  /// .
+  ///
+  /// Stability: development
+  static const browserWebVitalDelta = BrowserClient<double>._(
+    'browser.web_vital.delta',
+  );
+
+  /// A unique ID representing this particular metric instance.
+  ///
+  /// Stability: development
+  static const browserWebVitalId = BrowserClient<String>._(
+    'browser.web_vital.id',
+  );
+
+  /// Name of the web vital.
+  ///
+  /// Stability: development
+  ///
+  /// Values: [BrowserClientWebVitalNameValues].
+  static const browserWebVitalName = BrowserClient<BrowserClientWebVitalName>._(
+    'browser.web_vital.name',
+  );
+
+  /// The type of navigation, as reported by the
+  /// [Navigation Timing API](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type)
+  /// , with additional values reported by the web-vitals library.
+  ///
+  /// Stability: development
+  ///
+  /// Values: [BrowserClientWebVitalNavigationTypeValues].
+  static const browserWebVitalNavigationType =
+      BrowserClient<BrowserClientWebVitalNavigationType>._(
+        'browser.web_vital.navigation_type',
+      );
+
+  /// The rating of the web vital value against the "good", "needs
+  /// improvement", and "poor" thresholds defined for the metric.
+  ///
+  /// Stability: development
+  ///
+  /// Values: [BrowserClientWebVitalRatingValues].
+  static const browserWebVitalRating =
+      BrowserClient<BrowserClientWebVitalRating>._('browser.web_vital.rating');
+
+  /// Value of the web vital.
+  ///
+  /// Stability: development
+  static const browserWebVitalValue = BrowserClient<double>._(
+    'browser.web_vital.value',
   );
 }
 
@@ -478,5 +593,126 @@ abstract final class BrowserClientResourceTimingRenderBlockingStatusValues {
   static const values = <BrowserClientResourceTimingRenderBlockingStatus>[
     blocking,
     nonBlocking,
+  ];
+}
+
+/// A value of [BrowserClient.browserWebVitalName].
+///
+/// The semantic conventions define the values in
+/// [BrowserClientWebVitalNameValues]. Other values, such as
+/// `BrowserClientWebVitalName('custom')`, are allowed unless the attribute's
+/// documentation sets rules for them (for example, a fallback value to use
+/// instead).
+extension type const BrowserClientWebVitalName(String value)
+    implements String {}
+
+/// The values of [BrowserClient.browserWebVitalName] defined by the semantic
+/// conventions.
+abstract final class BrowserClientWebVitalNameValues {
+  /// Cumulative Layout Shift. See [cls](https://web.dev/articles/cls).
+  static const cls = BrowserClientWebVitalName('cls');
+
+  /// Largest Contentful Paint. See [lcp](https://web.dev/articles/lcp).
+  static const lcp = BrowserClientWebVitalName('lcp');
+
+  /// First Contentful Paint. See [fcp](https://web.dev/articles/fcp).
+  static const fcp = BrowserClientWebVitalName('fcp');
+
+  /// Interaction to Next Paint. See [inp](https://web.dev/articles/inp).
+  static const inp = BrowserClientWebVitalName('inp');
+
+  /// Time to First Byte. See [ttfb](https://web.dev/articles/ttfb).
+  static const ttfb = BrowserClientWebVitalName('ttfb');
+
+  /// First Input Delay. See [fid](https://web.dev/articles/fid).
+  @Deprecated(
+    'Replaced by Interaction to Next Paint (`inp`), which became a Core Web Vital in March 2024. See [inp](https://web.dev/articles/inp).',
+  )
+  static const fid = BrowserClientWebVitalName('fid');
+
+  /// All values defined by the semantic conventions, without deprecated
+  /// values. Custom values are not included.
+  static const values = <BrowserClientWebVitalName>[cls, lcp, fcp, inp, ttfb];
+}
+
+/// A value of [BrowserClient.browserWebVitalNavigationType].
+///
+/// The semantic conventions define the values in
+/// [BrowserClientWebVitalNavigationTypeValues]. Other values, such as
+/// `BrowserClientWebVitalNavigationType('custom')`, are allowed unless the
+/// attribute's documentation sets rules for them (for example, a fallback
+/// value to use instead).
+extension type const BrowserClientWebVitalNavigationType(String value)
+    implements String {}
+
+/// The values of [BrowserClient.browserWebVitalNavigationType] defined by the
+/// semantic conventions.
+abstract final class BrowserClientWebVitalNavigationTypeValues {
+  /// Navigation started by clicking a link, entering a URL, form submission,
+  /// or a script operation.
+  static const navigate = BrowserClientWebVitalNavigationType('navigate');
+
+  /// Navigation through a reload operation or a `Location.reload()` call.
+  static const reload = BrowserClientWebVitalNavigationType('reload');
+
+  /// Navigation through the browser's history traversal (e.g. back/forward
+  /// buttons).
+  static const backForward = BrowserClientWebVitalNavigationType(
+    'back-forward',
+  );
+
+  /// Navigation restoring a page from the back/forward cache (bfcache).
+  static const backForwardCache = BrowserClientWebVitalNavigationType(
+    'back-forward-cache',
+  );
+
+  /// Navigation to a page that was prerendered.
+  static const prerender = BrowserClientWebVitalNavigationType('prerender');
+
+  /// Navigation restoring a page that was previously discarded by the browser.
+  static const restore = BrowserClientWebVitalNavigationType('restore');
+
+  /// All values defined by the semantic conventions, without deprecated
+  /// values. Custom values are not included.
+  static const values = <BrowserClientWebVitalNavigationType>[
+    navigate,
+    reload,
+    backForward,
+    backForwardCache,
+    prerender,
+    restore,
+  ];
+}
+
+/// A value of [BrowserClient.browserWebVitalRating].
+///
+/// The semantic conventions define the values in
+/// [BrowserClientWebVitalRatingValues]. Other values, such as
+/// `BrowserClientWebVitalRating('custom')`, are allowed unless the attribute's
+/// documentation sets rules for them (for example, a fallback value to use
+/// instead).
+extension type const BrowserClientWebVitalRating(String value)
+    implements String {}
+
+/// The values of [BrowserClient.browserWebVitalRating] defined by the semantic
+/// conventions.
+abstract final class BrowserClientWebVitalRatingValues {
+  /// The metric value is within the "good" threshold.
+  static const good = BrowserClientWebVitalRating('good');
+
+  /// The metric value is within the "needs improvement" threshold.
+  static const needsImprovement = BrowserClientWebVitalRating(
+    'needs-improvement',
+  );
+
+  /// The metric value is within the "poor" threshold.
+  static const poor = BrowserClientWebVitalRating('poor');
+
+  /// All values defined by the semantic conventions, without deprecated
+  /// values. Custom values are not included.
+  static const values = <BrowserClientWebVitalRating>[
+    good,
+    needsImprovement,
+    poor,
   ];
 }

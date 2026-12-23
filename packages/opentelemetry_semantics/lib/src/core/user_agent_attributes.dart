@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const UserAgent<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Name of the user-agent extracted from original. Usually refers to the
@@ -44,7 +44,7 @@ extension type const UserAgent<T extends Object>._(String name)
   static const userAgentOsName = UserAgent<String>._('user_agent.os.name');
 
   /// The version string of the operating system as defined in
-  /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/resource/README.md#version-attributes)
+  /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#version-attributes)
   /// .
   ///
   /// For mapping user agent strings to OS versions, libraries such as

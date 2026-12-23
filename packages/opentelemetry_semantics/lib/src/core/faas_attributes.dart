@@ -13,13 +13,14 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Faas<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// A boolean that is true if the serverless function is executed for the
-  /// first time (aka cold-start).
+  /// Whether this invocation is the first execution of the function in a
+  /// fresh/new instance (aka cold start).
   ///
   /// Stability: development
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const faasColdstart = Faas<bool>._('faas.coldstart');
 
   /// A string containing the schedule period as
@@ -66,7 +67,24 @@ extension type const Faas<T extends Object>._(String name)
   /// - **AWS Lambda:** Use the (full) log stream name.
   ///
   /// Stability: development
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const faasInstance = Faas<String>._('faas.instance');
+
+  /// The execution environment ID as a string, that will be potentially reused
+  /// for other invocations to the same function/function version.
+  ///
+  /// - **AWS Lambda:** Use the (full) log stream name.
+  ///
+  /// Stability: development
+  static const faasInstanceId = Faas<String>._('faas.instance.id');
+
+  /// Whether this invocation is the first execution of the function in a
+  /// fresh/new instance (aka cold start).
+  ///
+  /// Stability: development
+  static const faasInvocationColdStart = Faas<bool>._(
+    'faas.invocation.cold_start',
+  );
 
   /// The invocation ID of the current function invocation.
   ///
@@ -127,7 +145,7 @@ extension type const Faas<T extends Object>._(String name)
   /// platform and is usually different from the name of the callback
   /// function (which may be stored in the
   ///
-  /// [`code.namespace`/`code.function.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/general/attributes.md#source-code-attributes)
+  /// [`code.namespace`/`code.function.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/general/attributes.md#source-code-attributes)
   /// span attributes).
   ///
   /// For some cloud providers, the above definition is ambiguous. The
@@ -150,7 +168,7 @@ extension type const Faas<T extends Object>._(String name)
   /// expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
   ///
   /// Stability: development
-  @Deprecated('Replaced by `faas.invocation.start_time`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const faasTime = Faas<String>._('faas.time');
 
   /// Type of the trigger which caused this function invocation.

@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Cpu<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The identifier of a logical execution target (CPU) as seen by the
@@ -67,7 +67,7 @@ abstract final class CpuModeValues {
   static const steal = CpuMode('steal');
 
   /// Deprecated. Use `system` instead.
-  @Deprecated('Replaced by `system`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const kernel = CpuMode('kernel');
 
   /// All values defined by the semantic conventions, without deprecated

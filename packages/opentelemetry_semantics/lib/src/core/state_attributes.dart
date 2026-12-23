@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const StateAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `db.client.connection.state` instead.
@@ -21,7 +21,7 @@ extension type const StateAttributes<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [StateDeprecatedValues].
-  @Deprecated('Replaced by `db.client.connection.state`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const state = StateAttributes<StateDeprecated>._('state');
 }
 
@@ -31,11 +31,11 @@ extension type const StateAttributes<T extends Object>._(String name)
 /// Other values, such as `StateDeprecated('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
-@Deprecated('Replaced by `db.client.connection.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 extension type const StateDeprecated(String value) implements String {}
 
 /// The values of [StateAttributes.state] defined by the semantic conventions.
-@Deprecated('Replaced by `db.client.connection.state`.')
+@Deprecated('Deprecated in the core semantic conventions registry.')
 abstract final class StateDeprecatedValues {
   /// `idle`
   static const idle = StateDeprecated('idle');

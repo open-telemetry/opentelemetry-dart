@@ -13,13 +13,13 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Deployment<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Deprecated, use `deployment.environment.name` instead.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `deployment.environment.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const deploymentEnvironment = Deployment<String>._(
     'deployment.environment',
   );

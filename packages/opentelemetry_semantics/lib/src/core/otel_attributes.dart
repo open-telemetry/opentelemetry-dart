@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Otel<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A name uniquely identifying the instance of the OpenTelemetry component
@@ -73,13 +73,13 @@ extension type const Otel<T extends Object>._(String name)
   /// Deprecated. Use the `otel.scope.name` attribute
   ///
   /// Stability: development
-  @Deprecated('Replaced by `otel.scope.name`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const otelLibraryName = Otel<String>._('otel.library.name');
 
   /// Deprecated. Use the `otel.scope.version` attribute.
   ///
   /// Stability: development
-  @Deprecated('Replaced by `otel.scope.version`.')
+  @Deprecated('Deprecated in the core semantic conventions registry.')
   static const otelLibraryVersion = Otel<String>._('otel.library.version');
 
   /// The name of the instrumentation scope - (`InstrumentationScope.Name` in

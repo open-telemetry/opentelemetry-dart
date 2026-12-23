@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Geo<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Two-letter code representing continent’s name.
@@ -28,6 +28,21 @@ extension type const Geo<T extends Object>._(String name)
   ///
   /// Stability: development
   static const geoCountryIsoCode = Geo<String>._('geo.country.iso_code');
+
+  /// The identifier assigned by the [GeoNames](https://www.geonames.org/)
+  /// database to the geographic feature associated with the location.
+  ///
+  /// The value is the integer record identifier from the
+  /// [GeoNames database](https://download.geonames.org/export/dump/readme.txt)
+  /// .
+  /// If the identifier is unknown, the attribute SHOULD NOT be set.
+  /// The identifier describes a geographic feature, such as a city, region, or
+  /// country,
+  /// and does not establish the exact physical location of a device or IP
+  /// address.
+  ///
+  /// Stability: development
+  static const geoGeonameId = Geo<int>._('geo.geoname.id');
 
   /// Locality name. Represents the name of a city, town, village, or similar
   /// populated place.

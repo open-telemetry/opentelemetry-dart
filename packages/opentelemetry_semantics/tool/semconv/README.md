@@ -16,9 +16,10 @@ runs the check.
 
 ## Updating a registry or Weaver
 
-The Weaver image (pinned by digest), the core registry version and the
-client registry commit are pinned at the top of `generate.sh`. Change a pin,
-run `generate.sh`, and commit the result.
+The Weaver image (pinned by digest) and the core and client registry versions
+are pinned at the top of `generate.sh`. Change a pin, run `generate.sh`, and
+commit the result. Attributes move from core to the client registry, so check
+that the client version matches the core version.
 
 Keys and values that the registry marks `code_generation.exclude` are not
 generated. The registry uses this for deprecated ids whose generated names

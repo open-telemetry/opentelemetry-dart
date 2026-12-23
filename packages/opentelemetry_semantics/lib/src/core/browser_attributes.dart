@@ -13,7 +13,7 @@ import '../attribute_key.dart';
 /// name, a plain `String`. For keys outside the conventions, use
 /// [AttributeKey].
 ///
-/// Schema URL: `https://opentelemetry.io/schemas/1.45.0`
+/// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Browser<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Array of brand name and version separated by a space
@@ -23,12 +23,18 @@ extension type const Browser<T extends Object>._(String name)
   /// (`navigator.userAgentData.brands`).
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserBrands = Browser<List<String>>._('browser.brands');
 
   /// Absolute URL of the current browser document according to
   /// [RFC3986](https://www.rfc-editor.org/rfc/rfc3986).
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserDocumentUrlFull = Browser<String>._(
     'browser.document.url.full',
   );
@@ -39,6 +45,9 @@ extension type const Browser<T extends Object>._(String name)
   /// `navigator.language`.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserLanguage = Browser<String>._('browser.language');
 
   /// A boolean that is true if the browser is running on a mobile device
@@ -49,6 +58,9 @@ extension type const Browser<T extends Object>._(String name)
   /// be left unset.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserMobile = Browser<bool>._('browser.mobile');
 
   /// The platform on which the browser is running
@@ -62,11 +74,14 @@ extension type const Browser<T extends Object>._(String name)
   /// [W3C User-Agent Client Hints specification](https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform)
   /// . Note that some (but not all) of these values can overlap with values in
   /// the
-  /// [`os.type` and `os.name` attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/registry/attributes/os.md)
+  /// [`os.type` and `os.name` attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/registry/attributes/os.md)
   /// . However, for consistency, the values in the `browser.platform`
   /// attribute should capture the exact value that the user agent provides.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserPlatform = Browser<String>._('browser.platform');
 
   /// The delta between the current value and the last-reported value. See
@@ -74,6 +89,9 @@ extension type const Browser<T extends Object>._(String name)
   /// .
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserWebVitalDelta = Browser<double>._(
     'browser.web_vital.delta',
   );
@@ -81,6 +99,9 @@ extension type const Browser<T extends Object>._(String name)
   /// A unique ID representing this particular metric instance.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserWebVitalId = Browser<String>._('browser.web_vital.id');
 
   /// Name of the web vital.
@@ -88,6 +109,9 @@ extension type const Browser<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [BrowserWebVitalNameValues].
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserWebVitalName = Browser<BrowserWebVitalName>._(
     'browser.web_vital.name',
   );
@@ -99,6 +123,9 @@ extension type const Browser<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [BrowserWebVitalNavigationTypeValues].
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserWebVitalNavigationType =
       Browser<BrowserWebVitalNavigationType>._(
         'browser.web_vital.navigation_type',
@@ -110,6 +137,9 @@ extension type const Browser<T extends Object>._(String name)
   /// Stability: development
   ///
   /// Values: [BrowserWebVitalRatingValues].
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserWebVitalRating = Browser<BrowserWebVitalRating>._(
     'browser.web_vital.rating',
   );
@@ -117,6 +147,9 @@ extension type const Browser<T extends Object>._(String name)
   /// Value of the web vital.
   ///
   /// Stability: development
+  @Deprecated(
+    'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+  )
   static const browserWebVitalValue = Browser<double>._(
     'browser.web_vital.value',
   );
@@ -128,10 +161,16 @@ extension type const Browser<T extends Object>._(String name)
 /// Other values, such as `BrowserWebVitalName('custom')`, are allowed unless
 /// the attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
+@Deprecated(
+  'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+)
 extension type const BrowserWebVitalName(String value) implements String {}
 
 /// The values of [Browser.browserWebVitalName] defined by the semantic
 /// conventions.
+@Deprecated(
+  'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+)
 abstract final class BrowserWebVitalNameValues {
   /// Cumulative Layout Shift. See [cls](https://web.dev/articles/cls).
   static const cls = BrowserWebVitalName('cls');
@@ -166,11 +205,17 @@ abstract final class BrowserWebVitalNameValues {
 /// `BrowserWebVitalNavigationType('custom')`, are allowed unless the
 /// attribute's documentation sets rules for them (for example, a fallback
 /// value to use instead).
+@Deprecated(
+  'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+)
 extension type const BrowserWebVitalNavigationType(String value)
     implements String {}
 
 /// The values of [Browser.browserWebVitalNavigationType] defined by the
 /// semantic conventions.
+@Deprecated(
+  'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+)
 abstract final class BrowserWebVitalNavigationTypeValues {
   /// Navigation started by clicking a link, entering a URL, form submission,
   /// or a script operation.
@@ -213,10 +258,16 @@ abstract final class BrowserWebVitalNavigationTypeValues {
 /// `BrowserWebVitalRating('custom')`, are allowed unless the attribute's
 /// documentation sets rules for them (for example, a fallback value to use
 /// instead).
+@Deprecated(
+  'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+)
 extension type const BrowserWebVitalRating(String value) implements String {}
 
 /// The values of [Browser.browserWebVitalRating] defined by the semantic
 /// conventions.
+@Deprecated(
+  'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
+)
 abstract final class BrowserWebVitalRatingValues {
   /// The metric value is within the "good" threshold.
   static const good = BrowserWebVitalRating('good');
