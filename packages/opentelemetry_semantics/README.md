@@ -45,8 +45,8 @@ import 'package:opentelemetry_semantics/client.dart';
 ```
 
 Client type names have `Client` after the root namespace, such as
-`BrowserClient` (next to the core `Browser`) and
-`BrowserClientNavigationType`.
+`BrowserClient` and `BrowserClientNavigationType`. Some namespaces exist in
+both registries, so this avoids name clashes when you import both libraries.
 
 Deprecated keys and values are generated with `@Deprecated` and the
 replacement from the registry, except those the registry excludes from code
