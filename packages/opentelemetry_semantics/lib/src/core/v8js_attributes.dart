@@ -101,6 +101,8 @@ abstract final class V8jsHeapSpaceNameValues {
 
   /// Map memory space.
   ///
+  /// Only reported by Node.js <= 19; V8 merged the map space into the old space in V8 11.x.
+  ///
   /// Stability: development
   static const mapSpace = V8jsHeapSpaceName('map_space');
 
@@ -207,6 +209,8 @@ abstract final class V8jsResourceTypeValues {
   static const tcpsocketwrap = V8jsResourceType('TCPSocketWrap');
 
   /// Deprecated. Use `TCPSocketWrap` instead.
+  ///
+  /// `process.getActiveResourcesInfo()` has never returned this value: for active TCP connections it reports `TCPSocketWrap`.
   ///
   /// Stability: development
   @Deprecated('Replaced by `tcpsocketwrap`.')

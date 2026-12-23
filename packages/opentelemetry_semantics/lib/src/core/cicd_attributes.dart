@@ -316,6 +316,8 @@ extension type const CicdWorkerState(String value) implements String {}
 abstract final class CicdWorkerStateValues {
   /// The worker is not performing work for the CI/CD system. It is available to the CI/CD system to perform work on (online / idle).
   ///
+  /// Pipelines might have conditions on which workers they are able to run so not every worker might be available to every pipeline.
+  ///
   /// Stability: release_candidate
   static const available = CicdWorkerState('available');
 

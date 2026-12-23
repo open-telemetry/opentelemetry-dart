@@ -226,6 +226,7 @@ templates:
                           | . + {
                               name: ($n + (if ($escaped_value_names | index($n)) != null then "$" else "" end)),
                               brief: (.brief | docs),
+                              note: (.note | docs),
                               deprecated: (if .deprecated then .deprecated | .note |= docs else null end),
                             })),
                       }

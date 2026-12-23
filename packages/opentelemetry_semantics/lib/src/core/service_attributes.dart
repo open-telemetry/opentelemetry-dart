@@ -125,20 +125,28 @@ extension type const ServiceCriticality(String value) implements String {}
 abstract final class ServiceCriticalityValues {
   /// Service is business-critical; downtime directly impacts revenue, user experience, or core functionality.
   ///
+  /// Examples include payment processing, authentication, and primary user-facing APIs.
+  ///
   /// Stability: stable
   static const critical = ServiceCriticality('critical');
 
   /// Service is important but has degradation tolerance or fallback mechanisms.
+  ///
+  /// Examples include shopping cart, search, and recommendation engines.
   ///
   /// Stability: stable
   static const high = ServiceCriticality('high');
 
   /// Service provides supplementary functionality; degradation has limited user impact.
   ///
+  /// Examples include analytics, reporting, and non-essential integrations.
+  ///
   /// Stability: stable
   static const medium = ServiceCriticality('medium');
 
   /// Service is non-essential to core operations; used for background tasks or internal tools.
+  ///
+  /// Examples include batch processors, cleanup jobs, and internal dashboards.
   ///
   /// Stability: stable
   static const low = ServiceCriticality('low');

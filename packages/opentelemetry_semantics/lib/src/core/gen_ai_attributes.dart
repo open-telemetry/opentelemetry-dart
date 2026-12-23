@@ -910,15 +910,21 @@ abstract final class GenAiProviderNameValues {
 
   /// Any Google generative AI endpoint
   ///
+  /// May be used when specific backend is unknown.
+  ///
   /// Stability: development
   static const gcpGenAi = GenAiProviderName('gcp.gen_ai');
 
   /// [Vertex AI](https://cloud.google.com/vertex-ai)
   ///
+  /// Used when accessing the 'aiplatform.googleapis.com' endpoint.
+  ///
   /// Stability: development
   static const gcpVertexAi = GenAiProviderName('gcp.vertex_ai');
 
   /// [Gemini](https://cloud.google.com/products/gemini)
+  ///
+  /// Used when accessing the 'generativelanguage.googleapis.com' endpoint. Also known as the AI Studio API.
   ///
   /// Stability: development
   static const gcpGemini = GenAiProviderName('gcp.gemini');
@@ -1019,15 +1025,21 @@ abstract final class GenAiSystemValues {
 
   /// Any Google generative AI endpoint
   ///
+  /// May be used when specific backend is unknown. May use common attributes prefixed with 'gcp.gen_ai.'.
+  ///
   /// Stability: development
   static const gcpGenAi = GenAiSystem('gcp.gen_ai');
 
   /// Vertex AI
   ///
+  /// This refers to the 'aiplatform.googleapis.com' endpoint. May use common attributes prefixed with 'gcp.gen_ai.'.
+  ///
   /// Stability: development
   static const gcpVertexAi = GenAiSystem('gcp.vertex_ai');
 
   /// Gemini
+  ///
+  /// This refers to the 'generativelanguage.googleapis.com' endpoint. Also known as the AI Studio API. May use common attributes prefixed with 'gcp.gen_ai.'.
   ///
   /// Stability: development
   static const gcpGemini = GenAiSystem('gcp.gemini');

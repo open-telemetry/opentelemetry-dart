@@ -86,6 +86,8 @@ extension type const GoMemoryType(String value) implements String {}
 abstract final class GoMemoryTypeValues {
   /// Memory allocated from the heap that is reserved for stack space, whether or not it is currently in-use.
   ///
+  /// Computed from `/memory/classes/heap/stacks:bytes`.
+  ///
   /// Stability: development
   static const stack = GoMemoryType('stack');
 

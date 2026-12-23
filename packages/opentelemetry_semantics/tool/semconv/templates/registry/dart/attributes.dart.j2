@@ -98,6 +98,10 @@ abstract final class {{ attribute.values_class }} {
 {% set text %}
 {{ member.brief or ("`" ~ member.value ~ "`") }}
 
+{% if member.note %}
+{{ member.note }}
+
+{% endif %}
 Stability: {{ member.stability }}
 {% endset %}
   {{ text | comment(indent=2) }}

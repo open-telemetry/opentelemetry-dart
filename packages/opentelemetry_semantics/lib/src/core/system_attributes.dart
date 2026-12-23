@@ -361,10 +361,14 @@ extension type const SystemMemoryState(String value) implements String {}
 abstract final class SystemMemoryStateValues {
   /// Actual used virtual memory in bytes.
   ///
+  /// Calculation based on the operating system metrics. On Linux, this corresponds to "MemTotal - MemAvailable" from /proc/meminfo, which more accurately reflects memory in active use by applications compared to older formulas based on free, cached, and buffers. If MemAvailable is not available, a fallback to those older formulas may be used.
+  ///
   /// Stability: release_candidate
   static const used = SystemMemoryState('used');
 
   /// An estimate of how much memory is available for starting new applications, without causing swapping.
+  ///
+  /// Calculation based on the operating system metrics. On Linux, this corresponds to "MemAvailable" from /proc/meminfo.
   ///
   /// Stability: release_candidate
   static const available = SystemMemoryState('available');
