@@ -48,8 +48,7 @@ extension type const Openai<T extends Object>._(String name)
     'openai.response.service_tier',
   );
 
-  /// A fingerprint to track any eventual change in the Generative AI
-  /// environment.
+  /// A fingerprint to track any eventual change in the Generative AI environment.
   ///
   /// Stability: development
   @Deprecated(
@@ -62,10 +61,7 @@ extension type const Openai<T extends Object>._(String name)
 
 /// A value of [Openai.openaiApiType].
 ///
-/// The semantic conventions define the values in [OpenaiApiTypeValues]. Other
-/// values, such as `OpenaiApiType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [OpenaiApiTypeValues]. Other values, such as `OpenaiApiType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
@@ -76,14 +72,10 @@ extension type const OpenaiApiType(String value) implements String {}
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
 abstract final class OpenaiApiTypeValues {
-  /// The OpenAI
-  /// [Chat Completions API](https://developers.openai.com/api/reference/chat-completions/overview)
-  /// .
+  /// The OpenAI [Chat Completions API](https://developers.openai.com/api/reference/chat-completions/overview).
   static const chatCompletions = OpenaiApiType('chat_completions');
 
-  /// The OpenAI
-  /// [Responses API](https://developers.openai.com/api/reference/responses/overview)
-  /// .
+  /// The OpenAI [Responses API](https://developers.openai.com/api/reference/responses/overview).
   static const responses = OpenaiApiType('responses');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -93,18 +85,13 @@ abstract final class OpenaiApiTypeValues {
 
 /// A value of [Openai.openaiRequestServiceTier].
 ///
-/// The semantic conventions define the values in
-/// [OpenaiRequestServiceTierValues]. Other values, such as
-/// `OpenaiRequestServiceTier('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [OpenaiRequestServiceTierValues]. Other values, such as `OpenaiRequestServiceTier('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
 extension type const OpenaiRequestServiceTier(String value) implements String {}
 
-/// The values of [Openai.openaiRequestServiceTier] defined by the semantic
-/// conventions.
+/// The values of [Openai.openaiRequestServiceTier] defined by the semantic conventions.
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )

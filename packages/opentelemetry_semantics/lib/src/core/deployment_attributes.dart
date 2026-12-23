@@ -24,16 +24,11 @@ extension type const Deployment<T extends Object>._(String name)
     'deployment.environment',
   );
 
-  /// Name of the
-  /// [deployment environment](https://wikipedia.org/wiki/Deployment_environment)
-  ///  (aka deployment tier).
+  /// Name of the [deployment environment](https://wikipedia.org/wiki/Deployment_environment) (aka deployment tier).
   ///
-  /// `deployment.environment.name` does not affect the uniqueness constraints
-  /// defined through
-  /// the `service.namespace`, `service.name` and `service.instance.id`
-  /// resource attributes.
-  /// This implies that resources carrying the following attribute combinations
-  /// MUST be
+  /// `deployment.environment.name` does not affect the uniqueness constraints defined through
+  /// the `service.namespace`, `service.name` and `service.instance.id` resource attributes.
+  /// This implies that resources carrying the following attribute combinations MUST be
   /// considered to be identifying the same service:
   ///
   /// - `service.name=frontend`, `deployment.environment.name=production`
@@ -67,16 +62,11 @@ extension type const Deployment<T extends Object>._(String name)
 
 /// A value of [Deployment.deploymentEnvironmentName].
 ///
-/// The semantic conventions define the values in
-/// [DeploymentEnvironmentNameValues]. Other values, such as
-/// `DeploymentEnvironmentName('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [DeploymentEnvironmentNameValues]. Other values, such as `DeploymentEnvironmentName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const DeploymentEnvironmentName(String value)
     implements String {}
 
-/// The values of [Deployment.deploymentEnvironmentName] defined by the
-/// semantic conventions.
+/// The values of [Deployment.deploymentEnvironmentName] defined by the semantic conventions.
 abstract final class DeploymentEnvironmentNameValues {
   /// Production environment
   static const production = DeploymentEnvironmentName('production');
@@ -102,14 +92,10 @@ abstract final class DeploymentEnvironmentNameValues {
 
 /// A value of [Deployment.deploymentStatus].
 ///
-/// The semantic conventions define the values in [DeploymentStatusValues].
-/// Other values, such as `DeploymentStatus('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [DeploymentStatusValues]. Other values, such as `DeploymentStatus('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const DeploymentStatus(String value) implements String {}
 
-/// The values of [Deployment.deploymentStatus] defined by the semantic
-/// conventions.
+/// The values of [Deployment.deploymentStatus] defined by the semantic conventions.
 abstract final class DeploymentStatusValues {
   /// failed
   static const failed = DeploymentStatus('failed');

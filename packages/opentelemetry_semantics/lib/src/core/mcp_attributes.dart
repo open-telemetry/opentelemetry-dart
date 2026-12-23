@@ -26,8 +26,7 @@ extension type const Mcp<T extends Object>._(String name)
   )
   static const mcpMethodName = Mcp<McpMethodName>._('mcp.method.name');
 
-  /// The [version](https://modelcontextprotocol.io/specification/versioning)
-  /// of the Model Context Protocol used.
+  /// The [version](https://modelcontextprotocol.io/specification/versioning) of the Model Context Protocol used.
   ///
   /// Stability: development
   @Deprecated(
@@ -37,9 +36,7 @@ extension type const Mcp<T extends Object>._(String name)
 
   /// The value of the resource URI.
   ///
-  /// This is a URI of the resource provided in the following requests or
-  /// notifications: `resources/read`, `resources/subscribe`,
-  /// `resources/unsubscribe`, or `notifications/resources/updated`.
+  /// This is a URI of the resource provided in the following requests or notifications: `resources/read`, `resources/subscribe`, `resources/unsubscribe`, or `notifications/resources/updated`.
   ///
   /// Stability: development
   @Deprecated(
@@ -47,9 +44,7 @@ extension type const Mcp<T extends Object>._(String name)
   )
   static const mcpResourceUri = Mcp<String>._('mcp.resource.uri');
 
-  /// Identifies
-  /// [MCP session](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#session-management)
-  /// .
+  /// Identifies [MCP session](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#session-management).
   ///
   /// Stability: development
   @Deprecated(
@@ -60,10 +55,7 @@ extension type const Mcp<T extends Object>._(String name)
 
 /// A value of [Mcp.mcpMethodName].
 ///
-/// The semantic conventions define the values in [McpMethodNameValues]. Other
-/// values, such as `McpMethodName('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [McpMethodNameValues]. Other values, such as `McpMethodName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
@@ -162,8 +154,7 @@ abstract final class McpMethodNameValues {
     'notifications/roots/list_changed',
   );
 
-  /// Request from the server to elicit additional information from the user
-  /// via the client
+  /// Request from the server to elicit additional information from the user via the client
   static const elicitationCreate = McpMethodName('elicitation/create');
 
   /// All values defined by the semantic conventions, without deprecated

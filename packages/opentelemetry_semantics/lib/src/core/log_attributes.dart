@@ -21,8 +21,7 @@ extension type const Log<T extends Object>._(String name)
   /// Stability: development
   static const logFileName = Log<String>._('log.file.name');
 
-  /// The basename of the file to which the log record was emitted, with
-  /// symlinks resolved.
+  /// The basename of the file to which the log record was emitted, with symlinks resolved.
   ///
   /// Stability: development
   static const logFileNameResolved = Log<String>._('log.file.name_resolved');
@@ -32,8 +31,7 @@ extension type const Log<T extends Object>._(String name)
   /// Stability: development
   static const logFilePath = Log<String>._('log.file.path');
 
-  /// The full path to the file to which the log record was emitted, with
-  /// symlinks resolved.
+  /// The full path to the file to which the log record was emitted, with symlinks resolved.
   ///
   /// Stability: development
   static const logFilePathResolved = Log<String>._('log.file.path_resolved');
@@ -47,22 +45,15 @@ extension type const Log<T extends Object>._(String name)
 
   /// The complete original Log Record.
   ///
-  /// This value MAY be added when processing a Log Record which was originally
-  /// transmitted as a string or equivalent data type AND the Body field of the
-  /// Log Record does not contain the same value. (e.g. a syslog or a log
-  /// record read from a file.)
+  /// This value MAY be added when processing a Log Record which was originally transmitted as a string or equivalent data type AND the Body field of the Log Record does not contain the same value. (e.g. a syslog or a log record read from a file.)
   ///
   /// Stability: development
   static const logRecordOriginal = Log<String>._('log.record.original');
 
   /// A unique identifier for the Log Record.
   ///
-  /// If an ID is provided, other log records with the same ID will be
-  /// considered duplicates and can be removed safely. This means, that two
-  /// distinguishable log records MUST have different values.
-  /// The ID MAY be an
-  /// [Universally Unique Lexicographically Sortable Identifier (ULID)](https://github.com/ulid/spec)
-  /// , but other identifiers (e.g. UUID) may be used as needed.
+  /// If an ID is provided, other log records with the same ID will be considered duplicates and can be removed safely. This means, that two distinguishable log records MUST have different values.
+  /// The ID MAY be an [Universally Unique Lexicographically Sortable Identifier (ULID)](https://github.com/ulid/spec), but other identifiers (e.g. UUID) may be used as needed.
   ///
   /// Stability: development
   static const logRecordUid = Log<String>._('log.record.uid');
@@ -70,10 +61,7 @@ extension type const Log<T extends Object>._(String name)
 
 /// A value of [Log.logIostream].
 ///
-/// The semantic conventions define the values in [LogIostreamValues]. Other
-/// values, such as `LogIostream('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [LogIostreamValues]. Other values, such as `LogIostream('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const LogIostream(String value) implements String {}
 
 /// The values of [Log.logIostream] defined by the semantic conventions.

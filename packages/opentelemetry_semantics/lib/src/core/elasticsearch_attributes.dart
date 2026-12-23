@@ -16,8 +16,7 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Elasticsearch<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// Represents the human-readable identifier of the node/instance to which a
-  /// request was routed.
+  /// Represents the human-readable identifier of the node/instance to which a request was routed.
   ///
   /// Stability: development
   static const elasticsearchNodeName = Elasticsearch<String>._(

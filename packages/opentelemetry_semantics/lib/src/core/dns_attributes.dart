@@ -23,8 +23,7 @@ extension type const Dns<T extends Object>._(String name)
 
   /// The name being queried.
   ///
-  /// The name represents the queried domain name as it appears in the DNS
-  /// query without any additional normalization.
+  /// The name represents the queried domain name as it appears in the DNS query without any additional normalization.
   ///
   /// Stability: development
   static const dnsQuestionName = Dns<String>._('dns.question.name');

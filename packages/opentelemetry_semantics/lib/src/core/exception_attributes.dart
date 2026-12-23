@@ -35,18 +35,14 @@ extension type const ExceptionAttributes<T extends Object>._(String name)
     'exception.message',
   );
 
-  /// A stacktrace as a string in the natural representation for the language
-  /// runtime. The representation is to be determined and documented by each
-  /// language SIG.
+  /// A stacktrace as a string in the natural representation for the language runtime. The representation is to be determined and documented by each language SIG.
   ///
   /// Stability: stable
   static const exceptionStacktrace = ExceptionAttributes<String>._(
     'exception.stacktrace',
   );
 
-  /// The type of the exception (its fully-qualified class name, if
-  /// applicable). The dynamic type of the exception should be preferred over
-  /// the static type in languages that support it.
+  /// The type of the exception (its fully-qualified class name, if applicable). The dynamic type of the exception should be preferred over the static type in languages that support it.
   ///
   /// If the recorded exception type is a wrapper that is not meaningful for
   /// failure classification, instrumentation MAY use the type of the inner

@@ -40,8 +40,7 @@ extension type const Net<T extends Object>._(String name)
   @Deprecated('Replaced by `network.peer.address`.')
   static const netPeerIp = Net<String>._('net.peer.ip');
 
-  /// Deprecated, use `server.address` on client spans and `client.address` on
-  /// server spans.
+  /// Deprecated, use `server.address` on client spans and `client.address` on server spans.
   ///
   /// Stability: development
   @Deprecated(
@@ -49,8 +48,7 @@ extension type const Net<T extends Object>._(String name)
   )
   static const netPeerName = Net<String>._('net.peer.name');
 
-  /// Deprecated, use `server.port` on client spans and `client.port` on server
-  /// spans.
+  /// Deprecated, use `server.port` on client spans and `client.port` on server spans.
   ///
   /// Stability: development
   @Deprecated(
@@ -119,10 +117,7 @@ extension type const Net<T extends Object>._(String name)
 
 /// A value of [Net.netSockFamily].
 ///
-/// The semantic conventions define the values in [NetSockFamilyValues]. Other
-/// values, such as `NetSockFamily('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [NetSockFamilyValues]. Other values, such as `NetSockFamily('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Split to `network.transport` and `network.type`.')
 extension type const NetSockFamily(String value) implements String {}
 
@@ -145,10 +140,7 @@ abstract final class NetSockFamilyValues {
 
 /// A value of [Net.netTransport].
 ///
-/// The semantic conventions define the values in [NetTransportValues]. Other
-/// values, such as `NetTransport('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [NetTransportValues]. Other values, such as `NetTransport('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `network.transport`.')
 extension type const NetTransport(String value) implements String {}
 

@@ -53,29 +53,21 @@ extension type const Cicd<T extends Object>._(String name)
     'cicd.pipeline.run.state',
   );
 
-  /// The [URL](https://wikipedia.org/wiki/URL) of the pipeline run, providing
-  /// the complete address in order to locate and identify the pipeline run.
+  /// The [URL](https://wikipedia.org/wiki/URL) of the pipeline run, providing the complete address in order to locate and identify the pipeline run.
   ///
   /// Stability: release_candidate
   static const cicdPipelineRunUrlFull = Cicd<String>._(
     'cicd.pipeline.run.url.full',
   );
 
-  /// The human readable name of a task within a pipeline. Task here most
-  /// closely aligns with a
-  /// [computing process](https://wikipedia.org/wiki/Pipeline_(computing)) in a
-  /// pipeline. Other terms for tasks include commands, steps, and procedures.
+  /// The human readable name of a task within a pipeline. Task here most closely aligns with a [computing process](https://wikipedia.org/wiki/Pipeline_(computing)) in a pipeline. Other terms for tasks include commands, steps, and procedures.
   ///
   /// Stability: release_candidate
   static const cicdPipelineTaskName = Cicd<String>._('cicd.pipeline.task.name');
 
   /// The unique identifier of a task run within a pipeline.
   ///
-  /// For a given pipeline run and task, the `cicd.pipeline.task.run.id` MUST
-  /// be unique within that run. For the same task across different runs of the
-  /// same pipeline, the `cicd.pipeline.task.run.id` MAY remain the same,
-  /// enabling correlation of `cicd.pipeline.task.run.result` values across
-  /// multiple pipeline runs.
+  /// For a given pipeline run and task, the `cicd.pipeline.task.run.id` MUST be unique within that run. For the same task across different runs of the same pipeline, the `cicd.pipeline.task.run.id` MAY remain the same, enabling correlation of `cicd.pipeline.task.run.result` values across multiple pipeline runs.
   ///
   /// Stability: release_candidate
   static const cicdPipelineTaskRunId = Cicd<String>._(
@@ -91,9 +83,7 @@ extension type const Cicd<T extends Object>._(String name)
     'cicd.pipeline.task.run.result',
   );
 
-  /// The [URL](https://wikipedia.org/wiki/URL) of the pipeline task run,
-  /// providing the complete address in order to locate and identify the
-  /// pipeline task run.
+  /// The [URL](https://wikipedia.org/wiki/URL) of the pipeline task run, providing the complete address in order to locate and identify the pipeline task run.
   ///
   /// Stability: release_candidate
   static const cicdPipelineTaskRunUrlFull = Cicd<String>._(
@@ -131,8 +121,7 @@ extension type const Cicd<T extends Object>._(String name)
   /// Values: [CicdWorkerStateValues].
   static const cicdWorkerState = Cicd<CicdWorkerState>._('cicd.worker.state');
 
-  /// The [URL](https://wikipedia.org/wiki/URL) of the worker, providing the
-  /// complete address in order to locate and identify the worker.
+  /// The [URL](https://wikipedia.org/wiki/URL) of the worker, providing the complete address in order to locate and identify the worker.
   ///
   /// Stability: release_candidate
   static const cicdWorkerUrlFull = Cicd<String>._('cicd.worker.url.full');
@@ -140,15 +129,10 @@ extension type const Cicd<T extends Object>._(String name)
 
 /// A value of [Cicd.cicdPipelineActionName].
 ///
-/// The semantic conventions define the values in
-/// [CicdPipelineActionNameValues]. Other values, such as
-/// `CicdPipelineActionName('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [CicdPipelineActionNameValues]. Other values, such as `CicdPipelineActionName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CicdPipelineActionName(String value) implements String {}
 
-/// The values of [Cicd.cicdPipelineActionName] defined by the semantic
-/// conventions.
+/// The values of [Cicd.cicdPipelineActionName] defined by the semantic conventions.
 abstract final class CicdPipelineActionNameValues {
   /// The pipeline run is executing a build.
   static const build = CicdPipelineActionName('BUILD');
@@ -166,32 +150,24 @@ abstract final class CicdPipelineActionNameValues {
 
 /// A value of [Cicd.cicdPipelineResult].
 ///
-/// The semantic conventions define the values in [CicdPipelineResultValues].
-/// Other values, such as `CicdPipelineResult('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [CicdPipelineResultValues]. Other values, such as `CicdPipelineResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CicdPipelineResult(String value) implements String {}
 
-/// The values of [Cicd.cicdPipelineResult] defined by the semantic
-/// conventions.
+/// The values of [Cicd.cicdPipelineResult] defined by the semantic conventions.
 abstract final class CicdPipelineResultValues {
   /// The pipeline run finished successfully.
   static const success = CicdPipelineResult('success');
 
-  /// The pipeline run did not finish successfully, eg. due to a compile error
-  /// or a failing test. Such failures are usually detected by non-zero exit
-  /// codes of the tools executed in the pipeline run.
+  /// The pipeline run did not finish successfully, eg. due to a compile error or a failing test. Such failures are usually detected by non-zero exit codes of the tools executed in the pipeline run.
   static const failure = CicdPipelineResult('failure');
 
-  /// The pipeline run failed due to an error in the CI/CD system, eg. due to
-  /// the worker being killed.
+  /// The pipeline run failed due to an error in the CI/CD system, eg. due to the worker being killed.
   static const error = CicdPipelineResult('error');
 
   /// A timeout caused the pipeline run to be interrupted.
   static const timeout = CicdPipelineResult('timeout');
 
-  /// The pipeline run was cancelled, eg. by a user manually cancelling the
-  /// pipeline run.
+  /// The pipeline run was cancelled, eg. by a user manually cancelling the pipeline run.
   static const cancellation = CicdPipelineResult('cancellation');
 
   /// The pipeline run was skipped, eg. due to a precondition not being met.
@@ -211,26 +187,18 @@ abstract final class CicdPipelineResultValues {
 
 /// A value of [Cicd.cicdPipelineRunState].
 ///
-/// The semantic conventions define the values in [CicdPipelineRunStateValues].
-/// Other values, such as `CicdPipelineRunState('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [CicdPipelineRunStateValues]. Other values, such as `CicdPipelineRunState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CicdPipelineRunState(String value) implements String {}
 
-/// The values of [Cicd.cicdPipelineRunState] defined by the semantic
-/// conventions.
+/// The values of [Cicd.cicdPipelineRunState] defined by the semantic conventions.
 abstract final class CicdPipelineRunStateValues {
-  /// The run pending state spans from the event triggering the pipeline run
-  /// until the execution of the run starts (eg. time spent in a queue,
-  /// provisioning agents, creating run resources).
+  /// The run pending state spans from the event triggering the pipeline run until the execution of the run starts (eg. time spent in a queue, provisioning agents, creating run resources).
   static const pending = CicdPipelineRunState('pending');
 
-  /// The executing state spans the execution of any run tasks (eg. build,
-  /// test).
+  /// The executing state spans the execution of any run tasks (eg. build, test).
   static const executing = CicdPipelineRunState('executing');
 
-  /// The finalizing state spans from when the run has finished executing (eg.
-  /// cleanup of run resources).
+  /// The finalizing state spans from when the run has finished executing (eg. cleanup of run resources).
   static const finalizing = CicdPipelineRunState('finalizing');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -240,34 +208,25 @@ abstract final class CicdPipelineRunStateValues {
 
 /// A value of [Cicd.cicdPipelineTaskRunResult].
 ///
-/// The semantic conventions define the values in
-/// [CicdPipelineTaskRunResultValues]. Other values, such as
-/// `CicdPipelineTaskRunResult('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [CicdPipelineTaskRunResultValues]. Other values, such as `CicdPipelineTaskRunResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CicdPipelineTaskRunResult(String value)
     implements String {}
 
-/// The values of [Cicd.cicdPipelineTaskRunResult] defined by the semantic
-/// conventions.
+/// The values of [Cicd.cicdPipelineTaskRunResult] defined by the semantic conventions.
 abstract final class CicdPipelineTaskRunResultValues {
   /// The task run finished successfully.
   static const success = CicdPipelineTaskRunResult('success');
 
-  /// The task run did not finish successfully, eg. due to a compile error or a
-  /// failing test. Such failures are usually detected by non-zero exit codes
-  /// of the tools executed in the task run.
+  /// The task run did not finish successfully, eg. due to a compile error or a failing test. Such failures are usually detected by non-zero exit codes of the tools executed in the task run.
   static const failure = CicdPipelineTaskRunResult('failure');
 
-  /// The task run failed due to an error in the CI/CD system, eg. due to the
-  /// worker being killed.
+  /// The task run failed due to an error in the CI/CD system, eg. due to the worker being killed.
   static const error = CicdPipelineTaskRunResult('error');
 
   /// A timeout caused the task run to be interrupted.
   static const timeout = CicdPipelineTaskRunResult('timeout');
 
-  /// The task run was cancelled, eg. by a user manually cancelling the task
-  /// run.
+  /// The task run was cancelled, eg. by a user manually cancelling the task run.
   static const cancellation = CicdPipelineTaskRunResult('cancellation');
 
   /// The task run was skipped, eg. due to a precondition not being met.
@@ -287,14 +246,10 @@ abstract final class CicdPipelineTaskRunResultValues {
 
 /// A value of [Cicd.cicdPipelineTaskType].
 ///
-/// The semantic conventions define the values in [CicdPipelineTaskTypeValues].
-/// Other values, such as `CicdPipelineTaskType('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [CicdPipelineTaskTypeValues]. Other values, such as `CicdPipelineTaskType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CicdPipelineTaskType(String value) implements String {}
 
-/// The values of [Cicd.cicdPipelineTaskType] defined by the semantic
-/// conventions.
+/// The values of [Cicd.cicdPipelineTaskType] defined by the semantic conventions.
 abstract final class CicdPipelineTaskTypeValues {
   /// build
   static const build = CicdPipelineTaskType('build');
@@ -312,16 +267,12 @@ abstract final class CicdPipelineTaskTypeValues {
 
 /// A value of [Cicd.cicdWorkerState].
 ///
-/// The semantic conventions define the values in [CicdWorkerStateValues].
-/// Other values, such as `CicdWorkerState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [CicdWorkerStateValues]. Other values, such as `CicdWorkerState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CicdWorkerState(String value) implements String {}
 
 /// The values of [Cicd.cicdWorkerState] defined by the semantic conventions.
 abstract final class CicdWorkerStateValues {
-  /// The worker is not performing work for the CI/CD system. It is available
-  /// to the CI/CD system to perform work on (online / idle).
+  /// The worker is not performing work for the CI/CD system. It is available to the CI/CD system to perform work on (online / idle).
   static const available = CicdWorkerState('available');
 
   /// The worker is performing work for the CI/CD system.

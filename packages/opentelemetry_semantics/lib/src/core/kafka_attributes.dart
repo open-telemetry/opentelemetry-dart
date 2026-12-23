@@ -16,25 +16,16 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Kafka<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The Kafka cluster ID, obtained from the broker metadata exposed through
-  /// the Kafka client (or AdminClient) API.
+  /// The Kafka cluster ID, obtained from the broker metadata exposed through the Kafka client (or AdminClient) API.
   ///
-  /// The cluster ID is a unique identifier reported by the Kafka broker. It
-  /// identifies the cluster independently of the individual brokers the client
-  /// is configured to connect to, and remains stable even if broker hostnames,
-  /// IP addresses, or ports change.
+  /// The cluster ID is a unique identifier reported by the Kafka broker. It identifies the cluster independently of the individual brokers the client is configured to connect to, and remains stable even if broker hostnames, IP addresses, or ports change.
   ///
   /// Stability: development
   static const kafkaClusterId = Kafka<String>._('kafka.cluster.id');
 
-  /// Message keys in Kafka are used for grouping alike messages to ensure
-  /// they're processed on the same partition. They differ from
-  /// `messaging.message.id` in that they're not unique. If the key is `null`,
-  /// the attribute MUST NOT be set.
+  /// Message keys in Kafka are used for grouping alike messages to ensure they're processed on the same partition. They differ from `messaging.message.id` in that they're not unique. If the key is `null`, the attribute MUST NOT be set.
   ///
-  /// If the key type is not string, its string representation has to be
-  /// supplied for the attribute. If the key has no unambiguous, canonical
-  /// string form, don't include its value.
+  /// If the key type is not string, its string representation has to be supplied for the attribute. If the key has no unambiguous, canonical string form, don't include its value.
   ///
   /// Stability: development
   static const kafkaMessageKey = Kafka<String>._('kafka.message.key');

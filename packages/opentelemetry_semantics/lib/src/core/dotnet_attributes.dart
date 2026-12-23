@@ -28,15 +28,10 @@ extension type const Dotnet<T extends Object>._(String name)
 
 /// A value of [Dotnet.dotnetGcHeapGeneration].
 ///
-/// The semantic conventions define the values in
-/// [DotnetGcHeapGenerationValues]. Other values, such as
-/// `DotnetGcHeapGeneration('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [DotnetGcHeapGenerationValues]. Other values, such as `DotnetGcHeapGeneration('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const DotnetGcHeapGeneration(String value) implements String {}
 
-/// The values of [Dotnet.dotnetGcHeapGeneration] defined by the semantic
-/// conventions.
+/// The values of [Dotnet.dotnetGcHeapGeneration] defined by the semantic conventions.
 abstract final class DotnetGcHeapGenerationValues {
   /// Generation 0
   static const gen0 = DotnetGcHeapGeneration('gen0');

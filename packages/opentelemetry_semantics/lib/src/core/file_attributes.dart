@@ -18,71 +18,50 @@ extension type const FileAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Time when the file was last accessed, in ISO 8601 format.
   ///
-  /// This attribute might not be supported by some file systems — NFS,
-  /// FAT32, in embedded OS, etc.
+  /// This attribute might not be supported by some file systems — NFS, FAT32, in embedded OS, etc.
   ///
   /// Stability: development
   static const fileAccessed = FileAttributes<String>._('file.accessed');
 
   /// Array of file attributes.
   ///
-  /// Attributes names depend on the OS or file system. Here’s a
-  /// non-exhaustive list of values expected for this attribute: `archive`,
-  /// `compressed`, `directory`, `encrypted`, `execute`, `hidden`, `immutable`
-  /// , `journaled`, `read`, `readonly`, `symbolic link`, `system`, `temporary`
-  /// , `write`.
+  /// Attributes names depend on the OS or file system. Here’s a non-exhaustive list of values expected for this attribute: `archive`, `compressed`, `directory`, `encrypted`, `execute`, `hidden`, `immutable`, `journaled`, `read`, `readonly`, `symbolic link`, `system`, `temporary`, `write`.
   ///
   /// Stability: development
   static const fileAttributes = FileAttributes<List<String>>._(
     'file.attributes',
   );
 
-  /// Time when the file attributes or metadata was last changed, in ISO 8601
-  /// format.
+  /// Time when the file attributes or metadata was last changed, in ISO 8601 format.
   ///
-  /// `file.changed` captures the time when any of the file's properties or
-  /// attributes (including the content) are changed, while `file.modified`
-  /// captures the timestamp when the file content is modified.
+  /// `file.changed` captures the time when any of the file's properties or attributes (including the content) are changed, while `file.modified` captures the timestamp when the file content is modified.
   ///
   /// Stability: development
   static const fileChanged = FileAttributes<String>._('file.changed');
 
   /// Time when the file was created, in ISO 8601 format.
   ///
-  /// This attribute might not be supported by some file systems — NFS,
-  /// FAT32, in embedded OS, etc.
+  /// This attribute might not be supported by some file systems — NFS, FAT32, in embedded OS, etc.
   ///
   /// Stability: development
   static const fileCreated = FileAttributes<String>._('file.created');
 
-  /// Directory where the file is located. It should include the drive letter,
-  /// when appropriate.
+  /// Directory where the file is located. It should include the drive letter, when appropriate.
   ///
   /// Stability: development
   static const fileDirectory = FileAttributes<String>._('file.directory');
 
   /// File extension, excluding the leading dot.
   ///
-  /// When the filename has multiple extensions (example.tar.gz), only the last
-  /// one should be captured ("gz", not "tar.gz").
+  /// When the filename has multiple extensions (example.tar.gz), only the last one should be captured ("gz", not "tar.gz").
   ///
   /// Stability: development
   static const fileExtension = FileAttributes<String>._('file.extension');
 
-  /// Name of the fork. A fork is additional data associated with a filesystem
-  /// object.
+  /// Name of the fork. A fork is additional data associated with a filesystem object.
   ///
-  /// On Linux, a resource fork is used to store additional data with a
-  /// filesystem object. A file always has at least one fork for the data
-  /// portion, and additional forks may exist.
-  /// On NTFS, this is analogous to an Alternate Data Stream (ADS), and the
-  /// default data stream for a file is just called $DATA. Zone.Identifier is
-  /// commonly used by Windows to track contents downloaded from the internet.
-  /// An ADS is typically of the form:
-  /// C:\path\to\filename.extension:some_fork_name, and some_fork_name is the
-  /// value that should populate `fork_name`. `filename.extension` should
-  /// populate `file.name`, and `extension` should populate `file.extension`.
-  /// The full path, `file.path`, will include the fork name.
+  /// On Linux, a resource fork is used to store additional data with a filesystem object. A file always has at least one fork for the data portion, and additional forks may exist.
+  /// On NTFS, this is analogous to an Alternate Data Stream (ADS), and the default data stream for a file is just called $DATA. Zone.Identifier is commonly used by Windows to track contents downloaded from the internet. An ADS is typically of the form: C:\path\to\filename.extension:some_fork_name, and some_fork_name is the value that should populate `fork_name`. `filename.extension` should populate `file.name`, and `extension` should populate `file.extension`. The full path, `file.path`, will include the fork name.
   ///
   /// Stability: development
   static const fileForkName = FileAttributes<String>._('file.fork_name');
@@ -102,23 +81,19 @@ extension type const FileAttributes<T extends Object>._(String name)
   /// Stability: development
   static const fileInode = FileAttributes<String>._('file.inode');
 
-  /// The lock mechanism such as noted by
-  /// [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
+  /// The lock mechanism such as noted by [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
   ///
   /// Stability: development
   static const fileLockMechanism = FileAttributes<String>._(
     'file.lock.mechanism',
   );
 
-  /// Mode of lock or operation such as documented by
-  /// [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
+  /// Mode of lock or operation such as documented by [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
   ///
   /// Stability: development
   static const fileLockMode = FileAttributes<String>._('file.lock.mode');
 
-  /// The lock type as represented by i.e.
-  /// [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)
-  /// 's l_type.
+  /// The lock type as represented by i.e. [POSIX](https://pubs.opengroup.org/onlinepubs/9699919799/functions/fcntl.html)'s l_type.
   ///
   /// Stability: development
   ///
@@ -150,8 +125,7 @@ extension type const FileAttributes<T extends Object>._(String name)
   /// Stability: development
   static const fileOwnerName = FileAttributes<String>._('file.owner.name');
 
-  /// Full path to the file, including the filename. It should include the
-  /// drive letter, when appropriate.
+  /// Full path to the file, including the filename. It should include the drive letter, when appropriate.
   ///
   /// Stability: development
   static const filePath = FileAttributes<String>._('file.path');
@@ -173,14 +147,10 @@ extension type const FileAttributes<T extends Object>._(String name)
 
 /// A value of [FileAttributes.fileLockType].
 ///
-/// The semantic conventions define the values in [FileLockTypeValues]. Other
-/// values, such as `FileLockType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [FileLockTypeValues]. Other values, such as `FileLockType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const FileLockType(String value) implements String {}
 
-/// The values of [FileAttributes.fileLockType] defined by the semantic
-/// conventions.
+/// The values of [FileAttributes.fileLockType] defined by the semantic conventions.
 abstract final class FileLockTypeValues {
   /// `read`
   static const read = FileLockType('read');

@@ -56,8 +56,7 @@ extension type const GenAi<T extends Object>._(String name)
   @Deprecated('Removed, no replacement at this time.')
   static const genAiCompletion = GenAi<String>._('gen_ai.completion');
 
-  /// The unique identifier for a conversation (session, thread), used to store
-  /// and correlate messages within this conversation.
+  /// The unique identifier for a conversation (session, thread), used to store and correlate messages within this conversation.
   ///
   /// Stability: development
   @Deprecated(
@@ -67,15 +66,7 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// The data source identifier.
   ///
-  /// Data sources are used by AI agents and RAG applications to store
-  /// grounding data. A data source may be an external database, object store,
-  /// document collection, website, or any other storage system used by the
-  /// GenAI agent or application. The `gen_ai.data_source.id` SHOULD match the
-  /// identifier used by the GenAI system rather than a name specific to the
-  /// external storage, such as a database or object store. Semantic
-  /// conventions referencing `gen_ai.data_source.id` MAY also leverage
-  /// additional attributes, such as `db.*`, to further identify and describe
-  /// the data source.
+  /// Data sources are used by AI agents and RAG applications to store grounding data. A data source may be an external database, object store, document collection, website, or any other storage system used by the GenAI agent or application. The `gen_ai.data_source.id` SHOULD match the identifier used by the GenAI system rather than a name specific to the external storage, such as a database or object store. Semantic conventions referencing `gen_ai.data_source.id` MAY also leverage additional attributes, such as `db.*`, to further identify and describe the data source.
   ///
   /// Stability: development
   @Deprecated(
@@ -113,12 +104,7 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// Human readable label for evaluation.
   ///
-  /// This attribute provides a human-readable interpretation of the evaluation
-  /// score produced by an evaluator. For example, a score value of 1 could
-  /// mean "relevant" in one evaluation system and "not relevant" in another,
-  /// depending on the scoring range and evaluator. The label SHOULD have low
-  /// cardinality. Possible values depend on the evaluation metric and
-  /// evaluator used; implementations SHOULD document the possible values.
+  /// This attribute provides a human-readable interpretation of the evaluation score produced by an evaluator. For example, a score value of 1 could mean "relevant" in one evaluation system and "not relevant" in another, depending on the scoring range and evaluator. The label SHOULD have low cardinality. Possible values depend on the evaluation metric and evaluator used; implementations SHOULD document the possible values.
   ///
   /// Stability: development
   @Deprecated(
@@ -140,25 +126,18 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// The chat history provided to the model as an input.
   ///
-  /// Instrumentations MUST follow
-  /// [Input messages JSON schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-input-messages.json)
-  /// .
-  /// When the attribute is recorded on events, it MUST be recorded in
-  /// structured
-  /// form. When recorded on spans, it MAY be recorded as a JSON string if
-  /// structured
-  /// format is not supported and SHOULD be recorded in structured form
-  /// otherwise.
+  /// Instrumentations MUST follow [Input messages JSON schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-input-messages.json).
+  /// When the attribute is recorded on events, it MUST be recorded in structured
+  /// form. When recorded on spans, it MAY be recorded as a JSON string if structured
+  /// format is not supported and SHOULD be recorded in structured form otherwise.
   ///
   /// Messages MUST be provided in the order they were sent to the model.
   /// Instrumentations MAY provide a way for users to filter or truncate
   /// input messages.
   ///
-  /// **Warning:** This attribute is likely to contain sensitive information
-  /// including user/PII data.
+  /// **Warning:** This attribute is likely to contain sensitive information including user/PII data.
   ///
-  /// See
-  /// [Recording content on attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-spans.md#recording-content-on-attributes)
+  /// See [Recording content on attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-spans.md#recording-content-on-attributes)
   /// section for more details.
   ///
   /// Stability: development
@@ -225,11 +204,7 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// The name of the operation being performed.
   ///
-  /// If one of the predefined values applies, but specific system uses a
-  /// different name it's RECOMMENDED to document it in the semantic
-  /// conventions for specific GenAI system and use system-specific name in the
-  /// instrumentation. If a different name is not documented, instrumentation
-  /// libraries SHOULD use applicable predefined value.
+  /// If one of the predefined values applies, but specific system uses a different name it's RECOMMENDED to document it in the semantic conventions for specific GenAI system and use system-specific name in the instrumentation. If a different name is not documented, instrumentation libraries SHOULD use applicable predefined value.
   ///
   /// Stability: development
   ///
@@ -241,33 +216,25 @@ extension type const GenAi<T extends Object>._(String name)
     'gen_ai.operation.name',
   );
 
-  /// Messages returned by the model where each message represents a specific
-  /// model response (choice, candidate).
+  /// Messages returned by the model where each message represents a specific model response (choice, candidate).
   ///
-  /// Instrumentations MUST follow
-  /// [Output messages JSON schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-output-messages.json)
+  /// Instrumentations MUST follow [Output messages JSON schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-output-messages.json)
   ///
   /// Each message represents a single output choice/candidate generated by
   /// the model. Each message corresponds to exactly one generation
   /// (choice/candidate) and vice versa - one choice cannot be split across
-  /// multiple messages or one message cannot contain parts from multiple
-  /// choices.
+  /// multiple messages or one message cannot contain parts from multiple choices.
   ///
-  /// When the attribute is recorded on events, it MUST be recorded in
-  /// structured
-  /// form. When recorded on spans, it MAY be recorded as a JSON string if
-  /// structured
-  /// format is not supported and SHOULD be recorded in structured form
-  /// otherwise.
+  /// When the attribute is recorded on events, it MUST be recorded in structured
+  /// form. When recorded on spans, it MAY be recorded as a JSON string if structured
+  /// format is not supported and SHOULD be recorded in structured form otherwise.
   ///
   /// Instrumentations MAY provide a way for users to filter or truncate
   /// output messages.
   ///
-  /// **Warning:** This attribute is likely to contain sensitive information
-  /// including user/PII data.
+  /// **Warning:** This attribute is likely to contain sensitive information including user/PII data.
   ///
-  /// See
-  /// [Recording content on attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-spans.md#recording-content-on-attributes)
+  /// See [Recording content on attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-spans.md#recording-content-on-attributes)
   /// section for more details.
   ///
   /// Stability: development
@@ -278,13 +245,9 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// Represents the content type requested by the client.
   ///
-  /// This attribute SHOULD be used when the client requests output of a
-  /// specific type. The model may return zero or more outputs of this type.
-  /// This attribute specifies the output modality and not the actual output
-  /// format. For example, if an image is requested, the actual output could be
-  /// a URL pointing to an image file.
-  /// Additional output format details may be recorded in the future in the
-  /// `gen_ai.output.{type}.*` attributes.
+  /// This attribute SHOULD be used when the client requests output of a specific type. The model may return zero or more outputs of this type.
+  /// This attribute specifies the output modality and not the actual output format. For example, if an image is requested, the actual output could be a URL pointing to an image file.
+  /// Additional output format details may be recorded in the future in the `gen_ai.output.{type}.*` attributes.
   ///
   /// Stability: development
   ///
@@ -308,16 +271,13 @@ extension type const GenAi<T extends Object>._(String name)
   )
   static const genAiPromptName = GenAi<String>._('gen_ai.prompt.name');
 
-  /// The Generative AI provider as identified by the client or server
-  /// instrumentation.
+  /// The Generative AI provider as identified by the client or server instrumentation.
   ///
   /// The attribute SHOULD be set based on the instrumentation's best
   /// knowledge and may differ from the actual model provider.
   ///
-  /// Multiple providers, including Azure OpenAI, Gemini, and AI hosting
-  /// platforms
-  /// are accessible using the OpenAI REST API and corresponding client
-  /// libraries,
+  /// Multiple providers, including Azure OpenAI, Gemini, and AI hosting platforms
+  /// are accessible using the OpenAI REST API and corresponding client libraries,
   /// but may proxy or host models from different providers.
   ///
   /// The `gen_ai.request.model`, `gen_ai.response.model`, and `server.address`
@@ -326,8 +286,7 @@ extension type const GenAi<T extends Object>._(String name)
   /// The `gen_ai.provider.name` attribute acts as a discriminator that
   /// identifies the GenAI telemetry format flavor specific to that provider
   /// within GenAI semantic conventions.
-  /// It SHOULD be set consistently with provider-specific attributes and
-  /// signals.
+  /// It SHOULD be set consistently with provider-specific attributes and signals.
   /// For example, GenAI spans, metrics, and events related to AWS Bedrock
   /// should have the `gen_ai.provider.name` set to `aws.bedrock` and include
   /// applicable `aws.bedrock.*` attributes and are not expected to include
@@ -355,8 +314,7 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// The encoding formats requested in an embeddings operation, if specified.
   ///
-  /// In some GenAI systems the encoding formats are called embedding types.
-  /// Also, some GenAI systems only accept a single format per request.
+  /// In some GenAI systems the encoding formats are called embedding types. Also, some GenAI systems only accept a single format per request.
   ///
   /// Stability: development
   @Deprecated(
@@ -412,8 +370,7 @@ extension type const GenAi<T extends Object>._(String name)
   )
   static const genAiRequestSeed = GenAi<int>._('gen_ai.request.seed');
 
-  /// List of sequences that the model will use to stop generating further
-  /// tokens.
+  /// List of sequences that the model will use to stop generating further tokens.
   ///
   /// Stability: development
   @Deprecated(
@@ -457,8 +414,7 @@ extension type const GenAi<T extends Object>._(String name)
   )
   static const genAiRequestTopP = GenAi<double>._('gen_ai.request.top_p');
 
-  /// Array of reasons the model stopped generating tokens, corresponding to
-  /// each generation received.
+  /// Array of reasons the model stopped generating tokens, corresponding to each generation received.
   ///
   /// Stability: development
   @Deprecated(
@@ -484,10 +440,7 @@ extension type const GenAi<T extends Object>._(String name)
   )
   static const genAiResponseModel = GenAi<String>._('gen_ai.response.model');
 
-  /// Time to first chunk in a streaming response, measured from request
-  /// issuance, in seconds. The value is measured from when the client issues
-  /// the generation request to when the first chunk is received in the
-  /// response stream.
+  /// Time to first chunk in a streaming response, measured from request issuance, in seconds. The value is measured from when the client issues the generation request to when the first chunk is received in the response stream.
   ///
   /// Stability: development
   @Deprecated(
@@ -499,19 +452,13 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// The documents retrieved.
   ///
-  /// Instrumentations MUST follow
-  /// [Retrieval documents JSON schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-retrieval-documents.json)
-  /// .
-  /// When the attribute is recorded on events, it MUST be recorded in
-  /// structured
-  /// form. When recorded on spans, it MAY be recorded as a JSON string if
-  /// structured
-  /// format is not supported and SHOULD be recorded in structured form
-  /// otherwise.
+  /// Instrumentations MUST follow [Retrieval documents JSON schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-retrieval-documents.json).
+  /// When the attribute is recorded on events, it MUST be recorded in structured
+  /// form. When recorded on spans, it MAY be recorded as a JSON string if structured
+  /// format is not supported and SHOULD be recorded in structured form otherwise.
   ///
   /// Each document object SHOULD contain at least the following properties:
-  /// `id` (string): A unique identifier for the document, `score` (double):
-  /// The relevance score of the document
+  /// `id` (string): A unique identifier for the document, `score` (double): The relevance score of the document
   ///
   /// Stability: development
   @Deprecated(
@@ -543,8 +490,7 @@ extension type const GenAi<T extends Object>._(String name)
   )
   static const genAiSystem = GenAi<GenAiSystem>._('gen_ai.system');
 
-  /// The system message or instructions provided to the GenAI model separately
-  /// from the chat history.
+  /// The system message or instructions provided to the GenAI model separately from the chat history.
   ///
   /// This attribute SHOULD be used when the corresponding provider or API
   /// allows to provide system instructions or messages separately from the
@@ -553,21 +499,17 @@ extension type const GenAi<T extends Object>._(String name)
   /// Instructions that are part of the chat history SHOULD be recorded in
   /// `gen_ai.input.messages` attribute instead.
   ///
-  /// Instrumentations MUST follow
-  /// [System instructions JSON schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-system-instructions.json)
-  /// .
+  /// Instrumentations MUST follow [System instructions JSON schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-system-instructions.json).
   ///
   /// When recorded on spans, it MAY be recorded as a JSON string if structured
-  /// format is not supported and SHOULD be recorded in structured form
-  /// otherwise.
+  /// format is not supported and SHOULD be recorded in structured form otherwise.
   ///
   /// Instrumentations MAY provide a way for users to filter or truncate
   /// system instructions.
   ///
   /// **Warning:** This attribute may contain sensitive information.
   ///
-  /// See
-  /// [Recording content on attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-spans.md#recording-content-on-attributes)
+  /// See [Recording content on attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-spans.md#recording-content-on-attributes)
   /// section for more details.
   ///
   /// Stability: development
@@ -594,9 +536,7 @@ extension type const GenAi<T extends Object>._(String name)
   ///
   /// It's expected to be an object - in case a serialized string is available
   /// to the instrumentation, the instrumentation SHOULD do the best effort to
-  /// deserialize it to an object. When recorded on spans, it MAY be recorded
-  /// as a JSON string if structured format is not supported and SHOULD be
-  /// recorded in structured form otherwise.
+  /// deserialize it to an object. When recorded on spans, it MAY be recorded as a JSON string if structured format is not supported and SHOULD be recorded in structured form otherwise.
   ///
   /// Stability: development
   @Deprecated(
@@ -614,16 +554,13 @@ extension type const GenAi<T extends Object>._(String name)
   )
   static const genAiToolCallId = GenAi<String>._('gen_ai.tool.call.id');
 
-  /// The result returned by the tool call (if any and if execution was
-  /// successful).
+  /// The result returned by the tool call (if any and if execution was successful).
   ///
   /// **Warning:** This attribute may contain sensitive information.
   ///
   /// It's expected to be an object - in case a serialized string is available
   /// to the instrumentation, the instrumentation SHOULD do the best effort to
-  /// deserialize it to an object. When recorded on spans, it MAY be recorded
-  /// as a JSON string if structured format is not supported and SHOULD be
-  /// recorded in structured form otherwise.
+  /// deserialize it to an object. When recorded on spans, it MAY be recorded as a JSON string if structured format is not supported and SHOULD be recorded in structured form otherwise.
   ///
   /// Stability: development
   @Deprecated(
@@ -633,16 +570,11 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// The list of tool definitions available to the GenAI agent or model.
   ///
-  /// Instrumentations MUST follow
-  /// [Tool Definitions JSON Schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-tool-definitions.json)
-  /// .
+  /// Instrumentations MUST follow [Tool Definitions JSON Schema](https://github.com/open-telemetry/semantic-conventions/blob/v1.41.0/docs/gen-ai/gen-ai-tool-definitions.json).
   ///
-  /// When the attribute is recorded on events, it MUST be recorded in
-  /// structured
-  /// form. When recorded on spans, it MAY be recorded as a JSON string if
-  /// structured
-  /// format is not supported and SHOULD be recorded in structured form
-  /// otherwise.
+  /// When the attribute is recorded on events, it MUST be recorded in structured
+  /// form. When recorded on spans, it MAY be recorded as a JSON string if structured
+  /// format is not supported and SHOULD be recorded in structured form otherwise.
   ///
   /// Since this attribute could be large, it's NOT RECOMMENDED to populate
   /// non-required properties by default. Instrumentations MAY provide a way
@@ -676,17 +608,11 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// Type of the tool utilized by the agent
   ///
-  /// Extension: A tool executed on the agent-side to directly call external
-  /// APIs, bridging the gap between the agent and real-world systems.
-  /// Agent-side operations involve actions that are performed by the agent on
-  /// the server or within the agent's controlled environment.
-  /// Function: A tool executed on the client-side, where the agent generates
-  /// parameters for a predefined function, and the client executes the logic.
-  /// Client-side operations are actions taken on the user's end or within the
-  /// client application.
-  /// Datastore: A tool used by the agent to access and query structured or
-  /// unstructured external data for retrieval-augmented tasks or knowledge
-  /// updates.
+  /// Extension: A tool executed on the agent-side to directly call external APIs, bridging the gap between the agent and real-world systems.
+  /// Agent-side operations involve actions that are performed by the agent on the server or within the agent's controlled environment.
+  /// Function: A tool executed on the client-side, where the agent generates parameters for a predefined function, and the client executes the logic.
+  /// Client-side operations are actions taken on the user's end or within the client application.
+  /// Datastore: A tool used by the agent to access and query structured or unstructured external data for retrieval-augmented tasks or knowledge updates.
   ///
   /// Stability: development
   @Deprecated(
@@ -730,12 +656,9 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// The number of tokens used in the GenAI input (prompt).
   ///
-  /// This value SHOULD include all types of input tokens, including cached
-  /// tokens.
-  /// Instrumentations SHOULD make a best effort to populate this value, using
-  /// a total
-  /// provided by the provider when available or, depending on the provider
-  /// API,
+  /// This value SHOULD include all types of input tokens, including cached tokens.
+  /// Instrumentations SHOULD make a best effort to populate this value, using a total
+  /// provided by the provider when available or, depending on the provider API,
   /// by summing different token types parsed from the provider output.
   ///
   /// Stability: development
@@ -766,8 +689,7 @@ extension type const GenAi<T extends Object>._(String name)
     'gen_ai.usage.prompt_tokens',
   );
 
-  /// The number of output tokens used for reasoning (e.g. chain-of-thought,
-  /// extended thinking).
+  /// The number of output tokens used for reasoning (e.g. chain-of-thought, extended thinking).
   ///
   /// The value SHOULD be included in `gen_ai.usage.output_tokens`.
   ///
@@ -781,8 +703,7 @@ extension type const GenAi<T extends Object>._(String name)
 
   /// Human-readable name of the GenAI workflow provided by the application.
   ///
-  /// This attribute can be populated in different frameworks eg: name of the
-  /// first chain in LangChain OR name of the crew in CrewAI.
+  /// This attribute can be populated in different frameworks eg: name of the first chain in LangChain OR name of the crew in CrewAI.
   ///
   /// Stability: development
   @Deprecated(
@@ -793,19 +714,14 @@ extension type const GenAi<T extends Object>._(String name)
 
 /// A value of [GenAi.genAiOpenaiRequestResponseFormat].
 ///
-/// The semantic conventions define the values in
-/// [GenAiOpenaiRequestResponseFormatValues]. Other values, such as
-/// `GenAiOpenaiRequestResponseFormat('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GenAiOpenaiRequestResponseFormatValues]. Other values, such as `GenAiOpenaiRequestResponseFormat('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Replaced by `gen_ai.output.type`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
 extension type const GenAiOpenaiRequestResponseFormat(String value)
     implements String {}
 
-/// The values of [GenAi.genAiOpenaiRequestResponseFormat] defined by the
-/// semantic conventions.
+/// The values of [GenAi.genAiOpenaiRequestResponseFormat] defined by the semantic conventions.
 @Deprecated(
   'Replaced by `gen_ai.output.type`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
@@ -830,19 +746,14 @@ abstract final class GenAiOpenaiRequestResponseFormatValues {
 
 /// A value of [GenAi.genAiOpenaiRequestServiceTier].
 ///
-/// The semantic conventions define the values in
-/// [GenAiOpenaiRequestServiceTierValues]. Other values, such as
-/// `GenAiOpenaiRequestServiceTier('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GenAiOpenaiRequestServiceTierValues]. Other values, such as `GenAiOpenaiRequestServiceTier('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Replaced by `openai.request.service_tier`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
 extension type const GenAiOpenaiRequestServiceTier(String value)
     implements String {}
 
-/// The values of [GenAi.genAiOpenaiRequestServiceTier] defined by the semantic
-/// conventions.
+/// The values of [GenAi.genAiOpenaiRequestServiceTier] defined by the semantic conventions.
 @Deprecated(
   'Replaced by `openai.request.service_tier`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
@@ -860,39 +771,30 @@ abstract final class GenAiOpenaiRequestServiceTierValues {
 
 /// A value of [GenAi.genAiOperationName].
 ///
-/// The semantic conventions define the values in [GenAiOperationNameValues].
-/// Other values, such as `GenAiOperationName('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GenAiOperationNameValues]. Other values, such as `GenAiOperationName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
 extension type const GenAiOperationName(String value) implements String {}
 
-/// The values of [GenAi.genAiOperationName] defined by the semantic
-/// conventions.
+/// The values of [GenAi.genAiOperationName] defined by the semantic conventions.
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
 abstract final class GenAiOperationNameValues {
-  /// Chat completion operation such as
-  /// [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat)
+  /// Chat completion operation such as [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat)
   static const chat = GenAiOperationName('chat');
 
-  /// Multimodal content generation operation such as
-  /// [Gemini Generate Content](https://ai.google.dev/api/generate-content)
+  /// Multimodal content generation operation such as [Gemini Generate Content](https://ai.google.dev/api/generate-content)
   static const generateContent = GenAiOperationName('generate_content');
 
-  /// Text completions operation such as
-  /// [OpenAI Completions API (Legacy)](https://platform.openai.com/docs/api-reference/completions)
+  /// Text completions operation such as [OpenAI Completions API (Legacy)](https://platform.openai.com/docs/api-reference/completions)
   static const textCompletion = GenAiOperationName('text_completion');
 
-  /// Embeddings operation such as
-  /// [OpenAI Create embeddings API](https://platform.openai.com/docs/api-reference/embeddings/create)
+  /// Embeddings operation such as [OpenAI Create embeddings API](https://platform.openai.com/docs/api-reference/embeddings/create)
   static const embeddings = GenAiOperationName('embeddings');
 
-  /// Retrieval operation such as
-  /// [OpenAI Search Vector Store API](https://platform.openai.com/docs/api-reference/vector-stores/search)
+  /// Retrieval operation such as [OpenAI Search Vector Store API](https://platform.openai.com/docs/api-reference/vector-stores/search)
   static const retrieval = GenAiOperationName('retrieval');
 
   /// Create GenAI agent
@@ -924,10 +826,7 @@ abstract final class GenAiOperationNameValues {
 
 /// A value of [GenAi.genAiOutputType].
 ///
-/// The semantic conventions define the values in [GenAiOutputTypeValues].
-/// Other values, such as `GenAiOutputType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GenAiOutputTypeValues]. Other values, such as `GenAiOutputType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
@@ -957,17 +856,13 @@ abstract final class GenAiOutputTypeValues {
 
 /// A value of [GenAi.genAiProviderName].
 ///
-/// The semantic conventions define the values in [GenAiProviderNameValues].
-/// Other values, such as `GenAiProviderName('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GenAiProviderNameValues]. Other values, such as `GenAiProviderName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
 extension type const GenAiProviderName(String value) implements String {}
 
-/// The values of [GenAi.genAiProviderName] defined by the semantic
-/// conventions.
+/// The values of [GenAi.genAiProviderName] defined by the semantic conventions.
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
@@ -1040,10 +935,7 @@ abstract final class GenAiProviderNameValues {
 
 /// A value of [GenAi.genAiSystem].
 ///
-/// The semantic conventions define the values in [GenAiSystemValues]. Other
-/// values, such as `GenAiSystem('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [GenAiSystemValues]. Other values, such as `GenAiSystem('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Replaced by `gen_ai.provider.name`, which has moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )
@@ -1138,10 +1030,7 @@ abstract final class GenAiSystemValues {
 
 /// A value of [GenAi.genAiTokenType].
 ///
-/// The semantic conventions define the values in [GenAiTokenTypeValues]. Other
-/// values, such as `GenAiTokenType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GenAiTokenTypeValues]. Other values, such as `GenAiTokenType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry GenAI semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-genai).',
 )

@@ -18,9 +18,7 @@ extension type const Go<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The detailed state of the CPU.
   ///
-  /// Value SHOULD match the specific CPU class reported by the Go runtime
-  /// under `/cpu/classes/...`. The list of possible values is subject to
-  /// change with the Go version used.
+  /// Value SHOULD match the specific CPU class reported by the Go runtime under `/cpu/classes/...`. The list of possible values is subject to change with the Go version used.
   ///
   /// Stability: development
   static const goCpuDetailedState = Go<String>._('go.cpu.detailed_state');
@@ -34,9 +32,7 @@ extension type const Go<T extends Object>._(String name)
 
   /// The detailed type of memory.
   ///
-  /// Value SHOULD match the specific memory class reported by the Go runtime
-  /// under `/memory/classes/...`. The list of possible values is subject to
-  /// change with the Go version used.
+  /// Value SHOULD match the specific memory class reported by the Go runtime under `/memory/classes/...`. The list of possible values is subject to change with the Go version used.
   ///
   /// Stability: development
   static const goMemoryDetailedType = Go<String>._('go.memory.detailed_type');
@@ -51,10 +47,7 @@ extension type const Go<T extends Object>._(String name)
 
 /// A value of [Go.goCpuState].
 ///
-/// The semantic conventions define the values in [GoCpuStateValues]. Other
-/// values, such as `GoCpuState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [GoCpuStateValues]. Other values, such as `GoCpuState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GoCpuState(String value) implements String {}
 
 /// The values of [Go.goCpuState] defined by the semantic conventions.
@@ -78,20 +71,15 @@ abstract final class GoCpuStateValues {
 
 /// A value of [Go.goMemoryType].
 ///
-/// The semantic conventions define the values in [GoMemoryTypeValues]. Other
-/// values, such as `GoMemoryType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GoMemoryTypeValues]. Other values, such as `GoMemoryType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GoMemoryType(String value) implements String {}
 
 /// The values of [Go.goMemoryType] defined by the semantic conventions.
 abstract final class GoMemoryTypeValues {
-  /// Memory allocated from the heap that is reserved for stack space, whether
-  /// or not it is currently in-use.
+  /// Memory allocated from the heap that is reserved for stack space, whether or not it is currently in-use.
   static const stack = GoMemoryType('stack');
 
-  /// Memory used by the Go runtime, excluding other categories of memory usage
-  /// described in this enumeration.
+  /// Memory used by the Go runtime, excluding other categories of memory usage described in this enumeration.
   static const other = GoMemoryType('other');
 
   /// All values defined by the semantic conventions, without deprecated

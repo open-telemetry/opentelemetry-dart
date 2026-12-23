@@ -18,9 +18,7 @@ extension type const BrowserClient<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Array of brand name and version separated by a space.
   ///
-  /// This value is intended to be taken from the
-  /// [UA client hints API](https://wicg.github.io/ua-client-hints/#interface)
-  /// (`navigator.userAgentData.brands`).
+  /// This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.brands`).
   ///
   /// Stability: development
   static const browserBrands = BrowserClient<List<String>>._('browser.brands');
@@ -33,8 +31,7 @@ extension type const BrowserClient<T extends Object>._(String name)
   static const browserConsoleMethod =
       BrowserClient<BrowserClientConsoleMethod>._('browser.console.method');
 
-  /// Absolute URL of the current browser document according to
-  /// [RFC3986](https://www.rfc-editor.org/rfc/rfc3986).
+  /// Absolute URL of the current browser document according to [RFC3986](https://www.rfc-editor.org/rfc/rfc3986).
   ///
   /// Stability: development
   static const browserDocumentUrlFull = BrowserClient<String>._(
@@ -43,47 +40,37 @@ extension type const BrowserClient<T extends Object>._(String name)
 
   /// Preferred language of the user using the browser.
   ///
-  /// This value is intended to be taken from the Navigator API
-  /// `navigator.language`.
+  /// This value is intended to be taken from the Navigator API `navigator.language`.
   ///
   /// Stability: development
   static const browserLanguage = BrowserClient<String>._('browser.language');
 
   /// A boolean that is true if the browser is running on a mobile device.
   ///
-  /// This value is intended to be taken from the
-  /// [UA client hints API](https://wicg.github.io/ua-client-hints/#interface)
-  /// (`navigator.userAgentData.mobile`). If unavailable, this attribute SHOULD
-  /// be left unset.
+  /// This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.mobile`). If unavailable, this attribute SHOULD be left unset.
   ///
   /// Stability: development
   static const browserMobile = BrowserClient<bool>._('browser.mobile');
 
   /// Whether the navigation added or changed the fragment of the URL.
   ///
-  /// A navigation that removes the fragment is not reported as a hash change,
-  /// even though only the fragment changed.
+  /// A navigation that removes the fragment is not reported as a hash change, even though only the fragment changed.
   ///
   /// Stability: development
   static const browserNavigationHashChange = BrowserClient<bool>._(
     'browser.navigation.hash_change',
   );
 
-  /// Whether the navigation happened within the same document, without a full
-  /// document load.
+  /// Whether the navigation happened within the same document, without a full document load.
   ///
-  /// Soft navigations performed by a single-page application through the
-  /// History or Navigation API are same-document navigations; the initial page
-  /// load is not.
+  /// Soft navigations performed by a single-page application through the History or Navigation API are same-document navigations; the initial page load is not.
   ///
   /// Stability: development
   static const browserNavigationSameDocument = BrowserClient<bool>._(
     'browser.navigation.same_document',
   );
 
-  /// The type of the navigation, as reported by the
-  /// [Navigation API](https://developer.mozilla.org/docs/Web/API/NavigateEvent/navigationType)
-  /// .
+  /// The type of the navigation, as reported by the [Navigation API](https://developer.mozilla.org/docs/Web/API/NavigateEvent/navigationType).
   ///
   /// Stability: development
   ///
@@ -91,17 +78,14 @@ extension type const BrowserClient<T extends Object>._(String name)
   static const browserNavigationType =
       BrowserClient<BrowserClientNavigationType>._('browser.navigation.type');
 
-  /// Time, in milliseconds relative to the start of the navigation, at which
-  /// the document and all of its subresources finished loading.
+  /// Time, in milliseconds relative to the start of the navigation, at which the document and all of its subresources finished loading.
   ///
   /// Stability: development
   static const browserNavigationTimingDomComplete = BrowserClient<double>._(
     'browser.navigation_timing.dom_complete',
   );
 
-  /// Time, in milliseconds relative to the start of the navigation,
-  /// immediately after the `DOMContentLoaded` event handlers of the document
-  /// finish running.
+  /// Time, in milliseconds relative to the start of the navigation, immediately after the `DOMContentLoaded` event handlers of the document finish running.
   ///
   /// Stability: development
   static const browserNavigationTimingDomContentLoadedEventEnd =
@@ -109,9 +93,7 @@ extension type const BrowserClient<T extends Object>._(String name)
         'browser.navigation_timing.dom_content_loaded_event_end',
       );
 
-  /// Time, in milliseconds relative to the start of the navigation,
-  /// immediately before the `DOMContentLoaded` event handlers of the document
-  /// start to run.
+  /// Time, in milliseconds relative to the start of the navigation, immediately before the `DOMContentLoaded` event handlers of the document start to run.
   ///
   /// Stability: development
   static const browserNavigationTimingDomContentLoadedEventStart =
@@ -119,43 +101,35 @@ extension type const BrowserClient<T extends Object>._(String name)
         'browser.navigation_timing.dom_content_loaded_event_start',
       );
 
-  /// Time, in milliseconds relative to the start of the navigation, at which
-  /// the parser finished its work on the main document.
+  /// Time, in milliseconds relative to the start of the navigation, at which the parser finished its work on the main document.
   ///
   /// Stability: development
   static const browserNavigationTimingDomInteractive = BrowserClient<double>._(
     'browser.navigation_timing.dom_interactive',
   );
 
-  /// Time, in milliseconds relative to the start of the navigation,
-  /// immediately after the `load` event handlers of the document finish
-  /// running.
+  /// Time, in milliseconds relative to the start of the navigation, immediately after the `load` event handlers of the document finish running.
   ///
   /// Stability: development
   static const browserNavigationTimingLoadEventEnd = BrowserClient<double>._(
     'browser.navigation_timing.load_event_end',
   );
 
-  /// Time, in milliseconds relative to the start of the navigation,
-  /// immediately before the `load` event handlers of the document start to
-  /// run.
+  /// Time, in milliseconds relative to the start of the navigation, immediately before the `load` event handlers of the document start to run.
   ///
   /// Stability: development
   static const browserNavigationTimingLoadEventStart = BrowserClient<double>._(
     'browser.navigation_timing.load_event_start',
   );
 
-  /// The number of redirects since the last non-redirect navigation in the
-  /// current browsing context.
+  /// The number of redirects since the last non-redirect navigation in the current browsing context.
   ///
   /// Stability: development
   static const browserNavigationTimingRedirectCount = BrowserClient<int>._(
     'browser.navigation_timing.redirect_count',
   );
 
-  /// The type of the navigation, as reported by
-  /// [`PerformanceNavigationTiming.type`](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type)
-  /// .
+  /// The type of the navigation, as reported by [`PerformanceNavigationTiming.type`](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type).
   ///
   /// Stability: development
   ///
@@ -165,24 +139,18 @@ extension type const BrowserClient<T extends Object>._(String name)
         'browser.navigation_timing.type',
       );
 
-  /// Time, in milliseconds relative to the start of the navigation,
-  /// immediately after the `unload` event handlers of the previous document
-  /// finish running.
+  /// Time, in milliseconds relative to the start of the navigation, immediately after the `unload` event handlers of the previous document finish running.
   ///
-  /// Zero if there was no previous document, or if the previous document has a
-  /// different origin.
+  /// Zero if there was no previous document, or if the previous document has a different origin.
   ///
   /// Stability: development
   static const browserNavigationTimingUnloadEventEnd = BrowserClient<double>._(
     'browser.navigation_timing.unload_event_end',
   );
 
-  /// Time, in milliseconds relative to the start of the navigation,
-  /// immediately before the `unload` event handlers of the previous document
-  /// start to run.
+  /// Time, in milliseconds relative to the start of the navigation, immediately before the `unload` event handlers of the previous document start to run.
   ///
-  /// Zero if there was no previous document, or if the previous document has a
-  /// different origin.
+  /// Zero if there was no previous document, or if the previous document has a different origin.
   ///
   /// Stability: development
   static const browserNavigationTimingUnloadEventStart =
@@ -197,57 +165,44 @@ extension type const BrowserClient<T extends Object>._(String name)
   /// SHOULD be left unset in order for the values to be consistent.
   ///
   /// The list of possible values is defined in the
-  ///
-  /// [W3C User-Agent Client Hints specification](https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform)
-  /// .
+  /// [W3C User-Agent Client Hints specification](https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform).
   /// Note that some (but not all) of these values can overlap with values
-  /// in the
-  /// [`os.type` and `os.name` attributes](https://opentelemetry.io/docs/specs/semconv/registry/attributes/os/)
-  /// .
+  /// in the [`os.type` and `os.name` attributes](https://opentelemetry.io/docs/specs/semconv/registry/attributes/os/).
   /// However, for consistency, the values in the `browser.platform` attribute
   /// should capture the exact value that the user agent provides.
   ///
   /// Stability: development
   static const browserPlatform = BrowserClient<String>._('browser.platform');
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately after the browser finishes establishing the connection to the
-  /// server.
+  /// Time, in milliseconds relative to the time origin of the document, immediately after the browser finishes establishing the connection to the server.
   ///
   /// Stability: development
   static const browserResourceTimingConnectEnd = BrowserClient<double>._(
     'browser.resource_timing.connect_end',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately before the browser starts to establish the connection to the
-  /// server.
+  /// Time, in milliseconds relative to the time origin of the document, immediately before the browser starts to establish the connection to the server.
   ///
   /// Stability: development
   static const browserResourceTimingConnectStart = BrowserClient<double>._(
     'browser.resource_timing.connect_start',
   );
 
-  /// The size, in bytes, of the message body after removing any applied
-  /// content encoding.
+  /// The size, in bytes, of the message body after removing any applied content encoding.
   ///
   /// Stability: development
   static const browserResourceTimingDecodedBodySize = BrowserClient<int>._(
     'browser.resource_timing.decoded_body_size',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately after the browser finishes the domain name lookup for the
-  /// resource.
+  /// Time, in milliseconds relative to the time origin of the document, immediately after the browser finishes the domain name lookup for the resource.
   ///
   /// Stability: development
   static const browserResourceTimingDomainLookupEnd = BrowserClient<double>._(
     'browser.resource_timing.domain_lookup_end',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately before the browser starts the domain name lookup for the
-  /// resource.
+  /// Time, in milliseconds relative to the time origin of the document, immediately before the browser starts the domain name lookup for the resource.
   ///
   /// Stability: development
   static const browserResourceTimingDomainLookupStart = BrowserClient<double>._(
@@ -261,49 +216,37 @@ extension type const BrowserClient<T extends Object>._(String name)
     'browser.resource_timing.duration',
   );
 
-  /// The size, in bytes, of the payload body as received from the network,
-  /// before removing any applied content encoding.
+  /// The size, in bytes, of the payload body as received from the network, before removing any applied content encoding.
   ///
   /// Stability: development
   static const browserResourceTimingEncodedBodySize = BrowserClient<int>._(
     'browser.resource_timing.encoded_body_size',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately before the browser starts to fetch the resource.
+  /// Time, in milliseconds relative to the time origin of the document, immediately before the browser starts to fetch the resource.
   ///
   /// Stability: development
   static const browserResourceTimingFetchStart = BrowserClient<double>._(
     'browser.resource_timing.fetch_start',
   );
 
-  /// The type of the resource that initiated the performance entry, as
-  /// reported by
-  /// [`PerformanceResourceTiming.initiatorType`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/initiatorType)
-  /// .
+  /// The type of the resource that initiated the performance entry, as reported by [`PerformanceResourceTiming.initiatorType`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/initiatorType).
   ///
   /// Stability: development
   static const browserResourceTimingInitiatorType = BrowserClient<String>._(
     'browser.resource_timing.initiator_type',
   );
 
-  /// The network protocol used to fetch the resource, as identified by the
-  /// [ALPN Protocol ID](https://www.rfc-editor.org/rfc/rfc7301.html).
+  /// The network protocol used to fetch the resource, as identified by the [ALPN Protocol ID](https://www.rfc-editor.org/rfc/rfc7301.html).
   ///
-  /// This attribute preserves the raw ALPN protocol ID reported by the
-  /// browser. `network.protocol.name` and `network.protocol.version` describe
-  /// the protocol name and version separately; for example, `h2` corresponds
-  /// to `http` and `2`, respectively. Empty for cross-origin resources that
-  /// are not served with a `Timing-Allow-Origin` response header field.
+  /// This attribute preserves the raw ALPN protocol ID reported by the browser. `network.protocol.name` and `network.protocol.version` describe the protocol name and version separately; for example, `h2` corresponds to `http` and `2`, respectively. Empty for cross-origin resources that are not served with a `Timing-Allow-Origin` response header field.
   ///
   /// Stability: development
   static const browserResourceTimingNextHopProtocol = BrowserClient<String>._(
     'browser.resource_timing.next_hop_protocol',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately after receiving the last byte of the response of the last
-  /// redirect.
+  /// Time, in milliseconds relative to the time origin of the document, immediately after receiving the last byte of the response of the last redirect.
   ///
   /// Zero if there was no redirect, or if the timing-allow checks fail.
   ///
@@ -312,8 +255,7 @@ extension type const BrowserClient<T extends Object>._(String name)
     'browser.resource_timing.redirect_end',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document, at the
-  /// start of the fetch that initiated the first redirect.
+  /// Time, in milliseconds relative to the time origin of the document, at the start of the fetch that initiated the first redirect.
   ///
   /// Zero if there was no redirect, or if the timing-allow checks fail.
   ///
@@ -322,9 +264,7 @@ extension type const BrowserClient<T extends Object>._(String name)
     'browser.resource_timing.redirect_start',
   );
 
-  /// The render-blocking status of the resource, as reported by
-  /// [`PerformanceResourceTiming.renderBlockingStatus`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/renderBlockingStatus)
-  /// .
+  /// The render-blocking status of the resource, as reported by [`PerformanceResourceTiming.renderBlockingStatus`](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/renderBlockingStatus).
   ///
   /// Stability: development
   ///
@@ -334,36 +274,28 @@ extension type const BrowserClient<T extends Object>._(String name)
         'browser.resource_timing.render_blocking_status',
       );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately before the browser starts requesting the resource from the
-  /// server.
+  /// Time, in milliseconds relative to the time origin of the document, immediately before the browser starts requesting the resource from the server.
   ///
   /// Stability: development
   static const browserResourceTimingRequestStart = BrowserClient<double>._(
     'browser.resource_timing.request_start',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately after the browser receives the last byte of the resource, or
-  /// immediately before the transport connection is closed, whichever comes
-  /// first.
+  /// Time, in milliseconds relative to the time origin of the document, immediately after the browser receives the last byte of the resource, or immediately before the transport connection is closed, whichever comes first.
   ///
   /// Stability: development
   static const browserResourceTimingResponseEnd = BrowserClient<double>._(
     'browser.resource_timing.response_end',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately after the browser receives the first byte of the response.
+  /// Time, in milliseconds relative to the time origin of the document, immediately after the browser receives the first byte of the response.
   ///
   /// Stability: development
   static const browserResourceTimingResponseStart = BrowserClient<double>._(
     'browser.resource_timing.response_start',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately before the browser starts the handshake process to secure the
-  /// connection.
+  /// Time, in milliseconds relative to the time origin of the document, immediately before the browser starts the handshake process to secure the connection.
   ///
   /// Zero if the resource is not fetched over a secure connection.
   ///
@@ -375,34 +307,23 @@ extension type const BrowserClient<T extends Object>._(String name)
 
   /// The transfer size of the resource, in bytes, as reported by the browser.
   ///
-  /// The browser uses a fixed 300-byte allowance for response headers, added
-  /// to the encoded body size. For locally cached responses the transfer size
-  /// is zero; for revalidated cached responses it is 300 bytes. This value is
-  /// not an exact count of bytes transferred over the network.
+  /// The browser uses a fixed 300-byte allowance for response headers, added to the encoded body size. For locally cached responses the transfer size is zero; for revalidated cached responses it is 300 bytes. This value is not an exact count of bytes transferred over the network.
   ///
   /// Stability: development
   static const browserResourceTimingTransferSize = BrowserClient<int>._(
     'browser.resource_timing.transfer_size',
   );
 
-  /// Time, in milliseconds relative to the time origin of the document,
-  /// immediately before starting the service worker, or dispatching the fetch
-  /// event if it is already running.
+  /// Time, in milliseconds relative to the time origin of the document, immediately before starting the service worker, or dispatching the fetch event if it is already running.
   ///
-  /// Corresponds to
-  /// [`PerformanceResourceTiming.workerStart`](https://www.w3.org/TR/resource-timing/#dom-performanceresourcetiming-workerstart)
-  /// . This timestamp includes service worker startup time when the worker is
-  /// not already running. Zero if the request is not intercepted by a service
-  /// worker, or if the timing-allow checks fail.
+  /// Corresponds to [`PerformanceResourceTiming.workerStart`](https://www.w3.org/TR/resource-timing/#dom-performanceresourcetiming-workerstart). This timestamp includes service worker startup time when the worker is not already running. Zero if the request is not intercepted by a service worker, or if the timing-allow checks fail.
   ///
   /// Stability: development
   static const browserResourceTimingWorkerStart = BrowserClient<double>._(
     'browser.resource_timing.worker_start',
   );
 
-  /// The delta between the current value and the last-reported value. See
-  /// [delta](https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes)
-  /// .
+  /// The delta between the current value and the last-reported value. See [delta](https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes).
   ///
   /// Stability: development
   static const browserWebVitalDelta = BrowserClient<double>._(
@@ -425,9 +346,7 @@ extension type const BrowserClient<T extends Object>._(String name)
     'browser.web_vital.name',
   );
 
-  /// The type of navigation, as reported by the
-  /// [Navigation Timing API](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type)
-  /// , with additional values reported by the web-vitals library.
+  /// The type of navigation, as reported by the [Navigation Timing API](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type), with additional values reported by the web-vitals library.
   ///
   /// Stability: development
   ///
@@ -437,8 +356,7 @@ extension type const BrowserClient<T extends Object>._(String name)
         'browser.web_vital.navigation_type',
       );
 
-  /// The rating of the web vital value against the "good", "needs
-  /// improvement", and "poor" thresholds defined for the metric.
+  /// The rating of the web vital value against the "good", "needs improvement", and "poor" thresholds defined for the metric.
   ///
   /// Stability: development
   ///
@@ -456,16 +374,11 @@ extension type const BrowserClient<T extends Object>._(String name)
 
 /// A value of [BrowserClient.browserConsoleMethod].
 ///
-/// The semantic conventions define the values in
-/// [BrowserClientConsoleMethodValues]. Other values, such as
-/// `BrowserClientConsoleMethod('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [BrowserClientConsoleMethodValues]. Other values, such as `BrowserClientConsoleMethod('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const BrowserClientConsoleMethod(String value)
     implements String {}
 
-/// The values of [BrowserClient.browserConsoleMethod] defined by the semantic
-/// conventions.
+/// The values of [BrowserClient.browserConsoleMethod] defined by the semantic conventions.
 abstract final class BrowserClientConsoleMethodValues {
   /// `console.log` was called.
   static const log = BrowserClientConsoleMethod('log');
@@ -495,29 +408,22 @@ abstract final class BrowserClientConsoleMethodValues {
 
 /// A value of [BrowserClient.browserNavigationType].
 ///
-/// The semantic conventions define the values in
-/// [BrowserClientNavigationTypeValues]. Other values, such as
-/// `BrowserClientNavigationType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [BrowserClientNavigationTypeValues]. Other values, such as `BrowserClientNavigationType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const BrowserClientNavigationType(String value)
     implements String {}
 
-/// The values of [BrowserClient.browserNavigationType] defined by the semantic
-/// conventions.
+/// The values of [BrowserClient.browserNavigationType] defined by the semantic conventions.
 abstract final class BrowserClientNavigationTypeValues {
   /// A new entry was added to the history, e.g. by `history.pushState()`.
   static const push = BrowserClientNavigationType('push');
 
-  /// The current history entry was replaced, e.g. by `history.replaceState()`
-  /// .
+  /// The current history entry was replaced, e.g. by `history.replaceState()`.
   static const replace = BrowserClientNavigationType('replace');
 
   /// The current history entry was reloaded.
   static const reload = BrowserClientNavigationType('reload');
 
-  /// An existing history entry was navigated to, e.g. by the back or forward
-  /// button.
+  /// An existing history entry was navigated to, e.g. by the back or forward button.
   static const traverse = BrowserClientNavigationType('traverse');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -532,26 +438,19 @@ abstract final class BrowserClientNavigationTypeValues {
 
 /// A value of [BrowserClient.browserNavigationTimingType].
 ///
-/// The semantic conventions define the values in
-/// [BrowserClientNavigationTimingTypeValues]. Other values, such as
-/// `BrowserClientNavigationTimingType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [BrowserClientNavigationTimingTypeValues]. Other values, such as `BrowserClientNavigationTimingType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const BrowserClientNavigationTimingType(String value)
     implements String {}
 
-/// The values of [BrowserClient.browserNavigationTimingType] defined by the
-/// semantic conventions.
+/// The values of [BrowserClient.browserNavigationTimingType] defined by the semantic conventions.
 abstract final class BrowserClientNavigationTimingTypeValues {
-  /// Navigation started by clicking a link, entering a URL, a form submission,
-  /// or a script operation.
+  /// Navigation started by clicking a link, entering a URL, a form submission, or a script operation.
   static const navigate = BrowserClientNavigationTimingType('navigate');
 
   /// Navigation through a reload operation or a `Location.reload()` call.
   static const reload = BrowserClientNavigationTimingType('reload');
 
-  /// Navigation through the browser's history traversal, e.g. the back or
-  /// forward button.
+  /// Navigation through the browser's history traversal, e.g. the back or forward button.
   static const backForward = BrowserClientNavigationTimingType('back_forward');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -565,18 +464,13 @@ abstract final class BrowserClientNavigationTimingTypeValues {
 
 /// A value of [BrowserClient.browserResourceTimingRenderBlockingStatus].
 ///
-/// The semantic conventions define the values in
-/// [BrowserClientResourceTimingRenderBlockingStatusValues]. Other values, such
-/// as `BrowserClientResourceTimingRenderBlockingStatus('custom')`, are allowed
-/// unless the attribute's documentation sets rules for them (for example, a
-/// fallback value to use instead).
+/// The semantic conventions define the values in [BrowserClientResourceTimingRenderBlockingStatusValues]. Other values, such as `BrowserClientResourceTimingRenderBlockingStatus('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const BrowserClientResourceTimingRenderBlockingStatus(
   String value
 )
     implements String {}
 
-/// The values of [BrowserClient.browserResourceTimingRenderBlockingStatus]
-/// defined by the semantic conventions.
+/// The values of [BrowserClient.browserResourceTimingRenderBlockingStatus] defined by the semantic conventions.
 abstract final class BrowserClientResourceTimingRenderBlockingStatusValues {
   /// The resource blocked rendering.
   static const blocking = BrowserClientResourceTimingRenderBlockingStatus(
@@ -598,16 +492,11 @@ abstract final class BrowserClientResourceTimingRenderBlockingStatusValues {
 
 /// A value of [BrowserClient.browserWebVitalName].
 ///
-/// The semantic conventions define the values in
-/// [BrowserClientWebVitalNameValues]. Other values, such as
-/// `BrowserClientWebVitalName('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [BrowserClientWebVitalNameValues]. Other values, such as `BrowserClientWebVitalName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const BrowserClientWebVitalName(String value)
     implements String {}
 
-/// The values of [BrowserClient.browserWebVitalName] defined by the semantic
-/// conventions.
+/// The values of [BrowserClient.browserWebVitalName] defined by the semantic conventions.
 abstract final class BrowserClientWebVitalNameValues {
   /// Cumulative Layout Shift. See [cls](https://web.dev/articles/cls).
   static const cls = BrowserClientWebVitalName('cls');
@@ -637,26 +526,19 @@ abstract final class BrowserClientWebVitalNameValues {
 
 /// A value of [BrowserClient.browserWebVitalNavigationType].
 ///
-/// The semantic conventions define the values in
-/// [BrowserClientWebVitalNavigationTypeValues]. Other values, such as
-/// `BrowserClientWebVitalNavigationType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [BrowserClientWebVitalNavigationTypeValues]. Other values, such as `BrowserClientWebVitalNavigationType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const BrowserClientWebVitalNavigationType(String value)
     implements String {}
 
-/// The values of [BrowserClient.browserWebVitalNavigationType] defined by the
-/// semantic conventions.
+/// The values of [BrowserClient.browserWebVitalNavigationType] defined by the semantic conventions.
 abstract final class BrowserClientWebVitalNavigationTypeValues {
-  /// Navigation started by clicking a link, entering a URL, form submission,
-  /// or a script operation.
+  /// Navigation started by clicking a link, entering a URL, form submission, or a script operation.
   static const navigate = BrowserClientWebVitalNavigationType('navigate');
 
   /// Navigation through a reload operation or a `Location.reload()` call.
   static const reload = BrowserClientWebVitalNavigationType('reload');
 
-  /// Navigation through the browser's history traversal (e.g. back/forward
-  /// buttons).
+  /// Navigation through the browser's history traversal (e.g. back/forward buttons).
   static const backForward = BrowserClientWebVitalNavigationType(
     'back-forward',
   );
@@ -686,16 +568,11 @@ abstract final class BrowserClientWebVitalNavigationTypeValues {
 
 /// A value of [BrowserClient.browserWebVitalRating].
 ///
-/// The semantic conventions define the values in
-/// [BrowserClientWebVitalRatingValues]. Other values, such as
-/// `BrowserClientWebVitalRating('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [BrowserClientWebVitalRatingValues]. Other values, such as `BrowserClientWebVitalRating('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const BrowserClientWebVitalRating(String value)
     implements String {}
 
-/// The values of [BrowserClient.browserWebVitalRating] defined by the semantic
-/// conventions.
+/// The values of [BrowserClient.browserWebVitalRating] defined by the semantic conventions.
 abstract final class BrowserClientWebVitalRatingValues {
   /// The metric value is within the "good" threshold.
   static const good = BrowserClientWebVitalRating('good');

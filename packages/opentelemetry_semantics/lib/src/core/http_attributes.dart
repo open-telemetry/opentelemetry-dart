@@ -31,8 +31,7 @@ extension type const Http<T extends Object>._(String name)
     'http.connection.state',
   );
 
-  /// Deprecated, use `network.protocol.name` and `network.protocol.version`
-  /// instead.
+  /// Deprecated, use `network.protocol.name` and `network.protocol.version` instead.
   ///
   /// Stability: development
   ///
@@ -42,8 +41,7 @@ extension type const Http<T extends Object>._(String name)
   )
   static const httpFlavor = Http<HttpFlavor>._('http.flavor');
 
-  /// Deprecated, use one of `server.address`, `client.address` or
-  /// `http.request.header.host` instead, depending on the usage.
+  /// Deprecated, use one of `server.address`, `client.address` or `http.request.header.host` instead, depending on the usage.
   ///
   /// Stability: development
   @Deprecated(
@@ -57,45 +55,28 @@ extension type const Http<T extends Object>._(String name)
   @Deprecated('Replaced by `http.request.method`.')
   static const httpMethod = Http<String>._('http.method');
 
-  /// The content of the HTTP request body, with any content coding indicated
-  /// by
-  /// [Content-Encoding](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding)
-  ///  removed, captured as a string when the request content is textual or as
-  /// byte array otherwise.
+  /// The content of the HTTP request body, with any content coding indicated by [Content-Encoding](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding) removed, captured as a string when the request content is textual or as byte array otherwise.
   ///
-  /// Captured value MAY be limited in size and thus value is expected to be
-  /// truncated in many cases.
-  /// When an instrumentation applies a byte-based limit while capturing the
-  /// body as a string, it SHOULD truncate on a character
+  /// Captured value MAY be limited in size and thus value is expected to be truncated in many cases.
+  /// When an instrumentation applies a byte-based limit while capturing the body as a string, it SHOULD truncate on a character
   /// boundary so that the recorded value remains valid text.
   ///
-  /// Instrumentations MUST NOT capture this attribute by default and MAY
-  /// provide an option to enable it.
+  /// Instrumentations MUST NOT capture this attribute by default and MAY provide an option to enable it.
   ///
   /// **Warning:** This attribute may contain sensitive information.
   ///
-  /// When instrumentations record body, they SHOULD capture the body as string
-  /// whenever possible as it makes it easier to use in human-readable form,
+  /// When instrumentations record body, they SHOULD capture the body as string whenever possible as it makes it easier to use in human-readable form,
   /// also it allows to implement sanitization if needed.
   ///
-  /// Textual content is typically detected based on the
-  /// [Content-Type](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-type)
-  ///  header using heuristics
-  /// such as checking if the type/subtype (compared case-insensitively,
-  /// ignoring any parameters) starts with `text/`, ends with `/json`, `+json`
-  /// , `/xml`, `+xml`, `/yaml` or `+yaml`,
-  /// is `application/x-www-form-urlencoded`, or if the header declares a
-  /// `charset` parameter.
+  /// Textual content is typically detected based on the [Content-Type](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-type) header using heuristics
+  /// such as checking if the type/subtype (compared case-insensitively, ignoring any parameters) starts with `text/`, ends with `/json`, `+json`, `/xml`, `+xml`, `/yaml` or `+yaml`,
+  /// is `application/x-www-form-urlencoded`, or if the header declares a `charset` parameter.
   ///
-  /// Instrumentations that implement request body recording MUST NOT
-  /// intentionally introduce side effects such as changing stream position or
-  /// closing body stream independently from the
+  /// Instrumentations that implement request body recording MUST NOT intentionally introduce side effects such as changing stream position or closing body stream independently from the
   /// application.
   ///
-  /// When body is recorded, the instrumentation SHOULD record part of the body
-  /// that was sent or received at the time HTTP call has ended.
-  /// The value MUST be either a string or a byte array. Instrumentations MUST
-  /// NOT record a parsed or otherwise structured representation of the body,
+  /// When body is recorded, the instrumentation SHOULD record part of the body that was sent or received at the time HTTP call has ended.
+  /// The value MUST be either a string or a byte array. Instrumentations MUST NOT record a parsed or otherwise structured representation of the body,
   /// and MUST NOT base64-encode binary content into a string value.
   ///
   /// Stability: development
@@ -103,49 +84,33 @@ extension type const Http<T extends Object>._(String name)
     'http.request.body.content',
   );
 
-  /// The size of the request payload body in bytes. This is the number of
-  /// bytes transferred excluding headers and is often, but not always, present
-  /// as the
-  /// [Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-length)
-  ///  header. For requests using transport encoding, this should be the
-  /// compressed size.
+  /// The size of the request payload body in bytes. This is the number of bytes transferred excluding headers and is often, but not always, present as the [Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-length) header. For requests using transport encoding, this should be the compressed size.
   ///
   /// Stability: development
   static const httpRequestBodySize = Http<int>._('http.request.body.size');
 
-  /// HTTP request headers, `<key>` being the normalized HTTP Header name
-  /// (lowercase), the value being the header values.
+  /// HTTP request headers, `<key>` being the normalized HTTP Header name (lowercase), the value being the header values.
   ///
-  /// Instrumentations SHOULD require an explicit configuration of which
-  /// headers are to be captured.
-  /// Including all request headers can be a security risk - explicit
-  /// configuration helps avoid leaking sensitive information.
+  /// Instrumentations SHOULD require an explicit configuration of which headers are to be captured.
+  /// Including all request headers can be a security risk - explicit configuration helps avoid leaking sensitive information.
   ///
-  /// The `User-Agent` header is already captured in the `user_agent.original`
-  /// attribute.
-  /// Users MAY explicitly configure instrumentations to capture them even
-  /// though it is not recommended.
+  /// The `User-Agent` header is already captured in the `user_agent.original` attribute.
+  /// Users MAY explicitly configure instrumentations to capture them even though it is not recommended.
   ///
-  /// The attribute value MUST consist of either multiple header values as an
-  /// array of strings
-  /// or a single-item array containing a possibly comma-concatenated string,
-  /// depending on the way
+  /// The attribute value MUST consist of either multiple header values as an array of strings
+  /// or a single-item array containing a possibly comma-concatenated string, depending on the way
   /// the HTTP library provides access to headers.
   ///
   /// Examples:
   ///
-  /// - A header `Content-Type: application/json` SHOULD be recorded as the
-  ///   `http.request.header.content-type`
+  /// - A header `Content-Type: application/json` SHOULD be recorded as the `http.request.header.content-type`
   ///   attribute with value `["application/json"]`.
-  /// - A header `X-Forwarded-For: 1.2.3.4, 1.2.3.5` SHOULD be recorded as the
-  ///   `http.request.header.x-forwarded-for`
-  ///   attribute with value `["1.2.3.4", "1.2.3.5"]` or `["1.2.3.4, 1.2.3.5"]`
-  ///    depending on the HTTP library.
+  /// - A header `X-Forwarded-For: 1.2.3.4, 1.2.3.5` SHOULD be recorded as the `http.request.header.x-forwarded-for`
+  ///   attribute with value `["1.2.3.4", "1.2.3.5"]` or `["1.2.3.4, 1.2.3.5"]` depending on the HTTP library.
   ///
   /// Stability: stable
   ///
-  /// A template attribute: [key] completes the name,
-  /// `http.request.header.<key>`.
+  /// A template attribute: [key] completes the name, `http.request.header.<key>`.
   /// [key] is lowercased, as the conventions require.
   static Http<List<String>> httpRequestHeader(String key) =>
       Http._('http.request.header.${key.toLowerCase()}');
@@ -153,40 +118,27 @@ extension type const Http<T extends Object>._(String name)
   /// HTTP request method.
   ///
   /// HTTP request method value SHOULD be "known" to the instrumentation.
-  /// By default, this convention defines "known" methods as the ones listed in
-  /// [RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-methods),
-  /// the PATCH method defined in
-  /// [RFC5789](https://www.rfc-editor.org/rfc/rfc5789.html)
-  /// and the QUERY method defined in
-  /// [RFC10008](https://www.rfc-editor.org/rfc/rfc10008.html).
+  /// By default, this convention defines "known" methods as the ones listed in [RFC9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-methods),
+  /// the PATCH method defined in [RFC5789](https://www.rfc-editor.org/rfc/rfc5789.html)
+  /// and the QUERY method defined in [RFC10008](https://www.rfc-editor.org/rfc/rfc10008.html).
   ///
-  /// If the HTTP request method is not known to instrumentation, it MUST set
-  /// the `http.request.method` attribute to `_OTHER`.
+  /// If the HTTP request method is not known to instrumentation, it MUST set the `http.request.method` attribute to `_OTHER`.
   ///
-  /// If the HTTP instrumentation could end up converting valid HTTP request
-  /// methods to `_OTHER`, then it MUST provide a way to override
-  /// the list of known HTTP methods. If this override is done via environment
-  /// variable, then the environment variable MUST be named
-  /// OTEL_INSTRUMENTATION_HTTP_KNOWN_METHODS and support a comma-separated
-  /// list of case-sensitive known HTTP methods.
+  /// If the HTTP instrumentation could end up converting valid HTTP request methods to `_OTHER`, then it MUST provide a way to override
+  /// the list of known HTTP methods. If this override is done via environment variable, then the environment variable MUST be named
+  /// OTEL_INSTRUMENTATION_HTTP_KNOWN_METHODS and support a comma-separated list of case-sensitive known HTTP methods.
   ///
   ///
-  /// If this override is done via declarative configuration, then the list
-  /// MUST be configurable via the `known_methods` property
-  /// (an array of case-sensitive strings with minimum items 0) under
-  /// `.instrumentation/development.general.http.client` and/or
+  /// If this override is done via declarative configuration, then the list MUST be configurable via the `known_methods` property
+  /// (an array of case-sensitive strings with minimum items 0) under `.instrumentation/development.general.http.client` and/or
   /// `.instrumentation/development.general.http.server`.
   ///
-  /// In either case, this list MUST be a full override of the default known
-  /// methods,
+  /// In either case, this list MUST be a full override of the default known methods,
   /// it is not a list of known methods in addition to the defaults.
   ///
-  /// HTTP method names are case-sensitive and `http.request.method` attribute
-  /// value MUST match a known HTTP method name exactly.
-  /// Instrumentations for specific web frameworks that consider HTTP methods
-  /// to be case insensitive, SHOULD populate a canonical equivalent.
-  /// Tracing instrumentations that do so, MUST also set
-  /// `http.request.method_original` to the original value.
+  /// HTTP method names are case-sensitive and `http.request.method` attribute value MUST match a known HTTP method name exactly.
+  /// Instrumentations for specific web frameworks that consider HTTP methods to be case insensitive, SHOULD populate a canonical equivalent.
+  /// Tracing instrumentations that do so, MUST also set `http.request.method_original` to the original value.
   ///
   /// Stability: stable
   ///
@@ -202,22 +154,16 @@ extension type const Http<T extends Object>._(String name)
     'http.request.method_original',
   );
 
-  /// The ordinal number of request resending attempt (for any reason,
-  /// including redirects).
+  /// The ordinal number of request resending attempt (for any reason, including redirects).
   ///
-  /// The resend count SHOULD be updated each time an HTTP request gets resent
-  /// by the client, regardless of what was the cause of the resending (e.g.
-  /// redirection, authorization failure, 503 Server Unavailable, network
-  /// issues, or any other).
+  /// The resend count SHOULD be updated each time an HTTP request gets resent by the client, regardless of what was the cause of the resending (e.g. redirection, authorization failure, 503 Server Unavailable, network issues, or any other).
   ///
   /// Stability: stable
   static const httpRequestResendCount = Http<int>._(
     'http.request.resend_count',
   );
 
-  /// The total size of the request in bytes. This should be the total number
-  /// of bytes sent over the wire, including the request line (HTTP/1.1),
-  /// framing (HTTP/2 and HTTP/3), headers, and request body if any.
+  /// The total size of the request in bytes. This should be the total number of bytes sent over the wire, including the request line (HTTP/1.1), framing (HTTP/2 and HTTP/3), headers, and request body if any.
   ///
   /// Stability: development
   static const httpRequestSize = Http<int>._('http.request.size');
@@ -238,51 +184,31 @@ extension type const Http<T extends Object>._(String name)
     'http.request_content_length_uncompressed',
   );
 
-  /// The content of the HTTP response body, with any content coding indicated
-  /// by
-  /// [Content-Encoding](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding)
-  ///  removed, captured as a string when the response content is textual or as
-  /// byte array otherwise.
+  /// The content of the HTTP response body, with any content coding indicated by [Content-Encoding](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-encoding) removed, captured as a string when the response content is textual or as byte array otherwise.
   ///
-  /// Captured value MAY be limited in size and thus value is expected to be
-  /// truncated in many cases.
-  /// When an instrumentation applies a byte-based limit while capturing the
-  /// body as a string, it SHOULD truncate on a character
+  /// Captured value MAY be limited in size and thus value is expected to be truncated in many cases.
+  /// When an instrumentation applies a byte-based limit while capturing the body as a string, it SHOULD truncate on a character
   /// boundary so that the recorded value remains valid text.
   ///
-  /// Instrumentations MUST NOT capture this attribute by default and MAY
-  /// provide an option to enable it.
+  /// Instrumentations MUST NOT capture this attribute by default and MAY provide an option to enable it.
   ///
   /// **Warning:** This attribute may contain sensitive information.
   ///
-  /// When instrumentations record body, they SHOULD capture the body as string
-  /// whenever possible as it makes it easier to use in human-readable form,
+  /// When instrumentations record body, they SHOULD capture the body as string whenever possible as it makes it easier to use in human-readable form,
   /// also it allows to implement sanitization if needed.
   ///
-  /// Textual content is typically detected based on the
-  /// [Content-Type](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-type)
-  ///  header using heuristics
-  /// such as checking if the type/subtype (compared case-insensitively,
-  /// ignoring any parameters) starts with `text/`, ends with `/json`, `+json`
-  /// , `/xml`, `+xml`, `/yaml` or `+yaml`,
-  /// is `application/x-www-form-urlencoded`, or if the header declares a
-  /// `charset` parameter.
+  /// Textual content is typically detected based on the [Content-Type](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-type) header using heuristics
+  /// such as checking if the type/subtype (compared case-insensitively, ignoring any parameters) starts with `text/`, ends with `/json`, `+json`, `/xml`, `+xml`, `/yaml` or `+yaml`,
+  /// is `application/x-www-form-urlencoded`, or if the header declares a `charset` parameter.
   ///
-  /// Instrumentations that implement response body recording MUST NOT
-  /// intentionally introduce side effects such as changing stream position or
-  /// closing body stream independently from the
+  /// Instrumentations that implement response body recording MUST NOT intentionally introduce side effects such as changing stream position or closing body stream independently from the
   /// application.
   ///
-  /// When body is recorded, the instrumentation SHOULD record part of the body
-  /// that was sent or received at the time HTTP call has ended.
-  /// Note that HTTP client spans
-  /// [SHOULD end sometime after the response headers are fully read](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/http/http-spans.md#http-client-span-duration)
-  /// ,
-  /// which may or may not include reading the response body, so on client
-  /// spans this attribute is often absent or holds only part of the body.
+  /// When body is recorded, the instrumentation SHOULD record part of the body that was sent or received at the time HTTP call has ended.
+  /// Note that HTTP client spans [SHOULD end sometime after the response headers are fully read](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/http/http-spans.md#http-client-span-duration),
+  /// which may or may not include reading the response body, so on client spans this attribute is often absent or holds only part of the body.
   ///
-  /// The value MUST be either a string or a byte array. Instrumentations MUST
-  /// NOT record a parsed or otherwise structured representation of the body,
+  /// The value MUST be either a string or a byte array. Instrumentations MUST NOT record a parsed or otherwise structured representation of the body,
   /// and MUST NOT base64-encode binary content into a string value.
   ///
   /// Stability: development
@@ -290,61 +216,42 @@ extension type const Http<T extends Object>._(String name)
     'http.response.body.content',
   );
 
-  /// The size of the response payload body in bytes. This is the number of
-  /// bytes transferred excluding headers and is often, but not always, present
-  /// as the
-  /// [Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-length)
-  ///  header. For requests using transport encoding, this should be the
-  /// compressed size.
+  /// The size of the response payload body in bytes. This is the number of bytes transferred excluding headers and is often, but not always, present as the [Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#field.content-length) header. For requests using transport encoding, this should be the compressed size.
   ///
   /// Stability: development
   static const httpResponseBodySize = Http<int>._('http.response.body.size');
 
-  /// HTTP response headers, `<key>` being the normalized HTTP Header name
-  /// (lowercase), the value being the header values.
+  /// HTTP response headers, `<key>` being the normalized HTTP Header name (lowercase), the value being the header values.
   ///
-  /// Instrumentations SHOULD require an explicit configuration of which
-  /// headers are to be captured.
-  /// Including all response headers can be a security risk - explicit
-  /// configuration helps avoid leaking sensitive information.
+  /// Instrumentations SHOULD require an explicit configuration of which headers are to be captured.
+  /// Including all response headers can be a security risk - explicit configuration helps avoid leaking sensitive information.
   ///
-  /// Users MAY explicitly configure instrumentations to capture them even
-  /// though it is not recommended.
+  /// Users MAY explicitly configure instrumentations to capture them even though it is not recommended.
   ///
-  /// The attribute value MUST consist of either multiple header values as an
-  /// array of strings
-  /// or a single-item array containing a possibly comma-concatenated string,
-  /// depending on the way
+  /// The attribute value MUST consist of either multiple header values as an array of strings
+  /// or a single-item array containing a possibly comma-concatenated string, depending on the way
   /// the HTTP library provides access to headers.
   ///
   /// Examples:
   ///
-  /// - A header `Content-Type: application/json` header SHOULD be recorded as
-  ///   the `http.request.response.content-type`
+  /// - A header `Content-Type: application/json` header SHOULD be recorded as the `http.request.response.content-type`
   ///   attribute with value `["application/json"]`.
-  /// - A header `My-custom-header: abc, def` header SHOULD be recorded as the
-  ///   `http.response.header.my-custom-header`
-  ///   attribute with value `["abc", "def"]` or `["abc, def"]` depending on
-  ///   the HTTP library.
+  /// - A header `My-custom-header: abc, def` header SHOULD be recorded as the `http.response.header.my-custom-header`
+  ///   attribute with value `["abc", "def"]` or `["abc, def"]` depending on the HTTP library.
   ///
   /// Stability: stable
   ///
-  /// A template attribute: [key] completes the name,
-  /// `http.response.header.<key>`.
+  /// A template attribute: [key] completes the name, `http.response.header.<key>`.
   /// [key] is lowercased, as the conventions require.
   static Http<List<String>> httpResponseHeader(String key) =>
       Http._('http.response.header.${key.toLowerCase()}');
 
-  /// The total size of the response in bytes. This should be the total number
-  /// of bytes sent over the wire, including the status line (HTTP/1.1),
-  /// framing (HTTP/2 and HTTP/3), headers, and response body and trailers if
-  /// any.
+  /// The total size of the response in bytes. This should be the total number of bytes sent over the wire, including the status line (HTTP/1.1), framing (HTTP/2 and HTTP/3), headers, and response body and trailers if any.
   ///
   /// Stability: development
   static const httpResponseSize = Http<int>._('http.response.size');
 
-  /// [HTTP response status code](https://tools.ietf.org/html/rfc7231#section-6)
-  /// .
+  /// [HTTP response status code](https://tools.ietf.org/html/rfc7231#section-6).
   ///
   /// Stability: stable
   static const httpResponseStatusCode = Http<int>._(
@@ -367,32 +274,18 @@ extension type const Http<T extends Object>._(String name)
     'http.response_content_length_uncompressed',
   );
 
-  /// The matched route template for the request. This MUST be low-cardinality
-  /// and include all static path segments, with dynamic path segments
-  /// represented with placeholders.
+  /// The matched route template for the request. This MUST be low-cardinality and include all static path segments, with dynamic path segments represented with placeholders.
   ///
-  /// MUST NOT be populated when this is not supported by the HTTP server
-  /// framework as the route attribute should have low-cardinality and the URI
-  /// path can NOT substitute it.
-  /// SHOULD include the
-  /// [application root](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/http/http-spans.md#http-server-definitions)
-  ///  if there is one.
+  /// MUST NOT be populated when this is not supported by the HTTP server framework as the route attribute should have low-cardinality and the URI path can NOT substitute it.
+  /// SHOULD include the [application root](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/http/http-spans.md#http-server-definitions) if there is one.
   ///
-  /// A static path segment is a part of the route template with a fixed,
-  /// low-cardinality value. This includes literal strings like `/users/` and
-  /// placeholders that
-  /// are constrained to a finite, predefined set of values, e.g.
-  /// `{controller}` or `{action}`.
+  /// A static path segment is a part of the route template with a fixed, low-cardinality value. This includes literal strings like `/users/` and placeholders that
+  /// are constrained to a finite, predefined set of values, e.g. `{controller}` or `{action}`.
   ///
-  /// A dynamic path segment is a placeholder for a value that can have high
-  /// cardinality and is not constrained to a predefined list like static path
-  /// segments.
+  /// A dynamic path segment is a placeholder for a value that can have high cardinality and is not constrained to a predefined list like static path segments.
   ///
-  /// Instrumentations SHOULD use routing information provided by the
-  /// corresponding web framework. They SHOULD pick the most precise source of
-  /// routing information and MAY
-  /// support custom route formatting. Instrumentations SHOULD document the
-  /// format and the API used to obtain the route string.
+  /// Instrumentations SHOULD use routing information provided by the corresponding web framework. They SHOULD pick the most precise source of routing information and MAY
+  /// support custom route formatting. Instrumentations SHOULD document the format and the API used to obtain the route string.
   ///
   /// Stability: stable
   static const httpRoute = Http<String>._('http.route');
@@ -436,14 +329,10 @@ extension type const Http<T extends Object>._(String name)
 
 /// A value of [Http.httpConnectionState].
 ///
-/// The semantic conventions define the values in [HttpConnectionStateValues].
-/// Other values, such as `HttpConnectionState('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [HttpConnectionStateValues]. Other values, such as `HttpConnectionState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HttpConnectionState(String value) implements String {}
 
-/// The values of [Http.httpConnectionState] defined by the semantic
-/// conventions.
+/// The values of [Http.httpConnectionState] defined by the semantic conventions.
 abstract final class HttpConnectionStateValues {
   /// active state.
   static const active = HttpConnectionState('active');
@@ -458,10 +347,7 @@ abstract final class HttpConnectionStateValues {
 
 /// A value of [Http.httpFlavor].
 ///
-/// The semantic conventions define the values in [HttpFlavorValues]. Other
-/// values, such as `HttpFlavor('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [HttpFlavorValues]. Other values, such as `HttpFlavor('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Split into `network.protocol.name` and `network.protocol.version`')
 extension type const HttpFlavor(String value) implements String {}
 
@@ -500,10 +386,7 @@ abstract final class HttpFlavorValues {
 
 /// A value of [Http.httpRequestMethod].
 ///
-/// The semantic conventions define the values in [HttpRequestMethodValues].
-/// Other values, such as `HttpRequestMethod('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [HttpRequestMethodValues]. Other values, such as `HttpRequestMethod('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HttpRequestMethod(String value) implements String {}
 
 /// The values of [Http.httpRequestMethod] defined by the semantic conventions.

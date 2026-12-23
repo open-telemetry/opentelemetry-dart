@@ -23,9 +23,7 @@ extension type const Cloud<T extends Object>._(String name)
   /// Stability: development
   static const cloudAccountId = Cloud<String>._('cloud.account.id');
 
-  /// Cloud regions often have multiple, isolated locations known as zones to
-  /// increase availability. Availability zone represents the zone where the
-  /// resource is running.
+  /// Cloud regions often have multiple, isolated locations known as zones to increase availability. Availability zone represents the zone where the resource is running.
   ///
   /// Availability zones are called "zones" on Alibaba Cloud and Google Cloud.
   ///
@@ -36,8 +34,7 @@ extension type const Cloud<T extends Object>._(String name)
 
   /// The cloud platform in use.
   ///
-  /// The prefix of the service SHOULD match the one specified in
-  /// `cloud.provider`.
+  /// The prefix of the service SHOULD match the one specified in `cloud.provider`.
   ///
   /// Stability: development
   ///
@@ -51,63 +48,31 @@ extension type const Cloud<T extends Object>._(String name)
   /// Values: [CloudProviderValues].
   static const cloudProvider = Cloud<CloudProvider>._('cloud.provider');
 
-  /// The geographical region within a cloud provider. When associated with a
-  /// resource, this attribute specifies the region where the resource
-  /// operates. When calling services or APIs deployed on a cloud, this
-  /// attribute identifies the region where the called destination is deployed.
+  /// The geographical region within a cloud provider. When associated with a resource, this attribute specifies the region where the resource operates. When calling services or APIs deployed on a cloud, this attribute identifies the region where the called destination is deployed.
   ///
-  /// Refer to your provider's docs to see the available regions, for example
-  /// [Alibaba Cloud regions](https://www.alibabacloud.com/help/doc-detail/40654.htm)
-  /// ,
-  /// [AWS regions](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/)
-  /// ,
-  /// [Azure regions](https://azure.microsoft.com/global-infrastructure/geographies/)
-  /// , [Google Cloud regions](https://cloud.google.com/about/locations), or
-  /// [Tencent Cloud regions](https://www.tencentcloud.com/document/product/213/6091)
-  /// .
+  /// Refer to your provider's docs to see the available regions, for example [Alibaba Cloud regions](https://www.alibabacloud.com/help/doc-detail/40654.htm), [AWS regions](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/), [Azure regions](https://azure.microsoft.com/global-infrastructure/geographies/), [Google Cloud regions](https://cloud.google.com/about/locations), or [Tencent Cloud regions](https://www.tencentcloud.com/document/product/213/6091).
   ///
   /// Stability: development
   static const cloudRegion = Cloud<String>._('cloud.region');
 
-  /// Cloud provider-specific native identifier of the monitored cloud resource
-  /// (e.g. an
-  /// [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
-  ///  on AWS, a
-  /// [fully qualified resource ID](https://learn.microsoft.com/rest/api/resources/resources/get-by-id)
-  ///  on Azure, a
-  /// [full resource name](https://google.aip.dev/122#full-resource-names) on
-  /// GCP)
+  /// Cloud provider-specific native identifier of the monitored cloud resource (e.g. an [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) on AWS, a [fully qualified resource ID](https://learn.microsoft.com/rest/api/resources/resources/get-by-id) on Azure, a [full resource name](https://google.aip.dev/122#full-resource-names) on GCP)
   ///
-  /// On some cloud providers, it may not be possible to determine the full ID
-  /// at startup,
-  /// so it may be necessary to set `cloud.resource_id` as a span attribute
-  /// instead.
+  /// On some cloud providers, it may not be possible to determine the full ID at startup,
+  /// so it may be necessary to set `cloud.resource_id` as a span attribute instead.
   ///
-  /// The exact value to use for `cloud.resource_id` depends on the cloud
-  /// provider.
-  /// The following well-known definitions MUST be used if you set this
-  /// attribute and they apply:
+  /// The exact value to use for `cloud.resource_id` depends on the cloud provider.
+  /// The following well-known definitions MUST be used if you set this attribute and they apply:
   ///
-  /// - **AWS Lambda:** The function
-  ///   [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html)
-  ///   .
+  /// - **AWS Lambda:** The function [ARN](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
   ///   Take care not to use the "invoked ARN" directly but replace any
-  ///
   ///   [alias suffix](https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html)
-  ///   with the resolved function version, as the same runtime instance may be
-  ///   invocable with
+  ///   with the resolved function version, as the same runtime instance may be invocable with
   ///   multiple different aliases.
-  /// - **GCP:** The
-  ///   [URI of the resource](https://cloud.google.com/iam/docs/full-resource-names)
-  /// - **Azure:** The
-  ///   [Fully Qualified Resource ID](https://learn.microsoft.com/rest/api/resources/resources/get-by-id)
-  ///    of the invoked function,
+  /// - **GCP:** The [URI of the resource](https://cloud.google.com/iam/docs/full-resource-names)
+  /// - **Azure:** The [Fully Qualified Resource ID](https://learn.microsoft.com/rest/api/resources/resources/get-by-id) of the invoked function,
   ///   *not* the function app, having the form
-  ///
-  ///   `/subscriptions/<SUBSCRIPTION_GUID>/resourceGroups/<RG>/providers/Microsoft.Web/sites/<FUNCAPP>/functions/<FUNC>`
-  ///   .
-  ///   This means that a span attribute MUST be used, as an Azure function app
-  ///   can host multiple functions that would usually share
+  ///   `/subscriptions/<SUBSCRIPTION_GUID>/resourceGroups/<RG>/providers/Microsoft.Web/sites/<FUNCAPP>/functions/<FUNC>`.
+  ///   This means that a span attribute MUST be used, as an Azure function app can host multiple functions that would usually share
   ///   a TracerProvider.
   ///
   /// Stability: development
@@ -116,10 +81,7 @@ extension type const Cloud<T extends Object>._(String name)
 
 /// A value of [Cloud.cloudPlatform].
 ///
-/// The semantic conventions define the values in [CloudPlatformValues]. Other
-/// values, such as `CloudPlatform('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [CloudPlatformValues]. Other values, such as `CloudPlatform('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CloudPlatform(String value) implements String {}
 
 /// The values of [Cloud.cloudPlatform] defined by the semantic conventions.
@@ -274,10 +236,7 @@ abstract final class CloudPlatformValues {
 
 /// A value of [Cloud.cloudProvider].
 ///
-/// The semantic conventions define the values in [CloudProviderValues]. Other
-/// values, such as `CloudProvider('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [CloudProviderValues]. Other values, such as `CloudProvider('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CloudProvider(String value) implements String {}
 
 /// The values of [Cloud.cloudProvider] defined by the semantic conventions.

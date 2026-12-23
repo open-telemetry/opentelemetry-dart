@@ -28,14 +28,10 @@ extension type const Cpython<T extends Object>._(String name)
 
 /// A value of [Cpython.cpythonGcGeneration].
 ///
-/// The semantic conventions define the values in [CpythonGcGenerationValues].
-/// Other values, such as `CpythonGcGeneration(42)`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [CpythonGcGenerationValues]. Other values, such as `CpythonGcGeneration(42)`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CpythonGcGeneration(int value) implements int {}
 
-/// The values of [Cpython.cpythonGcGeneration] defined by the semantic
-/// conventions.
+/// The values of [Cpython.cpythonGcGeneration] defined by the semantic conventions.
 abstract final class CpythonGcGenerationValues {
   /// Generation 0
   static const generation0 = CpythonGcGeneration(0);

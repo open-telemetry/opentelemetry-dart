@@ -27,10 +27,7 @@ extension type const StateAttributes<T extends Object>._(String name)
 
 /// A value of [StateAttributes.state].
 ///
-/// The semantic conventions define the values in [StateDeprecatedValues].
-/// Other values, such as `StateDeprecated('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [StateDeprecatedValues]. Other values, such as `StateDeprecated('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `db.client.connection.state`.')
 extension type const StateDeprecated(String value) implements String {}
 

@@ -18,9 +18,7 @@ extension type const Browser<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Array of brand name and version separated by a space
   ///
-  /// This value is intended to be taken from the
-  /// [UA client hints API](https://wicg.github.io/ua-client-hints/#interface)
-  /// (`navigator.userAgentData.brands`).
+  /// This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.brands`).
   ///
   /// Stability: development
   @Deprecated(
@@ -28,8 +26,7 @@ extension type const Browser<T extends Object>._(String name)
   )
   static const browserBrands = Browser<List<String>>._('browser.brands');
 
-  /// Absolute URL of the current browser document according to
-  /// [RFC3986](https://www.rfc-editor.org/rfc/rfc3986).
+  /// Absolute URL of the current browser document according to [RFC3986](https://www.rfc-editor.org/rfc/rfc3986).
   ///
   /// Stability: development
   @Deprecated(
@@ -41,8 +38,7 @@ extension type const Browser<T extends Object>._(String name)
 
   /// Preferred language of the user using the browser
   ///
-  /// This value is intended to be taken from the Navigator API
-  /// `navigator.language`.
+  /// This value is intended to be taken from the Navigator API `navigator.language`.
   ///
   /// Stability: development
   @Deprecated(
@@ -52,10 +48,7 @@ extension type const Browser<T extends Object>._(String name)
 
   /// A boolean that is true if the browser is running on a mobile device
   ///
-  /// This value is intended to be taken from the
-  /// [UA client hints API](https://wicg.github.io/ua-client-hints/#interface)
-  /// (`navigator.userAgentData.mobile`). If unavailable, this attribute SHOULD
-  /// be left unset.
+  /// This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.mobile`). If unavailable, this attribute SHOULD be left unset.
   ///
   /// Stability: development
   @Deprecated(
@@ -65,18 +58,8 @@ extension type const Browser<T extends Object>._(String name)
 
   /// The platform on which the browser is running
   ///
-  /// This value is intended to be taken from the
-  /// [UA client hints API](https://wicg.github.io/ua-client-hints/#interface)
-  /// (`navigator.userAgentData.platform`). If unavailable, the legacy
-  /// `navigator.platform` API SHOULD NOT be used instead and this attribute
-  /// SHOULD be left unset in order for the values to be consistent.
-  /// The list of possible values is defined in the
-  /// [W3C User-Agent Client Hints specification](https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform)
-  /// . Note that some (but not all) of these values can overlap with values in
-  /// the
-  /// [`os.type` and `os.name` attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/registry/attributes/os.md)
-  /// . However, for consistency, the values in the `browser.platform`
-  /// attribute should capture the exact value that the user agent provides.
+  /// This value is intended to be taken from the [UA client hints API](https://wicg.github.io/ua-client-hints/#interface) (`navigator.userAgentData.platform`). If unavailable, the legacy `navigator.platform` API SHOULD NOT be used instead and this attribute SHOULD be left unset in order for the values to be consistent.
+  /// The list of possible values is defined in the [W3C User-Agent Client Hints specification](https://wicg.github.io/ua-client-hints/#sec-ch-ua-platform). Note that some (but not all) of these values can overlap with values in the [`os.type` and `os.name` attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/registry/attributes/os.md). However, for consistency, the values in the `browser.platform` attribute should capture the exact value that the user agent provides.
   ///
   /// Stability: development
   @Deprecated(
@@ -84,9 +67,7 @@ extension type const Browser<T extends Object>._(String name)
   )
   static const browserPlatform = Browser<String>._('browser.platform');
 
-  /// The delta between the current value and the last-reported value. See
-  /// [delta](https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes)
-  /// .
+  /// The delta between the current value and the last-reported value. See [delta](https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes).
   ///
   /// Stability: development
   @Deprecated(
@@ -116,9 +97,7 @@ extension type const Browser<T extends Object>._(String name)
     'browser.web_vital.name',
   );
 
-  /// The type of navigation, as reported by the
-  /// [Navigation Timing API](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type)
-  /// , with additional values reported by the web-vitals library.
+  /// The type of navigation, as reported by the [Navigation Timing API](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type), with additional values reported by the web-vitals library.
   ///
   /// Stability: development
   ///
@@ -131,8 +110,7 @@ extension type const Browser<T extends Object>._(String name)
         'browser.web_vital.navigation_type',
       );
 
-  /// The rating of the web vital value against the "good", "needs
-  /// improvement", and "poor" thresholds defined for the metric.
+  /// The rating of the web vital value against the "good", "needs improvement", and "poor" thresholds defined for the metric.
   ///
   /// Stability: development
   ///
@@ -157,17 +135,13 @@ extension type const Browser<T extends Object>._(String name)
 
 /// A value of [Browser.browserWebVitalName].
 ///
-/// The semantic conventions define the values in [BrowserWebVitalNameValues].
-/// Other values, such as `BrowserWebVitalName('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [BrowserWebVitalNameValues]. Other values, such as `BrowserWebVitalName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
 )
 extension type const BrowserWebVitalName(String value) implements String {}
 
-/// The values of [Browser.browserWebVitalName] defined by the semantic
-/// conventions.
+/// The values of [Browser.browserWebVitalName] defined by the semantic conventions.
 @Deprecated(
   'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
 )
@@ -200,32 +174,25 @@ abstract final class BrowserWebVitalNameValues {
 
 /// A value of [Browser.browserWebVitalNavigationType].
 ///
-/// The semantic conventions define the values in
-/// [BrowserWebVitalNavigationTypeValues]. Other values, such as
-/// `BrowserWebVitalNavigationType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [BrowserWebVitalNavigationTypeValues]. Other values, such as `BrowserWebVitalNavigationType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
 )
 extension type const BrowserWebVitalNavigationType(String value)
     implements String {}
 
-/// The values of [Browser.browserWebVitalNavigationType] defined by the
-/// semantic conventions.
+/// The values of [Browser.browserWebVitalNavigationType] defined by the semantic conventions.
 @Deprecated(
   'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
 )
 abstract final class BrowserWebVitalNavigationTypeValues {
-  /// Navigation started by clicking a link, entering a URL, form submission,
-  /// or a script operation.
+  /// Navigation started by clicking a link, entering a URL, form submission, or a script operation.
   static const navigate = BrowserWebVitalNavigationType('navigate');
 
   /// Navigation through a reload operation or a `Location.reload()` call.
   static const reload = BrowserWebVitalNavigationType('reload');
 
-  /// Navigation through the browser's history traversal (e.g. back/forward
-  /// buttons).
+  /// Navigation through the browser's history traversal (e.g. back/forward buttons).
   static const backForward = BrowserWebVitalNavigationType('back-forward');
 
   /// Navigation restoring a page from the back/forward cache (bfcache).
@@ -253,18 +220,13 @@ abstract final class BrowserWebVitalNavigationTypeValues {
 
 /// A value of [Browser.browserWebVitalRating].
 ///
-/// The semantic conventions define the values in
-/// [BrowserWebVitalRatingValues]. Other values, such as
-/// `BrowserWebVitalRating('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [BrowserWebVitalRatingValues]. Other values, such as `BrowserWebVitalRating('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
 )
 extension type const BrowserWebVitalRating(String value) implements String {}
 
-/// The values of [Browser.browserWebVitalRating] defined by the semantic
-/// conventions.
+/// The values of [Browser.browserWebVitalRating] defined by the semantic conventions.
 @Deprecated(
   'Moved to the [OpenTelemetry Client-Side semantic conventions repository](https://github.com/open-telemetry/semantic-conventions-client-side).',
 )

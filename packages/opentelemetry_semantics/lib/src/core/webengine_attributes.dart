@@ -16,8 +16,7 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Webengine<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// Additional description of the web engine (e.g. detailed version and
-  /// edition information).
+  /// Additional description of the web engine (e.g. detailed version and edition information).
   ///
   /// Stability: development
   static const webengineDescription = Webengine<String>._(

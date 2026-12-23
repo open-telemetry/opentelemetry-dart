@@ -16,12 +16,9 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Rabbitmq<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The RabbitMQ cluster name, obtained from the broker metadata exposed
-  /// through the RabbitMQ client API.
+  /// The RabbitMQ cluster name, obtained from the broker metadata exposed through the RabbitMQ client API.
   ///
-  /// RabbitMQ derives the default
-  /// [cluster name](https://www.rabbitmq.com/docs/configure#cluster-name) from
-  /// the first node in the cluster.
+  /// RabbitMQ derives the default [cluster name](https://www.rabbitmq.com/docs/configure#cluster-name) from the first node in the cluster.
   ///
   /// Stability: development
   static const rabbitmqClusterName = Rabbitmq<String>._(
@@ -42,12 +39,9 @@ extension type const Rabbitmq<T extends Object>._(String name)
     'rabbitmq.message.delivery_tag',
   );
 
-  /// The name of the RabbitMQ virtual host that the messaging operation is
-  /// scoped to.
+  /// The name of the RabbitMQ virtual host that the messaging operation is scoped to.
   ///
-  /// RabbitMQ [virtual hosts](https://www.rabbitmq.com/docs/vhosts) provide
-  /// logical grouping and separation of resources (exchanges, queues,
-  /// bindings) within a single broker or cluster.
+  /// RabbitMQ [virtual hosts](https://www.rabbitmq.com/docs/vhosts) provide logical grouping and separation of resources (exchanges, queues, bindings) within a single broker or cluster.
   ///
   /// Stability: development
   static const rabbitmqVhostName = Rabbitmq<String>._('rabbitmq.vhost.name');

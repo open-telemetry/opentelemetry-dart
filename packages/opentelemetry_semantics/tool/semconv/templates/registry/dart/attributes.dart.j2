@@ -8,13 +8,6 @@
 {%- set registry_name = "client-side semantic conventions registry" -%}
 {%- set registry_url = "https://github.com/open-telemetry/semantic-conventions-client-side" -%}
 {%- endif -%}
-{#- A doc comment, indented by 2. Weaver's wrapping starts with an empty
-    `///` line when the first word is longer than a line (a long Markdown
-    link); drop that line. -#}
-{%- macro doc(text) -%}
-{%- set c = text | comment(indent=2) -%}
-{%- if c is startingwith("///\n") -%}{{ c[4:] | trim }}{%- else -%}{{ c }}{%- endif -%}
-{%- endmacro -%}
 {#- A Dart single-quoted string literal of a message: whitespace is trimmed
     and newlines become spaces. -#}
 {%- macro dart_string(text) -%}
@@ -70,7 +63,7 @@ A template attribute: [key] completes the name, `{{ attribute.key }}.<key>`.
 Values: [{{ attribute.values_class }}].
 {% endif %}
 {% endset %}
-  {{ doc(text) }}
+  {{ text | comment(indent=2) }}
 {% if attribute.deprecated %}
   {{ deprecated(attribute) }}
 {% endif %}
@@ -102,7 +95,7 @@ extension type const {{ attribute.value_type }}({{ attribute.base_type }} value)
 {% endif %}
 abstract final class {{ attribute.values_class }} {
 {% for member in attribute.members %}
-  {{ doc(member.brief or ("`" ~ member.value ~ "`")) }}
+  {{ (member.brief or ("`" ~ member.value ~ "`")) | comment(indent=2) }}
 {% if member.deprecated %}
   {{ deprecated(member) }}
 {% endif %}

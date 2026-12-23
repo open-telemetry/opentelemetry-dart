@@ -29,15 +29,11 @@ extension type const Linux<T extends Object>._(String name)
 
 /// A value of [Linux.linuxMemorySlabState].
 ///
-/// The semantic conventions define the values in [LinuxMemorySlabStateValues].
-/// Other values, such as `LinuxMemorySlabState('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [LinuxMemorySlabStateValues]. Other values, such as `LinuxMemorySlabState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `system.memory.linux.slab.state`.')
 extension type const LinuxMemorySlabState(String value) implements String {}
 
-/// The values of [Linux.linuxMemorySlabState] defined by the semantic
-/// conventions.
+/// The values of [Linux.linuxMemorySlabState] defined by the semantic conventions.
 @Deprecated('Replaced by `system.memory.linux.slab.state`.')
 abstract final class LinuxMemorySlabStateValues {
   /// `reclaimable`

@@ -16,9 +16,7 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Cassandra<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The consistency level of the query. Based on consistency values from
-  /// [CQL](https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/dml/dmlConfigConsistency.html)
-  /// .
+  /// The consistency level of the query. Based on consistency values from [CQL](https://docs.datastax.com/en/cassandra-oss/3.0/cassandra/dml/dmlConfigConsistency.html).
   ///
   /// Stability: development
   ///
@@ -40,8 +38,7 @@ extension type const Cassandra<T extends Object>._(String name)
     'cassandra.coordinator.id',
   );
 
-  /// The fetch size used for paging, i.e. how many rows will be returned at
-  /// once.
+  /// The fetch size used for paging, i.e. how many rows will be returned at once.
   ///
   /// Stability: development
   static const cassandraPageSize = Cassandra<int>._('cassandra.page.size');
@@ -53,8 +50,7 @@ extension type const Cassandra<T extends Object>._(String name)
     'cassandra.query.idempotent',
   );
 
-  /// The number of times a query was speculatively executed. Not set or `0` if
-  /// the query was not executed speculatively.
+  /// The number of times a query was speculatively executed. Not set or `0` if the query was not executed speculatively.
   ///
   /// Stability: development
   static const cassandraSpeculativeExecutionCount = Cassandra<int>._(
@@ -64,16 +60,11 @@ extension type const Cassandra<T extends Object>._(String name)
 
 /// A value of [Cassandra.cassandraConsistencyLevel].
 ///
-/// The semantic conventions define the values in
-/// [CassandraConsistencyLevelValues]. Other values, such as
-/// `CassandraConsistencyLevel('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [CassandraConsistencyLevelValues]. Other values, such as `CassandraConsistencyLevel('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CassandraConsistencyLevel(String value)
     implements String {}
 
-/// The values of [Cassandra.cassandraConsistencyLevel] defined by the semantic
-/// conventions.
+/// The values of [Cassandra.cassandraConsistencyLevel] defined by the semantic conventions.
 abstract final class CassandraConsistencyLevelValues {
   /// All
   static const all = CassandraConsistencyLevel('all');

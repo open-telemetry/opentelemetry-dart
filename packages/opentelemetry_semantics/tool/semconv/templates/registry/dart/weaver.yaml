@@ -38,8 +38,6 @@ comment_formats:
     prefix: "/// "
     trim: true
     remove_trailing_dots: false
-    word_wrap:
-      line_length: 78
 default_comment_format: dart
 
 params:

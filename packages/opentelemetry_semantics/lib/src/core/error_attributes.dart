@@ -18,15 +18,11 @@ extension type const ErrorAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// A message providing more detail about an error in human-readable form.
   ///
-  /// `error.message` should provide additional context and detail about an
-  /// error.
-  /// It is NOT RECOMMENDED to duplicate the value of `error.type` in
-  /// `error.message`.
-  /// It is also NOT RECOMMENDED to duplicate the value of `exception.message`
-  /// in `error.message`.
+  /// `error.message` should provide additional context and detail about an error.
+  /// It is NOT RECOMMENDED to duplicate the value of `error.type` in `error.message`.
+  /// It is also NOT RECOMMENDED to duplicate the value of `exception.message` in `error.message`.
   ///
-  /// `error.message` is NOT RECOMMENDED for metrics or spans due to its
-  /// unbounded cardinality and overlap with span status.
+  /// `error.message` is NOT RECOMMENDED for metrics or spans due to its unbounded cardinality and overlap with span status.
   ///
   /// Stability: development
   @Deprecated(
@@ -39,8 +35,7 @@ extension type const ErrorAttributes<T extends Object>._(String name)
   /// The `error.type` SHOULD be predictable, and SHOULD have low cardinality.
   ///
   /// When `error.type` is set to a type (e.g., an exception type), its
-  /// canonical class name identifying the type within the artifact SHOULD be
-  /// used.
+  /// canonical class name identifying the type within the artifact SHOULD be used.
   ///
   /// If the recorded error type is a wrapper that is not meaningful for
   /// failure classification, instrumentation MAY use the type of the inner
@@ -50,24 +45,18 @@ extension type const ErrorAttributes<T extends Object>._(String name)
   ///
   /// Instrumentations SHOULD document the list of errors they report.
   ///
-  /// The cardinality of `error.type` within one instrumentation library SHOULD
-  /// be low.
-  /// Telemetry consumers that aggregate data from multiple instrumentation
-  /// libraries and applications
-  /// should be prepared for `error.type` to have high cardinality at query
-  /// time when no
+  /// The cardinality of `error.type` within one instrumentation library SHOULD be low.
+  /// Telemetry consumers that aggregate data from multiple instrumentation libraries and applications
+  /// should be prepared for `error.type` to have high cardinality at query time when no
   /// additional filters are applied.
   ///
-  /// If the operation has completed successfully, instrumentations SHOULD NOT
-  /// set `error.type`.
+  /// If the operation has completed successfully, instrumentations SHOULD NOT set `error.type`.
   ///
-  /// If a specific domain defines its own set of error identifiers (such as
-  /// HTTP or RPC status codes),
+  /// If a specific domain defines its own set of error identifiers (such as HTTP or RPC status codes),
   /// it's RECOMMENDED to:
   ///
   /// - Use a domain-specific attribute
-  /// - Set `error.type` to capture all errors, regardless of whether they are
-  ///   defined within the domain-specific set or not.
+  /// - Set `error.type` to capture all errors, regardless of whether they are defined within the domain-specific set or not.
   ///
   /// Stability: stable
   ///
@@ -77,17 +66,12 @@ extension type const ErrorAttributes<T extends Object>._(String name)
 
 /// A value of [ErrorAttributes.errorType].
 ///
-/// The semantic conventions define the values in [ErrorTypeValues]. Other
-/// values, such as `ErrorType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [ErrorTypeValues]. Other values, such as `ErrorType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const ErrorType(String value) implements String {}
 
-/// The values of [ErrorAttributes.errorType] defined by the semantic
-/// conventions.
+/// The values of [ErrorAttributes.errorType] defined by the semantic conventions.
 abstract final class ErrorTypeValues {
-  /// A fallback error value to be used when the instrumentation doesn't define
-  /// a custom value.
+  /// A fallback error value to be used when the instrumentation doesn't define a custom value.
   static const other = ErrorType('_OTHER');
 
   /// All values defined by the semantic conventions, without deprecated

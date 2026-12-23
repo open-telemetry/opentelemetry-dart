@@ -22,20 +22,12 @@ extension type const Code<T extends Object>._(String name)
   @Deprecated('Replaced by `code.column.number`.')
   static const codeColumn = Code<int>._('code.column');
 
-  /// The column number in `code.file.path` best representing the operation. It
-  /// SHOULD point within the code unit named in `code.function.name`. This
-  /// attribute MUST NOT be used on the Profile signal since the data is
-  /// already captured in 'message Line'. This constraint is imposed to prevent
-  /// redundancy and maintain data integrity.
+  /// The column number in `code.file.path` best representing the operation. It SHOULD point within the code unit named in `code.function.name`. This attribute MUST NOT be used on the Profile signal since the data is already captured in 'message Line'. This constraint is imposed to prevent redundancy and maintain data integrity.
   ///
   /// Stability: stable
   static const codeColumnNumber = Code<int>._('code.column.number');
 
-  /// The source code filename that identifies the code unit as uniquely as
-  /// possible (preferably an absolute file path). This attribute MUST NOT be
-  /// used on the Profile signal since the data is already captured in 'message
-  /// Function'. This constraint is imposed to prevent redundancy and maintain
-  /// data integrity.
+  /// The source code filename that identifies the code unit as uniquely as possible (preferably an absolute file path). This attribute MUST NOT be used on the Profile signal since the data is already captured in 'message Function'. This constraint is imposed to prevent redundancy and maintain data integrity.
   ///
   /// Stability: stable
   static const codeFilePath = Code<String>._('code.file.path');
@@ -54,25 +46,17 @@ extension type const Code<T extends Object>._(String name)
   )
   static const codeFunction = Code<String>._('code.function');
 
-  /// The method or function fully-qualified name without arguments. The value
-  /// should fit the natural representation of the language runtime, which is
-  /// also likely the same used within `code.stacktrace` attribute value. This
-  /// attribute MUST NOT be used on the Profile signal since the data is
-  /// already captured in 'message Function'. This constraint is imposed to
-  /// prevent redundancy and maintain data integrity.
+  /// The method or function fully-qualified name without arguments. The value should fit the natural representation of the language runtime, which is also likely the same used within `code.stacktrace` attribute value. This attribute MUST NOT be used on the Profile signal since the data is already captured in 'message Function'. This constraint is imposed to prevent redundancy and maintain data integrity.
   ///
-  /// Values and format depends on each language runtime, thus it is impossible
-  /// to provide an exhaustive list of examples.
-  /// The values are usually the same (or prefixes of) the ones found in native
-  /// stack trace representation stored in
+  /// Values and format depends on each language runtime, thus it is impossible to provide an exhaustive list of examples.
+  /// The values are usually the same (or prefixes of) the ones found in native stack trace representation stored in
   /// `code.stacktrace` without information on arguments.
   ///
   /// Examples:
   ///
   /// - Java method: `com.example.MyHttpService.serveRequest`
   /// - Java anonymous class method: `com.mycompany.Main$1.myMethod`
-  /// - Java lambda method:
-  ///   `com.mycompany.Main$$Lambda/0x0000748ae4149c00.myMethod`
+  /// - Java lambda method: `com.mycompany.Main$$Lambda/0x0000748ae4149c00.myMethod`
   /// - PHP function: `GuzzleHttp\Client::transfer`
   /// - Go function: `github.com/my/repo/pkg.foo.func5`
   /// - Elixir: `OpenTelemetry.Ctx.new`
@@ -83,11 +67,7 @@ extension type const Code<T extends Object>._(String name)
   /// Stability: stable
   static const codeFunctionName = Code<String>._('code.function.name');
 
-  /// The line number in `code.file.path` best representing the operation. It
-  /// SHOULD point within the code unit named in `code.function.name`. This
-  /// attribute MUST NOT be used on the Profile signal since the data is
-  /// already captured in 'message Line'. This constraint is imposed to prevent
-  /// redundancy and maintain data integrity.
+  /// The line number in `code.file.path` best representing the operation. It SHOULD point within the code unit named in `code.function.name`. This attribute MUST NOT be used on the Profile signal since the data is already captured in 'message Line'. This constraint is imposed to prevent redundancy and maintain data integrity.
   ///
   /// Stability: stable
   static const codeLineNumber = Code<int>._('code.line.number');
@@ -106,12 +86,7 @@ extension type const Code<T extends Object>._(String name)
   )
   static const codeNamespace = Code<String>._('code.namespace');
 
-  /// A stacktrace as a string in the natural representation for the language
-  /// runtime. The representation is identical to
-  /// [`exception.stacktrace`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/exceptions/exceptions-spans.md#stacktrace-representation)
-  /// . This attribute MUST NOT be used on the Profile signal since the data is
-  /// already captured in 'message Location'. This constraint is imposed to
-  /// prevent redundancy and maintain data integrity.
+  /// A stacktrace as a string in the natural representation for the language runtime. The representation is identical to [`exception.stacktrace`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/exceptions/exceptions-spans.md#stacktrace-representation). This attribute MUST NOT be used on the Profile signal since the data is already captured in 'message Location'. This constraint is imposed to prevent redundancy and maintain data integrity.
   ///
   /// Stability: stable
   static const codeStacktrace = Code<String>._('code.stacktrace');

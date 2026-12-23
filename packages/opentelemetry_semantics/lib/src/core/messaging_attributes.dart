@@ -16,14 +16,9 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Messaging<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The number of messages sent, received, or processed in the scope of the
-  /// batching operation.
+  /// The number of messages sent, received, or processed in the scope of the batching operation.
   ///
-  /// Instrumentations SHOULD NOT set `messaging.batch.message_count` on spans
-  /// that operate with a single message. When a messaging client library
-  /// supports both batch and single-message API for the same operation,
-  /// instrumentations SHOULD use `messaging.batch.message_count` for batching
-  /// APIs and SHOULD NOT use it for single-message APIs.
+  /// Instrumentations SHOULD NOT set `messaging.batch.message_count` on spans that operate with a single message. When a messaging client library supports both batch and single-message API for the same operation, instrumentations SHOULD use `messaging.batch.message_count` for batching APIs and SHOULD NOT use it for single-message APIs.
   ///
   /// Stability: development
   static const messagingBatchMessageCount = Messaging<int>._(
@@ -37,17 +32,14 @@ extension type const Messaging<T extends Object>._(String name)
 
   /// The name of the consumer group with which a consumer is associated.
   ///
-  /// Semantic conventions for individual messaging systems SHOULD document
-  /// whether `messaging.consumer.group.name` is applicable and what it means
-  /// in the context of that system.
+  /// Semantic conventions for individual messaging systems SHOULD document whether `messaging.consumer.group.name` is applicable and what it means in the context of that system.
   ///
   /// Stability: development
   static const messagingConsumerGroupName = Messaging<String>._(
     'messaging.consumer.group.name',
   );
 
-  /// A boolean that is true if the message destination is anonymous (could be
-  /// unnamed or have auto-generated name).
+  /// A boolean that is true if the message destination is anonymous (could be unnamed or have auto-generated name).
   ///
   /// Stability: development
   static const messagingDestinationAnonymous = Messaging<bool>._(
@@ -56,30 +48,24 @@ extension type const Messaging<T extends Object>._(String name)
 
   /// The message destination name
   ///
-  /// SHOULD uniquely identify a specific queue, topic or other entity within
-  /// the broker. If
-  /// the broker doesn't have such notion, it SHOULD uniquely identify the
-  /// broker.
+  /// SHOULD uniquely identify a specific queue, topic or other entity within the broker. If
+  /// the broker doesn't have such notion, it SHOULD uniquely identify the broker.
   ///
   /// Stability: development
   static const messagingDestinationName = Messaging<String>._(
     'messaging.destination.name',
   );
 
-  /// The identifier of the partition messages are sent to or received from,
-  /// unique within the `messaging.destination.name`.
+  /// The identifier of the partition messages are sent to or received from, unique within the `messaging.destination.name`.
   ///
   /// Stability: development
   static const messagingDestinationPartitionId = Messaging<String>._(
     'messaging.destination.partition.id',
   );
 
-  /// The name of the destination subscription from which a message is
-  /// consumed.
+  /// The name of the destination subscription from which a message is consumed.
   ///
-  /// Semantic conventions for individual messaging systems SHOULD document
-  /// whether `messaging.destination.subscription.name` is applicable and what
-  /// it means in the context of that system.
+  /// Semantic conventions for individual messaging systems SHOULD document whether `messaging.destination.subscription.name` is applicable and what it means in the context of that system.
   ///
   /// Stability: development
   static const messagingDestinationSubscriptionName = Messaging<String>._(
@@ -88,19 +74,14 @@ extension type const Messaging<T extends Object>._(String name)
 
   /// Low cardinality representation of the messaging destination name
   ///
-  /// Destination names could be constructed from templates. An example would
-  /// be a destination name involving a username or product ID. Although the
-  /// destination name in this case is of high cardinality, the underlying
-  /// template is of low cardinality and can be effectively used for grouping
-  /// and aggregation.
+  /// Destination names could be constructed from templates. An example would be a destination name involving a username or product ID. Although the destination name in this case is of high cardinality, the underlying template is of low cardinality and can be effectively used for grouping and aggregation.
   ///
   /// Stability: development
   static const messagingDestinationTemplate = Messaging<String>._(
     'messaging.destination.template',
   );
 
-  /// A boolean that is true if the message destination is temporary and might
-  /// not exist anymore after messages are processed.
+  /// A boolean that is true if the message destination is temporary and might not exist anymore after messages are processed.
   ///
   /// Stability: development
   static const messagingDestinationTemporary = Messaging<bool>._(
@@ -173,10 +154,7 @@ extension type const Messaging<T extends Object>._(String name)
 
   /// Deprecated, use `kafka.cluster.id` instead.
   ///
-  /// The cluster ID is a unique identifier reported by the Kafka broker. It
-  /// identifies the cluster independently of the individual brokers the client
-  /// is configured to connect to, and remains stable even if broker hostnames,
-  /// IP addresses, or ports change.
+  /// The cluster ID is a unique identifier reported by the Kafka broker. It identifies the cluster independently of the individual brokers the client is configured to connect to, and remains stable even if broker hostnames, IP addresses, or ports change.
   ///
   /// Stability: development
   @Deprecated('Replaced by `kafka.cluster.id`.')
@@ -204,9 +182,7 @@ extension type const Messaging<T extends Object>._(String name)
 
   /// Deprecated, use `kafka.message.key` instead.
   ///
-  /// If the key type is not string, it's string representation has to be
-  /// supplied for the attribute. If the key has no unambiguous, canonical
-  /// string form, don't include its value.
+  /// If the key type is not string, it's string representation has to be supplied for the attribute. If the key has no unambiguous, canonical string form, don't include its value.
   ///
   /// Stability: development
   @Deprecated('Replaced by `kafka.message.key`.')
@@ -240,8 +216,7 @@ extension type const Messaging<T extends Object>._(String name)
 
   /// The size of the message body in bytes.
   ///
-  /// This can refer to both the compressed or uncompressed body size. If both
-  /// sizes are known, the uncompressed
+  /// This can refer to both the compressed or uncompressed body size. If both sizes are known, the uncompressed
   /// body size should be used.
   ///
   /// Stability: development
@@ -249,8 +224,7 @@ extension type const Messaging<T extends Object>._(String name)
     'messaging.message.body.size',
   );
 
-  /// The conversation ID identifying the conversation to which the message
-  /// belongs, represented as a string. Sometimes called "Correlation ID".
+  /// The conversation ID identifying the conversation to which the message belongs, represented as a string. Sometimes called "Correlation ID".
   ///
   /// Stability: development
   static const messagingMessageConversationId = Messaging<String>._(
@@ -259,8 +233,7 @@ extension type const Messaging<T extends Object>._(String name)
 
   /// The size of the message body and metadata in bytes.
   ///
-  /// This can refer to both the compressed or uncompressed size. If both sizes
-  /// are known, the uncompressed
+  /// This can refer to both the compressed or uncompressed size. If both sizes are known, the uncompressed
   /// size should be used.
   ///
   /// Stability: development
@@ -268,8 +241,7 @@ extension type const Messaging<T extends Object>._(String name)
     'messaging.message.envelope.size',
   );
 
-  /// A value used by the messaging system as an identifier for the message,
-  /// represented as a string.
+  /// A value used by the messaging system as an identifier for the message, represented as a string.
   ///
   /// Stability: development
   static const messagingMessageId = Messaging<String>._('messaging.message.id');
@@ -431,8 +403,7 @@ extension type const Messaging<T extends Object>._(String name)
   /// Deprecated, use `messaging.system.name` instead.
   ///
   /// The actual messaging system may differ from the one known by the client.
-  /// For example, when using Kafka client libraries to communicate with Azure
-  /// Event Hubs, the `messaging.system`
+  /// For example, when using Kafka client libraries to communicate with Azure Event Hubs, the `messaging.system`
   /// is set to `kafka` based on the instrumentation's best knowledge.
   ///
   /// When migrating to `messaging.system.name`, update the following values:
@@ -455,10 +426,7 @@ extension type const Messaging<T extends Object>._(String name)
 
   /// The messaging system as identified by the client instrumentation.
   ///
-  /// The actual messaging system may differ from the one known by the client.
-  /// For example, when using Kafka client libraries to communicate with Azure
-  /// Event Hubs, the `messaging.system.name` is set to `kafka` based on the
-  /// instrumentation's best knowledge.
+  /// The actual messaging system may differ from the one known by the client. For example, when using Kafka client libraries to communicate with Azure Event Hubs, the `messaging.system.name` is set to `kafka` based on the instrumentation's best knowledge.
   ///
   /// Stability: development
   ///
@@ -470,29 +438,18 @@ extension type const Messaging<T extends Object>._(String name)
 
 /// A value of [Messaging.messagingOperationType].
 ///
-/// The semantic conventions define the values in
-/// [MessagingOperationTypeValues]. Other values, such as
-/// `MessagingOperationType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [MessagingOperationTypeValues]. Other values, such as `MessagingOperationType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const MessagingOperationType(String value) implements String {}
 
-/// The values of [Messaging.messagingOperationType] defined by the semantic
-/// conventions.
+/// The values of [Messaging.messagingOperationType] defined by the semantic conventions.
 abstract final class MessagingOperationTypeValues {
-  /// A message is created. "Create" spans always refer to a single message and
-  /// are used to provide a unique creation context for messages in batch
-  /// sending scenarios.
+  /// A message is created. "Create" spans always refer to a single message and are used to provide a unique creation context for messages in batch sending scenarios.
   static const create = MessagingOperationType('create');
 
-  /// One or more messages are provided for sending to an intermediary. If a
-  /// single message is sent, the context of the "Send" span can be used as the
-  /// creation context and no "Create" span needs to be created.
+  /// One or more messages are provided for sending to an intermediary. If a single message is sent, the context of the "Send" span can be used as the creation context and no "Create" span needs to be created.
   static const send = MessagingOperationType('send');
 
-  /// One or more messages are requested by a consumer. This operation refers
-  /// to pull-based scenarios, where consumers explicitly call methods of
-  /// messaging SDKs to receive messages.
+  /// One or more messages are requested by a consumer. This operation refers to pull-based scenarios, where consumers explicitly call methods of messaging SDKs to receive messages.
   static const receive = MessagingOperationType('receive');
 
   /// One or more messages are processed by a consumer.
@@ -522,17 +479,12 @@ abstract final class MessagingOperationTypeValues {
 
 /// A value of [Messaging.messagingRocketmqConsumptionModel].
 ///
-/// The semantic conventions define the values in
-/// [MessagingRocketmqConsumptionModelValues]. Other values, such as
-/// `MessagingRocketmqConsumptionModel('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [MessagingRocketmqConsumptionModelValues]. Other values, such as `MessagingRocketmqConsumptionModel('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `rocketmq.consumption_model`.')
 extension type const MessagingRocketmqConsumptionModel(String value)
     implements String {}
 
-/// The values of [Messaging.messagingRocketmqConsumptionModel] defined by the
-/// semantic conventions.
+/// The values of [Messaging.messagingRocketmqConsumptionModel] defined by the semantic conventions.
 @Deprecated('Replaced by `rocketmq.consumption_model`.')
 abstract final class MessagingRocketmqConsumptionModelValues {
   /// Clustering consumption model
@@ -551,17 +503,12 @@ abstract final class MessagingRocketmqConsumptionModelValues {
 
 /// A value of [Messaging.messagingRocketmqMessageType].
 ///
-/// The semantic conventions define the values in
-/// [MessagingRocketmqMessageTypeValues]. Other values, such as
-/// `MessagingRocketmqMessageType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [MessagingRocketmqMessageTypeValues]. Other values, such as `MessagingRocketmqMessageType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `rocketmq.message.type`.')
 extension type const MessagingRocketmqMessageType(String value)
     implements String {}
 
-/// The values of [Messaging.messagingRocketmqMessageType] defined by the
-/// semantic conventions.
+/// The values of [Messaging.messagingRocketmqMessageType] defined by the semantic conventions.
 @Deprecated('Replaced by `rocketmq.message.type`.')
 abstract final class MessagingRocketmqMessageTypeValues {
   /// Normal message
@@ -588,17 +535,12 @@ abstract final class MessagingRocketmqMessageTypeValues {
 
 /// A value of [Messaging.messagingServicebusDispositionStatus].
 ///
-/// The semantic conventions define the values in
-/// [MessagingServicebusDispositionStatusValues]. Other values, such as
-/// `MessagingServicebusDispositionStatus('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [MessagingServicebusDispositionStatusValues]. Other values, such as `MessagingServicebusDispositionStatus('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `azure.servicebus.disposition_status`.')
 extension type const MessagingServicebusDispositionStatus(String value)
     implements String {}
 
-/// The values of [Messaging.messagingServicebusDispositionStatus] defined by
-/// the semantic conventions.
+/// The values of [Messaging.messagingServicebusDispositionStatus] defined by the semantic conventions.
 @Deprecated('Replaced by `azure.servicebus.disposition_status`.')
 abstract final class MessagingServicebusDispositionStatusValues {
   /// Message is completed
@@ -625,15 +567,11 @@ abstract final class MessagingServicebusDispositionStatusValues {
 
 /// A value of [Messaging.messagingSystem].
 ///
-/// The semantic conventions define the values in [MessagingSystemValues].
-/// Other values, such as `MessagingSystem('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [MessagingSystemValues]. Other values, such as `MessagingSystem('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `messaging.system.name`.')
 extension type const MessagingSystem(String value) implements String {}
 
-/// The values of [Messaging.messagingSystem] defined by the semantic
-/// conventions.
+/// The values of [Messaging.messagingSystem] defined by the semantic conventions.
 @Deprecated('Replaced by `messaging.system.name`.')
 abstract final class MessagingSystemValues {
   /// Apache ActiveMQ
@@ -692,14 +630,10 @@ abstract final class MessagingSystemValues {
 
 /// A value of [Messaging.messagingSystemName].
 ///
-/// The semantic conventions define the values in [MessagingSystemNameValues].
-/// Other values, such as `MessagingSystemName('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [MessagingSystemNameValues]. Other values, such as `MessagingSystemName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const MessagingSystemName(String value) implements String {}
 
-/// The values of [Messaging.messagingSystemName] defined by the semantic
-/// conventions.
+/// The values of [Messaging.messagingSystemName] defined by the semantic conventions.
 abstract final class MessagingSystemNameValues {
   /// Apache ActiveMQ
   static const activemq = MessagingSystemName('activemq');

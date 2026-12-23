@@ -16,28 +16,21 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Aws<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The unique identifier of the AWS Bedrock Guardrail. A
-  /// [guardrail](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)
-  ///  helps safeguard and prevent unwanted behavior from model responses or
-  /// user messages.
+  /// The unique identifier of the AWS Bedrock Guardrail. A [guardrail](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) helps safeguard and prevent unwanted behavior from model responses or user messages.
   ///
   /// Stability: development
   static const awsBedrockGuardrailId = Aws<String>._(
     'aws.bedrock.guardrail.id',
   );
 
-  /// The unique identifier of the AWS Bedrock Knowledge base. A
-  /// [knowledge base](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html)
-  ///  is a bank of information that can be queried by models to generate more
-  /// relevant responses and augment prompts.
+  /// The unique identifier of the AWS Bedrock Knowledge base. A [knowledge base](https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html) is a bank of information that can be queried by models to generate more relevant responses and augment prompts.
   ///
   /// Stability: development
   static const awsBedrockKnowledgeBaseId = Aws<String>._(
     'aws.bedrock.knowledge_base.id',
   );
 
-  /// The JSON-serialized value of each item in the `AttributeDefinitions`
-  /// request field.
+  /// The JSON-serialized value of each item in the `AttributeDefinitions` request field.
   ///
   /// Stability: development
   static const awsDynamodbAttributeDefinitions = Aws<List<String>>._(
@@ -58,8 +51,7 @@ extension type const Aws<T extends Object>._(String name)
     'aws.dynamodb.consistent_read',
   );
 
-  /// The JSON-serialized value of each item in the `ConsumedCapacity` response
-  /// field.
+  /// The JSON-serialized value of each item in the `ConsumedCapacity` response field.
   ///
   /// Stability: development
   static const awsDynamodbConsumedCapacity = Aws<List<String>>._(
@@ -78,16 +70,14 @@ extension type const Aws<T extends Object>._(String name)
     'aws.dynamodb.exclusive_start_table',
   );
 
-  /// The JSON-serialized value of each item in the
-  /// `GlobalSecondaryIndexUpdates` request field.
+  /// The JSON-serialized value of each item in the `GlobalSecondaryIndexUpdates` request field.
   ///
   /// Stability: development
   static const awsDynamodbGlobalSecondaryIndexUpdates = Aws<List<String>>._(
     'aws.dynamodb.global_secondary_index_updates',
   );
 
-  /// The JSON-serialized value of each item of the `GlobalSecondaryIndexes`
-  /// request field
+  /// The JSON-serialized value of each item of the `GlobalSecondaryIndexes` request field
   ///
   /// Stability: development
   static const awsDynamodbGlobalSecondaryIndexes = Aws<List<String>>._(
@@ -111,8 +101,7 @@ extension type const Aws<T extends Object>._(String name)
   /// Stability: development
   static const awsDynamodbLimit = Aws<int>._('aws.dynamodb.limit');
 
-  /// The JSON-serialized value of each item of the `LocalSecondaryIndexes`
-  /// request field.
+  /// The JSON-serialized value of each item of the `LocalSecondaryIndexes` request field.
   ///
   /// Stability: development
   static const awsDynamodbLocalSecondaryIndexes = Aws<List<String>>._(
@@ -124,16 +113,14 @@ extension type const Aws<T extends Object>._(String name)
   /// Stability: development
   static const awsDynamodbProjection = Aws<String>._('aws.dynamodb.projection');
 
-  /// The value of the `ProvisionedThroughput.ReadCapacityUnits` request
-  /// parameter.
+  /// The value of the `ProvisionedThroughput.ReadCapacityUnits` request parameter.
   ///
   /// Stability: development
   static const awsDynamodbProvisionedReadCapacity = Aws<double>._(
     'aws.dynamodb.provisioned_read_capacity',
   );
 
-  /// The value of the `ProvisionedThroughput.WriteCapacityUnits` request
-  /// parameter.
+  /// The value of the `ProvisionedThroughput.WriteCapacityUnits` request parameter.
   ///
   /// Stability: development
   static const awsDynamodbProvisionedWriteCapacity = Aws<double>._(
@@ -183,39 +170,29 @@ extension type const Aws<T extends Object>._(String name)
     'aws.dynamodb.total_segments',
   );
 
-  /// The ARN of an
-  /// [ECS cluster](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/clusters.html)
-  /// .
+  /// The ARN of an [ECS cluster](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/clusters.html).
   ///
   /// Stability: development
   static const awsEcsClusterArn = Aws<String>._('aws.ecs.cluster.arn');
 
-  /// The Amazon Resource Name (ARN) of an
-  /// [ECS container](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-metadata-endpoint-v4-response.html)
-  /// .
+  /// The Amazon Resource Name (ARN) of an [ECS container](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-metadata-endpoint-v4-response.html).
   ///
   /// Stability: development
   static const awsEcsContainerArn = Aws<String>._('aws.ecs.container.arn');
 
-  /// The
-  /// [launch type](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html)
-  ///  for an ECS task.
+  /// The [launch type](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html) for an ECS task.
   ///
   /// Stability: development
   ///
   /// Values: [AwsEcsLaunchtypeValues].
   static const awsEcsLaunchtype = Aws<AwsEcsLaunchtype>._('aws.ecs.launchtype');
 
-  /// The ARN of a running
-  /// [ECS task](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-account-settings.html#ecs-resource-ids)
-  /// .
+  /// The ARN of a running [ECS task](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-account-settings.html#ecs-resource-ids).
   ///
   /// Stability: development
   static const awsEcsTaskArn = Aws<String>._('aws.ecs.task.arn');
 
-  /// The family name of the
-  /// [ECS task definition](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html)
-  ///  used to create the ECS task.
+  /// The family name of the [ECS task definition](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definitions.html) used to create the ECS task.
   ///
   /// Stability: development
   static const awsEcsTaskFamily = Aws<String>._('aws.ecs.task.family');
@@ -235,39 +212,24 @@ extension type const Aws<T extends Object>._(String name)
   /// Stability: development
   static const awsEksClusterArn = Aws<String>._('aws.eks.cluster.arn');
 
-  /// The AWS extended request ID as returned in the response header
-  /// `x-amz-id-2`.
+  /// The AWS extended request ID as returned in the response header `x-amz-id-2`.
   ///
   /// Stability: development
   static const awsExtendedRequestId = Aws<String>._('aws.extended_request_id');
 
-  /// The name of the AWS Kinesis
-  /// [stream](https://docs.aws.amazon.com/streams/latest/dev/introduction.html)
-  ///  the request refers to. Corresponds to the `--stream-name` parameter of
-  /// the Kinesis
-  /// [describe-stream](https://docs.aws.amazon.com/cli/latest/reference/kinesis/describe-stream.html)
-  ///  operation.
+  /// The name of the AWS Kinesis [stream](https://docs.aws.amazon.com/streams/latest/dev/introduction.html) the request refers to. Corresponds to the `--stream-name` parameter of the Kinesis [describe-stream](https://docs.aws.amazon.com/cli/latest/reference/kinesis/describe-stream.html) operation.
   ///
   /// Stability: development
   static const awsKinesisStreamName = Aws<String>._('aws.kinesis.stream_name');
 
-  /// The full invoked ARN as provided on the `Context` passed to the function
-  /// (`Lambda-Runtime-Invoked-Function-Arn` header on the
-  /// `/runtime/invocation/next` applicable).
+  /// The full invoked ARN as provided on the `Context` passed to the function (`Lambda-Runtime-Invoked-Function-Arn` header on the `/runtime/invocation/next` applicable).
   ///
   /// This may be different from `cloud.resource_id` if an alias is involved.
   ///
   /// Stability: development
   static const awsLambdaInvokedArn = Aws<String>._('aws.lambda.invoked_arn');
 
-  /// The UUID of the
-  /// [AWS Lambda EvenSource Mapping](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html)
-  /// . An event source is mapped to a lambda function. It's contents are read
-  /// by Lambda and used to trigger a function. This isn't available in the
-  /// lambda execution context or the lambda runtime environment. This is going
-  /// to be populated by the AWS SDK for each language when that UUID is
-  /// present. Some of these operations are Create/Delete/Get/List/Update
-  /// EventSourceMapping.
+  /// The UUID of the [AWS Lambda EvenSource Mapping](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html). An event source is mapped to a lambda function. It's contents are read by Lambda and used to trigger a function. This isn't available in the lambda execution context or the lambda runtime environment. This is going to be populated by the AWS SDK for each language when that UUID is present. Some of these operations are Create/Delete/Get/List/Update EventSourceMapping.
   ///
   /// Stability: development
   static const awsLambdaResourceMappingId = Aws<String>._(
@@ -276,28 +238,21 @@ extension type const Aws<T extends Object>._(String name)
 
   /// The Amazon Resource Name(s) (ARN) of the AWS log group(s).
   ///
-  /// See the
-  /// [log group ARN format documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/iam-access-control-overview-cwl.html#CWL_ARN_Format)
-  /// .
+  /// See the [log group ARN format documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/iam-access-control-overview-cwl.html#CWL_ARN_Format).
   ///
   /// Stability: development
   static const awsLogGroupArns = Aws<List<String>>._('aws.log.group.arns');
 
   /// The name(s) of the AWS log group(s) an application is writing to.
   ///
-  /// Multiple log groups must be supported for cases like multi-container
-  /// applications, where a single application has sidecar containers, and each
-  /// write to their own log group.
+  /// Multiple log groups must be supported for cases like multi-container applications, where a single application has sidecar containers, and each write to their own log group.
   ///
   /// Stability: development
   static const awsLogGroupNames = Aws<List<String>>._('aws.log.group.names');
 
   /// The ARN(s) of the AWS log stream(s).
   ///
-  /// See the
-  /// [log stream ARN format documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/iam-access-control-overview-cwl.html#CWL_ARN_Format)
-  /// . One log group can contain several log streams, so these ARNs
-  /// necessarily identify both a log group and a log stream.
+  /// See the [log stream ARN format documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/iam-access-control-overview-cwl.html#CWL_ARN_Format). One log group can contain several log streams, so these ARNs necessarily identify both a log group and a log stream.
   ///
   /// Stability: development
   static const awsLogStreamArns = Aws<List<String>>._('aws.log.stream.arns');
@@ -307,19 +262,14 @@ extension type const Aws<T extends Object>._(String name)
   /// Stability: development
   static const awsLogStreamNames = Aws<List<String>>._('aws.log.stream.names');
 
-  /// The AWS request ID as returned in the response headers `x-amzn-requestid`
-  /// , `x-amzn-request-id` or `x-amz-request-id`.
+  /// The AWS request ID as returned in the response headers `x-amzn-requestid`, `x-amzn-request-id` or `x-amz-request-id`.
   ///
   /// Stability: development
   static const awsRequestId = Aws<String>._('aws.request_id');
 
-  /// The S3 bucket name the request refers to. Corresponds to the `--bucket`
-  /// parameter of the
-  /// [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html)
-  ///  operations.
+  /// The S3 bucket name the request refers to. Corresponds to the `--bucket` parameter of the [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html) operations.
   ///
-  /// The `bucket` attribute is applicable to all S3 operations that reference
-  /// a bucket, i.e. that require the bucket name as a mandatory parameter.
+  /// The `bucket` attribute is applicable to all S3 operations that reference a bucket, i.e. that require the bucket name as a mandatory parameter.
   /// This applies to almost all S3 operations except `list-buckets`.
   ///
   /// Stability: development
@@ -327,109 +277,68 @@ extension type const Aws<T extends Object>._(String name)
 
   /// The source object (in the form `bucket`/`key`) for the copy operation.
   ///
-  /// The `copy_source` attribute applies to S3 copy operations and corresponds
-  /// to the `--copy-source` parameter
-  /// of the
-  /// [copy-object operation within the S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/copy-object.html)
-  /// .
+  /// The `copy_source` attribute applies to S3 copy operations and corresponds to the `--copy-source` parameter
+  /// of the [copy-object operation within the S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/copy-object.html).
   /// This applies in particular to the following operations:
   ///
-  /// -
-  ///   [copy-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/copy-object.html)
-  /// -
-  ///   [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
+  /// - [copy-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/copy-object.html)
+  /// - [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
   ///
   /// Stability: development
   static const awsS3CopySource = Aws<String>._('aws.s3.copy_source');
 
   /// The delete request container that specifies the objects to be deleted.
   ///
-  /// The `delete` attribute is only applicable to the
-  /// [delete-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-object.html)
-  ///  operation.
+  /// The `delete` attribute is only applicable to the [delete-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-object.html) operation.
   /// The `delete` attribute corresponds to the `--delete` parameter of the
-  ///
-  /// [delete-objects operation within the S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-objects.html)
-  /// .
+  /// [delete-objects operation within the S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-objects.html).
   ///
   /// Stability: development
   static const awsS3Delete = Aws<String>._('aws.s3.delete');
 
-  /// The S3 object key the request refers to. Corresponds to the `--key`
-  /// parameter of the
-  /// [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html)
-  ///  operations.
+  /// The S3 object key the request refers to. Corresponds to the `--key` parameter of the [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html) operations.
   ///
-  /// The `key` attribute is applicable to all object-related S3 operations,
-  /// i.e. that require the object key as a mandatory parameter.
+  /// The `key` attribute is applicable to all object-related S3 operations, i.e. that require the object key as a mandatory parameter.
   /// This applies in particular to the following operations:
   ///
-  /// -
-  ///   [copy-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/copy-object.html)
-  /// -
-  ///   [delete-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-object.html)
-  /// -
-  ///   [get-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html)
-  /// -
-  ///   [head-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/head-object.html)
-  /// -
-  ///   [put-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html)
-  /// -
-  ///   [restore-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/restore-object.html)
-  /// -
-  ///   [select-object-content](https://docs.aws.amazon.com/cli/latest/reference/s3api/select-object-content.html)
-  /// -
-  ///   [abort-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/abort-multipart-upload.html)
-  /// -
-  ///   [complete-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/complete-multipart-upload.html)
-  /// -
-  ///   [create-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/create-multipart-upload.html)
-  /// -
-  ///   [list-parts](https://docs.aws.amazon.com/cli/latest/reference/s3api/list-parts.html)
-  /// -
-  ///   [upload-part](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
-  /// -
-  ///   [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
+  /// - [copy-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/copy-object.html)
+  /// - [delete-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/delete-object.html)
+  /// - [get-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html)
+  /// - [head-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/head-object.html)
+  /// - [put-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object.html)
+  /// - [restore-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/restore-object.html)
+  /// - [select-object-content](https://docs.aws.amazon.com/cli/latest/reference/s3api/select-object-content.html)
+  /// - [abort-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/abort-multipart-upload.html)
+  /// - [complete-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/complete-multipart-upload.html)
+  /// - [create-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/create-multipart-upload.html)
+  /// - [list-parts](https://docs.aws.amazon.com/cli/latest/reference/s3api/list-parts.html)
+  /// - [upload-part](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
+  /// - [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
   ///
   /// Stability: development
   static const awsS3Key = Aws<String>._('aws.s3.key');
 
-  /// The part number of the part being uploaded in a multipart-upload
-  /// operation. This is a positive integer between 1 and 10,000.
+  /// The part number of the part being uploaded in a multipart-upload operation. This is a positive integer between 1 and 10,000.
   ///
-  /// The `part_number` attribute is only applicable to the
-  /// [upload-part](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
-  /// and
-  /// [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
-  ///  operations.
-  /// The `part_number` attribute corresponds to the `--part-number` parameter
-  /// of the
-  ///
-  /// [upload-part operation within the S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
-  /// .
+  /// The `part_number` attribute is only applicable to the [upload-part](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
+  /// and [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html) operations.
+  /// The `part_number` attribute corresponds to the `--part-number` parameter of the
+  /// [upload-part operation within the S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html).
   ///
   /// Stability: development
   static const awsS3PartNumber = Aws<int>._('aws.s3.part_number');
 
   /// Upload ID that identifies the multipart upload.
   ///
-  /// The `upload_id` attribute applies to S3 multipart-upload operations and
-  /// corresponds to the `--upload-id` parameter
-  /// of the
-  /// [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html)
-  ///  multipart operations.
+  /// The `upload_id` attribute applies to S3 multipart-upload operations and corresponds to the `--upload-id` parameter
+  /// of the [S3 API](https://docs.aws.amazon.com/cli/latest/reference/s3api/index.html) multipart operations.
   /// This applies in particular to the following operations:
   ///
-  /// -
-  ///   [abort-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/abort-multipart-upload.html)
-  /// -
-  ///   [complete-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/complete-multipart-upload.html)
-  /// -
-  ///   [list-parts](https://docs.aws.amazon.com/cli/latest/reference/s3api/list-parts.html)
-  /// -
-  ///   [upload-part](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
-  /// -
-  ///   [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
+  /// - [abort-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/abort-multipart-upload.html)
+  /// - [complete-multipart-upload](https://docs.aws.amazon.com/cli/latest/reference/s3api/complete-multipart-upload.html)
+  /// - [list-parts](https://docs.aws.amazon.com/cli/latest/reference/s3api/list-parts.html)
+  /// - [upload-part](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part.html)
+  /// - [upload-part-copy](https://docs.aws.amazon.com/cli/latest/reference/s3api/upload-part-copy.html)
   ///
   /// Stability: development
   static const awsS3UploadId = Aws<String>._('aws.s3.upload_id');
@@ -441,16 +350,12 @@ extension type const Aws<T extends Object>._(String name)
     'aws.secretsmanager.secret.arn',
   );
 
-  /// The ARN of the AWS SNS Topic. An Amazon SNS
-  /// [topic](https://docs.aws.amazon.com/sns/latest/dg/sns-create-topic.html)
-  /// is a logical access point that acts as a communication channel.
+  /// The ARN of the AWS SNS Topic. An Amazon SNS [topic](https://docs.aws.amazon.com/sns/latest/dg/sns-create-topic.html) is a logical access point that acts as a communication channel.
   ///
   /// Stability: development
   static const awsSnsTopicArn = Aws<String>._('aws.sns.topic.arn');
 
-  /// The URL of the AWS SQS Queue. It's a unique identifier for a queue in
-  /// Amazon Simple Queue Service (SQS) and is used to access the queue and
-  /// perform actions on it.
+  /// The URL of the AWS SQS Queue. It's a unique identifier for a queue in Amazon Simple Queue Service (SQS) and is used to access the queue and perform actions on it.
   ///
   /// Stability: development
   static const awsSqsQueueUrl = Aws<String>._('aws.sqs.queue.url');
@@ -472,10 +377,7 @@ extension type const Aws<T extends Object>._(String name)
 
 /// A value of [Aws.awsEcsLaunchtype].
 ///
-/// The semantic conventions define the values in [AwsEcsLaunchtypeValues].
-/// Other values, such as `AwsEcsLaunchtype('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AwsEcsLaunchtypeValues]. Other values, such as `AwsEcsLaunchtype('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AwsEcsLaunchtype(String value) implements String {}
 
 /// The values of [Aws.awsEcsLaunchtype] defined by the semantic conventions.

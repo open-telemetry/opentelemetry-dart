@@ -16,8 +16,7 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Test<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The fully qualified human readable name of the
-  /// [test case](https://wikipedia.org/wiki/Test_case).
+  /// The fully qualified human readable name of the [test case](https://wikipedia.org/wiki/Test_case).
   ///
   /// Stability: development
   static const testCaseName = Test<String>._('test.case.name');
@@ -31,8 +30,7 @@ extension type const Test<T extends Object>._(String name)
     'test.case.result.status',
   );
 
-  /// The human readable name of a
-  /// [test suite](https://wikipedia.org/wiki/Test_suite).
+  /// The human readable name of a [test suite](https://wikipedia.org/wiki/Test_suite).
   ///
   /// Stability: development
   static const testSuiteName = Test<String>._('test.suite.name');
@@ -49,14 +47,10 @@ extension type const Test<T extends Object>._(String name)
 
 /// A value of [Test.testCaseResultStatus].
 ///
-/// The semantic conventions define the values in [TestCaseResultStatusValues].
-/// Other values, such as `TestCaseResultStatus('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [TestCaseResultStatusValues]. Other values, such as `TestCaseResultStatus('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const TestCaseResultStatus(String value) implements String {}
 
-/// The values of [Test.testCaseResultStatus] defined by the semantic
-/// conventions.
+/// The values of [Test.testCaseResultStatus] defined by the semantic conventions.
 abstract final class TestCaseResultStatusValues {
   /// pass
   static const pass = TestCaseResultStatus('pass');
@@ -71,14 +65,10 @@ abstract final class TestCaseResultStatusValues {
 
 /// A value of [Test.testSuiteRunStatus].
 ///
-/// The semantic conventions define the values in [TestSuiteRunStatusValues].
-/// Other values, such as `TestSuiteRunStatus('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [TestSuiteRunStatusValues]. Other values, such as `TestSuiteRunStatus('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const TestSuiteRunStatus(String value) implements String {}
 
-/// The values of [Test.testSuiteRunStatus] defined by the semantic
-/// conventions.
+/// The values of [Test.testSuiteRunStatus] defined by the semantic conventions.
 abstract final class TestSuiteRunStatusValues {
   /// success
   static const success = TestSuiteRunStatus('success');

@@ -18,9 +18,7 @@ extension type const Android<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// This attribute represents the state of the application.
   ///
-  /// The Android lifecycle states are defined in
-  /// [Activity lifecycle callbacks](https://developer.android.com/guide/components/activities/activity-lifecycle#lifecycle-callbacks)
-  /// , and from which the `OS identifiers` are derived.
+  /// The Android lifecycle states are defined in [Activity lifecycle callbacks](https://developer.android.com/guide/components/activities/activity-lifecycle#lifecycle-callbacks), and from which the `OS identifiers` are derived.
   ///
   /// Stability: development
   ///
@@ -29,11 +27,7 @@ extension type const Android<T extends Object>._(String name)
     'android.app.state',
   );
 
-  /// Uniquely identifies the framework API revision offered by a version (
-  /// `os.version`) of the Android operating system. More information can be
-  /// found in the
-  /// [Android API levels documentation](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels)
-  /// .
+  /// Uniquely identifies the framework API revision offered by a version (`os.version`) of the Android operating system. More information can be found in the [Android API levels documentation](https://developer.android.com/guide/topics/manifest/uses-sdk-element#ApiLevels).
   ///
   /// Stability: development
   static const androidOsApiLevel = Android<String>._('android.os.api_level');
@@ -49,27 +43,18 @@ extension type const Android<T extends Object>._(String name)
 
 /// A value of [Android.androidAppState].
 ///
-/// The semantic conventions define the values in [AndroidAppStateValues].
-/// Other values, such as `AndroidAppState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AndroidAppStateValues]. Other values, such as `AndroidAppState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AndroidAppState(String value) implements String {}
 
-/// The values of [Android.androidAppState] defined by the semantic
-/// conventions.
+/// The values of [Android.androidAppState] defined by the semantic conventions.
 abstract final class AndroidAppStateValues {
-  /// Any time before Activity.onResume() or, if the app has no Activity,
-  /// Context.startService() has been called in the app for the first time.
+  /// Any time before Activity.onResume() or, if the app has no Activity, Context.startService() has been called in the app for the first time.
   static const created = AndroidAppState('created');
 
-  /// Any time after Activity.onPause() or, if the app has no Activity,
-  /// Context.stopService() has been called when the app was in the foreground
-  /// state.
+  /// Any time after Activity.onPause() or, if the app has no Activity, Context.stopService() has been called when the app was in the foreground state.
   static const background = AndroidAppState('background');
 
-  /// Any time after Activity.onResume() or, if the app has no Activity,
-  /// Context.startService() has been called when the app was in either the
-  /// created or background states.
+  /// Any time after Activity.onResume() or, if the app has no Activity, Context.startService() has been called when the app was in either the created or background states.
   static const foreground = AndroidAppState('foreground');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -79,28 +64,20 @@ abstract final class AndroidAppStateValues {
 
 /// A value of [Android.androidState].
 ///
-/// The semantic conventions define the values in [AndroidStateValues]. Other
-/// values, such as `AndroidState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AndroidStateValues]. Other values, such as `AndroidState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `android.app.state`.')
 extension type const AndroidState(String value) implements String {}
 
 /// The values of [Android.androidState] defined by the semantic conventions.
 @Deprecated('Replaced by `android.app.state`.')
 abstract final class AndroidStateValues {
-  /// Any time before Activity.onResume() or, if the app has no Activity,
-  /// Context.startService() has been called in the app for the first time.
+  /// Any time before Activity.onResume() or, if the app has no Activity, Context.startService() has been called in the app for the first time.
   static const created = AndroidState('created');
 
-  /// Any time after Activity.onPause() or, if the app has no Activity,
-  /// Context.stopService() has been called when the app was in the foreground
-  /// state.
+  /// Any time after Activity.onPause() or, if the app has no Activity, Context.stopService() has been called when the app was in the foreground state.
   static const background = AndroidState('background');
 
-  /// Any time after Activity.onResume() or, if the app has no Activity,
-  /// Context.startService() has been called when the app was in either the
-  /// created or background states.
+  /// Any time after Activity.onResume() or, if the app has no Activity, Context.startService() has been called when the app was in either the created or background states.
   static const foreground = AndroidState('foreground');
 
   /// All values defined by the semantic conventions, without deprecated

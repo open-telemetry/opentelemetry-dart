@@ -18,49 +18,33 @@ extension type const ProcessAttributes<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Length of the process.command_args array
   ///
-  /// This field can be useful for querying or performing bucket analysis on
-  /// how many arguments were provided to start a process. More arguments may
-  /// be an indication of suspicious activity.
+  /// This field can be useful for querying or performing bucket analysis on how many arguments were provided to start a process. More arguments may be an indication of suspicious activity.
   ///
   /// Stability: release_candidate
   static const processArgsCount = ProcessAttributes<int>._(
     'process.args_count',
   );
 
-  /// The command used to launch the process (i.e. the command name). On Linux
-  /// based systems, can be set to the zeroth string in `proc/[pid]/cmdline`.
-  /// On Windows, can be set to the first parameter extracted from
-  /// `GetCommandLineW`.
+  /// The command used to launch the process (i.e. the command name). On Linux based systems, can be set to the zeroth string in `proc/[pid]/cmdline`. On Windows, can be set to the first parameter extracted from `GetCommandLineW`.
   ///
   /// Stability: release_candidate
   static const processCommand = ProcessAttributes<String>._('process.command');
 
-  /// All the command arguments (including the command/executable itself) as
-  /// received by the process. On Linux-based systems (and some other Unixoid
-  /// systems supporting procfs), can be set according to the list of
-  /// null-delimited strings extracted from `proc/[pid]/cmdline`. For
-  /// libc-based executables, this would be the full argv vector passed to
-  /// `main`. SHOULD NOT be collected by default unless there is sanitization
-  /// that excludes sensitive data.
+  /// All the command arguments (including the command/executable itself) as received by the process. On Linux-based systems (and some other Unixoid systems supporting procfs), can be set according to the list of null-delimited strings extracted from `proc/[pid]/cmdline`. For libc-based executables, this would be the full argv vector passed to `main`. SHOULD NOT be collected by default unless there is sanitization that excludes sensitive data.
   ///
   /// Stability: release_candidate
   static const processCommandArgs = ProcessAttributes<List<String>>._(
     'process.command_args',
   );
 
-  /// The full command used to launch the process as a single string
-  /// representing the full command. On Windows, can be set to the result of
-  /// `GetCommandLineW`. Do not set this if you have to assemble it just for
-  /// monitoring; use `process.command_args` instead. SHOULD NOT be collected
-  /// by default unless there is sanitization that excludes sensitive data.
+  /// The full command used to launch the process as a single string representing the full command. On Windows, can be set to the result of `GetCommandLineW`. Do not set this if you have to assemble it just for monitoring; use `process.command_args` instead. SHOULD NOT be collected by default unless there is sanitization that excludes sensitive data.
   ///
   /// Stability: release_candidate
   static const processCommandLine = ProcessAttributes<String>._(
     'process.command_line',
   );
 
-  /// Specifies whether the context switches for this data point were voluntary
-  /// or involuntary.
+  /// Specifies whether the context switches for this data point were voluntary or involuntary.
   ///
   /// Stability: release_candidate
   ///
@@ -87,27 +71,23 @@ extension type const ProcessAttributes<T extends Object>._(String name)
     'process.creation.time',
   );
 
-  /// Process environment variables, `<key>` being the environment variable
-  /// name, the value being the environment variable value.
+  /// Process environment variables, `<key>` being the environment variable name, the value being the environment variable value.
   ///
   /// Examples:
   ///
   /// - an environment variable `USER` with value `"ubuntu"` SHOULD be recorded
-  ///   as the `process.environment_variable.USER` attribute with value
-  ///   `"ubuntu"`.
+  ///   as the `process.environment_variable.USER` attribute with value `"ubuntu"`.
   /// - an environment variable `PATH` with value `"/usr/local/bin:/usr/bin"`
   ///   SHOULD be recorded as the `process.environment_variable.PATH` attribute
   ///   with value `"/usr/local/bin:/usr/bin"`.
   ///
   /// Stability: release_candidate
   ///
-  /// A template attribute: [key] completes the name,
-  /// `process.environment_variable.<key>`.
+  /// A template attribute: [key] completes the name, `process.environment_variable.<key>`.
   static ProcessAttributes<String> processEnvironmentVariable(String key) =>
       ProcessAttributes._('process.environment_variable.$key');
 
-  /// The GNU build ID as found in the `.note.gnu.build-id` ELF section (hex
-  /// string).
+  /// The GNU build ID as found in the `.note.gnu.build-id` ELF section (hex string).
   ///
   /// Stability: release_candidate
   static const processExecutableBuildIdGnu = ProcessAttributes<String>._(
@@ -124,11 +104,9 @@ extension type const ProcessAttributes<T extends Object>._(String name)
   /// Deterministic build ID for executables.
   ///
   /// GNU and Go build IDs may be stripped or unavailable in some environments
-  /// (e.g., Alpine Linux, Docker images). This attribute provides a
-  /// deterministic
+  /// (e.g., Alpine Linux, Docker images). This attribute provides a deterministic
   /// build ID computed by hashing the first and last 4096 bytes of the file
   /// along with its length:
-  ///
   /// ```
   /// Input   ← Concat(File[:4096], File[-4096:], BigEndianUInt64(Len(File)))
   /// Digest  ← SHA256(Input)
@@ -151,18 +129,14 @@ extension type const ProcessAttributes<T extends Object>._(String name)
     'process.executable.build_id.profiling',
   );
 
-  /// The name of the process executable. On Linux based systems, this SHOULD
-  /// be set to the base name of the target of `/proc/[pid]/exe`. On Windows,
-  /// this SHOULD be set to the base name of `GetProcessImageFileNameW`.
+  /// The name of the process executable. On Linux based systems, this SHOULD be set to the base name of the target of `/proc/[pid]/exe`. On Windows, this SHOULD be set to the base name of `GetProcessImageFileNameW`.
   ///
   /// Stability: release_candidate
   static const processExecutableName = ProcessAttributes<String>._(
     'process.executable.name',
   );
 
-  /// The full path to the process executable. On Linux based systems, can be
-  /// set to the target of `proc/[pid]/exe`. On Windows, can be set to the
-  /// result of `GetProcessImageFileNameW`.
+  /// The full path to the process executable. On Linux based systems, can be set to the target of `proc/[pid]/exe`. On Windows, can be set to the result of `GetProcessImageFileNameW`.
   ///
   /// Stability: release_candidate
   static const processExecutablePath = ProcessAttributes<String>._(
@@ -181,8 +155,7 @@ extension type const ProcessAttributes<T extends Object>._(String name)
     'process.exit.time',
   );
 
-  /// The PID of the process's group leader. This is also the process group ID
-  /// (PGID) of the process.
+  /// The PID of the process's group leader. This is also the process group ID (PGID) of the process.
   ///
   /// Stability: release_candidate
   static const processGroupLeaderPid = ProcessAttributes<int>._(
@@ -198,11 +171,7 @@ extension type const ProcessAttributes<T extends Object>._(String name)
 
   /// The control group associated with the process.
   ///
-  /// Control groups (cgroups) are a kernel feature used to organize and manage
-  /// process resources. This attribute provides the path(s) to the cgroup(s)
-  /// associated with the process, which should match the contents of the
-  /// [/proc/{PID}/cgroup](https://man7.org/linux/man-pages/man7/cgroups.7.html)
-  ///  file.
+  /// Control groups (cgroups) are a kernel feature used to organize and manage process resources. This attribute provides the path(s) to the cgroup(s) associated with the process, which should match the contents of the [/proc/{PID}/cgroup](https://man7.org/linux/man-pages/man7/cgroups.7.html) file.
   ///
   /// Stability: release_candidate
   static const processLinuxCgroup = ProcessAttributes<String>._(
@@ -249,8 +218,7 @@ extension type const ProcessAttributes<T extends Object>._(String name)
     'process.real_user.name',
   );
 
-  /// An additional description about the runtime of the process, for example a
-  /// specific vendor customization of the runtime environment.
+  /// An additional description about the runtime of the process, for example a specific vendor customization of the runtime environment.
   ///
   /// Stability: release_candidate
   static const processRuntimeDescription = ProcessAttributes<String>._(
@@ -264,8 +232,7 @@ extension type const ProcessAttributes<T extends Object>._(String name)
     'process.runtime.name',
   );
 
-  /// The version of the runtime of this process, as returned by the runtime
-  /// without modification.
+  /// The version of the runtime of this process, as returned by the runtime without modification.
   ///
   /// Stability: release_candidate
   static const processRuntimeVersion = ProcessAttributes<String>._(
@@ -286,16 +253,14 @@ extension type const ProcessAttributes<T extends Object>._(String name)
     'process.saved_user.name',
   );
 
-  /// The PID of the process's session leader. This is also the session ID
-  /// (SID) of the process.
+  /// The PID of the process's session leader. This is also the session ID (SID) of the process.
   ///
   /// Stability: release_candidate
   static const processSessionLeaderPid = ProcessAttributes<int>._(
     'process.session_leader.pid',
   );
 
-  /// The process state, e.g.,
-  /// [Linux Process State Codes](https://man7.org/linux/man-pages/man1/ps.1.html#PROCESS_STATE_CODES)
+  /// The process state, e.g., [Linux Process State Codes](https://man7.org/linux/man-pages/man1/ps.1.html#PROCESS_STATE_CODES)
   ///
   /// Stability: release_candidate
   ///
@@ -306,9 +271,7 @@ extension type const ProcessAttributes<T extends Object>._(String name)
 
   /// Process title (proctitle)
   ///
-  /// In many Unix-like systems, process title (proctitle), is the string that
-  /// represents the name or command line of a running process, displayed by
-  /// system monitoring tools like ps, top, and htop.
+  /// In many Unix-like systems, process title (proctitle), is the string that represents the name or command line of a running process, displayed by system monitoring tools like ps, top, and htop.
   ///
   /// Stability: release_candidate
   static const processTitle = ProcessAttributes<String>._('process.title');
@@ -327,9 +290,7 @@ extension type const ProcessAttributes<T extends Object>._(String name)
 
   /// Virtual process identifier.
   ///
-  /// The process ID within a PID namespace. This is not necessarily unique
-  /// across all processes on the host but it is unique within the process
-  /// namespace that the process exists within.
+  /// The process ID within a PID namespace. This is not necessarily unique across all processes on the host but it is unique within the process namespace that the process exists within.
   ///
   /// Stability: release_candidate
   static const processVpid = ProcessAttributes<int>._('process.vpid');
@@ -344,15 +305,10 @@ extension type const ProcessAttributes<T extends Object>._(String name)
 
 /// A value of [ProcessAttributes.processContextSwitchType].
 ///
-/// The semantic conventions define the values in
-/// [ProcessContextSwitchTypeValues]. Other values, such as
-/// `ProcessContextSwitchType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [ProcessContextSwitchTypeValues]. Other values, such as `ProcessContextSwitchType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const ProcessContextSwitchType(String value) implements String {}
 
-/// The values of [ProcessAttributes.processContextSwitchType] defined by the
-/// semantic conventions.
+/// The values of [ProcessAttributes.processContextSwitchType] defined by the semantic conventions.
 abstract final class ProcessContextSwitchTypeValues {
   /// `voluntary`
   static const voluntary = ProcessContextSwitchType('voluntary');
@@ -367,15 +323,11 @@ abstract final class ProcessContextSwitchTypeValues {
 
 /// A value of [ProcessAttributes.processCpuState].
 ///
-/// The semantic conventions define the values in [ProcessCpuStateValues].
-/// Other values, such as `ProcessCpuState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [ProcessCpuStateValues]. Other values, such as `ProcessCpuState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `cpu.mode`.')
 extension type const ProcessCpuState(String value) implements String {}
 
-/// The values of [ProcessAttributes.processCpuState] defined by the semantic
-/// conventions.
+/// The values of [ProcessAttributes.processCpuState] defined by the semantic conventions.
 @Deprecated('Replaced by `cpu.mode`.')
 abstract final class ProcessCpuStateValues {
   /// `system`
@@ -394,16 +346,11 @@ abstract final class ProcessCpuStateValues {
 
 /// A value of [ProcessAttributes.processPagingFaultType].
 ///
-/// The semantic conventions define the values in
-/// [ProcessPagingFaultTypeValues]. Other values, such as
-/// `ProcessPagingFaultType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [ProcessPagingFaultTypeValues]. Other values, such as `ProcessPagingFaultType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `system.paging.fault.type`.')
 extension type const ProcessPagingFaultType(String value) implements String {}
 
-/// The values of [ProcessAttributes.processPagingFaultType] defined by the
-/// semantic conventions.
+/// The values of [ProcessAttributes.processPagingFaultType] defined by the semantic conventions.
 @Deprecated('Replaced by `system.paging.fault.type`.')
 abstract final class ProcessPagingFaultTypeValues {
   /// `major`
@@ -419,14 +366,10 @@ abstract final class ProcessPagingFaultTypeValues {
 
 /// A value of [ProcessAttributes.processState].
 ///
-/// The semantic conventions define the values in [ProcessStateValues]. Other
-/// values, such as `ProcessState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [ProcessStateValues]. Other values, such as `ProcessState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const ProcessState(String value) implements String {}
 
-/// The values of [ProcessAttributes.processState] defined by the semantic
-/// conventions.
+/// The values of [ProcessAttributes.processState] defined by the semantic conventions.
 abstract final class ProcessStateValues {
   /// `running`
   static const running = ProcessState('running');

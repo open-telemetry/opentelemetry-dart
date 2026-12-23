@@ -39,7 +39,6 @@ extension type const Gcp<T extends Object>._(String name)
 
   /// Criticality of a service indicates its importance to the business.
   ///
-  ///
   /// [See AppHub type enum](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type)
   ///
   /// Stability: development
@@ -51,7 +50,6 @@ extension type const Gcp<T extends Object>._(String name)
       );
 
   /// Environment of a service is the stage of a software lifecycle.
-  ///
   ///
   /// [See AppHub environment type](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type_1)
   ///
@@ -70,7 +68,6 @@ extension type const Gcp<T extends Object>._(String name)
 
   /// Criticality of a workload indicates its importance to the business.
   ///
-  ///
   /// [See AppHub type enum](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type)
   ///
   /// Stability: development
@@ -82,7 +79,6 @@ extension type const Gcp<T extends Object>._(String name)
       );
 
   /// Environment of a workload is the stage of a software lifecycle.
-  ///
   ///
   /// [See AppHub environment type](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type_1)
   ///
@@ -99,8 +95,7 @@ extension type const Gcp<T extends Object>._(String name)
   /// Stability: development
   static const gcpApphubWorkloadId = Gcp<String>._('gcp.apphub.workload.id');
 
-  /// The container within GCP where the AppHub destination application is
-  /// defined.
+  /// The container within GCP where the AppHub destination application is defined.
   ///
   /// Stability: development
   static const gcpApphubDestinationApplicationContainer = Gcp<String>._(
@@ -121,9 +116,7 @@ extension type const Gcp<T extends Object>._(String name)
     'gcp.apphub_destination.application.location',
   );
 
-  /// Criticality of a destination workload indicates its importance to the
-  /// business as specified in
-  /// [AppHub type enum](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type)
+  /// Criticality of a destination workload indicates its importance to the business as specified in [AppHub type enum](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type)
   ///
   /// Stability: development
   ///
@@ -133,8 +126,7 @@ extension type const Gcp<T extends Object>._(String name)
         'gcp.apphub_destination.service.criticality_type',
       );
 
-  /// Software lifecycle stage of a destination service as defined
-  /// [AppHub environment type](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type_1)
+  /// Software lifecycle stage of a destination service as defined [AppHub environment type](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type_1)
   ///
   /// Stability: development
   ///
@@ -151,9 +143,7 @@ extension type const Gcp<T extends Object>._(String name)
     'gcp.apphub_destination.service.id',
   );
 
-  /// Criticality of a destination workload indicates its importance to the
-  /// business as specified in
-  /// [AppHub type enum](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type)
+  /// Criticality of a destination workload indicates its importance to the business as specified in [AppHub type enum](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type)
   ///
   /// Stability: development
   ///
@@ -163,9 +153,7 @@ extension type const Gcp<T extends Object>._(String name)
         'gcp.apphub_destination.workload.criticality_type',
       );
 
-  /// Environment of a destination workload is the stage of a software
-  /// lifecycle as provided in the
-  /// [AppHub environment type](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type_1)
+  /// Environment of a destination workload is the stage of a software lifecycle as provided in the [AppHub environment type](https://cloud.google.com/app-hub/docs/reference/rest/v1/Attributes#type_1)
   ///
   /// Stability: development
   ///
@@ -182,88 +170,64 @@ extension type const Gcp<T extends Object>._(String name)
     'gcp.apphub_destination.workload.id',
   );
 
-  /// Identifies the Google Cloud service for which the official client library
-  /// is intended.
+  /// Identifies the Google Cloud service for which the official client library is intended.
   ///
-  /// Intended to be a stable identifier for Google Cloud client libraries that
-  /// is uniform across implementation languages. The value should be derived
-  /// from the canonical service domain for the service; for example,
-  /// 'foo.googleapis.com' should result in a value of 'foo'.
+  /// Intended to be a stable identifier for Google Cloud client libraries that is uniform across implementation languages. The value should be derived from the canonical service domain for the service; for example, 'foo.googleapis.com' should result in a value of 'foo'.
   ///
   /// Stability: development
   static const gcpClientService = Gcp<String>._('gcp.client.service');
 
-  /// The name of the Cloud Run
-  /// [execution](https://cloud.google.com/run/docs/managing/job-executions)
-  /// being run for the Job, as set by the
-  /// [`CLOUD_RUN_EXECUTION`](https://cloud.google.com/run/docs/container-contract#jobs-env-vars)
-  ///  environment variable.
+  /// The name of the Cloud Run [execution](https://cloud.google.com/run/docs/managing/job-executions) being run for the Job, as set by the [`CLOUD_RUN_EXECUTION`](https://cloud.google.com/run/docs/container-contract#jobs-env-vars) environment variable.
   ///
   /// Stability: development
   static const gcpCloudRunJobExecution = Gcp<String>._(
     'gcp.cloud_run.job.execution',
   );
 
-  /// The index for a task within an execution as provided by the
-  /// [`CLOUD_RUN_TASK_INDEX`](https://cloud.google.com/run/docs/container-contract#jobs-env-vars)
-  ///  environment variable.
+  /// The index for a task within an execution as provided by the [`CLOUD_RUN_TASK_INDEX`](https://cloud.google.com/run/docs/container-contract#jobs-env-vars) environment variable.
   ///
   /// Stability: development
   static const gcpCloudRunJobTaskIndex = Gcp<int>._(
     'gcp.cloud_run.job.task_index',
   );
 
-  /// The hostname of a GCE instance. This is the full value of the default or
-  /// [custom hostname](https://cloud.google.com/compute/docs/instances/custom-hostname-vm)
-  /// .
+  /// The hostname of a GCE instance. This is the full value of the default or [custom hostname](https://cloud.google.com/compute/docs/instances/custom-hostname-vm).
   ///
   /// Stability: development
   static const gcpGceInstanceHostname = Gcp<String>._(
     'gcp.gce.instance.hostname',
   );
 
-  /// GCE instance labels, `<key>` being the label name and the value being the
-  /// label value.
+  /// GCE instance labels, `<key>` being the label name and the value being the label value.
   ///
-  /// For example, a GCE instance label `team` with value `observability`
-  /// SHOULD be recorded as the `gcp.gce.instance.labels.team` attribute with
-  /// value `"observability"`. The `<key>` MUST be the exact GCE instance label
-  /// key.
+  /// For example, a GCE instance label `team` with value `observability` SHOULD be recorded as the `gcp.gce.instance.labels.team` attribute with value `"observability"`. The `<key>` MUST be the exact GCE instance label key.
   ///
   /// Stability: development
   ///
-  /// A template attribute: [key] completes the name,
-  /// `gcp.gce.instance.labels.<key>`.
+  /// A template attribute: [key] completes the name, `gcp.gce.instance.labels.<key>`.
   static Gcp<String> gcpGceInstanceLabels(String key) =>
       Gcp._('gcp.gce.instance.labels.$key');
 
-  /// The instance name of a GCE instance. This is the value provided by
-  /// `host.name`, the visible name of the instance in the Cloud Console UI,
-  /// and the prefix for the default hostname of the instance as defined by the
-  /// [default internal DNS name](https://cloud.google.com/compute/docs/internal-dns#instance-fully-qualified-domain-names)
-  /// .
+  /// The instance name of a GCE instance. This is the value provided by `host.name`, the visible name of the instance in the Cloud Console UI, and the prefix for the default hostname of the instance as defined by the [default internal DNS name](https://cloud.google.com/compute/docs/internal-dns#instance-fully-qualified-domain-names).
   ///
   /// Stability: development
   static const gcpGceInstanceName = Gcp<String>._('gcp.gce.instance.name');
 
-  /// The name of the Instance Group Manager (IGM) that manages this VM, if
-  /// any.
+  /// The name of the Instance Group Manager (IGM) that manages this VM, if any.
   ///
   /// Stability: development
   static const gcpGceInstanceGroupManagerName = Gcp<String>._(
     'gcp.gce.instance_group_manager.name',
   );
 
-  /// The region of a **regional** Instance Group Manager (e.g., `us-central1`
-  /// ). Set this **only** when the IGM is regional.
+  /// The region of a **regional** Instance Group Manager (e.g., `us-central1`). Set this **only** when the IGM is regional.
   ///
   /// Stability: development
   static const gcpGceInstanceGroupManagerRegion = Gcp<String>._(
     'gcp.gce.instance_group_manager.region',
   );
 
-  /// The zone of a **zonal** Instance Group Manager (e.g., `us-central1-a`).
-  /// Set this **only** when the IGM is zonal.
+  /// The zone of a **zonal** Instance Group Manager (e.g., `us-central1-a`). Set this **only** when the IGM is zonal.
   ///
   /// Stability: development
   static const gcpGceInstanceGroupManagerZone = Gcp<String>._(
@@ -291,8 +255,7 @@ extension type const Gcp<T extends Object>._(String name)
     'gcp.pubsub.message.delivery_attempt',
   );
 
-  /// The ordering key for a given message. If the attribute is not present,
-  /// the message does not have an ordering key.
+  /// The ordering key for a given message. If the attribute is not present, the message does not have an ordering key.
   ///
   /// Stability: development
   static const gcpPubsubMessageOrderingKey = Gcp<String>._(
@@ -302,16 +265,11 @@ extension type const Gcp<T extends Object>._(String name)
 
 /// A value of [Gcp.gcpApphubServiceCriticalityType].
 ///
-/// The semantic conventions define the values in
-/// [GcpApphubServiceCriticalityTypeValues]. Other values, such as
-/// `GcpApphubServiceCriticalityType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GcpApphubServiceCriticalityTypeValues]. Other values, such as `GcpApphubServiceCriticalityType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GcpApphubServiceCriticalityType(String value)
     implements String {}
 
-/// The values of [Gcp.gcpApphubServiceCriticalityType] defined by the semantic
-/// conventions.
+/// The values of [Gcp.gcpApphubServiceCriticalityType] defined by the semantic conventions.
 abstract final class GcpApphubServiceCriticalityTypeValues {
   /// Mission critical service.
   static const missionCritical = GcpApphubServiceCriticalityType(
@@ -339,16 +297,11 @@ abstract final class GcpApphubServiceCriticalityTypeValues {
 
 /// A value of [Gcp.gcpApphubServiceEnvironmentType].
 ///
-/// The semantic conventions define the values in
-/// [GcpApphubServiceEnvironmentTypeValues]. Other values, such as
-/// `GcpApphubServiceEnvironmentType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GcpApphubServiceEnvironmentTypeValues]. Other values, such as `GcpApphubServiceEnvironmentType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GcpApphubServiceEnvironmentType(String value)
     implements String {}
 
-/// The values of [Gcp.gcpApphubServiceEnvironmentType] defined by the semantic
-/// conventions.
+/// The values of [Gcp.gcpApphubServiceEnvironmentType] defined by the semantic conventions.
 abstract final class GcpApphubServiceEnvironmentTypeValues {
   /// Production environment.
   static const production = GcpApphubServiceEnvironmentType('PRODUCTION');
@@ -374,16 +327,11 @@ abstract final class GcpApphubServiceEnvironmentTypeValues {
 
 /// A value of [Gcp.gcpApphubWorkloadCriticalityType].
 ///
-/// The semantic conventions define the values in
-/// [GcpApphubWorkloadCriticalityTypeValues]. Other values, such as
-/// `GcpApphubWorkloadCriticalityType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GcpApphubWorkloadCriticalityTypeValues]. Other values, such as `GcpApphubWorkloadCriticalityType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GcpApphubWorkloadCriticalityType(String value)
     implements String {}
 
-/// The values of [Gcp.gcpApphubWorkloadCriticalityType] defined by the
-/// semantic conventions.
+/// The values of [Gcp.gcpApphubWorkloadCriticalityType] defined by the semantic conventions.
 abstract final class GcpApphubWorkloadCriticalityTypeValues {
   /// Mission critical service.
   static const missionCritical = GcpApphubWorkloadCriticalityType(
@@ -411,16 +359,11 @@ abstract final class GcpApphubWorkloadCriticalityTypeValues {
 
 /// A value of [Gcp.gcpApphubWorkloadEnvironmentType].
 ///
-/// The semantic conventions define the values in
-/// [GcpApphubWorkloadEnvironmentTypeValues]. Other values, such as
-/// `GcpApphubWorkloadEnvironmentType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GcpApphubWorkloadEnvironmentTypeValues]. Other values, such as `GcpApphubWorkloadEnvironmentType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GcpApphubWorkloadEnvironmentType(String value)
     implements String {}
 
-/// The values of [Gcp.gcpApphubWorkloadEnvironmentType] defined by the
-/// semantic conventions.
+/// The values of [Gcp.gcpApphubWorkloadEnvironmentType] defined by the semantic conventions.
 abstract final class GcpApphubWorkloadEnvironmentTypeValues {
   /// Production environment.
   static const production = GcpApphubWorkloadEnvironmentType('PRODUCTION');
@@ -446,16 +389,11 @@ abstract final class GcpApphubWorkloadEnvironmentTypeValues {
 
 /// A value of [Gcp.gcpApphubDestinationServiceCriticalityType].
 ///
-/// The semantic conventions define the values in
-/// [GcpApphubDestinationServiceCriticalityTypeValues]. Other values, such as
-/// `GcpApphubDestinationServiceCriticalityType('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GcpApphubDestinationServiceCriticalityTypeValues]. Other values, such as `GcpApphubDestinationServiceCriticalityType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GcpApphubDestinationServiceCriticalityType(String value)
     implements String {}
 
-/// The values of [Gcp.gcpApphubDestinationServiceCriticalityType] defined by
-/// the semantic conventions.
+/// The values of [Gcp.gcpApphubDestinationServiceCriticalityType] defined by the semantic conventions.
 abstract final class GcpApphubDestinationServiceCriticalityTypeValues {
   /// Mission critical service.
   static const missionCritical = GcpApphubDestinationServiceCriticalityType(
@@ -483,16 +421,11 @@ abstract final class GcpApphubDestinationServiceCriticalityTypeValues {
 
 /// A value of [Gcp.gcpApphubDestinationServiceEnvironmentType].
 ///
-/// The semantic conventions define the values in
-/// [GcpApphubDestinationServiceEnvironmentTypeValues]. Other values, such as
-/// `GcpApphubDestinationServiceEnvironmentType('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GcpApphubDestinationServiceEnvironmentTypeValues]. Other values, such as `GcpApphubDestinationServiceEnvironmentType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GcpApphubDestinationServiceEnvironmentType(String value)
     implements String {}
 
-/// The values of [Gcp.gcpApphubDestinationServiceEnvironmentType] defined by
-/// the semantic conventions.
+/// The values of [Gcp.gcpApphubDestinationServiceEnvironmentType] defined by the semantic conventions.
 abstract final class GcpApphubDestinationServiceEnvironmentTypeValues {
   /// Production environment.
   static const production = GcpApphubDestinationServiceEnvironmentType(
@@ -522,16 +455,11 @@ abstract final class GcpApphubDestinationServiceEnvironmentTypeValues {
 
 /// A value of [Gcp.gcpApphubDestinationWorkloadCriticalityType].
 ///
-/// The semantic conventions define the values in
-/// [GcpApphubDestinationWorkloadCriticalityTypeValues]. Other values, such as
-/// `GcpApphubDestinationWorkloadCriticalityType('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GcpApphubDestinationWorkloadCriticalityTypeValues]. Other values, such as `GcpApphubDestinationWorkloadCriticalityType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GcpApphubDestinationWorkloadCriticalityType(String value)
     implements String {}
 
-/// The values of [Gcp.gcpApphubDestinationWorkloadCriticalityType] defined by
-/// the semantic conventions.
+/// The values of [Gcp.gcpApphubDestinationWorkloadCriticalityType] defined by the semantic conventions.
 abstract final class GcpApphubDestinationWorkloadCriticalityTypeValues {
   /// Mission critical service.
   static const missionCritical = GcpApphubDestinationWorkloadCriticalityType(
@@ -559,16 +487,11 @@ abstract final class GcpApphubDestinationWorkloadCriticalityTypeValues {
 
 /// A value of [Gcp.gcpApphubDestinationWorkloadEnvironmentType].
 ///
-/// The semantic conventions define the values in
-/// [GcpApphubDestinationWorkloadEnvironmentTypeValues]. Other values, such as
-/// `GcpApphubDestinationWorkloadEnvironmentType('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GcpApphubDestinationWorkloadEnvironmentTypeValues]. Other values, such as `GcpApphubDestinationWorkloadEnvironmentType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GcpApphubDestinationWorkloadEnvironmentType(String value)
     implements String {}
 
-/// The values of [Gcp.gcpApphubDestinationWorkloadEnvironmentType] defined by
-/// the semantic conventions.
+/// The values of [Gcp.gcpApphubDestinationWorkloadEnvironmentType] defined by the semantic conventions.
 abstract final class GcpApphubDestinationWorkloadEnvironmentTypeValues {
   /// Production environment.
   static const production = GcpApphubDestinationWorkloadEnvironmentType(

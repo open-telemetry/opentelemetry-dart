@@ -25,25 +25,21 @@ extension type const Rocketmq<T extends Object>._(String name)
     'rocketmq.consumption_model',
   );
 
-  /// The delay time level for delay message, which determines the message
-  /// delay time.
+  /// The delay time level for delay message, which determines the message delay time.
   ///
   /// Stability: development
   static const rocketmqMessageDelayTimeLevel = Rocketmq<int>._(
     'rocketmq.message.delay_time_level',
   );
 
-  /// The timestamp in milliseconds that the delay message is expected to be
-  /// delivered to consumer.
+  /// The timestamp in milliseconds that the delay message is expected to be delivered to consumer.
   ///
   /// Stability: development
   static const rocketmqMessageDeliveryTimestamp = Rocketmq<int>._(
     'rocketmq.message.delivery_timestamp',
   );
 
-  /// It is essential for FIFO message. Messages that belong to the same
-  /// message group are always processed one by one within the same consumer
-  /// group.
+  /// It is essential for FIFO message. Messages that belong to the same message group are always processed one by one within the same consumer group.
   ///
   /// Stability: development
   static const rocketmqMessageGroup = Rocketmq<String>._(
@@ -62,9 +58,7 @@ extension type const Rocketmq<T extends Object>._(String name)
   /// Stability: development
   static const rocketmqMessageTag = Rocketmq<String>._('rocketmq.message.tag');
 
-  /// The
-  /// [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155)
-  ///  as classified by RocketMQ.
+  /// The [message type](https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155) as classified by RocketMQ.
   ///
   /// Stability: development
   ///
@@ -73,8 +67,7 @@ extension type const Rocketmq<T extends Object>._(String name)
     'rocketmq.message.type',
   );
 
-  /// Namespace of RocketMQ resources, resources in different namespaces are
-  /// individual.
+  /// Namespace of RocketMQ resources, resources in different namespaces are individual.
   ///
   /// Stability: development
   static const rocketmqNamespace = Rocketmq<String>._('rocketmq.namespace');
@@ -82,15 +75,10 @@ extension type const Rocketmq<T extends Object>._(String name)
 
 /// A value of [Rocketmq.rocketmqConsumptionModel].
 ///
-/// The semantic conventions define the values in
-/// [RocketmqConsumptionModelValues]. Other values, such as
-/// `RocketmqConsumptionModel('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [RocketmqConsumptionModelValues]. Other values, such as `RocketmqConsumptionModel('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const RocketmqConsumptionModel(String value) implements String {}
 
-/// The values of [Rocketmq.rocketmqConsumptionModel] defined by the semantic
-/// conventions.
+/// The values of [Rocketmq.rocketmqConsumptionModel] defined by the semantic conventions.
 abstract final class RocketmqConsumptionModelValues {
   /// Clustering consumption model
   static const clustering = RocketmqConsumptionModel('clustering');
@@ -105,14 +93,10 @@ abstract final class RocketmqConsumptionModelValues {
 
 /// A value of [Rocketmq.rocketmqMessageType].
 ///
-/// The semantic conventions define the values in [RocketmqMessageTypeValues].
-/// Other values, such as `RocketmqMessageType('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [RocketmqMessageTypeValues]. Other values, such as `RocketmqMessageType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const RocketmqMessageType(String value) implements String {}
 
-/// The values of [Rocketmq.rocketmqMessageType] defined by the semantic
-/// conventions.
+/// The values of [Rocketmq.rocketmqMessageType] defined by the semantic conventions.
 abstract final class RocketmqMessageTypeValues {
   /// Normal message
   static const normal = RocketmqMessageType('normal');

@@ -21,9 +21,7 @@ extension type const Hw<T extends Object>._(String name)
   /// Stability: development
   static const hwBatteryCapacity = Hw<String>._('hw.battery.capacity');
 
-  /// Battery
-  /// [chemistry](https://schemas.dmtf.org/wbem/cim-html/2.31.0/CIM_Battery.html)
-  /// , e.g. Lithium-Ion, Nickel-Cadmium, etc.
+  /// Battery [chemistry](https://schemas.dmtf.org/wbem/cim-html/2.31.0/CIM_Battery.html), e.g. Lithium-Ion, Nickel-Cadmium, etc.
   ///
   /// Stability: development
   static const hwBatteryChemistry = Hw<String>._('hw.battery.chemistry');
@@ -62,8 +60,7 @@ extension type const Hw<T extends Object>._(String name)
   /// Values: [HwGpuTaskValues].
   static const hwGpuTask = Hw<HwGpuTask>._('hw.gpu.task');
 
-  /// An identifier for the hardware component, unique within the monitored
-  /// host
+  /// An identifier for the hardware component, unique within the monitored host
   ///
   /// Stability: development
   static const hwId = Hw<String>._('hw.id');
@@ -120,14 +117,12 @@ extension type const Hw<T extends Object>._(String name)
     'hw.network.physical_address',
   );
 
-  /// Unique identifier of the parent component (typically the `hw.id`
-  /// attribute of the enclosure, or disk controller)
+  /// Unique identifier of the parent component (typically the `hw.id` attribute of the enclosure, or disk controller)
   ///
   /// Stability: development
   static const hwParent = Hw<String>._('hw.parent');
 
-  /// [S.M.A.R.T.](https://wikipedia.org/wiki/S.M.A.R.T.) (Self-Monitoring,
-  /// Analysis, and Reporting Technology) attribute of the physical disk
+  /// [S.M.A.R.T.](https://wikipedia.org/wiki/S.M.A.R.T.) (Self-Monitoring, Analysis, and Reporting Technology) attribute of the physical disk
   ///
   /// Stability: development
   static const hwPhysicalDiskSmartAttribute = Hw<String>._(
@@ -176,10 +171,7 @@ extension type const Hw<T extends Object>._(String name)
 
   /// Type of the component
   ///
-  /// Describes the category of the hardware component for which `hw.state` is
-  /// being reported. For example, `hw.type=temperature` along with
-  /// `hw.state=degraded` would indicate that the temperature of the hardware
-  /// component has been reported as `degraded`.
+  /// Describes the category of the hardware component for which `hw.state` is being reported. For example, `hw.type=temperature` along with `hw.state=degraded` would indicate that the temperature of the hardware component has been reported as `degraded`.
   ///
   /// Stability: development
   ///
@@ -194,10 +186,7 @@ extension type const Hw<T extends Object>._(String name)
 
 /// A value of [Hw.hwBatteryState].
 ///
-/// The semantic conventions define the values in [HwBatteryStateValues]. Other
-/// values, such as `HwBatteryState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [HwBatteryStateValues]. Other values, such as `HwBatteryState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HwBatteryState(String value) implements String {}
 
 /// The values of [Hw.hwBatteryState] defined by the semantic conventions.
@@ -215,10 +204,7 @@ abstract final class HwBatteryStateValues {
 
 /// A value of [Hw.hwGpuTask].
 ///
-/// The semantic conventions define the values in [HwGpuTaskValues]. Other
-/// values, such as `HwGpuTask('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [HwGpuTaskValues]. Other values, such as `HwGpuTask('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HwGpuTask(String value) implements String {}
 
 /// The values of [Hw.hwGpuTask] defined by the semantic conventions.
@@ -239,10 +225,7 @@ abstract final class HwGpuTaskValues {
 
 /// A value of [Hw.hwLimitType].
 ///
-/// The semantic conventions define the values in [HwLimitTypeValues]. Other
-/// values, such as `HwLimitType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [HwLimitTypeValues]. Other values, such as `HwLimitType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HwLimitType(String value) implements String {}
 
 /// The values of [Hw.hwLimitType] defined by the semantic conventions.
@@ -291,10 +274,7 @@ abstract final class HwLimitTypeValues {
 
 /// A value of [Hw.hwLogicalDiskState].
 ///
-/// The semantic conventions define the values in [HwLogicalDiskStateValues].
-/// Other values, such as `HwLogicalDiskState('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [HwLogicalDiskStateValues]. Other values, such as `HwLogicalDiskState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HwLogicalDiskState(String value) implements String {}
 
 /// The values of [Hw.hwLogicalDiskState] defined by the semantic conventions.
@@ -312,10 +292,7 @@ abstract final class HwLogicalDiskStateValues {
 
 /// A value of [Hw.hwPhysicalDiskState].
 ///
-/// The semantic conventions define the values in [HwPhysicalDiskStateValues].
-/// Other values, such as `HwPhysicalDiskState('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [HwPhysicalDiskStateValues]. Other values, such as `HwPhysicalDiskState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HwPhysicalDiskState(String value) implements String {}
 
 /// The values of [Hw.hwPhysicalDiskState] defined by the semantic conventions.
@@ -330,10 +307,7 @@ abstract final class HwPhysicalDiskStateValues {
 
 /// A value of [Hw.hwState].
 ///
-/// The semantic conventions define the values in [HwStateValues]. Other
-/// values, such as `HwState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [HwStateValues]. Other values, such as `HwState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HwState(String value) implements String {}
 
 /// The values of [Hw.hwState] defined by the semantic conventions.
@@ -366,15 +340,10 @@ abstract final class HwStateValues {
 
 /// A value of [Hw.hwTapeDriveOperationType].
 ///
-/// The semantic conventions define the values in
-/// [HwTapeDriveOperationTypeValues]. Other values, such as
-/// `HwTapeDriveOperationType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [HwTapeDriveOperationTypeValues]. Other values, such as `HwTapeDriveOperationType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HwTapeDriveOperationType(String value) implements String {}
 
-/// The values of [Hw.hwTapeDriveOperationType] defined by the semantic
-/// conventions.
+/// The values of [Hw.hwTapeDriveOperationType] defined by the semantic conventions.
 abstract final class HwTapeDriveOperationTypeValues {
   /// Mount
   static const mount = HwTapeDriveOperationType('mount');
@@ -392,10 +361,7 @@ abstract final class HwTapeDriveOperationTypeValues {
 
 /// A value of [Hw.hwType].
 ///
-/// The semantic conventions define the values in [HwTypeValues]. Other values,
-/// such as `HwType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [HwTypeValues]. Other values, such as `HwType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HwType(String value) implements String {}
 
 /// The values of [Hw.hwType] defined by the semantic conventions.

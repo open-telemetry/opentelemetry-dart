@@ -27,12 +27,9 @@ extension type const Cloudfoundry<T extends Object>._(String name)
     'cloudfoundry.app.id',
   );
 
-  /// The index of the application instance. 0 when just one instance is
-  /// active.
+  /// The index of the application instance. 0 when just one instance is active.
   ///
-  /// CloudFoundry defines the `instance_id` in the
-  /// [Loggregator v2 envelope](https://github.com/cloudfoundry/loggregator-api#v2-envelope)
-  /// .
+  /// CloudFoundry defines the `instance_id` in the [Loggregator v2 envelope](https://github.com/cloudfoundry/loggregator-api#v2-envelope).
   /// It is used for logs and metrics emitted by CloudFoundry. It is
   /// supposed to contain the application instance index for applications
   /// deployed on the runtime.
@@ -125,9 +122,7 @@ extension type const Cloudfoundry<T extends Object>._(String name)
 
   /// A guid or another name describing the event source.
   ///
-  /// CloudFoundry defines the `source_id` in the
-  /// [Loggregator v2 envelope](https://github.com/cloudfoundry/loggregator-api#v2-envelope)
-  /// .
+  /// CloudFoundry defines the `source_id` in the [Loggregator v2 envelope](https://github.com/cloudfoundry/loggregator-api#v2-envelope).
   /// It is used for logs and metrics emitted by CloudFoundry. It is
   /// supposed to contain the component name, e.g. "gorouter", for
   /// CloudFoundry components.
@@ -144,9 +139,7 @@ extension type const Cloudfoundry<T extends Object>._(String name)
 
   /// A guid describing the concrete instance of the event source.
   ///
-  /// CloudFoundry defines the `instance_id` in the
-  /// [Loggregator v2 envelope](https://github.com/cloudfoundry/loggregator-api#v2-envelope)
-  /// .
+  /// CloudFoundry defines the `instance_id` in the [Loggregator v2 envelope](https://github.com/cloudfoundry/loggregator-api#v2-envelope).
   /// It is used for logs and metrics emitted by CloudFoundry. It is
   /// supposed to contain the vm ID for CloudFoundry components.
   ///

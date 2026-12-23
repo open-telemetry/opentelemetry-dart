@@ -18,9 +18,7 @@ extension type const Ios<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// This attribute represents the state of the application.
   ///
-  /// The iOS lifecycle states are defined in the
-  /// [UIApplicationDelegate documentation](https://developer.apple.com/documentation/uikit/uiapplicationdelegate)
-  /// , and from which the `OS terminology` column values are derived.
+  /// The iOS lifecycle states are defined in the [UIApplicationDelegate documentation](https://developer.apple.com/documentation/uikit/uiapplicationdelegate), and from which the `OS terminology` column values are derived.
   ///
   /// Stability: development
   ///
@@ -29,9 +27,7 @@ extension type const Ios<T extends Object>._(String name)
 
   /// Deprecated. Use the `ios.app.state` attribute.
   ///
-  /// The iOS lifecycle states are defined in the
-  /// [UIApplicationDelegate documentation](https://developer.apple.com/documentation/uikit/uiapplicationdelegate)
-  /// , and from which the `OS terminology` column values are derived.
+  /// The iOS lifecycle states are defined in the [UIApplicationDelegate documentation](https://developer.apple.com/documentation/uikit/uiapplicationdelegate), and from which the `OS terminology` column values are derived.
   ///
   /// Stability: development
   ///
@@ -42,32 +38,24 @@ extension type const Ios<T extends Object>._(String name)
 
 /// A value of [Ios.iosAppState].
 ///
-/// The semantic conventions define the values in [IosAppStateValues]. Other
-/// values, such as `IosAppState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [IosAppStateValues]. Other values, such as `IosAppState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const IosAppState(String value) implements String {}
 
 /// The values of [Ios.iosAppState] defined by the semantic conventions.
 abstract final class IosAppStateValues {
-  /// The app has become `active`. Associated with UIKit notification
-  /// `applicationDidBecomeActive`.
+  /// The app has become `active`. Associated with UIKit notification `applicationDidBecomeActive`.
   static const active = IosAppState('active');
 
-  /// The app is now `inactive`. Associated with UIKit notification
-  /// `applicationWillResignActive`.
+  /// The app is now `inactive`. Associated with UIKit notification `applicationWillResignActive`.
   static const inactive = IosAppState('inactive');
 
-  /// The app is now in the background. This value is associated with UIKit
-  /// notification `applicationDidEnterBackground`.
+  /// The app is now in the background. This value is associated with UIKit notification `applicationDidEnterBackground`.
   static const background = IosAppState('background');
 
-  /// The app is now in the foreground. This value is associated with UIKit
-  /// notification `applicationWillEnterForeground`.
+  /// The app is now in the foreground. This value is associated with UIKit notification `applicationWillEnterForeground`.
   static const foreground = IosAppState('foreground');
 
-  /// The app is about to terminate. Associated with UIKit notification
-  /// `applicationWillTerminate`.
+  /// The app is about to terminate. Associated with UIKit notification `applicationWillTerminate`.
   static const terminate = IosAppState('terminate');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -83,34 +71,26 @@ abstract final class IosAppStateValues {
 
 /// A value of [Ios.iosState].
 ///
-/// The semantic conventions define the values in [IosStateValues]. Other
-/// values, such as `IosState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [IosStateValues]. Other values, such as `IosState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `ios.app.state`.')
 extension type const IosState(String value) implements String {}
 
 /// The values of [Ios.iosState] defined by the semantic conventions.
 @Deprecated('Replaced by `ios.app.state`.')
 abstract final class IosStateValues {
-  /// The app has become `active`. Associated with UIKit notification
-  /// `applicationDidBecomeActive`.
+  /// The app has become `active`. Associated with UIKit notification `applicationDidBecomeActive`.
   static const active = IosState('active');
 
-  /// The app is now `inactive`. Associated with UIKit notification
-  /// `applicationWillResignActive`.
+  /// The app is now `inactive`. Associated with UIKit notification `applicationWillResignActive`.
   static const inactive = IosState('inactive');
 
-  /// The app is now in the background. This value is associated with UIKit
-  /// notification `applicationDidEnterBackground`.
+  /// The app is now in the background. This value is associated with UIKit notification `applicationDidEnterBackground`.
   static const background = IosState('background');
 
-  /// The app is now in the foreground. This value is associated with UIKit
-  /// notification `applicationWillEnterForeground`.
+  /// The app is now in the foreground. This value is associated with UIKit notification `applicationWillEnterForeground`.
   static const foreground = IosState('foreground');
 
-  /// The app is about to terminate. Associated with UIKit notification
-  /// `applicationWillTerminate`.
+  /// The app is about to terminate. Associated with UIKit notification `applicationWillTerminate`.
   static const terminate = IosState('terminate');
 
   /// All values defined by the semantic conventions, without deprecated

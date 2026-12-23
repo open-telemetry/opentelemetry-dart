@@ -16,54 +16,38 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Artifact<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The provenance filename of the built attestation which directly relates
-  /// to the build artifact filename. This filename SHOULD accompany the
-  /// artifact at publish time. See the
-  /// [SLSA Relationship](https://slsa.dev/spec/v1.0/distributing-provenance#relationship-between-artifacts-and-attestations)
-  ///  specification for more information.
+  /// The provenance filename of the built attestation which directly relates to the build artifact filename. This filename SHOULD accompany the artifact at publish time. See the [SLSA Relationship](https://slsa.dev/spec/v1.0/distributing-provenance#relationship-between-artifacts-and-attestations) specification for more information.
   ///
   /// Stability: development
   static const artifactAttestationFilename = Artifact<String>._(
     'artifact.attestation.filename',
   );
 
-  /// The full
-  /// [hash value (see glossary)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf)
-  /// , of the built attestation. Some envelopes in the
-  /// [software attestation space](https://github.com/in-toto/attestation/tree/main/spec)
-  ///  also refer to this as the **digest**.
+  /// The full [hash value (see glossary)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf), of the built attestation. Some envelopes in the [software attestation space](https://github.com/in-toto/attestation/tree/main/spec) also refer to this as the **digest**.
   ///
   /// Stability: development
   static const artifactAttestationHash = Artifact<String>._(
     'artifact.attestation.hash',
   );
 
-  /// The ID of the build
-  /// [software attestation](https://slsa.dev/attestation-model).
+  /// The ID of the build [software attestation](https://slsa.dev/attestation-model).
   ///
   /// Stability: development
   static const artifactAttestationId = Artifact<String>._(
     'artifact.attestation.id',
   );
 
-  /// The human readable filename of the artifact, typically generated during
-  /// build and release processes. Often includes the package name and version
-  /// in the filename.
+  /// The human readable filename of the artifact, typically generated during build and release processes. Often includes the package name and version in the filename.
   ///
-  /// This filename can also act as the
-  /// [Package Name](https://slsa.dev/spec/v1.0/terminology#package-model)
+  /// This filename can also act as the [Package Name](https://slsa.dev/spec/v1.0/terminology#package-model)
   /// in cases where the package ecosystem maps accordingly.
-  /// Additionally, the artifact
-  /// [can be published](https://slsa.dev/spec/v1.0/terminology#software-supply-chain)
+  /// Additionally, the artifact [can be published](https://slsa.dev/spec/v1.0/terminology#software-supply-chain)
   /// for others, but that is not a guarantee.
   ///
   /// Stability: development
   static const artifactFilename = Artifact<String>._('artifact.filename');
 
-  /// The full
-  /// [hash value (see glossary)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf)
-  /// , often found in checksum.txt on a release of the artifact and used to
-  /// verify package integrity.
+  /// The full [hash value (see glossary)](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf), often found in checksum.txt on a release of the artifact and used to verify package integrity.
   ///
   /// The specific algorithm used to create the cryptographic hash value is
   /// not defined. In situations where an artifact has multiple
@@ -77,9 +61,7 @@ extension type const Artifact<T extends Object>._(String name)
   /// Stability: development
   static const artifactHash = Artifact<String>._('artifact.hash');
 
-  /// The [Package URL](https://github.com/package-url/purl-spec) of the
-  /// [package artifact](https://slsa.dev/spec/v1.0/terminology#package-model)
-  /// provides a standard way to identify and locate the packaged artifact.
+  /// The [Package URL](https://github.com/package-url/purl-spec) of the [package artifact](https://slsa.dev/spec/v1.0/terminology#package-model) provides a standard way to identify and locate the packaged artifact.
   ///
   /// Stability: development
   static const artifactPurl = Artifact<String>._('artifact.purl');

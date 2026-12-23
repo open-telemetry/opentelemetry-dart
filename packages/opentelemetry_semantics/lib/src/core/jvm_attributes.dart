@@ -18,43 +18,21 @@ extension type const Jvm<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// Name of the buffer pool.
   ///
-  /// Pool names are generally obtained via
-  /// [BufferPoolMXBean#getName()](https://docs.oracle.com/en/java/javase/11/docs/api/java.management/java/lang/management/BufferPoolMXBean.html#getName())
-  /// .
+  /// Pool names are generally obtained via [BufferPoolMXBean#getName()](https://docs.oracle.com/en/java/javase/11/docs/api/java.management/java/lang/management/BufferPoolMXBean.html#getName()).
   ///
   /// Stability: development
   static const jvmBufferPoolName = Jvm<String>._('jvm.buffer.pool.name');
 
   /// Name of the executor.
   ///
-  /// The executor name SHOULD be low-cardinality. If `jvm.executor.owner.name`
-  ///  is present, the combination of `jvm.executor.owner.name` and
-  /// `jvm.executor.name` SHOULD be unique within the instrumented application;
-  /// otherwise, `jvm.executor.name` SHOULD be unique when an executor-specific
-  /// name is available. If the executor implementation does not provide an
-  /// explicit name, instrumentation SHOULD derive a name from available
-  /// implementation-specific metadata, such as a normalized worker thread
-  /// name. If no executor-specific name or metadata is available,
-  /// instrumentation MAY use `unknown`. The `unknown` value does not identify
-  /// an executor, and metrics from multiple executors using this value MAY be
-  /// aggregated. Users requiring per-executor metric series SHOULD configure a
-  /// distinct name through the executor's `ThreadFactory`. Instrumentations
-  /// SHOULD document how the name is derived and how users can configure it.
-  /// Once metric series registration for an executor has started,
-  /// `jvm.executor.name` and `jvm.executor.owner.name` MUST remain stable for
-  /// the lifetime of that registration. Instrumentations SHOULD determine
-  /// these attributes before the first worker is registered. Instrumentations
-  /// MUST NOT re-register cumulative metrics under a new attribute set or
-  /// replay prior cumulative values under new attributes.
+  /// The executor name SHOULD be low-cardinality. If `jvm.executor.owner.name` is present, the combination of `jvm.executor.owner.name` and `jvm.executor.name` SHOULD be unique within the instrumented application; otherwise, `jvm.executor.name` SHOULD be unique when an executor-specific name is available. If the executor implementation does not provide an explicit name, instrumentation SHOULD derive a name from available implementation-specific metadata, such as a normalized worker thread name. If no executor-specific name or metadata is available, instrumentation MAY use `unknown`. The `unknown` value does not identify an executor, and metrics from multiple executors using this value MAY be aggregated. Users requiring per-executor metric series SHOULD configure a distinct name through the executor's `ThreadFactory`. Instrumentations SHOULD document how the name is derived and how users can configure it. Once metric series registration for an executor has started, `jvm.executor.name` and `jvm.executor.owner.name` MUST remain stable for the lifetime of that registration. Instrumentations SHOULD determine these attributes before the first worker is registered. Instrumentations MUST NOT re-register cumulative metrics under a new attribute set or replay prior cumulative values under new attributes.
   ///
   /// Stability: development
   static const jvmExecutorName = Jvm<String>._('jvm.executor.name');
 
   /// Name of the logical component that owns the executor.
   ///
-  /// The executor owner name SHOULD be a low-cardinality identifier for the
-  /// component that creates and configures the executor. It is neither the
-  /// executor implementation type nor an OpenTelemetry instrumentation scope.
+  /// The executor owner name SHOULD be a low-cardinality identifier for the component that creates and configures the executor. It is neither the executor implementation type nor an OpenTelemetry instrumentation scope.
   ///
   /// Stability: development
   static const jvmExecutorOwnerName = Jvm<String>._('jvm.executor.owner.name');
@@ -75,36 +53,28 @@ extension type const Jvm<T extends Object>._(String name)
 
   /// Name of the garbage collector action.
   ///
-  /// Garbage collector action is generally obtained via
-  /// [GarbageCollectionNotificationInfo#getGcAction()](https://docs.oracle.com/en/java/javase/11/docs/api/jdk.management/com/sun/management/GarbageCollectionNotificationInfo.html#getGcAction())
-  /// .
+  /// Garbage collector action is generally obtained via [GarbageCollectionNotificationInfo#getGcAction()](https://docs.oracle.com/en/java/javase/11/docs/api/jdk.management/com/sun/management/GarbageCollectionNotificationInfo.html#getGcAction()).
   ///
   /// Stability: stable
   static const jvmGcAction = Jvm<String>._('jvm.gc.action');
 
   /// Name of the garbage collector cause.
   ///
-  /// Garbage collector cause is generally obtained via
-  /// [GarbageCollectionNotificationInfo#getGcCause()](https://docs.oracle.com/en/java/javase/11/docs/api/jdk.management/com/sun/management/GarbageCollectionNotificationInfo.html#getGcCause())
-  /// .
+  /// Garbage collector cause is generally obtained via [GarbageCollectionNotificationInfo#getGcCause()](https://docs.oracle.com/en/java/javase/11/docs/api/jdk.management/com/sun/management/GarbageCollectionNotificationInfo.html#getGcCause()).
   ///
   /// Stability: development
   static const jvmGcCause = Jvm<String>._('jvm.gc.cause');
 
   /// Name of the garbage collector.
   ///
-  /// Garbage collector name is generally obtained via
-  /// [GarbageCollectionNotificationInfo#getGcName()](https://docs.oracle.com/en/java/javase/11/docs/api/jdk.management/com/sun/management/GarbageCollectionNotificationInfo.html#getGcName())
-  /// .
+  /// Garbage collector name is generally obtained via [GarbageCollectionNotificationInfo#getGcName()](https://docs.oracle.com/en/java/javase/11/docs/api/jdk.management/com/sun/management/GarbageCollectionNotificationInfo.html#getGcName()).
   ///
   /// Stability: stable
   static const jvmGcName = Jvm<String>._('jvm.gc.name');
 
   /// Name of the memory pool.
   ///
-  /// Pool names are generally obtained via
-  /// [MemoryPoolMXBean#getName()](https://docs.oracle.com/en/java/javase/11/docs/api/java.management/java/lang/management/MemoryPoolMXBean.html#getName())
-  /// .
+  /// Pool names are generally obtained via [MemoryPoolMXBean#getName()](https://docs.oracle.com/en/java/javase/11/docs/api/java.management/java/lang/management/MemoryPoolMXBean.html#getName()).
   ///
   /// Stability: stable
   static const jvmMemoryPoolName = Jvm<String>._('jvm.memory.pool.name');
@@ -131,15 +101,10 @@ extension type const Jvm<T extends Object>._(String name)
 
 /// A value of [Jvm.jvmExecutorThreadState].
 ///
-/// The semantic conventions define the values in
-/// [JvmExecutorThreadStateValues]. Other values, such as
-/// `JvmExecutorThreadState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [JvmExecutorThreadStateValues]. Other values, such as `JvmExecutorThreadState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const JvmExecutorThreadState(String value) implements String {}
 
-/// The values of [Jvm.jvmExecutorThreadState] defined by the semantic
-/// conventions.
+/// The values of [Jvm.jvmExecutorThreadState] defined by the semantic conventions.
 abstract final class JvmExecutorThreadStateValues {
   /// The thread is currently executing a task.
   static const active = JvmExecutorThreadState('active');
@@ -154,10 +119,7 @@ abstract final class JvmExecutorThreadStateValues {
 
 /// A value of [Jvm.jvmMemoryType].
 ///
-/// The semantic conventions define the values in [JvmMemoryTypeValues]. Other
-/// values, such as `JvmMemoryType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [JvmMemoryTypeValues]. Other values, such as `JvmMemoryType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const JvmMemoryType(String value) implements String {}
 
 /// The values of [Jvm.jvmMemoryType] defined by the semantic conventions.
@@ -175,10 +137,7 @@ abstract final class JvmMemoryTypeValues {
 
 /// A value of [Jvm.jvmThreadState].
 ///
-/// The semantic conventions define the values in [JvmThreadStateValues]. Other
-/// values, such as `JvmThreadState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [JvmThreadStateValues]. Other values, such as `JvmThreadState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const JvmThreadState(String value) implements String {}
 
 /// The values of [Jvm.jvmThreadState] defined by the semantic conventions.
@@ -192,12 +151,10 @@ abstract final class JvmThreadStateValues {
   /// A thread that is blocked waiting for a monitor lock is in this state.
   static const blocked = JvmThreadState('blocked');
 
-  /// A thread that is waiting indefinitely for another thread to perform a
-  /// particular action is in this state.
+  /// A thread that is waiting indefinitely for another thread to perform a particular action is in this state.
   static const waiting = JvmThreadState('waiting');
 
-  /// A thread that is waiting for another thread to perform an action for up
-  /// to a specified waiting time is in this state.
+  /// A thread that is waiting for another thread to perform an action for up to a specified waiting time is in this state.
   static const timedWaiting = JvmThreadState('timed_waiting');
 
   /// A thread that has exited is in this state.

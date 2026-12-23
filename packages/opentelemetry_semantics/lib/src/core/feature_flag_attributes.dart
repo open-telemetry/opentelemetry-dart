@@ -16,16 +16,14 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const FeatureFlag<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The unique identifier for the flag evaluation context. For example, the
-  /// targeting key.
+  /// The unique identifier for the flag evaluation context. For example, the targeting key.
   ///
   /// Stability: release_candidate
   static const featureFlagContextId = FeatureFlag<String>._(
     'feature_flag.context.id',
   );
 
-  /// A message providing more detail about an error that occurred during
-  /// feature flag evaluation in human-readable form.
+  /// A message providing more detail about an error that occurred during feature flag evaluation in human-readable form.
   ///
   /// Stability: release_candidate
   static const featureFlagErrorMessage = FeatureFlag<String>._(
@@ -74,16 +72,11 @@ extension type const FeatureFlag<T extends Object>._(String name)
 
   /// The evaluated value of the feature flag.
   ///
-  /// With some feature flag providers, feature flag results can be quite large
-  /// or contain private or sensitive details.
-  /// Because of this, `feature_flag.result.variant` is often the preferred
-  /// attribute if it is available.
+  /// With some feature flag providers, feature flag results can be quite large or contain private or sensitive details.
+  /// Because of this, `feature_flag.result.variant` is often the preferred attribute if it is available.
   ///
-  /// It may be desirable to redact or otherwise limit the size and scope of
-  /// `feature_flag.result.value` if possible.
-  /// Because the evaluated flag value is unstructured and may be any type, it
-  /// is left to the instrumentation author to determine how best to achieve
-  /// this.
+  /// It may be desirable to redact or otherwise limit the size and scope of `feature_flag.result.value` if possible.
+  /// Because the evaluated flag value is unstructured and may be any type, it is left to the instrumentation author to determine how best to achieve this.
   ///
   /// Stability: release_candidate
   static const featureFlagResultValue = FeatureFlag<Object>._(
@@ -92,8 +85,7 @@ extension type const FeatureFlag<T extends Object>._(String name)
 
   /// A semantic identifier for an evaluated flag value.
   ///
-  /// A semantic identifier, commonly referred to as a variant, provides a
-  /// means
+  /// A semantic identifier, commonly referred to as a variant, provides a means
   /// for referring to a value without including the value itself. This can
   /// provide additional context for understanding the meaning behind a value.
   /// For example, the variant `red` maybe be used for the value `#c05543`.
@@ -103,9 +95,7 @@ extension type const FeatureFlag<T extends Object>._(String name)
     'feature_flag.result.variant',
   );
 
-  /// The identifier of the
-  /// [flag set](https://openfeature.dev/specification/glossary/#flag-set) to
-  /// which the feature flag belongs.
+  /// The identifier of the [flag set](https://openfeature.dev/specification/glossary/#flag-set) to which the feature flag belongs.
   ///
   /// Stability: release_candidate
   static const featureFlagSetId = FeatureFlag<String>._('feature_flag.set.id');
@@ -118,8 +108,7 @@ extension type const FeatureFlag<T extends Object>._(String name)
     'feature_flag.variant',
   );
 
-  /// The version of the ruleset used during the evaluation. This may be any
-  /// stable value which uniquely identifies the ruleset.
+  /// The version of the ruleset used during the evaluation. This may be any stable value which uniquely identifies the ruleset.
   ///
   /// Stability: release_candidate
   static const featureFlagVersion = FeatureFlag<String>._(
@@ -129,28 +118,21 @@ extension type const FeatureFlag<T extends Object>._(String name)
 
 /// A value of [FeatureFlag.featureFlagEvaluationReason].
 ///
-/// The semantic conventions define the values in
-/// [FeatureFlagEvaluationReasonValues]. Other values, such as
-/// `FeatureFlagEvaluationReason('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [FeatureFlagEvaluationReasonValues]. Other values, such as `FeatureFlagEvaluationReason('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `feature_flag.result.reason`.')
 extension type const FeatureFlagEvaluationReason(String value)
     implements String {}
 
-/// The values of [FeatureFlag.featureFlagEvaluationReason] defined by the
-/// semantic conventions.
+/// The values of [FeatureFlag.featureFlagEvaluationReason] defined by the semantic conventions.
 @Deprecated('Replaced by `feature_flag.result.reason`.')
 abstract final class FeatureFlagEvaluationReasonValues {
   /// The resolved value is static (no dynamic evaluation).
   static const static = FeatureFlagEvaluationReason('static');
 
-  /// The resolved value fell back to a pre-configured value (no dynamic
-  /// evaluation occurred or dynamic evaluation yielded no result).
+  /// The resolved value fell back to a pre-configured value (no dynamic evaluation occurred or dynamic evaluation yielded no result).
   static const default$ = FeatureFlagEvaluationReason('default');
 
-  /// The resolved value was the result of a dynamic evaluation, such as a rule
-  /// or specific user-targeting.
+  /// The resolved value was the result of a dynamic evaluation, such as a rule or specific user-targeting.
   static const targetingMatch = FeatureFlagEvaluationReason('targeting_match');
 
   /// The resolved value was the result of pseudorandom assignment.
@@ -159,8 +141,7 @@ abstract final class FeatureFlagEvaluationReasonValues {
   /// The resolved value was retrieved from cache.
   static const cached = FeatureFlagEvaluationReason('cached');
 
-  /// The resolved value was the result of the flag being disabled in the
-  /// management system.
+  /// The resolved value was the result of the flag being disabled in the management system.
   static const disabled = FeatureFlagEvaluationReason('disabled');
 
   /// The reason for the resolved value could not be determined.
@@ -189,25 +170,18 @@ abstract final class FeatureFlagEvaluationReasonValues {
 
 /// A value of [FeatureFlag.featureFlagResultReason].
 ///
-/// The semantic conventions define the values in
-/// [FeatureFlagResultReasonValues]. Other values, such as
-/// `FeatureFlagResultReason('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [FeatureFlagResultReasonValues]. Other values, such as `FeatureFlagResultReason('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const FeatureFlagResultReason(String value) implements String {}
 
-/// The values of [FeatureFlag.featureFlagResultReason] defined by the semantic
-/// conventions.
+/// The values of [FeatureFlag.featureFlagResultReason] defined by the semantic conventions.
 abstract final class FeatureFlagResultReasonValues {
   /// The resolved value is static (no dynamic evaluation).
   static const static = FeatureFlagResultReason('static');
 
-  /// The resolved value fell back to a pre-configured value (no dynamic
-  /// evaluation occurred or dynamic evaluation yielded no result).
+  /// The resolved value fell back to a pre-configured value (no dynamic evaluation occurred or dynamic evaluation yielded no result).
   static const default$ = FeatureFlagResultReason('default');
 
-  /// The resolved value was the result of a dynamic evaluation, such as a rule
-  /// or specific user-targeting.
+  /// The resolved value was the result of a dynamic evaluation, such as a rule or specific user-targeting.
   static const targetingMatch = FeatureFlagResultReason('targeting_match');
 
   /// The resolved value was the result of pseudorandom assignment.
@@ -216,8 +190,7 @@ abstract final class FeatureFlagResultReasonValues {
   /// The resolved value was retrieved from cache.
   static const cached = FeatureFlagResultReason('cached');
 
-  /// The resolved value was the result of the flag being disabled in the
-  /// management system.
+  /// The resolved value was the result of the flag being disabled in the management system.
   static const disabled = FeatureFlagResultReason('disabled');
 
   /// The reason for the resolved value could not be determined.

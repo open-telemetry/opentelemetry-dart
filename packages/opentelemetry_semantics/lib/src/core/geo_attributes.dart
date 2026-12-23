@@ -23,48 +23,37 @@ extension type const Geo<T extends Object>._(String name)
   /// Values: [GeoContinentCodeValues].
   static const geoContinentCode = Geo<GeoContinentCode>._('geo.continent.code');
 
-  /// Two-letter ISO Country Code (
-  /// [ISO 3166-1 alpha2](https://wikipedia.org/wiki/ISO_3166-1#Codes)).
+  /// Two-letter ISO Country Code ([ISO 3166-1 alpha2](https://wikipedia.org/wiki/ISO_3166-1#Codes)).
   ///
   /// Stability: development
   static const geoCountryIsoCode = Geo<String>._('geo.country.iso_code');
 
-  /// The identifier assigned by the [GeoNames](https://www.geonames.org/)
-  /// database to the geographic feature associated with the location.
+  /// The identifier assigned by the [GeoNames](https://www.geonames.org/) database to the geographic feature associated with the location.
   ///
-  /// The value is the integer record identifier from the
-  /// [GeoNames database](https://download.geonames.org/export/dump/readme.txt)
-  /// .
+  /// The value is the integer record identifier from the [GeoNames database](https://download.geonames.org/export/dump/readme.txt).
   /// If the identifier is unknown, the attribute SHOULD NOT be set.
-  /// The identifier describes a geographic feature, such as a city, region, or
-  /// country,
-  /// and does not establish the exact physical location of a device or IP
-  /// address.
+  /// The identifier describes a geographic feature, such as a city, region, or country,
+  /// and does not establish the exact physical location of a device or IP address.
   ///
   /// Stability: development
   static const geoGeonameId = Geo<int>._('geo.geoname.id');
 
-  /// Locality name. Represents the name of a city, town, village, or similar
-  /// populated place.
+  /// Locality name. Represents the name of a city, town, village, or similar populated place.
   ///
   /// Stability: development
   static const geoLocalityName = Geo<String>._('geo.locality.name');
 
-  /// Latitude of the geo location in
-  /// [WGS84](https://wikipedia.org/wiki/World_Geodetic_System#WGS84).
+  /// Latitude of the geo location in [WGS84](https://wikipedia.org/wiki/World_Geodetic_System#WGS84).
   ///
   /// Stability: development
   static const geoLocationLat = Geo<double>._('geo.location.lat');
 
-  /// Longitude of the geo location in
-  /// [WGS84](https://wikipedia.org/wiki/World_Geodetic_System#WGS84).
+  /// Longitude of the geo location in [WGS84](https://wikipedia.org/wiki/World_Geodetic_System#WGS84).
   ///
   /// Stability: development
   static const geoLocationLon = Geo<double>._('geo.location.lon');
 
-  /// Postal code associated with the location. Values appropriate for this
-  /// field may also be known as a postcode or ZIP code and will vary widely
-  /// from country to country.
+  /// Postal code associated with the location. Values appropriate for this field may also be known as a postcode or ZIP code and will vary widely from country to country.
   ///
   /// Stability: development
   static const geoPostalCode = Geo<String>._('geo.postal_code');
@@ -77,10 +66,7 @@ extension type const Geo<T extends Object>._(String name)
 
 /// A value of [Geo.geoContinentCode].
 ///
-/// The semantic conventions define the values in [GeoContinentCodeValues].
-/// Other values, such as `GeoContinentCode('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GeoContinentCodeValues]. Other values, such as `GeoContinentCode('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GeoContinentCode(String value) implements String {}
 
 /// The values of [Geo.geoContinentCode] defined by the semantic conventions.

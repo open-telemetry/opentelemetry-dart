@@ -68,13 +68,7 @@ extension type const Db<T extends Object>._(String name)
   @Deprecated('Replaced by `db.collection.name`.')
   static const dbCassandraTable = Db<String>._('db.cassandra.table');
 
-  /// The name of the connection pool. If the connection pool does not have a
-  /// name, instrumentation SHOULD use `db.namespace`; otherwise
-  /// `server.address`, with `server.port` appended using `:` if set. When
-  /// appending a port to an IPv6 address, instrumentation MUST enclose the
-  /// address in square brackets. If `server.address` is not available,
-  /// instrumentation SHOULD use `db.system.name`; otherwise the connection
-  /// pool library name.
+  /// The name of the connection pool. If the connection pool does not have a name, instrumentation SHOULD use `db.namespace`; otherwise `server.address`, with `server.port` appended using `:` if set. When appending a port to an IPv6 address, instrumentation MUST enclose the address in square brackets. If `server.address` is not available, instrumentation SHOULD use `db.system.name`; otherwise the connection pool library name.
   ///
   /// Stability: development
   static const dbClientConnectionPoolName = Db<String>._(
@@ -117,8 +111,7 @@ extension type const Db<T extends Object>._(String name)
   /// when the database system supports query text with multiple collections
   /// in non-batch operations.
   ///
-  /// For batch operations, if the individual operations would all have the
-  /// same
+  /// For batch operations, if the individual operations would all have the same
   /// `db.collection.name` when executed as non-batch operations,
   /// then that collection name SHOULD be used.
   ///
@@ -231,14 +224,12 @@ extension type const Db<T extends Object>._(String name)
   ///
   /// Stability: development
   ///
-  /// A template attribute: [key] completes the name,
-  /// `db.elasticsearch.path_parts.<key>`.
+  /// A template attribute: [key] completes the name, `db.elasticsearch.path_parts.<key>`.
   @Deprecated('Replaced by `db.operation.parameter`.')
   static Db<String> dbElasticsearchPathParts(String key) =>
       Db._('db.elasticsearch.path_parts.$key');
 
-  /// Deprecated, no general replacement at this time. For Elasticsearch, use
-  /// `db.elasticsearch.node.name` instead.
+  /// Deprecated, no general replacement at this time. For Elasticsearch, use `db.elasticsearch.node.name` instead.
   ///
   /// Stability: development
   @Deprecated(
@@ -258,8 +249,7 @@ extension type const Db<T extends Object>._(String name)
   @Deprecated('Replaced by `db.collection.name`.')
   static const dbMongodbCollection = Db<String>._('db.mongodb.collection');
 
-  /// Deprecated, SQL Server instance is now populated as a part of
-  /// `db.namespace` attribute.
+  /// Deprecated, SQL Server instance is now populated as a part of `db.namespace` attribute.
   ///
   /// Stability: development
   @Deprecated('Removed, no replacement at this time.')
@@ -271,17 +261,11 @@ extension type const Db<T extends Object>._(String name)
   @Deprecated('Replaced by `db.namespace`.')
   static const dbName = Db<String>._('db.name');
 
-  /// The name of the database, fully qualified within the server address and
-  /// port.
+  /// The name of the database, fully qualified within the server address and port.
   ///
-  /// If a database system has multiple namespace components, they SHOULD be
-  /// concatenated from the most general to the most specific namespace
-  /// component, using `|` as a separator between the components. Any missing
-  /// components (and their associated separators) SHOULD be omitted.
-  /// Semantic conventions for individual database systems SHOULD document what
-  /// `db.namespace` means in the context of that system.
-  /// It is RECOMMENDED to capture the value as provided by the application
-  /// without attempting to do any case normalization.
+  /// If a database system has multiple namespace components, they SHOULD be concatenated from the most general to the most specific namespace component, using `|` as a separator between the components. Any missing components (and their associated separators) SHOULD be omitted.
+  /// Semantic conventions for individual database systems SHOULD document what `db.namespace` means in the context of that system.
+  /// It is RECOMMENDED to capture the value as provided by the application without attempting to do any case normalization.
   ///
   /// Stability: stable
   static const dbNamespace = Db<String>._('db.namespace');
@@ -294,40 +278,28 @@ extension type const Db<T extends Object>._(String name)
 
   /// The number of database operations included in a batch operation.
   ///
-  /// Except for empty batch requests described below, a batch operation
-  /// contains two
-  /// or more database operations explicitly submitted as separate operations
-  /// in a single
+  /// Except for empty batch requests described below, a batch operation contains two
+  /// or more database operations explicitly submitted as separate operations in a single
   /// client call, protocol message, or database command.
   ///
-  /// Requests to batch APIs that contain only one operation SHOULD be modeled
-  /// as single
+  /// Requests to batch APIs that contain only one operation SHOULD be modeled as single
   /// operations, not as batch operations.
   ///
-  /// A database call is not a batch operation solely because one operation
-  /// accepts
-  /// multiple operands, such as keys, rows, documents, points, or other data
-  /// elements,
-  /// including Redis [`MGET`](https://redis.io/docs/latest/commands/mget/)
-  /// with
+  /// A database call is not a batch operation solely because one operation accepts
+  /// multiple operands, such as keys, rows, documents, points, or other data elements,
+  /// including Redis [`MGET`](https://redis.io/docs/latest/commands/mget/) with
   /// multiple keys.
   ///
-  /// In batch APIs that execute the same parameterized operation with
-  /// parameter sets,
-  /// each parameter set represents one database operation for determining
-  /// whether the
-  /// request is a batch operation. Requests with only one parameter set SHOULD
-  /// be modeled
+  /// In batch APIs that execute the same parameterized operation with parameter sets,
+  /// each parameter set represents one database operation for determining whether the
+  /// request is a batch operation. Requests with only one parameter set SHOULD be modeled
   /// as single operations, not as batch operations.
   ///
-  /// `db.operation.batch.size` SHOULD be set to the number of operations in
-  /// the batch.
+  /// `db.operation.batch.size` SHOULD be set to the number of operations in the batch.
   /// It SHOULD NOT be set for non-batch operations.
   ///
-  /// A request to execute a batch operation with no operations SHOULD also be
-  /// treated
-  /// as a batch operation, and `db.operation.batch.size` SHOULD be set to `0`
-  /// .
+  /// A request to execute a batch operation with no operations SHOULD also be treated
+  /// as a batch operation, and `db.operation.batch.size` SHOULD be set to `0`.
   ///
   /// Stability: stable
   static const dbOperationBatchSize = Db<int>._('db.operation.batch.size');
@@ -344,8 +316,7 @@ extension type const Db<T extends Object>._(String name)
   /// If spaces can occur in the operation name, multiple consecutive spaces
   /// SHOULD be normalized to a single space.
   ///
-  /// For batch operations, if the individual operations would all have the
-  /// same
+  /// For batch operations, if the individual operations would all have the same
   /// `db.operation.name` when executed as non-batch operations,
   /// then that operation name SHOULD be used prepended by `BATCH `.
   /// Otherwise, `db.operation.name` SHOULD be `BATCH` or some other database
@@ -354,27 +325,21 @@ extension type const Db<T extends Object>._(String name)
   /// Stability: stable
   static const dbOperationName = Db<String>._('db.operation.name');
 
-  /// A database operation parameter, with `<key>` being the parameter name,
-  /// and the attribute value being a string representation of the parameter
-  /// value.
+  /// A database operation parameter, with `<key>` being the parameter name, and the attribute value being a string representation of the parameter value.
   ///
-  /// For example, a client-side maximum number of rows to read from the
-  /// database
+  /// For example, a client-side maximum number of rows to read from the database
   /// MAY be recorded as the `db.operation.parameter.max_rows` attribute.
   ///
-  /// `db.query.text` parameters SHOULD be captured using
-  /// `db.query.parameter.<key>`
+  /// `db.query.text` parameters SHOULD be captured using `db.query.parameter.<key>`
   /// instead of `db.operation.parameter.<key>`.
   ///
   /// Stability: development
   ///
-  /// A template attribute: [key] completes the name,
-  /// `db.operation.parameter.<key>`.
+  /// A template attribute: [key] completes the name, `db.operation.parameter.<key>`.
   static Db<String> dbOperationParameter(String key) =>
       Db._('db.operation.parameter.$key');
 
-  /// A database query parameter, with `<key>` being the parameter name, and
-  /// the attribute value being a string representation of the parameter value.
+  /// A database query parameter, with `<key>` being the parameter name, and the attribute value being a string representation of the parameter value.
   ///
   /// If a query parameter has no name and instead is referenced only by index,
   /// then `<key>` SHOULD be the 0-based index.
@@ -394,18 +359,14 @@ extension type const Db<T extends Object>._(String name)
   ///
   /// Examples:
   ///
-  /// - For a query `SELECT * FROM users where username =  %s` with the
-  ///   parameter `"jdoe"`,
+  /// - For a query `SELECT * FROM users where username =  %s` with the parameter `"jdoe"`,
   ///   the attribute `db.query.parameter.0` SHOULD be set to `"jdoe"`.
-  /// - For a query `"SELECT * FROM users WHERE username = %(userName)s;` with
-  ///   parameter
-  ///   `userName = "jdoe"`, the attribute `db.query.parameter.userName` SHOULD
-  ///   be set to `"jdoe"`.
+  /// - For a query `"SELECT * FROM users WHERE username = %(userName)s;` with parameter
+  ///   `userName = "jdoe"`, the attribute `db.query.parameter.userName` SHOULD be set to `"jdoe"`.
   ///
   /// Stability: development
   ///
-  /// A template attribute: [key] completes the name,
-  /// `db.query.parameter.<key>`.
+  /// A template attribute: [key] completes the name, `db.query.parameter.<key>`.
   static Db<String> dbQueryParameter(String key) =>
       Db._('db.query.parameter.$key');
 
@@ -416,15 +377,12 @@ extension type const Db<T extends Object>._(String name)
   /// calls involving complex queries.
   ///
   /// Summary may be available to the instrumentation through
-  /// instrumentation hooks or other means. If it is not available,
-  /// instrumentations
+  /// instrumentation hooks or other means. If it is not available, instrumentations
   /// that support query parsing SHOULD generate a summary following
-  ///
   /// [Generating query summary](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/db/database-spans.md#generating-a-summary-of-the-query)
   /// section.
   ///
-  /// For batch operations, if the individual operations would all have the
-  /// same
+  /// For batch operations, if the individual operations would all have the same
   /// `db.query.summary` when executed as non-batch operations,
   /// then that query summary SHOULD be used prepended by `BATCH `.
   /// Otherwise, `db.query.summary` SHOULD be `BATCH` or some other database
@@ -435,20 +393,9 @@ extension type const Db<T extends Object>._(String name)
 
   /// The database query being executed.
   ///
-  /// For sanitization see
-  /// [Sanitization of `db.query.text`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/db/database-spans.md#sanitization-of-dbquerytext)
-  /// .
-  /// For batch operations, if the individual operations would all have the
-  /// same `db.query.text` when executed as non-batch operations, then that
-  /// query text SHOULD be used. Otherwise, all of the individual query texts
-  /// SHOULD be concatenated with separator `; ` or some other database system
-  /// specific separator if more applicable.
-  /// Parameterized query text SHOULD NOT be sanitized. Even though
-  /// parameterized query text can potentially have sensitive data, by using a
-  /// parameterized query the user is giving a strong signal that any sensitive
-  /// data will be passed as parameter values, and the benefit to observability
-  /// of capturing the static part of the query text by default outweighs the
-  /// risk.
+  /// For sanitization see [Sanitization of `db.query.text`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/db/database-spans.md#sanitization-of-dbquerytext).
+  /// For batch operations, if the individual operations would all have the same `db.query.text` when executed as non-batch operations, then that query text SHOULD be used. Otherwise, all of the individual query texts SHOULD be concatenated with separator `; ` or some other database system specific separator if more applicable.
+  /// Parameterized query text SHOULD NOT be sanitized. Even though parameterized query text can potentially have sensitive data, by using a parameterized query the user is giving a strong signal that any sensitive data will be passed as parameter values, and the benefit to observability of capturing the static part of the query text by default outweighs the risk.
   ///
   /// Stability: stable
   static const dbQueryText = Db<String>._('db.query.text');
@@ -466,15 +413,9 @@ extension type const Db<T extends Object>._(String name)
 
   /// Database response status code.
   ///
-  /// The status code returned by the database. Usually it represents an error
-  /// code, but may also represent partial success, warning, or differentiate
-  /// between various types of successful outcomes.
-  /// The value MAY use a standardized string representation of a numeric
-  /// status code, if one exists, instead of the numeric code. The value MAY be
-  /// a synthetic status provided by the client library rather than returned by
-  /// the remote service.
-  /// Semantic conventions for individual database systems SHOULD document what
-  /// `db.response.status_code` means in the context of that system.
+  /// The status code returned by the database. Usually it represents an error code, but may also represent partial success, warning, or differentiate between various types of successful outcomes.
+  /// The value MAY use a standardized string representation of a numeric status code, if one exists, instead of the numeric code. The value MAY be a synthetic status provided by the client library rather than returned by the remote service.
+  /// Semantic conventions for individual database systems SHOULD document what `db.response.status_code` means in the context of that system.
   ///
   /// Stability: stable
   static const dbResponseStatusCode = Db<String>._('db.response.status_code');
@@ -498,8 +439,7 @@ extension type const Db<T extends Object>._(String name)
   /// It is RECOMMENDED to capture the value as provided by the application
   /// without attempting to do any case normalization.
   ///
-  /// For batch operations, if the individual operations would all have the
-  /// same
+  /// For batch operations, if the individual operations would all have the same
   /// `db.stored_procedure.name` when executed as non-batch operations,
   /// then that stored procedure name SHOULD be used.
   ///
@@ -514,13 +454,9 @@ extension type const Db<T extends Object>._(String name)
   @Deprecated('Replaced by `db.system.name`.')
   static const dbSystem = Db<DbSystem>._('db.system');
 
-  /// The database management system (DBMS) product as identified by the client
-  /// instrumentation.
+  /// The database management system (DBMS) product as identified by the client instrumentation.
   ///
-  /// The actual DBMS may differ from the one identified by the client. For
-  /// example, when using PostgreSQL client libraries to connect to a
-  /// CockroachDB, the `db.system.name` is set to `postgresql` based on the
-  /// instrumentation's best knowledge.
+  /// The actual DBMS may differ from the one identified by the client. For example, when using PostgreSQL client libraries to connect to a CockroachDB, the `db.system.name` is set to `postgresql` based on the instrumentation's best knowledge.
   ///
   /// Stability: stable
   ///
@@ -536,17 +472,12 @@ extension type const Db<T extends Object>._(String name)
 
 /// A value of [Db.dbCassandraConsistencyLevel].
 ///
-/// The semantic conventions define the values in
-/// [DbCassandraConsistencyLevelValues]. Other values, such as
-/// `DbCassandraConsistencyLevel('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [DbCassandraConsistencyLevelValues]. Other values, such as `DbCassandraConsistencyLevel('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `cassandra.consistency.level`.')
 extension type const DbCassandraConsistencyLevel(String value)
     implements String {}
 
-/// The values of [Db.dbCassandraConsistencyLevel] defined by the semantic
-/// conventions.
+/// The values of [Db.dbCassandraConsistencyLevel] defined by the semantic conventions.
 @Deprecated('Replaced by `cassandra.consistency.level`.')
 abstract final class DbCassandraConsistencyLevelValues {
   /// `all`
@@ -601,15 +532,10 @@ abstract final class DbCassandraConsistencyLevelValues {
 
 /// A value of [Db.dbClientConnectionState].
 ///
-/// The semantic conventions define the values in
-/// [DbClientConnectionStateValues]. Other values, such as
-/// `DbClientConnectionState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [DbClientConnectionStateValues]. Other values, such as `DbClientConnectionState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const DbClientConnectionState(String value) implements String {}
 
-/// The values of [Db.dbClientConnectionState] defined by the semantic
-/// conventions.
+/// The values of [Db.dbClientConnectionState] defined by the semantic conventions.
 abstract final class DbClientConnectionStateValues {
   /// `idle`
   static const idle = DbClientConnectionState('idle');
@@ -624,16 +550,11 @@ abstract final class DbClientConnectionStateValues {
 
 /// A value of [Db.dbClientConnectionsState].
 ///
-/// The semantic conventions define the values in
-/// [DbClientConnectionsStateValues]. Other values, such as
-/// `DbClientConnectionsState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [DbClientConnectionsStateValues]. Other values, such as `DbClientConnectionsState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `db.client.connection.state`.')
 extension type const DbClientConnectionsState(String value) implements String {}
 
-/// The values of [Db.dbClientConnectionsState] defined by the semantic
-/// conventions.
+/// The values of [Db.dbClientConnectionsState] defined by the semantic conventions.
 @Deprecated('Replaced by `db.client.connection.state`.')
 abstract final class DbClientConnectionsStateValues {
   /// `idle`
@@ -649,16 +570,11 @@ abstract final class DbClientConnectionsStateValues {
 
 /// A value of [Db.dbCosmosdbConnectionMode].
 ///
-/// The semantic conventions define the values in
-/// [DbCosmosdbConnectionModeValues]. Other values, such as
-/// `DbCosmosdbConnectionMode('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [DbCosmosdbConnectionModeValues]. Other values, such as `DbCosmosdbConnectionMode('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `azure.cosmosdb.connection.mode`.')
 extension type const DbCosmosdbConnectionMode(String value) implements String {}
 
-/// The values of [Db.dbCosmosdbConnectionMode] defined by the semantic
-/// conventions.
+/// The values of [Db.dbCosmosdbConnectionMode] defined by the semantic conventions.
 @Deprecated('Replaced by `azure.cosmosdb.connection.mode`.')
 abstract final class DbCosmosdbConnectionModeValues {
   /// Gateway (HTTP) connection.
@@ -674,17 +590,12 @@ abstract final class DbCosmosdbConnectionModeValues {
 
 /// A value of [Db.dbCosmosdbConsistencyLevel].
 ///
-/// The semantic conventions define the values in
-/// [DbCosmosdbConsistencyLevelValues]. Other values, such as
-/// `DbCosmosdbConsistencyLevel('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [DbCosmosdbConsistencyLevelValues]. Other values, such as `DbCosmosdbConsistencyLevel('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `azure.cosmosdb.consistency.level`.')
 extension type const DbCosmosdbConsistencyLevel(String value)
     implements String {}
 
-/// The values of [Db.dbCosmosdbConsistencyLevel] defined by the semantic
-/// conventions.
+/// The values of [Db.dbCosmosdbConsistencyLevel] defined by the semantic conventions.
 @Deprecated('Replaced by `azure.cosmosdb.consistency.level`.')
 abstract final class DbCosmosdbConsistencyLevelValues {
   /// `Strong`
@@ -719,16 +630,11 @@ abstract final class DbCosmosdbConsistencyLevelValues {
 
 /// A value of [Db.dbCosmosdbOperationType].
 ///
-/// The semantic conventions define the values in
-/// [DbCosmosdbOperationTypeValues]. Other values, such as
-/// `DbCosmosdbOperationType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [DbCosmosdbOperationTypeValues]. Other values, such as `DbCosmosdbOperationType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Removed, no replacement at this time.')
 extension type const DbCosmosdbOperationType(String value) implements String {}
 
-/// The values of [Db.dbCosmosdbOperationType] defined by the semantic
-/// conventions.
+/// The values of [Db.dbCosmosdbOperationType] defined by the semantic conventions.
 @Deprecated('Removed, no replacement at this time.')
 abstract final class DbCosmosdbOperationTypeValues {
   /// `batch`
@@ -801,10 +707,7 @@ abstract final class DbCosmosdbOperationTypeValues {
 
 /// A value of [Db.dbSystem].
 ///
-/// The semantic conventions define the values in [DbSystemValues]. Other
-/// values, such as `DbSystem('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [DbSystemValues]. Other values, such as `DbSystem('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `db.system.name`.')
 extension type const DbSystem(String value) implements String {}
 
@@ -1035,10 +938,7 @@ abstract final class DbSystemValues {
 
 /// A value of [Db.dbSystemName].
 ///
-/// The semantic conventions define the values in [DbSystemNameValues]. Other
-/// values, such as `DbSystemName('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [DbSystemNameValues]. Other values, such as `DbSystemName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const DbSystemName(String value) implements String {}
 
 /// The values of [Db.dbSystemName] defined by the semantic conventions.

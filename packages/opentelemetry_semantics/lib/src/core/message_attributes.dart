@@ -49,10 +49,7 @@ extension type const Message<T extends Object>._(String name)
 
 /// A value of [Message.messageType].
 ///
-/// The semantic conventions define the values in [MessageTypeValues]. Other
-/// values, such as `MessageType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [MessageTypeValues]. Other values, such as `MessageType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Deprecated, no replacement at this time.')
 extension type const MessageType(String value) implements String {}
 

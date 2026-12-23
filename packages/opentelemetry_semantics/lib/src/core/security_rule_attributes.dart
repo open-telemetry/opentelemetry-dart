@@ -16,8 +16,7 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const SecurityRule<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// A categorization value keyword used by the entity using the rule for
-  /// detection of this event
+  /// A categorization value keyword used by the entity using the rule for detection of this event
   ///
   /// Stability: development
   static const securityRuleCategory = SecurityRule<String>._(
@@ -31,8 +30,7 @@ extension type const SecurityRule<T extends Object>._(String name)
     'security_rule.description',
   );
 
-  /// Name of the license under which the rule used to generate this event is
-  /// made available.
+  /// Name of the license under which the rule used to generate this event is made available.
   ///
   /// Stability: development
   static const securityRuleLicense = SecurityRule<String>._(
@@ -44,28 +42,23 @@ extension type const SecurityRule<T extends Object>._(String name)
   /// Stability: development
   static const securityRuleName = SecurityRule<String>._('security_rule.name');
 
-  /// Reference URL to additional information about the rule used to generate
-  /// this event.
+  /// Reference URL to additional information about the rule used to generate this event.
   ///
-  /// The URL can point to the vendor’s documentation about the rule. If
-  /// that’s not available, it can also be a link to a more general page
-  /// describing this type of alert.
+  /// The URL can point to the vendor’s documentation about the rule. If that’s not available, it can also be a link to a more general page describing this type of alert.
   ///
   /// Stability: development
   static const securityRuleReference = SecurityRule<String>._(
     'security_rule.reference',
   );
 
-  /// Name of the ruleset, policy, group, or parent category in which the rule
-  /// used to generate this event is a member.
+  /// Name of the ruleset, policy, group, or parent category in which the rule used to generate this event is a member.
   ///
   /// Stability: development
   static const securityRuleRulesetName = SecurityRule<String>._(
     'security_rule.ruleset.name',
   );
 
-  /// A rule ID that is unique within the scope of a set or group of agents,
-  /// observers, or other entities using the rule for detection of this event.
+  /// A rule ID that is unique within the scope of a set or group of agents, observers, or other entities using the rule for detection of this event.
   ///
   /// Stability: development
   static const securityRuleUuid = SecurityRule<String>._('security_rule.uuid');

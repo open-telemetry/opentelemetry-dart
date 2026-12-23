@@ -16,41 +16,28 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Otel<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// A name uniquely identifying the instance of the OpenTelemetry component
-  /// within its containing SDK instance.
+  /// A name uniquely identifying the instance of the OpenTelemetry component within its containing SDK instance.
   ///
-  /// Implementations SHOULD ensure a low cardinality for this attribute, even
-  /// across application or SDK restarts.
+  /// Implementations SHOULD ensure a low cardinality for this attribute, even across application or SDK restarts.
   /// E.g. implementations MUST NOT use UUIDs as values for this attribute.
   ///
-  /// Implementations MAY achieve these goals by following a
-  /// `<otel.component.type>/<instance-counter>` pattern, e.g.
-  /// `batching_span_processor/0`.
-  /// Hereby `otel.component.type` refers to the corresponding attribute value
-  /// of the component.
+  /// Implementations MAY achieve these goals by following a `<otel.component.type>/<instance-counter>` pattern, e.g. `batching_span_processor/0`.
+  /// Hereby `otel.component.type` refers to the corresponding attribute value of the component.
   ///
-  /// The value of `instance-counter` MAY be automatically assigned by the
-  /// component and uniqueness within the enclosing SDK instance MUST be
-  /// guaranteed.
-  /// For example, `<instance-counter>` MAY be implemented by using a
-  /// monotonically increasing counter (starting with `0`), which is
-  /// incremented every time an
+  /// The value of `instance-counter` MAY be automatically assigned by the component and uniqueness within the enclosing SDK instance MUST be guaranteed.
+  /// For example, `<instance-counter>` MAY be implemented by using a monotonically increasing counter (starting with `0`), which is incremented every time an
   /// instance of the given component type is started.
   ///
-  /// With this implementation, for example the first Batching Span Processor
-  /// would have `batching_span_processor/0`
-  /// as `otel.component.name`, the second one `batching_span_processor/1` and
-  /// so on.
-  /// These values will therefore be reused in the case of an application
-  /// restart.
+  /// With this implementation, for example the first Batching Span Processor would have `batching_span_processor/0`
+  /// as `otel.component.name`, the second one `batching_span_processor/1` and so on.
+  /// These values will therefore be reused in the case of an application restart.
   ///
   /// Stability: development
   static const otelComponentName = Otel<String>._('otel.component.name');
 
   /// A name identifying the type of the OpenTelemetry component.
   ///
-  /// If none of the standardized values apply, implementations SHOULD use the
-  /// language-defined name of the type.
+  /// If none of the standardized values apply, implementations SHOULD use the language-defined name of the type.
   /// E.g. for Java the fully qualified classname SHOULD be used in this case.
   ///
   /// Stability: development
@@ -62,10 +49,7 @@ extension type const Otel<T extends Object>._(String name)
 
   /// Identifies the class / type of event.
   ///
-  /// This attribute SHOULD be used by non-OTLP exporters when destination does
-  /// not support `EventName` or equivalent field. This attribute MAY be used
-  /// by applications using existing logging libraries so that it can be used
-  /// to set the `EventName` field by Collector or SDK components.
+  /// This attribute SHOULD be used by non-OTLP exporters when destination does not support `EventName` or equivalent field. This attribute MAY be used by applications using existing logging libraries so that it can be used to set the `EventName` field by Collector or SDK components.
   ///
   /// Stability: stable
   static const otelEventName = Otel<String>._('otel.event.name');
@@ -82,8 +66,7 @@ extension type const Otel<T extends Object>._(String name)
   @Deprecated('Replaced by `otel.scope.version`.')
   static const otelLibraryVersion = Otel<String>._('otel.library.version');
 
-  /// The name of the instrumentation scope - (`InstrumentationScope.Name` in
-  /// OTLP).
+  /// The name of the instrumentation scope - (`InstrumentationScope.Name` in OTLP).
   ///
   /// Stability: stable
   static const otelScopeName = Otel<String>._('otel.scope.name');
@@ -93,14 +76,12 @@ extension type const Otel<T extends Object>._(String name)
   /// Stability: development
   static const otelScopeSchemaUrl = Otel<String>._('otel.scope.schema_url');
 
-  /// The version of the instrumentation scope - (
-  /// `InstrumentationScope.Version` in OTLP).
+  /// The version of the instrumentation scope - (`InstrumentationScope.Version` in OTLP).
   ///
   /// Stability: stable
   static const otelScopeVersion = Otel<String>._('otel.scope.version');
 
-  /// Determines whether the span has a parent span, and if so,
-  /// [whether it is a remote parent](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote)
+  /// Determines whether the span has a parent span, and if so, [whether it is a remote parent](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote)
   ///
   /// Stability: development
   ///
@@ -118,8 +99,7 @@ extension type const Otel<T extends Object>._(String name)
     'otel.span.sampling_result',
   );
 
-  /// Name of the code, either "OK" or "ERROR". MUST NOT be set if the status
-  /// code is UNSET.
+  /// Name of the code, either "OK" or "ERROR". MUST NOT be set if the status code is UNSET.
   ///
   /// Stability: stable
   ///
@@ -136,10 +116,7 @@ extension type const Otel<T extends Object>._(String name)
 
 /// A value of [Otel.otelComponentType].
 ///
-/// The semantic conventions define the values in [OtelComponentTypeValues].
-/// Other values, such as `OtelComponentType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [OtelComponentTypeValues]. Other values, such as `OtelComponentType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const OtelComponentType(String value) implements String {}
 
 /// The values of [Otel.otelComponentType] defined by the semantic conventions.
@@ -244,26 +221,18 @@ abstract final class OtelComponentTypeValues {
 
 /// A value of [Otel.otelSpanParentOrigin].
 ///
-/// The semantic conventions define the values in [OtelSpanParentOriginValues].
-/// Other values, such as `OtelSpanParentOrigin('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [OtelSpanParentOriginValues]. Other values, such as `OtelSpanParentOrigin('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const OtelSpanParentOrigin(String value) implements String {}
 
-/// The values of [Otel.otelSpanParentOrigin] defined by the semantic
-/// conventions.
+/// The values of [Otel.otelSpanParentOrigin] defined by the semantic conventions.
 abstract final class OtelSpanParentOriginValues {
   /// The span does not have a parent, it is a root span
   static const none = OtelSpanParentOrigin('none');
 
-  /// The span has a parent and the parent's span context
-  /// [isRemote()](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote)
-  ///  is false
+  /// The span has a parent and the parent's span context [isRemote()](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote) is false
   static const local = OtelSpanParentOrigin('local');
 
-  /// The span has a parent and the parent's span context
-  /// [isRemote()](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote)
-  ///  is true
+  /// The span has a parent and the parent's span context [isRemote()](https://opentelemetry.io/docs/specs/otel/trace/api/#isremote) is true
   static const remote = OtelSpanParentOrigin('remote');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -273,15 +242,10 @@ abstract final class OtelSpanParentOriginValues {
 
 /// A value of [Otel.otelSpanSamplingResult].
 ///
-/// The semantic conventions define the values in
-/// [OtelSpanSamplingResultValues]. Other values, such as
-/// `OtelSpanSamplingResult('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [OtelSpanSamplingResultValues]. Other values, such as `OtelSpanSamplingResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const OtelSpanSamplingResult(String value) implements String {}
 
-/// The values of [Otel.otelSpanSamplingResult] defined by the semantic
-/// conventions.
+/// The values of [Otel.otelSpanSamplingResult] defined by the semantic conventions.
 abstract final class OtelSpanSamplingResultValues {
   /// The span is not sampled and not recording
   static const drop = OtelSpanSamplingResult('DROP');
@@ -303,16 +267,12 @@ abstract final class OtelSpanSamplingResultValues {
 
 /// A value of [Otel.otelStatusCode].
 ///
-/// The semantic conventions define the values in [OtelStatusCodeValues]. Other
-/// values, such as `OtelStatusCode('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [OtelStatusCodeValues]. Other values, such as `OtelStatusCode('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const OtelStatusCode(String value) implements String {}
 
 /// The values of [Otel.otelStatusCode] defined by the semantic conventions.
 abstract final class OtelStatusCodeValues {
-  /// The operation has been validated by an Application developer or Operator
-  /// to have completed successfully.
+  /// The operation has been validated by an Application developer or Operator to have completed successfully.
   static const ok = OtelStatusCode('OK');
 
   /// The operation contains an error.

@@ -16,17 +16,12 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Peer<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The
-  /// [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#service)
-  ///  of the remote service. SHOULD be equal to the actual `service.name`
-  /// resource attribute of the remote service if any.
+  /// The [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#service) of the remote service. SHOULD be equal to the actual `service.name` resource attribute of the remote service if any.
   ///
   /// Examples of `peer.service` that users may specify:
   ///
   /// - A Redis cache of auth tokens as `peer.service="AuthTokenCache"`.
-  /// - A gRPC service `rpc.service="io.opentelemetry.AuthService"` may be
-  ///   hosted in both a gateway, `peer.service="ExternalApiService"` and a
-  ///   backend, `peer.service="AuthService"`.
+  /// - A gRPC service `rpc.service="io.opentelemetry.AuthService"` may be hosted in both a gateway, `peer.service="ExternalApiService"` and a backend, `peer.service="AuthService"`.
   ///
   /// Stability: development
   @Deprecated(

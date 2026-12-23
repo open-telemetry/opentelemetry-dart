@@ -38,8 +38,7 @@ extension type const System<T extends Object>._(String name)
   @Deprecated('Replaced by `system.device.name`.')
   static const systemDevice = System<String>._('system.device');
 
-  /// The OS level identifier for a device, such as disk, partition or network
-  /// interface.
+  /// The OS level identifier for a device, such as disk, partition or network interface.
   ///
   /// Stability: release_candidate
   static const systemDeviceName = System<String>._('system.device.name');
@@ -173,10 +172,7 @@ extension type const System<T extends Object>._(String name)
 
 /// A value of [System.systemCpuState].
 ///
-/// The semantic conventions define the values in [SystemCpuStateValues]. Other
-/// values, such as `SystemCpuState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [SystemCpuStateValues]. Other values, such as `SystemCpuState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `cpu.mode`.')
 extension type const SystemCpuState(String value) implements String {}
 
@@ -219,15 +215,10 @@ abstract final class SystemCpuStateValues {
 
 /// A value of [System.systemFilesystemState].
 ///
-/// The semantic conventions define the values in
-/// [SystemFilesystemStateValues]. Other values, such as
-/// `SystemFilesystemState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [SystemFilesystemStateValues]. Other values, such as `SystemFilesystemState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SystemFilesystemState(String value) implements String {}
 
-/// The values of [System.systemFilesystemState] defined by the semantic
-/// conventions.
+/// The values of [System.systemFilesystemState] defined by the semantic conventions.
 abstract final class SystemFilesystemStateValues {
   /// `used`
   static const used = SystemFilesystemState('used');
@@ -245,14 +236,10 @@ abstract final class SystemFilesystemStateValues {
 
 /// A value of [System.systemFilesystemType].
 ///
-/// The semantic conventions define the values in [SystemFilesystemTypeValues].
-/// Other values, such as `SystemFilesystemType('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [SystemFilesystemTypeValues]. Other values, such as `SystemFilesystemType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SystemFilesystemType(String value) implements String {}
 
-/// The values of [System.systemFilesystemType] defined by the semantic
-/// conventions.
+/// The values of [System.systemFilesystemType] defined by the semantic conventions.
 abstract final class SystemFilesystemTypeValues {
   /// `fat32`
   static const fat32 = SystemFilesystemType('fat32');
@@ -286,16 +273,11 @@ abstract final class SystemFilesystemTypeValues {
 
 /// A value of [System.systemMemoryLinuxHugepagesState].
 ///
-/// The semantic conventions define the values in
-/// [SystemMemoryLinuxHugepagesStateValues]. Other values, such as
-/// `SystemMemoryLinuxHugepagesState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [SystemMemoryLinuxHugepagesStateValues]. Other values, such as `SystemMemoryLinuxHugepagesState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SystemMemoryLinuxHugepagesState(String value)
     implements String {}
 
-/// The values of [System.systemMemoryLinuxHugepagesState] defined by the
-/// semantic conventions.
+/// The values of [System.systemMemoryLinuxHugepagesState] defined by the semantic conventions.
 abstract final class SystemMemoryLinuxHugepagesStateValues {
   /// `free`
   static const free = SystemMemoryLinuxHugepagesState('free');
@@ -310,16 +292,11 @@ abstract final class SystemMemoryLinuxHugepagesStateValues {
 
 /// A value of [System.systemMemoryLinuxSlabState].
 ///
-/// The semantic conventions define the values in
-/// [SystemMemoryLinuxSlabStateValues]. Other values, such as
-/// `SystemMemoryLinuxSlabState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [SystemMemoryLinuxSlabStateValues]. Other values, such as `SystemMemoryLinuxSlabState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SystemMemoryLinuxSlabState(String value)
     implements String {}
 
-/// The values of [System.systemMemoryLinuxSlabState] defined by the semantic
-/// conventions.
+/// The values of [System.systemMemoryLinuxSlabState] defined by the semantic conventions.
 abstract final class SystemMemoryLinuxSlabStateValues {
   /// `reclaimable`
   static const reclaimable = SystemMemoryLinuxSlabState('reclaimable');
@@ -337,20 +314,15 @@ abstract final class SystemMemoryLinuxSlabStateValues {
 
 /// A value of [System.systemMemoryState].
 ///
-/// The semantic conventions define the values in [SystemMemoryStateValues].
-/// Other values, such as `SystemMemoryState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [SystemMemoryStateValues]. Other values, such as `SystemMemoryState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SystemMemoryState(String value) implements String {}
 
-/// The values of [System.systemMemoryState] defined by the semantic
-/// conventions.
+/// The values of [System.systemMemoryState] defined by the semantic conventions.
 abstract final class SystemMemoryStateValues {
   /// Actual used virtual memory in bytes.
   static const used = SystemMemoryState('used');
 
-  /// An estimate of how much memory is available for starting new
-  /// applications, without causing swapping.
+  /// An estimate of how much memory is available for starting new applications, without causing swapping.
   static const available = SystemMemoryState('available');
 
   /// `free`
@@ -384,15 +356,11 @@ abstract final class SystemMemoryStateValues {
 
 /// A value of [System.systemNetworkState].
 ///
-/// The semantic conventions define the values in [SystemNetworkStateValues].
-/// Other values, such as `SystemNetworkState('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [SystemNetworkStateValues]. Other values, such as `SystemNetworkState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `network.connection.state`.')
 extension type const SystemNetworkState(String value) implements String {}
 
-/// The values of [System.systemNetworkState] defined by the semantic
-/// conventions.
+/// The values of [System.systemNetworkState] defined by the semantic conventions.
 @Deprecated('Replaced by `network.connection.state`.')
 abstract final class SystemNetworkStateValues {
   /// `close`
@@ -451,15 +419,10 @@ abstract final class SystemNetworkStateValues {
 
 /// A value of [System.systemPagingDirection].
 ///
-/// The semantic conventions define the values in
-/// [SystemPagingDirectionValues]. Other values, such as
-/// `SystemPagingDirection('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [SystemPagingDirectionValues]. Other values, such as `SystemPagingDirection('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SystemPagingDirection(String value) implements String {}
 
-/// The values of [System.systemPagingDirection] defined by the semantic
-/// conventions.
+/// The values of [System.systemPagingDirection] defined by the semantic conventions.
 abstract final class SystemPagingDirectionValues {
   /// `in`
   static const in$ = SystemPagingDirection('in');
@@ -474,15 +437,10 @@ abstract final class SystemPagingDirectionValues {
 
 /// A value of [System.systemPagingFaultType].
 ///
-/// The semantic conventions define the values in
-/// [SystemPagingFaultTypeValues]. Other values, such as
-/// `SystemPagingFaultType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [SystemPagingFaultTypeValues]. Other values, such as `SystemPagingFaultType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SystemPagingFaultType(String value) implements String {}
 
-/// The values of [System.systemPagingFaultType] defined by the semantic
-/// conventions.
+/// The values of [System.systemPagingFaultType] defined by the semantic conventions.
 abstract final class SystemPagingFaultTypeValues {
   /// `major`
   static const major = SystemPagingFaultType('major');
@@ -497,14 +455,10 @@ abstract final class SystemPagingFaultTypeValues {
 
 /// A value of [System.systemPagingState].
 ///
-/// The semantic conventions define the values in [SystemPagingStateValues].
-/// Other values, such as `SystemPagingState('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [SystemPagingStateValues]. Other values, such as `SystemPagingState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SystemPagingState(String value) implements String {}
 
-/// The values of [System.systemPagingState] defined by the semantic
-/// conventions.
+/// The values of [System.systemPagingState] defined by the semantic conventions.
 abstract final class SystemPagingStateValues {
   /// `used`
   static const used = SystemPagingState('used');
@@ -519,15 +473,11 @@ abstract final class SystemPagingStateValues {
 
 /// A value of [System.systemPagingType].
 ///
-/// The semantic conventions define the values in [SystemPagingTypeValues].
-/// Other values, such as `SystemPagingType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [SystemPagingTypeValues]. Other values, such as `SystemPagingType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `system.paging.fault.type`.')
 extension type const SystemPagingType(String value) implements String {}
 
-/// The values of [System.systemPagingType] defined by the semantic
-/// conventions.
+/// The values of [System.systemPagingType] defined by the semantic conventions.
 @Deprecated('Replaced by `system.paging.fault.type`.')
 abstract final class SystemPagingTypeValues {
   /// `major`
@@ -543,15 +493,11 @@ abstract final class SystemPagingTypeValues {
 
 /// A value of [System.systemProcessStatus].
 ///
-/// The semantic conventions define the values in [SystemProcessStatusValues].
-/// Other values, such as `SystemProcessStatus('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [SystemProcessStatusValues]. Other values, such as `SystemProcessStatus('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `process.state`.')
 extension type const SystemProcessStatus(String value) implements String {}
 
-/// The values of [System.systemProcessStatus] defined by the semantic
-/// conventions.
+/// The values of [System.systemProcessStatus] defined by the semantic conventions.
 @Deprecated('Replaced by `process.state`.')
 abstract final class SystemProcessStatusValues {
   /// `running`
@@ -578,16 +524,11 @@ abstract final class SystemProcessStatusValues {
 
 /// A value of [System.systemProcessesStatus].
 ///
-/// The semantic conventions define the values in
-/// [SystemProcessesStatusValues]. Other values, such as
-/// `SystemProcessesStatus('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [SystemProcessesStatusValues]. Other values, such as `SystemProcessesStatus('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated('Replaced by `process.state`.')
 extension type const SystemProcessesStatus(String value) implements String {}
 
-/// The values of [System.systemProcessesStatus] defined by the semantic
-/// conventions.
+/// The values of [System.systemProcessesStatus] defined by the semantic conventions.
 @Deprecated('Replaced by `process.state`.')
 abstract final class SystemProcessesStatusValues {
   /// `running`

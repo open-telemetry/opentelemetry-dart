@@ -16,14 +16,12 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Os<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// Unique identifier for a particular build or compilation of the operating
-  /// system.
+  /// Unique identifier for a particular build or compilation of the operating system.
   ///
   /// Stability: development
   static const osBuildId = Os<String>._('os.build_id');
 
-  /// Human readable (not intended to be parsed) OS version information, like
-  /// e.g. reported by `ver` or `lsb_release -a` commands.
+  /// Human readable (not intended to be parsed) OS version information, like e.g. reported by `ver` or `lsb_release -a` commands.
   ///
   /// Stability: development
   static const osDescription = Os<String>._('os.description');
@@ -40,9 +38,7 @@ extension type const Os<T extends Object>._(String name)
   /// Values: [OsTypeValues].
   static const osType = Os<OsType>._('os.type');
 
-  /// The version string of the operating system as defined in
-  /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#version-attributes)
-  /// .
+  /// The version string of the operating system as defined in [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#version-attributes).
   ///
   /// Stability: development
   static const osVersion = Os<String>._('os.version');
@@ -50,10 +46,7 @@ extension type const Os<T extends Object>._(String name)
 
 /// A value of [Os.osType].
 ///
-/// The semantic conventions define the values in [OsTypeValues]. Other values,
-/// such as `OsType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [OsTypeValues]. Other values, such as `OsType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const OsType(String value) implements String {}
 
 /// The values of [Os.osType] defined by the semantic conventions.

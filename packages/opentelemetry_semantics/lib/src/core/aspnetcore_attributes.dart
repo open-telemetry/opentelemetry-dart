@@ -67,9 +67,7 @@ extension type const Aspnetcore<T extends Object>._(String name)
         'aspnetcore.diagnostics.exception.result',
       );
 
-  /// Full type name of the
-  /// [`IExceptionHandler`](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.diagnostics.iexceptionhandler)
-  ///  implementation that handled the exception.
+  /// Full type name of the [`IExceptionHandler`](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.diagnostics.iexceptionhandler) implementation that handled the exception.
   ///
   /// Stability: stable
   static const aspnetcoreDiagnosticsHandlerType = Aspnetcore<String>._(
@@ -172,8 +170,7 @@ extension type const Aspnetcore<T extends Object>._(String name)
     'aspnetcore.rate_limiting.policy',
   );
 
-  /// Rate-limiting result, shows whether the lease was acquired or contains a
-  /// rejection reason
+  /// Rate-limiting result, shows whether the lease was acquired or contains a rejection reason
   ///
   /// Stability: stable
   ///
@@ -225,16 +222,11 @@ extension type const Aspnetcore<T extends Object>._(String name)
 
 /// A value of [Aspnetcore.aspnetcoreAuthenticationResult].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreAuthenticationResultValues]. Other values, such as
-/// `AspnetcoreAuthenticationResult('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreAuthenticationResultValues]. Other values, such as `AspnetcoreAuthenticationResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreAuthenticationResult(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreAuthenticationResult] defined by the
-/// semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreAuthenticationResult] defined by the semantic conventions.
 abstract final class AspnetcoreAuthenticationResultValues {
   /// Authentication was successful.
   static const success = AspnetcoreAuthenticationResult('success');
@@ -256,16 +248,11 @@ abstract final class AspnetcoreAuthenticationResultValues {
 
 /// A value of [Aspnetcore.aspnetcoreAuthorizationResult].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreAuthorizationResultValues]. Other values, such as
-/// `AspnetcoreAuthorizationResult('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreAuthorizationResultValues]. Other values, such as `AspnetcoreAuthorizationResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreAuthorizationResult(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreAuthorizationResult] defined by the
-/// semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreAuthorizationResult] defined by the semantic conventions.
 abstract final class AspnetcoreAuthorizationResultValues {
   /// Authorization was successful.
   static const success = AspnetcoreAuthorizationResult('success');
@@ -280,16 +267,11 @@ abstract final class AspnetcoreAuthorizationResultValues {
 
 /// A value of [Aspnetcore.aspnetcoreDiagnosticsExceptionResult].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreDiagnosticsExceptionResultValues]. Other values, such as
-/// `AspnetcoreDiagnosticsExceptionResult('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreDiagnosticsExceptionResultValues]. Other values, such as `AspnetcoreDiagnosticsExceptionResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreDiagnosticsExceptionResult(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreDiagnosticsExceptionResult] defined by
-/// the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreDiagnosticsExceptionResult] defined by the semantic conventions.
 abstract final class AspnetcoreDiagnosticsExceptionResultValues {
   /// Exception was handled by the exception handling middleware.
   static const handled = AspnetcoreDiagnosticsExceptionResult('handled');
@@ -315,22 +297,16 @@ abstract final class AspnetcoreDiagnosticsExceptionResultValues {
 
 /// A value of [Aspnetcore.aspnetcoreIdentityPasswordCheckResult].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreIdentityPasswordCheckResultValues]. Other values, such as
-/// `AspnetcoreIdentityPasswordCheckResult('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreIdentityPasswordCheckResultValues]. Other values, such as `AspnetcoreIdentityPasswordCheckResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreIdentityPasswordCheckResult(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreIdentityPasswordCheckResult] defined by
-/// the semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityPasswordCheckResult] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityPasswordCheckResultValues {
   /// Password check was successful.
   static const success = AspnetcoreIdentityPasswordCheckResult('success');
 
-  /// Password check was successful however the password was encoded using a
-  /// deprecated algorithm and should be rehashed and updated.
+  /// Password check was successful however the password was encoded using a deprecated algorithm and should be rehashed and updated.
   static const successRehashNeeded = AspnetcoreIdentityPasswordCheckResult(
     'success_rehash_needed',
   );
@@ -338,8 +314,7 @@ abstract final class AspnetcoreIdentityPasswordCheckResultValues {
   /// Password check failed.
   static const failure = AspnetcoreIdentityPasswordCheckResult('failure');
 
-  /// Password check couldn't proceed because the password was missing from the
-  /// user.
+  /// Password check couldn't proceed because the password was missing from the user.
   static const passwordMissing = AspnetcoreIdentityPasswordCheckResult(
     'password_missing',
   );
@@ -362,15 +337,10 @@ abstract final class AspnetcoreIdentityPasswordCheckResultValues {
 
 /// A value of [Aspnetcore.aspnetcoreIdentityResult].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreIdentityResultValues]. Other values, such as
-/// `AspnetcoreIdentityResult('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [AspnetcoreIdentityResultValues]. Other values, such as `AspnetcoreIdentityResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreIdentityResult(String value) implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreIdentityResult] defined by the semantic
-/// conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityResult] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityResultValues {
   /// Identity operation was successful.
   static const success = AspnetcoreIdentityResult('success');
@@ -385,16 +355,11 @@ abstract final class AspnetcoreIdentityResultValues {
 
 /// A value of [Aspnetcore.aspnetcoreIdentitySignInResult].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreIdentitySignInResultValues]. Other values, such as
-/// `AspnetcoreIdentitySignInResult('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreIdentitySignInResultValues]. Other values, such as `AspnetcoreIdentitySignInResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreIdentitySignInResult(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreIdentitySignInResult] defined by the
-/// semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentitySignInResult] defined by the semantic conventions.
 abstract final class AspnetcoreIdentitySignInResultValues {
   /// Sign in was successful.
   static const success = AspnetcoreIdentitySignInResult('success');
@@ -426,16 +391,11 @@ abstract final class AspnetcoreIdentitySignInResultValues {
 
 /// A value of [Aspnetcore.aspnetcoreIdentitySignInType].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreIdentitySignInTypeValues]. Other values, such as
-/// `AspnetcoreIdentitySignInType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreIdentitySignInTypeValues]. Other values, such as `AspnetcoreIdentitySignInType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreIdentitySignInType(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreIdentitySignInType] defined by the
-/// semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentitySignInType] defined by the semantic conventions.
 abstract final class AspnetcoreIdentitySignInTypeValues {
   /// Sign in with password.
   static const password = AspnetcoreIdentitySignInType('password');
@@ -473,16 +433,11 @@ abstract final class AspnetcoreIdentitySignInTypeValues {
 
 /// A value of [Aspnetcore.aspnetcoreIdentityTokenPurpose].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreIdentityTokenPurposeValues]. Other values, such as
-/// `AspnetcoreIdentityTokenPurpose('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreIdentityTokenPurposeValues]. Other values, such as `AspnetcoreIdentityTokenPurpose('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreIdentityTokenPurpose(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreIdentityTokenPurpose] defined by the
-/// semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityTokenPurpose] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityTokenPurposeValues {
   /// The token is for resetting a user password.
   static const resetPassword = AspnetcoreIdentityTokenPurpose('reset_password');
@@ -520,16 +475,11 @@ abstract final class AspnetcoreIdentityTokenPurposeValues {
 
 /// A value of [Aspnetcore.aspnetcoreIdentityTokenVerified].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreIdentityTokenVerifiedValues]. Other values, such as
-/// `AspnetcoreIdentityTokenVerified('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreIdentityTokenVerifiedValues]. Other values, such as `AspnetcoreIdentityTokenVerified('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreIdentityTokenVerified(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreIdentityTokenVerified] defined by the
-/// semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityTokenVerified] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityTokenVerifiedValues {
   /// Token verification was successful.
   static const success = AspnetcoreIdentityTokenVerified('success');
@@ -544,16 +494,11 @@ abstract final class AspnetcoreIdentityTokenVerifiedValues {
 
 /// A value of [Aspnetcore.aspnetcoreIdentityUserUpdateType].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreIdentityUserUpdateTypeValues]. Other values, such as
-/// `AspnetcoreIdentityUserUpdateType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreIdentityUserUpdateTypeValues]. Other values, such as `AspnetcoreIdentityUserUpdateType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreIdentityUserUpdateType(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreIdentityUserUpdateType] defined by the
-/// semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreIdentityUserUpdateType] defined by the semantic conventions.
 abstract final class AspnetcoreIdentityUserUpdateTypeValues {
   /// Identity user updated.
   static const update = AspnetcoreIdentityUserUpdateType('update');
@@ -736,16 +681,11 @@ abstract final class AspnetcoreIdentityUserUpdateTypeValues {
 
 /// A value of [Aspnetcore.aspnetcoreRateLimitingResult].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreRateLimitingResultValues]. Other values, such as
-/// `AspnetcoreRateLimitingResult('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreRateLimitingResultValues]. Other values, such as `AspnetcoreRateLimitingResult('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreRateLimitingResult(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreRateLimitingResult] defined by the
-/// semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreRateLimitingResult] defined by the semantic conventions.
 abstract final class AspnetcoreRateLimitingResultValues {
   /// Lease was acquired
   static const acquired = AspnetcoreRateLimitingResult('acquired');
@@ -775,16 +715,11 @@ abstract final class AspnetcoreRateLimitingResultValues {
 
 /// A value of [Aspnetcore.aspnetcoreRoutingMatchStatus].
 ///
-/// The semantic conventions define the values in
-/// [AspnetcoreRoutingMatchStatusValues]. Other values, such as
-/// `AspnetcoreRoutingMatchStatus('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [AspnetcoreRoutingMatchStatusValues]. Other values, such as `AspnetcoreRoutingMatchStatus('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const AspnetcoreRoutingMatchStatus(String value)
     implements String {}
 
-/// The values of [Aspnetcore.aspnetcoreRoutingMatchStatus] defined by the
-/// semantic conventions.
+/// The values of [Aspnetcore.aspnetcoreRoutingMatchStatus] defined by the semantic conventions.
 abstract final class AspnetcoreRoutingMatchStatusValues {
   /// Match succeeded
   static const success = AspnetcoreRoutingMatchStatus('success');

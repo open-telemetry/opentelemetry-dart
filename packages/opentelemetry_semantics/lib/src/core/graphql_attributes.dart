@@ -18,8 +18,7 @@ extension type const Graphql<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The GraphQL document being executed.
   ///
-  /// If instrumentation can reliably identify and redact sensitive information
-  /// it SHOULD do it.
+  /// If instrumentation can reliably identify and redact sensitive information it SHOULD do it.
   ///
   /// Stability: development
   static const graphqlDocument = Graphql<String>._('graphql.document');
@@ -43,14 +42,10 @@ extension type const Graphql<T extends Object>._(String name)
 
 /// A value of [Graphql.graphqlOperationType].
 ///
-/// The semantic conventions define the values in [GraphqlOperationTypeValues].
-/// Other values, such as `GraphqlOperationType('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [GraphqlOperationTypeValues]. Other values, such as `GraphqlOperationType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const GraphqlOperationType(String value) implements String {}
 
-/// The values of [Graphql.graphqlOperationType] defined by the semantic
-/// conventions.
+/// The values of [Graphql.graphqlOperationType] defined by the semantic conventions.
 abstract final class GraphqlOperationTypeValues {
   /// GraphQL query
   static const query = GraphqlOperationType('query');

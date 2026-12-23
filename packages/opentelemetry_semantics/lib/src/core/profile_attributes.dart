@@ -28,14 +28,10 @@ extension type const Profile<T extends Object>._(String name)
 
 /// A value of [Profile.profileFrameType].
 ///
-/// The semantic conventions define the values in [ProfileFrameTypeValues].
-/// Other values, such as `ProfileFrameType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [ProfileFrameTypeValues]. Other values, such as `ProfileFrameType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const ProfileFrameType(String value) implements String {}
 
-/// The values of [Profile.profileFrameType] defined by the semantic
-/// conventions.
+/// The values of [Profile.profileFrameType] defined by the semantic conventions.
 abstract final class ProfileFrameTypeValues {
   /// [.NET](https://wikipedia.org/wiki/.NET)
   static const dotnet = ProfileFrameType('dotnet');
@@ -46,12 +42,7 @@ abstract final class ProfileFrameTypeValues {
   /// [Kernel](https://wikipedia.org/wiki/Kernel_(operating_system))
   static const kernel = ProfileFrameType('kernel');
 
-  /// Can be one of but not limited to
-  /// [C](https://wikipedia.org/wiki/C_(programming_language)),
-  /// [C++](https://wikipedia.org/wiki/C%2B%2B),
-  /// [Go](https://wikipedia.org/wiki/Go_(programming_language)) or
-  /// [Rust](https://wikipedia.org/wiki/Rust_(programming_language)). If
-  /// possible, a more precise value MUST be used.
+  /// Can be one of but not limited to [C](https://wikipedia.org/wiki/C_(programming_language)), [C++](https://wikipedia.org/wiki/C%2B%2B), [Go](https://wikipedia.org/wiki/Go_(programming_language)) or [Rust](https://wikipedia.org/wiki/Rust_(programming_language)). If possible, a more precise value MUST be used.
   static const native = ProfileFrameType('native');
 
   /// [Perl](https://wikipedia.org/wiki/Perl)

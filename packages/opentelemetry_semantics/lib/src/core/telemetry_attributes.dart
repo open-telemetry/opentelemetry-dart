@@ -18,18 +18,15 @@ extension type const Telemetry<T extends Object>._(String name)
     implements AttributeKey<T> {
   /// The name of the auto instrumentation agent or distribution, if used.
   ///
-  /// Official auto instrumentation agents and distributions SHOULD set the
-  /// `telemetry.distro.name` attribute to
-  /// a string starting with `opentelemetry-`, e.g.
-  /// `opentelemetry-java-instrumentation`.
+  /// Official auto instrumentation agents and distributions SHOULD set the `telemetry.distro.name` attribute to
+  /// a string starting with `opentelemetry-`, e.g. `opentelemetry-java-instrumentation`.
   ///
   /// Stability: stable
   static const telemetryDistroName = Telemetry<String>._(
     'telemetry.distro.name',
   );
 
-  /// The version string of the auto instrumentation agent or distribution, if
-  /// used.
+  /// The version string of the auto instrumentation agent or distribution, if used.
   ///
   /// Stability: stable
   static const telemetryDistroVersion = Telemetry<String>._(
@@ -47,17 +44,12 @@ extension type const Telemetry<T extends Object>._(String name)
 
   /// The name of the telemetry SDK as defined above.
   ///
-  /// The OpenTelemetry SDK MUST set the `telemetry.sdk.name` attribute to
-  /// `opentelemetry`.
-  /// If another SDK, like a fork or a vendor-provided implementation, is used,
-  /// this SDK MUST set the
-  /// `telemetry.sdk.name` attribute to the fully-qualified class or module
-  /// name of this SDK's main entry point
+  /// The OpenTelemetry SDK MUST set the `telemetry.sdk.name` attribute to `opentelemetry`.
+  /// If another SDK, like a fork or a vendor-provided implementation, is used, this SDK MUST set the
+  /// `telemetry.sdk.name` attribute to the fully-qualified class or module name of this SDK's main entry point
   /// or another suitable identifier depending on the language.
-  /// The identifier `opentelemetry` is reserved and MUST NOT be used in this
-  /// case.
-  /// All custom identifiers SHOULD be stable across different versions of an
-  /// implementation.
+  /// The identifier `opentelemetry` is reserved and MUST NOT be used in this case.
+  /// All custom identifiers SHOULD be stable across different versions of an implementation.
   ///
   /// Stability: stable
   static const telemetrySdkName = Telemetry<String>._('telemetry.sdk.name');
@@ -72,14 +64,10 @@ extension type const Telemetry<T extends Object>._(String name)
 
 /// A value of [Telemetry.telemetrySdkLanguage].
 ///
-/// The semantic conventions define the values in [TelemetrySdkLanguageValues].
-/// Other values, such as `TelemetrySdkLanguage('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [TelemetrySdkLanguageValues]. Other values, such as `TelemetrySdkLanguage('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const TelemetrySdkLanguage(String value) implements String {}
 
-/// The values of [Telemetry.telemetrySdkLanguage] defined by the semantic
-/// conventions.
+/// The values of [Telemetry.telemetrySdkLanguage] defined by the semantic conventions.
 abstract final class TelemetrySdkLanguageValues {
   /// [C++](https://opentelemetry.io/docs/languages/cpp/)
   static const cpp = TelemetrySdkLanguage('cpp');

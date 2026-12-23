@@ -33,17 +33,13 @@ extension type const Opentracing<T extends Object>._(String name)
 
 /// A value of [Opentracing.opentracingRefType].
 ///
-/// The semantic conventions define the values in [OpentracingRefTypeValues].
-/// Other values, such as `OpentracingRefType('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [OpentracingRefTypeValues]. Other values, such as `OpentracingRefType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 @Deprecated(
   'OpenTracing compatibility requirements are [deprecated in OpenTelemetry Specification](https://opentelemetry.io/docs/specs/otel/compatibility/opentracing/)',
 )
 extension type const OpentracingRefType(String value) implements String {}
 
-/// The values of [Opentracing.opentracingRefType] defined by the semantic
-/// conventions.
+/// The values of [Opentracing.opentracingRefType] defined by the semantic conventions.
 @Deprecated(
   'OpenTracing compatibility requirements are [deprecated in OpenTelemetry Specification](https://opentelemetry.io/docs/specs/otel/compatibility/opentracing/)',
 )

@@ -26,10 +26,7 @@ extension type const Disk<T extends Object>._(String name)
 
 /// A value of [Disk.diskIoDirection].
 ///
-/// The semantic conventions define the values in [DiskIoDirectionValues].
-/// Other values, such as `DiskIoDirection('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [DiskIoDirectionValues]. Other values, such as `DiskIoDirection('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const DiskIoDirection(String value) implements String {}
 
 /// The values of [Disk.diskIoDirection] defined by the semantic conventions.

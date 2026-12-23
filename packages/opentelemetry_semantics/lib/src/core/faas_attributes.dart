@@ -16,31 +16,25 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Faas<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// Whether this invocation is the first execution of the function in a
-  /// fresh/new instance (aka cold start).
+  /// Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start).
   ///
   /// Stability: development
   @Deprecated('Replaced by `faas.invocation.cold_start`.')
   static const faasColdstart = Faas<bool>._('faas.coldstart');
 
-  /// A string containing the schedule period as
-  /// [Cron Expression](https://docs.oracle.com/cd/E12058_01/doc/doc.1014/e12030/cron_expressions.htm)
-  /// .
+  /// A string containing the schedule period as [Cron Expression](https://docs.oracle.com/cd/E12058_01/doc/doc.1014/e12030/cron_expressions.htm).
   ///
   /// Stability: development
   static const faasCron = Faas<String>._('faas.cron');
 
-  /// The name of the source on which the triggering operation was performed.
-  /// For example, in Cloud Storage or S3 corresponds to the bucket name, and
-  /// in Cosmos DB to the database name.
+  /// The name of the source on which the triggering operation was performed. For example, in Cloud Storage or S3 corresponds to the bucket name, and in Cosmos DB to the database name.
   ///
   /// Stability: development
   static const faasDocumentCollection = Faas<String>._(
     'faas.document.collection',
   );
 
-  /// The document name/table subjected to the operation. For example, in Cloud
-  /// Storage or S3 is the name of the file, and in Cosmos DB the table name.
+  /// The document name/table subjected to the operation. For example, in Cloud Storage or S3 is the name of the file, and in Cosmos DB the table name.
   ///
   /// Stability: development
   static const faasDocumentName = Faas<String>._('faas.document.name');
@@ -54,15 +48,12 @@ extension type const Faas<T extends Object>._(String name)
     'faas.document.operation',
   );
 
-  /// A string containing the time when the data was accessed in the
-  /// [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format
-  /// expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
+  /// A string containing the time when the data was accessed in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
   ///
   /// Stability: development
   static const faasDocumentTime = Faas<String>._('faas.document.time');
 
-  /// The execution environment ID as a string, that will be potentially reused
-  /// for other invocations to the same function/function version.
+  /// The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version.
   ///
   /// - **AWS Lambda:** Use the (full) log stream name.
   ///
@@ -70,16 +61,14 @@ extension type const Faas<T extends Object>._(String name)
   @Deprecated('Replaced by `faas.instance.id`.')
   static const faasInstance = Faas<String>._('faas.instance');
 
-  /// The execution environment ID as a string, that will be potentially reused
-  /// for other invocations to the same function/function version.
+  /// The execution environment ID as a string, that will be potentially reused for other invocations to the same function/function version.
   ///
   /// - **AWS Lambda:** Use the (full) log stream name.
   ///
   /// Stability: development
   static const faasInstanceId = Faas<String>._('faas.instance.id');
 
-  /// Whether this invocation is the first execution of the function in a
-  /// fresh/new instance (aka cold start).
+  /// Whether this invocation is the first execution of the function in a fresh/new instance (aka cold start).
   ///
   /// Stability: development
   static const faasInvocationColdStart = Faas<bool>._(
@@ -91,9 +80,7 @@ extension type const Faas<T extends Object>._(String name)
   /// Stability: development
   static const faasInvocationId = Faas<String>._('faas.invocation.id');
 
-  /// A string containing the function invocation time in the
-  /// [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format
-  /// expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
+  /// A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
   ///
   /// Stability: development
   static const faasInvocationStartTime = Faas<String>._(
@@ -102,16 +89,14 @@ extension type const Faas<T extends Object>._(String name)
 
   /// The name of the invoked function.
   ///
-  /// SHOULD be equal to the `faas.name` resource attribute of the invoked
-  /// function.
+  /// SHOULD be equal to the `faas.name` resource attribute of the invoked function.
   ///
   /// Stability: development
   static const faasInvokedName = Faas<String>._('faas.invoked_name');
 
   /// The cloud provider of the invoked function.
   ///
-  /// SHOULD be equal to the `cloud.provider` resource attribute of the invoked
-  /// function.
+  /// SHOULD be equal to the `cloud.provider` resource attribute of the invoked function.
   ///
   /// Stability: development
   ///
@@ -122,19 +107,14 @@ extension type const Faas<T extends Object>._(String name)
 
   /// The cloud region of the invoked function.
   ///
-  /// SHOULD be equal to the `cloud.region` resource attribute of the invoked
-  /// function.
+  /// SHOULD be equal to the `cloud.region` resource attribute of the invoked function.
   ///
   /// Stability: development
   static const faasInvokedRegion = Faas<String>._('faas.invoked_region');
 
-  /// The amount of memory available to the serverless function converted to
-  /// Bytes.
+  /// The amount of memory available to the serverless function converted to Bytes.
   ///
-  /// It's recommended to set this attribute since e.g. too little memory can
-  /// easily stop a Java AWS Lambda function from working correctly. On AWS
-  /// Lambda, the environment variable `AWS_LAMBDA_FUNCTION_MEMORY_SIZE`
-  /// provides this information (which must be multiplied by 1,048,576).
+  /// It's recommended to set this attribute since e.g. too little memory can easily stop a Java AWS Lambda function from working correctly. On AWS Lambda, the environment variable `AWS_LAMBDA_FUNCTION_MEMORY_SIZE` provides this information (which must be multiplied by 1,048,576).
   ///
   /// Stability: development
   static const faasMaxMemory = Faas<int>._('faas.max_memory');
@@ -144,16 +124,14 @@ extension type const Faas<T extends Object>._(String name)
   /// This is the name of the function as configured/deployed on the FaaS
   /// platform and is usually different from the name of the callback
   /// function (which may be stored in the
-  ///
   /// [`code.namespace`/`code.function.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/general/attributes.md#source-code-attributes)
   /// span attributes).
   ///
-  /// For some cloud providers, the above definition is ambiguous. The
-  /// following
+  /// For some cloud providers, the above definition is ambiguous. The following
   /// definition of function name MUST be used for this attribute
   /// (and consequently the span name) for the listed cloud providers/products:
   ///
-  /// - **Azure:** The full name `<FUNCAPP>/<FUNC>`, i.e., function app name
+  /// - **Azure:**  The full name `<FUNCAPP>/<FUNC>`, i.e., function app name
   ///   followed by a forward slash followed by the function name (this form
   ///   can also be seen in the resource JSON for the function).
   ///   This means that a span attribute MUST be used, as an Azure function
@@ -163,9 +141,7 @@ extension type const Faas<T extends Object>._(String name)
   /// Stability: development
   static const faasName = Faas<String>._('faas.name');
 
-  /// A string containing the function invocation time in the
-  /// [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format
-  /// expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
+  /// A string containing the function invocation time in the [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format expressed in [UTC](https://www.w3.org/TR/NOTE-datetime).
   ///
   /// Stability: development
   @Deprecated('Replaced by `faas.invocation.start_time`.')
@@ -182,16 +158,12 @@ extension type const Faas<T extends Object>._(String name)
   ///
   /// Depending on the cloud provider and platform, use:
   ///
-  /// - **AWS Lambda:** The
-  ///   [function version](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html)
+  /// - **AWS Lambda:** The [function version](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html)
   ///   (an integer represented as a decimal string).
-  /// - **Google Cloud Run (Services):** The
-  ///   [revision](https://cloud.google.com/run/docs/managing/revisions)
+  /// - **Google Cloud Run (Services):** The [revision](https://cloud.google.com/run/docs/managing/revisions)
   ///   (i.e., the function name plus the revision suffix).
   /// - **Google Cloud Functions:** The value of the
-  ///
-  ///   [`K_REVISION` environment variable](https://cloud.google.com/run/docs/container-contract#services-env-vars)
-  ///   .
+  ///   [`K_REVISION` environment variable](https://cloud.google.com/run/docs/container-contract#services-env-vars).
   /// - **Azure Functions:** Not applicable. Do not set this attribute.
   ///
   /// Stability: development
@@ -200,15 +172,10 @@ extension type const Faas<T extends Object>._(String name)
 
 /// A value of [Faas.faasDocumentOperation].
 ///
-/// The semantic conventions define the values in
-/// [FaasDocumentOperationValues]. Other values, such as
-/// `FaasDocumentOperation('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [FaasDocumentOperationValues]. Other values, such as `FaasDocumentOperation('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const FaasDocumentOperation(String value) implements String {}
 
-/// The values of [Faas.faasDocumentOperation] defined by the semantic
-/// conventions.
+/// The values of [Faas.faasDocumentOperation] defined by the semantic conventions.
 abstract final class FaasDocumentOperationValues {
   /// When a new object is created.
   static const insert = FaasDocumentOperation('insert');
@@ -226,14 +193,10 @@ abstract final class FaasDocumentOperationValues {
 
 /// A value of [Faas.faasInvokedProvider].
 ///
-/// The semantic conventions define the values in [FaasInvokedProviderValues].
-/// Other values, such as `FaasInvokedProvider('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [FaasInvokedProviderValues]. Other values, such as `FaasInvokedProvider('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const FaasInvokedProvider(String value) implements String {}
 
-/// The values of [Faas.faasInvokedProvider] defined by the semantic
-/// conventions.
+/// The values of [Faas.faasInvokedProvider] defined by the semantic conventions.
 abstract final class FaasInvokedProviderValues {
   /// Alibaba Cloud
   static const alibabaCloud = FaasInvokedProvider('alibaba_cloud');
@@ -263,23 +226,18 @@ abstract final class FaasInvokedProviderValues {
 
 /// A value of [Faas.faasTrigger].
 ///
-/// The semantic conventions define the values in [FaasTriggerValues]. Other
-/// values, such as `FaasTrigger('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [FaasTriggerValues]. Other values, such as `FaasTrigger('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const FaasTrigger(String value) implements String {}
 
 /// The values of [Faas.faasTrigger] defined by the semantic conventions.
 abstract final class FaasTriggerValues {
-  /// A response to some data source operation such as a database or filesystem
-  /// read/write
+  /// A response to some data source operation such as a database or filesystem read/write
   static const datasource = FaasTrigger('datasource');
 
   /// To provide an answer to an inbound HTTP request
   static const http = FaasTrigger('http');
 
-  /// A function is set to be executed when messages are sent to a messaging
-  /// system
+  /// A function is set to be executed when messages are sent to a messaging system
   static const pubsub = FaasTrigger('pubsub');
 
   /// A function is scheduled to be executed regularly

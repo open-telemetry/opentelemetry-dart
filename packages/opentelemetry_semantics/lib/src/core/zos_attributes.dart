@@ -16,9 +16,7 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Zos<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The System Management Facility (SMF) identifier that uniquely identifies
-  /// a z/OS system within a sysplex or mainframe environment and is used for
-  /// system and performance analysis.
+  /// The System Management Facility (SMF) identifier that uniquely identifies a z/OS system within a sysplex or mainframe environment and is used for system and performance analysis.
   ///
   /// Stability: development
   @Deprecated(

@@ -21,8 +21,7 @@ extension type const Nfs<T extends Object>._(String name)
   /// Stability: development
   static const nfsOperationName = Nfs<String>._('nfs.operation.name');
 
-  /// Linux: one of "hit" (NFSD_STATS_RC_HITS), "miss" (NFSD_STATS_RC_MISSES),
-  /// or "nocache" (NFSD_STATS_RC_NOCACHE -- uncacheable)
+  /// Linux: one of "hit" (NFSD_STATS_RC_HITS), "miss" (NFSD_STATS_RC_MISSES), or "nocache" (NFSD_STATS_RC_NOCACHE -- uncacheable)
   ///
   /// Stability: development
   static const nfsServerRepcacheStatus = Nfs<String>._(

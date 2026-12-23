@@ -16,8 +16,7 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Network<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The ISO 3166-1 alpha-2 2-character country code associated with the
-  /// mobile carrier network.
+  /// The ISO 3166-1 alpha-2 2-character country code associated with the mobile carrier network.
   ///
   /// Stability: development
   static const networkCarrierIcc = Network<String>._('network.carrier.icc');
@@ -39,8 +38,7 @@ extension type const Network<T extends Object>._(String name)
 
   /// The state of network connection
   ///
-  /// Connection states are defined as part of the
-  /// [rfc9293](https://datatracker.ietf.org/doc/html/rfc9293#section-3.3.2)
+  /// Connection states are defined as part of the [rfc9293](https://datatracker.ietf.org/doc/html/rfc9293#section-3.3.2)
   ///
   /// Stability: release_candidate
   ///
@@ -49,9 +47,7 @@ extension type const Network<T extends Object>._(String name)
     'network.connection.state',
   );
 
-  /// This describes more details regarding the connection.type. It may be the
-  /// type of cell technology connection, but it could be used for describing
-  /// details about a Wi-Fi connection.
+  /// This describes more details regarding the connection.type. It may be the type of cell technology connection, but it could be used for describing details about a Wi-Fi connection.
   ///
   /// Stability: development
   ///
@@ -76,9 +72,7 @@ extension type const Network<T extends Object>._(String name)
     'network.interface.name',
   );
 
-  /// The direction of traffic from the perspective of the observing host's
-  /// physical or virtual network interface. It should not be used to represent
-  /// the logical direction of a stateful connection or network flow.
+  /// The direction of traffic from the perspective of the observing host's physical or virtual network interface. It should not be used to represent the logical direction of a stateful connection or network flow.
   ///
   /// Stability: release_candidate
   ///
@@ -87,30 +81,21 @@ extension type const Network<T extends Object>._(String name)
     'network.io.direction',
   );
 
-  /// Local address of the network connection - IP address or UNIX domain
-  /// socket name.
+  /// Local address of the network connection - IP address or UNIX domain socket name.
   ///
   /// Stability: stable
   static const networkLocalAddress = Network<String>._('network.local.address');
 
-  /// The
-  /// [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml)
-  ///  associated with the local IP address.
+  /// The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the local IP address.
   ///
-  /// This attribute SHOULD only be set when the local address is an IP address
-  /// and the ASN is available from routing, enrichment, or lookup data. The
-  /// value SHOULD be represented as an integer without the `AS` prefix.
+  /// This attribute SHOULD only be set when the local address is an IP address and the ASN is available from routing, enrichment, or lookup data. The value SHOULD be represented as an integer without the `AS` prefix.
   ///
   /// Stability: development
   static const networkLocalAsNumber = Network<int>._('network.local.as.number');
 
-  /// The name of the organization associated with the autonomous system of the
-  /// local IP address.
+  /// The name of the organization associated with the autonomous system of the local IP address.
   ///
-  /// This attribute SHOULD only be set when `network.local.as.number` is set
-  /// and the organization name is available. The value SHOULD be the
-  /// organization name as provided by the lookup or enrichment source, not the
-  /// AS name or short code.
+  /// This attribute SHOULD only be set when `network.local.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
   ///
   /// Stability: development
   static const networkLocalAsOrganization = Network<String>._(
@@ -119,11 +104,8 @@ extension type const Network<T extends Object>._(String name)
 
   /// Local Media Access Control (MAC) address of the network connection.
   ///
-  /// MAC addresses MUST be represented in
-  /// [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf)
-  /// :
-  /// as hyphen-separated octets in uppercase hexadecimal form from most to
-  /// least significant.
+  /// MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+  /// as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
   ///
   /// **Warning:** This attribute may contain sensitive (PII) information.
   ///
@@ -139,66 +121,46 @@ extension type const Network<T extends Object>._(String name)
 
   /// The IP prefix associated with the local IP address, in CIDR notation.
   ///
-  /// **Warning:** This attribute may contain sensitive (PII) information. A
-  /// `/32` IPv4 prefix
+  /// **Warning:** This attribute may contain sensitive (PII) information. A `/32` IPv4 prefix
   /// or `/128` IPv6 prefix preserves the complete endpoint IP address.
   /// Using CIDR notation does not guarantee that the data is anonymous.
   ///
-  /// The value MUST be an IPv4 or IPv6 network prefix in CIDR notation, as
-  /// defined in
+  /// The value MUST be an IPv4 or IPv6 network prefix in CIDR notation, as defined in
   /// [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632.html) for IPv4 and
-  /// [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.3) for
-  /// IPv6.
-  /// IPv4 prefixes MUST use a dotted-decimal address followed by `/` and a
-  /// decimal
-  /// prefix length from 0 to 32. IPv6 prefixes MUST use the canonical address
-  /// text
-  /// representation defined in
-  /// [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952.html),
-  /// followed by `/` and a decimal prefix length from 0 to 128. All host bits
-  /// in
-  /// the address MUST be set to zero. The value MUST NOT contain a domain
-  /// name,
+  /// [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.3) for IPv6.
+  /// IPv4 prefixes MUST use a dotted-decimal address followed by `/` and a decimal
+  /// prefix length from 0 to 32. IPv6 prefixes MUST use the canonical address text
+  /// representation defined in [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952.html),
+  /// followed by `/` and a decimal prefix length from 0 to 128. All host bits in
+  /// the address MUST be set to zero. The value MUST NOT contain a domain name,
   /// UNIX domain socket name, or IPv6 zone identifier.
   ///
   /// Instrumentation or Collector receivers that populate this attribute MUST
   /// convert native representations, such as an address and subnet mask or an
-  /// address and prefix length, to equivalent CIDR notation before emitting
-  /// it.
+  /// address and prefix length, to equivalent CIDR notation before emitting it.
   ///
-  /// This attribute MAY be set whether or not `network.local.address` is set.
-  /// If
-  /// `network.local.address` is also set to an IP address, it MUST use the
-  /// same IP version
+  /// This attribute MAY be set whether or not `network.local.address` is set. If
+  /// `network.local.address` is also set to an IP address, it MUST use the same IP version
   /// and be contained in this prefix.
   ///
   /// Stability: development
   static const networkLocalPrefix = Network<String>._('network.local.prefix');
 
-  /// Peer address of the network connection - IP address or UNIX domain socket
-  /// name.
+  /// Peer address of the network connection - IP address or UNIX domain socket name.
   ///
   /// Stability: stable
   static const networkPeerAddress = Network<String>._('network.peer.address');
 
-  /// The
-  /// [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml)
-  ///  associated with the peer IP address.
+  /// The [Autonomous System Number (ASN)](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml) associated with the peer IP address.
   ///
-  /// This attribute SHOULD only be set when the peer address is an IP address
-  /// and the ASN is available from routing, enrichment, or lookup data. The
-  /// value SHOULD be represented as an integer without the `AS` prefix.
+  /// This attribute SHOULD only be set when the peer address is an IP address and the ASN is available from routing, enrichment, or lookup data. The value SHOULD be represented as an integer without the `AS` prefix.
   ///
   /// Stability: development
   static const networkPeerAsNumber = Network<int>._('network.peer.as.number');
 
-  /// The name of the organization associated with the autonomous system of the
-  /// peer IP address.
+  /// The name of the organization associated with the autonomous system of the peer IP address.
   ///
-  /// This attribute SHOULD only be set when `network.peer.as.number` is set
-  /// and the organization name is available. The value SHOULD be the
-  /// organization name as provided by the lookup or enrichment source, not the
-  /// AS name or short code.
+  /// This attribute SHOULD only be set when `network.peer.as.number` is set and the organization name is available. The value SHOULD be the organization name as provided by the lookup or enrichment source, not the AS name or short code.
   ///
   /// Stability: development
   static const networkPeerAsOrganization = Network<String>._(
@@ -207,11 +169,8 @@ extension type const Network<T extends Object>._(String name)
 
   /// Peer Media Access Control (MAC) address of the network connection.
   ///
-  /// MAC addresses MUST be represented in
-  /// [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf)
-  /// :
-  /// as hyphen-separated octets in uppercase hexadecimal form from most to
-  /// least significant.
+  /// MAC addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf):
+  /// as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
   ///
   /// **Warning:** This attribute may contain sensitive (PII) information.
   ///
@@ -227,44 +186,32 @@ extension type const Network<T extends Object>._(String name)
 
   /// The IP prefix associated with the peer IP address, in CIDR notation.
   ///
-  /// **Warning:** This attribute may contain sensitive (PII) information. A
-  /// `/32` IPv4 prefix
+  /// **Warning:** This attribute may contain sensitive (PII) information. A `/32` IPv4 prefix
   /// or `/128` IPv6 prefix preserves the complete endpoint IP address.
   /// Using CIDR notation does not guarantee that the data is anonymous.
   ///
-  /// The value MUST be an IPv4 or IPv6 network prefix in CIDR notation, as
-  /// defined in
+  /// The value MUST be an IPv4 or IPv6 network prefix in CIDR notation, as defined in
   /// [RFC 4632](https://www.rfc-editor.org/rfc/rfc4632.html) for IPv4 and
-  /// [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.3) for
-  /// IPv6.
-  /// IPv4 prefixes MUST use a dotted-decimal address followed by `/` and a
-  /// decimal
-  /// prefix length from 0 to 32. IPv6 prefixes MUST use the canonical address
-  /// text
-  /// representation defined in
-  /// [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952.html),
-  /// followed by `/` and a decimal prefix length from 0 to 128. All host bits
-  /// in
-  /// the address MUST be set to zero. The value MUST NOT contain a domain
-  /// name,
+  /// [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.3) for IPv6.
+  /// IPv4 prefixes MUST use a dotted-decimal address followed by `/` and a decimal
+  /// prefix length from 0 to 32. IPv6 prefixes MUST use the canonical address text
+  /// representation defined in [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952.html),
+  /// followed by `/` and a decimal prefix length from 0 to 128. All host bits in
+  /// the address MUST be set to zero. The value MUST NOT contain a domain name,
   /// UNIX domain socket name, or IPv6 zone identifier.
   ///
   /// Instrumentation or Collector receivers that populate this attribute MUST
   /// convert native representations, such as an address and subnet mask or an
-  /// address and prefix length, to equivalent CIDR notation before emitting
-  /// it.
+  /// address and prefix length, to equivalent CIDR notation before emitting it.
   ///
-  /// This attribute MAY be set whether or not `network.peer.address` is set.
-  /// If
-  /// `network.peer.address` is also set to an IP address, it MUST use the same
-  /// IP version
+  /// This attribute MAY be set whether or not `network.peer.address` is set. If
+  /// `network.peer.address` is also set to an IP address, it MUST use the same IP version
   /// and be contained in this prefix.
   ///
   /// Stability: development
   static const networkPeerPrefix = Network<String>._('network.peer.prefix');
 
-  /// [OSI application layer](https://wikipedia.org/wiki/Application_layer) or
-  /// non-OSI equivalent.
+  /// [OSI application layer](https://wikipedia.org/wiki/Application_layer) or non-OSI equivalent.
   ///
   /// The value SHOULD be normalized to lowercase.
   ///
@@ -273,37 +220,27 @@ extension type const Network<T extends Object>._(String name)
 
   /// The actual version of the protocol used for network communication.
   ///
-  /// If protocol version is subject to negotiation (for example using
-  /// [ALPN](https://www.rfc-editor.org/rfc/rfc7301.html)), this attribute
-  /// SHOULD be set to the negotiated version. If the actual protocol version
-  /// is not known, this attribute SHOULD NOT be set.
+  /// If protocol version is subject to negotiation (for example using [ALPN](https://www.rfc-editor.org/rfc/rfc7301.html)), this attribute SHOULD be set to the negotiated version. If the actual protocol version is not known, this attribute SHOULD NOT be set.
   ///
   /// Stability: stable
   static const networkProtocolVersion = Network<String>._(
     'network.protocol.version',
   );
 
-  /// [OSI transport layer](https://wikipedia.org/wiki/Transport_layer),
-  /// [IANA protocol number](https://www.iana.org/assignments/protocol-numbers)
-  ///  keyword for IP packets, or
-  /// [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication)
-  /// .
+  /// [OSI transport layer](https://wikipedia.org/wiki/Transport_layer), [IANA protocol number](https://www.iana.org/assignments/protocol-numbers) keyword for IP packets, or [inter-process communication method](https://wikipedia.org/wiki/Inter-process_communication).
   ///
   /// The value SHOULD be normalized to lowercase.
   ///
   /// For IP packets, well-known values are IANA protocol-number
   /// keywords, lowercased
-  /// (
-  /// [Assigned Internet Protocol Numbers](https://www.iana.org/assignments/protocol-numbers)
-  /// )
+  /// ([Assigned Internet Protocol Numbers](https://www.iana.org/assignments/protocol-numbers))
   /// from the IPv4 `Protocol` or IPv6 `Next Header` field. `ipv4` and
   /// `ipv6` mean IP-in-IP encapsulation, not `network.type`. `pipe`,
   /// `unix`, and `quic` are not IANA protocol numbers.
   ///
   /// Consider always setting the transport when setting a port number, since
   /// a port number is ambiguous without knowing the transport. For example
-  /// different processes could be listening on TCP port 12345 and UDP port
-  /// 12345.
+  /// different processes could be listening on TCP port 12345 and UDP port 12345.
   ///
   /// If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set
   /// `network.transport` to the inner protocol. Otherwise it MAY emit
@@ -316,16 +253,12 @@ extension type const Network<T extends Object>._(String name)
     'network.transport',
   );
 
-  /// [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame,
-  /// or [OSI network layer](https://wikipedia.org/wiki/Network_layer) /
-  /// non-OSI equivalent for non-Ethernet networks.
+  /// [EtherType](https://wikipedia.org/wiki/EtherType) of the observed frame, or [OSI network layer](https://wikipedia.org/wiki/Network_layer) / non-OSI equivalent for non-Ethernet networks.
   ///
   /// The value SHOULD be normalized to lowercase.
   ///
   /// Well-known values are IEEE 802 EtherTypes. See
-  ///
-  /// [IANA IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1)
-  /// .
+  /// [IANA IEEE 802 Numbers](https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1).
   /// An EtherType may name an L2 encapsulation (`vlan`) or an L3 payload
   /// (`ipv4`).
   ///
@@ -343,15 +276,10 @@ extension type const Network<T extends Object>._(String name)
 
 /// A value of [Network.networkConnectionState].
 ///
-/// The semantic conventions define the values in
-/// [NetworkConnectionStateValues]. Other values, such as
-/// `NetworkConnectionState('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [NetworkConnectionStateValues]. Other values, such as `NetworkConnectionState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const NetworkConnectionState(String value) implements String {}
 
-/// The values of [Network.networkConnectionState] defined by the semantic
-/// conventions.
+/// The values of [Network.networkConnectionState] defined by the semantic conventions.
 abstract final class NetworkConnectionStateValues {
   /// `closed`
   static const closed = NetworkConnectionState('closed');
@@ -405,15 +333,10 @@ abstract final class NetworkConnectionStateValues {
 
 /// A value of [Network.networkConnectionSubtype].
 ///
-/// The semantic conventions define the values in
-/// [NetworkConnectionSubtypeValues]. Other values, such as
-/// `NetworkConnectionSubtype('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [NetworkConnectionSubtypeValues]. Other values, such as `NetworkConnectionSubtype('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const NetworkConnectionSubtype(String value) implements String {}
 
-/// The values of [Network.networkConnectionSubtype] defined by the semantic
-/// conventions.
+/// The values of [Network.networkConnectionSubtype] defined by the semantic conventions.
 abstract final class NetworkConnectionSubtypeValues {
   /// GPRS
   static const gprs = NetworkConnectionSubtype('gprs');
@@ -507,15 +430,10 @@ abstract final class NetworkConnectionSubtypeValues {
 
 /// A value of [Network.networkConnectionType].
 ///
-/// The semantic conventions define the values in
-/// [NetworkConnectionTypeValues]. Other values, such as
-/// `NetworkConnectionType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [NetworkConnectionTypeValues]. Other values, such as `NetworkConnectionType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const NetworkConnectionType(String value) implements String {}
 
-/// The values of [Network.networkConnectionType] defined by the semantic
-/// conventions.
+/// The values of [Network.networkConnectionType] defined by the semantic conventions.
 abstract final class NetworkConnectionTypeValues {
   /// Wi-Fi
   static const wifi = NetworkConnectionType('wifi');
@@ -545,14 +463,10 @@ abstract final class NetworkConnectionTypeValues {
 
 /// A value of [Network.networkIoDirection].
 ///
-/// The semantic conventions define the values in [NetworkIoDirectionValues].
-/// Other values, such as `NetworkIoDirection('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [NetworkIoDirectionValues]. Other values, such as `NetworkIoDirection('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const NetworkIoDirection(String value) implements String {}
 
-/// The values of [Network.networkIoDirection] defined by the semantic
-/// conventions.
+/// The values of [Network.networkIoDirection] defined by the semantic conventions.
 abstract final class NetworkIoDirectionValues {
   /// `transmit`
   static const transmit = NetworkIoDirection('transmit');
@@ -567,14 +481,10 @@ abstract final class NetworkIoDirectionValues {
 
 /// A value of [Network.networkTransport].
 ///
-/// The semantic conventions define the values in [NetworkTransportValues].
-/// Other values, such as `NetworkTransport('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [NetworkTransportValues]. Other values, such as `NetworkTransport('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const NetworkTransport(String value) implements String {}
 
-/// The values of [Network.networkTransport] defined by the semantic
-/// conventions.
+/// The values of [Network.networkTransport] defined by the semantic conventions.
 abstract final class NetworkTransportValues {
   /// ICMP (IANA protocol 1)
   static const icmp = NetworkTransport('icmp');
@@ -624,15 +534,13 @@ abstract final class NetworkTransportValues {
   /// SCTP (IANA protocol 132)
   static const sctp = NetworkTransport('sctp');
 
-  /// Named or anonymous pipe. Not IANA protocol 131 (Private IP Encapsulation
-  /// within IP).
+  /// Named or anonymous pipe. Not IANA protocol 131 (Private IP Encapsulation within IP).
   static const pipe = NetworkTransport('pipe');
 
   /// UNIX domain socket
   static const unix = NetworkTransport('unix');
 
-  /// QUIC transport protocol. Not an IANA protocol number; QUIC typically runs
-  /// over UDP.
+  /// QUIC transport protocol. Not an IANA protocol number; QUIC typically runs over UDP.
   static const quic = NetworkTransport('quic');
 
   /// All values defined by the semantic conventions, without deprecated
@@ -662,10 +570,7 @@ abstract final class NetworkTransportValues {
 
 /// A value of [Network.networkType].
 ///
-/// The semantic conventions define the values in [NetworkTypeValues]. Other
-/// values, such as `NetworkType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [NetworkTypeValues]. Other values, such as `NetworkType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const NetworkType(String value) implements String {}
 
 /// The values of [Network.networkType] defined by the semantic conventions.

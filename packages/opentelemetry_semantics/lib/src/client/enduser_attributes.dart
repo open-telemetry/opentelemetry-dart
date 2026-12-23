@@ -16,8 +16,7 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/client-side-dev/0.2.0-dev`
 extension type const EnduserClient<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// Unique identifier of an end user in the system. It may be a username,
-  /// email address, or other identifier.
+  /// Unique identifier of an end user in the system. It may be a username, email address, or other identifier.
   ///
   /// Unique identifier of an end user in the system.
   ///
@@ -26,9 +25,7 @@ extension type const EnduserClient<T extends Object>._(String name)
   /// Stability: development
   static const enduserId = EnduserClient<String>._('enduser.id');
 
-  /// Pseudonymous identifier of an end user. This identifier should be a
-  /// random value that is not directly linked or associated with the end
-  /// user's actual identity.
+  /// Pseudonymous identifier of an end user. This identifier should be a random value that is not directly linked or associated with the end user's actual identity.
   ///
   /// Pseudonymous identifier of an end user.
   ///

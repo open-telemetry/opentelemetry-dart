@@ -28,8 +28,7 @@ extension type const User<T extends Object>._(String name)
 
   /// Unique user hash to correlate information for a user in anonymized form.
   ///
-  /// Useful if `user.id` or `user.name` contain confidential information and
-  /// cannot be used.
+  /// Useful if `user.id` or `user.name` contain confidential information and cannot be used.
   ///
   /// Stability: development
   static const userHash = User<String>._('user.hash');

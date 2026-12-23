@@ -25,9 +25,7 @@ extension type const V8js<T extends Object>._(String name)
 
   /// The name of the space type of heap memory.
   ///
-  /// Value can be retrieved from value `space_name` of
-  /// [`v8.getHeapSpaceStatistics()`](https://nodejs.org/api/v8.html#v8getheapspacestatistics)
-  /// .
+  /// Value can be retrieved from value `space_name` of [`v8.getHeapSpaceStatistics()`](https://nodejs.org/api/v8.html#v8getheapspacestatistics).
   /// The set of reported spaces depends on the V8 version the runtime embeds.
   ///
   /// Stability: development
@@ -49,10 +47,7 @@ extension type const V8js<T extends Object>._(String name)
 
 /// A value of [V8js.v8jsGcType].
 ///
-/// The semantic conventions define the values in [V8jsGcTypeValues]. Other
-/// values, such as `V8jsGcType('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [V8jsGcTypeValues]. Other values, such as `V8jsGcType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const V8jsGcType(String value) implements String {}
 
 /// The values of [V8js.v8jsGcType] defined by the semantic conventions.
@@ -76,10 +71,7 @@ abstract final class V8jsGcTypeValues {
 
 /// A value of [V8js.v8jsHeapSpaceName].
 ///
-/// The semantic conventions define the values in [V8jsHeapSpaceNameValues].
-/// Other values, such as `V8jsHeapSpaceName('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [V8jsHeapSpaceNameValues]. Other values, such as `V8jsHeapSpaceName('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const V8jsHeapSpaceName(String value) implements String {}
 
 /// The values of [V8js.v8jsHeapSpaceName] defined by the semantic conventions.
@@ -102,12 +94,10 @@ abstract final class V8jsHeapSpaceNameValues {
   /// Read-only memory space, holding immutable objects created at startup.
   static const readOnlySpace = V8jsHeapSpaceName('read_only_space');
 
-  /// Memory space for objects shared across isolates (e.g. shared strings and
-  /// structs).
+  /// Memory space for objects shared across isolates (e.g. shared strings and structs).
   static const sharedSpace = V8jsHeapSpaceName('shared_space');
 
-  /// Memory space for trusted objects kept outside the V8 sandbox (e.g.
-  /// bytecode).
+  /// Memory space for trusted objects kept outside the V8 sandbox (e.g. bytecode).
   static const trustedSpace = V8jsHeapSpaceName('trusted_space');
 
   /// Shared variant of the trusted memory space.
@@ -160,10 +150,7 @@ abstract final class V8jsHeapSpaceNameValues {
 
 /// A value of [V8js.v8jsResourceType].
 ///
-/// The semantic conventions define the values in [V8jsResourceTypeValues].
-/// Other values, such as `V8jsResourceType('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [V8jsResourceTypeValues]. Other values, such as `V8jsResourceType('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const V8jsResourceType(String value) implements String {}
 
 /// The values of [V8js.v8jsResourceType] defined by the semantic conventions.

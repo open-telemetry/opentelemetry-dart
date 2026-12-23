@@ -28,14 +28,10 @@ extension type const Nodejs<T extends Object>._(String name)
 
 /// A value of [Nodejs.nodejsEventloopState].
 ///
-/// The semantic conventions define the values in [NodejsEventloopStateValues].
-/// Other values, such as `NodejsEventloopState('custom')`, are allowed unless
-/// the attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [NodejsEventloopStateValues]. Other values, such as `NodejsEventloopState('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const NodejsEventloopState(String value) implements String {}
 
-/// The values of [Nodejs.nodejsEventloopState] defined by the semantic
-/// conventions.
+/// The values of [Nodejs.nodejsEventloopState] defined by the semantic conventions.
 abstract final class NodejsEventloopStateValues {
   /// Active time.
   static const active = NodejsEventloopState('active');

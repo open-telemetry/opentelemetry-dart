@@ -16,23 +16,17 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Jsonrpc<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// Protocol version, as specified in the `jsonrpc` property of the request
-  /// and its corresponding response.
+  /// Protocol version, as specified in the `jsonrpc` property of the request and its corresponding response.
   ///
   /// Stability: development
   static const jsonrpcProtocolVersion = Jsonrpc<String>._(
     'jsonrpc.protocol.version',
   );
 
-  /// A string representation of the `id` property of the request and its
-  /// corresponding response.
+  /// A string representation of the `id` property of the request and its corresponding response.
   ///
-  /// Under the [JSON-RPC specification](https://www.jsonrpc.org/specification)
-  /// , the `id` property may be a string, number, null, or omitted entirely.
-  /// When omitted, the request is treated as a notification. Using `null` is
-  /// not equivalent to omitting the `id`, but it is discouraged.
-  /// Instrumentations SHOULD NOT capture this attribute when the `id` is
-  /// `null` or omitted.
+  /// Under the [JSON-RPC specification](https://www.jsonrpc.org/specification), the `id` property may be a string, number, null, or omitted entirely. When omitted, the request is treated as a notification. Using `null` is not equivalent to omitting the `id`, but it is discouraged.
+  /// Instrumentations SHOULD NOT capture this attribute when the `id` is `null` or omitted.
   ///
   /// Stability: development
   static const jsonrpcRequestId = Jsonrpc<String>._('jsonrpc.request.id');

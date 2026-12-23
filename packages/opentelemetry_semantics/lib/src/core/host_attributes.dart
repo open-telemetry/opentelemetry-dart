@@ -33,8 +33,7 @@ extension type const Host<T extends Object>._(String name)
   /// Stability: development
   static const hostCpuFamily = Host<String>._('host.cpu.family');
 
-  /// Model identifier. It provides more granular information about the CPU,
-  /// distinguishing it from other CPUs within the same family.
+  /// Model identifier. It provides more granular information about the CPU, distinguishing it from other CPUs within the same family.
   ///
   /// Stability: development
   static const hostCpuModelId = Host<String>._('host.cpu.model.id');
@@ -51,18 +50,14 @@ extension type const Host<T extends Object>._(String name)
 
   /// Processor manufacturer identifier. A maximum 12-character string.
   ///
-  /// [CPUID](https://wiki.osdev.org/CPUID) command returns the vendor ID
-  /// string in EBX, EDX and ECX registers. Writing these to memory in this
-  /// order results in a 12-character string.
+  /// [CPUID](https://wiki.osdev.org/CPUID) command returns the vendor ID string in EBX, EDX and ECX registers. Writing these to memory in this order results in a 12-character string.
   ///
   /// Stability: development
   static const hostCpuVendorId = Host<String>._('host.cpu.vendor.id');
 
-  /// Unique host ID, determined by the first matching source in the priority
-  /// order.
+  /// Unique host ID, determined by the first matching source in the priority order.
   ///
-  /// SHOULD be determined using the first available source from the following
-  /// priority tiers:
+  /// SHOULD be determined using the first available source from the following priority tiers:
   ///
   /// 1. Known cloud vendors - cloud instance ID
   /// 2. Known VM vendors - provider VM ID
@@ -72,17 +67,12 @@ extension type const Host<T extends Object>._(String name)
   /// The value SHOULD conform to the following properties:
   ///
   /// - **Unique** within a given context;
-  /// - **
-  ///   [Repeatable](https://opentelemetry.io/docs/specs/otel/entities/data-model/#repeatable-identity)
-  ///   ** - multiple observers on the same host come up with the same value;
+  /// - **[Repeatable](https://opentelemetry.io/docs/specs/otel/entities/data-model/#repeatable-identity)** - multiple observers on the same host come up with the same value;
   /// - **Persistent** - survives host restarts and software updates.
   ///
-  /// **Collecting `host.id` From Known Environments:** When `host.id` is
-  /// derived from a
-  /// cloud vendor instance ID, the resource SHOULD also carry the
-  /// corresponding
-  /// `cloud.provider` and `cloud.platform` attributes so that the source of
-  /// the `host.id`
+  /// **Collecting `host.id` From Known Environments:** When `host.id` is derived from a
+  /// cloud vendor instance ID, the resource SHOULD also carry the corresponding
+  /// `cloud.provider` and `cloud.platform` attributes so that the source of the `host.id`
   /// value can be unambiguously determined.
   ///
   /// The following cloud environments are currently recognized:
@@ -95,62 +85,41 @@ extension type const Host<T extends Object>._(String name)
   /// | GCP Compute Engine | GCE instance ID | `gcp` | `gcp_compute_engine` |
   /// | GCP GKE (node) | GCE instance ID | `gcp` | `gcp_kubernetes_engine` |
   ///
-  /// The listed `cloud.provider`/`cloud.platform` values are for example only.
-  /// Refer to the
+  /// The listed `cloud.provider`/`cloud.platform` values are for example only. Refer to the
+  /// [`cloud`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/registry/attributes/cloud.md) attribute definitions for the relevant set of values.
   ///
-  /// [`cloud`](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/registry/attributes/cloud.md)
-  ///  attribute definitions for the relevant set of values.
-  ///
-  /// **Non-privileged Machine ID Lookup:** When collecting `host.id` for
-  /// non-containerized
-  /// systems, non-privileged lookups of the machine ID are preferred. SDK
-  /// detector
-  /// implementations MUST use the sources listed below to obtain the machine
-  /// ID.
+  /// **Non-privileged Machine ID Lookup:** When collecting `host.id` for non-containerized
+  /// systems, non-privileged lookups of the machine ID are preferred. SDK detector
+  /// implementations MUST use the sources listed below to obtain the machine ID.
   ///
   /// | OS | Primary | Fallback |
   /// | --- | --- | --- |
-  /// | Linux | contents of `/etc/machine-id` | contents of
-  /// `/var/lib/dbus/machine-id` |
-  /// | BSD | contents of `/etc/hostid` | output of
-  /// `/bin/kenv -q smbios.system.uuid` |
-  /// | macOS | `IOPlatformUUID` line from the output of
-  /// `/usr/sbin/ioreg -rd1 -c "IOPlatformExpertDevice"` | - |
-  /// | Windows | `MachineGuid` from registry
-  /// `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography` | - |
+  /// | Linux | contents of `/etc/machine-id` | contents of `/var/lib/dbus/machine-id` |
+  /// | BSD | contents of `/etc/hostid` | output of `/bin/kenv -q smbios.system.uuid` |
+  /// | macOS | `IOPlatformUUID` line from the output of `/usr/sbin/ioreg -rd1 -c "IOPlatformExpertDevice"` | - |
+  /// | Windows | `MachineGuid` from registry `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Cryptography` | - |
   ///
-  /// **Privileged Machine ID Lookup:** The `host.id` can be looked up using
-  /// privileged
-  /// sources. For example, Linux systems can use the output of
-  /// `dmidecode -t system`,
+  /// **Privileged Machine ID Lookup:** The `host.id` can be looked up using privileged
+  /// sources. For example, Linux systems can use the output of `dmidecode -t system`,
   /// `dmidecode -t baseboard`,
-  /// `dmidecode -t chassis`, or read the corresponding data from the
-  /// filesystem
+  /// `dmidecode -t chassis`, or read the corresponding data from the filesystem
   /// (e.g. `cat /sys/devices/virtual/dmi/id/product_id`,
-  /// `cat /sys/devices/virtual/dmi/id/product_uuid`, etc), however, SDK
-  /// resource
-  /// detector implementations MUST NOT collect `host.id` from privileged
-  /// sources. If
-  /// privileged lookup of `host.id` is required, the value SHOULD be injected
-  /// via the
+  /// `cat /sys/devices/virtual/dmi/id/product_uuid`, etc), however, SDK resource
+  /// detector implementations MUST NOT collect `host.id` from privileged sources. If
+  /// privileged lookup of `host.id` is required, the value SHOULD be injected via the
   /// `OTEL_RESOURCE_ATTRIBUTES` environment variable.
   ///
-  /// **Collecting `host.id` From User Configuration:** If none of the above
-  /// sources yields
-  /// a non-empty value, the implementation MAY be unable to determine
-  /// `host.id`
+  /// **Collecting `host.id` From User Configuration:** If none of the above sources yields
+  /// a non-empty value, the implementation MAY be unable to determine `host.id`
   /// automatically and SHOULD omit the attribute.
-  /// In that case, the `host.id` can only be provided through user
-  /// configuration
-  /// or other available manual options. Users SHOULD ensure that the `host.id`
-  ///  value
+  /// In that case, the `host.id` can only be provided through user configuration
+  /// or other available manual options. Users SHOULD ensure that the `host.id` value
   /// conforms to the properties stated above.
   ///
   /// Stability: development
   static const hostId = Host<String>._('host.id');
 
-  /// VM image ID or host OS image ID. For Cloud, this value is from the
-  /// provider.
+  /// VM image ID or host OS image ID. For Cloud, this value is from the provider.
   ///
   /// Stability: development
   static const hostImageId = Host<String>._('host.image.id');
@@ -160,35 +129,26 @@ extension type const Host<T extends Object>._(String name)
   /// Stability: development
   static const hostImageName = Host<String>._('host.image.name');
 
-  /// The version string of the VM image or host OS as defined in
-  /// [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#version-attributes)
-  /// .
+  /// The version string of the VM image or host OS as defined in [Version Attributes](https://github.com/open-telemetry/semantic-conventions/blob/v1.46.0/docs/resource/README.md#version-attributes).
   ///
   /// Stability: development
   static const hostImageVersion = Host<String>._('host.image.version');
 
   /// Available IP addresses of the host, excluding loopback interfaces.
   ///
-  /// IPv4 Addresses MUST be specified in dotted-quad notation. IPv6 addresses
-  /// MUST be specified in the
-  /// [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952.html) format.
+  /// IPv4 Addresses MUST be specified in dotted-quad notation. IPv6 addresses MUST be specified in the [RFC 5952](https://www.rfc-editor.org/rfc/rfc5952.html) format.
   ///
   /// Stability: development
   static const hostIp = Host<List<String>>._('host.ip');
 
   /// Available MAC addresses of the host, excluding loopback interfaces.
   ///
-  /// MAC Addresses MUST be represented in
-  /// [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf)
-  /// : as hyphen-separated octets in uppercase hexadecimal form from most to
-  /// least significant.
+  /// MAC Addresses MUST be represented in [IEEE RA hexadecimal form](https://standards.ieee.org/wp-content/uploads/import/documents/tutorials/eui.pdf): as hyphen-separated octets in uppercase hexadecimal form from most to least significant.
   ///
   /// Stability: development
   static const hostMac = Host<List<String>>._('host.mac');
 
-  /// Name of the host. On UNIX systems, it may contain what the hostname
-  /// command returns, or the fully qualified hostname, or another name
-  /// specified by the user.
+  /// Name of the host. On UNIX systems, it may contain what the hostname command returns, or the fully qualified hostname, or another name specified by the user.
   ///
   /// Stability: development
   static const hostName = Host<String>._('host.name');
@@ -201,10 +161,7 @@ extension type const Host<T extends Object>._(String name)
 
 /// A value of [Host.hostArch].
 ///
-/// The semantic conventions define the values in [HostArchValues]. Other
-/// values, such as `HostArch('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [HostArchValues]. Other values, such as `HostArch('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const HostArch(String value) implements String {}
 
 /// The values of [Host.hostArch] defined by the semantic conventions.

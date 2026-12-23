@@ -37,15 +37,10 @@ extension type const Signalr<T extends Object>._(String name)
 
 /// A value of [Signalr.signalrConnectionStatus].
 ///
-/// The semantic conventions define the values in
-/// [SignalrConnectionStatusValues]. Other values, such as
-/// `SignalrConnectionStatus('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [SignalrConnectionStatusValues]. Other values, such as `SignalrConnectionStatus('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SignalrConnectionStatus(String value) implements String {}
 
-/// The values of [Signalr.signalrConnectionStatus] defined by the semantic
-/// conventions.
+/// The values of [Signalr.signalrConnectionStatus] defined by the semantic conventions.
 abstract final class SignalrConnectionStatusValues {
   /// The connection was closed normally.
   static const normalClosure = SignalrConnectionStatus('normal_closure');
@@ -67,14 +62,10 @@ abstract final class SignalrConnectionStatusValues {
 
 /// A value of [Signalr.signalrTransport].
 ///
-/// The semantic conventions define the values in [SignalrTransportValues].
-/// Other values, such as `SignalrTransport('custom')`, are allowed unless the
-/// attribute's documentation sets rules for them (for example, a fallback
-/// value to use instead).
+/// The semantic conventions define the values in [SignalrTransportValues]. Other values, such as `SignalrTransport('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const SignalrTransport(String value) implements String {}
 
-/// The values of [Signalr.signalrTransport] defined by the semantic
-/// conventions.
+/// The values of [Signalr.signalrTransport] defined by the semantic conventions.
 abstract final class SignalrTransportValues {
   /// ServerSentEvents protocol
   static const serverSentEvents = SignalrTransport('server_sent_events');

@@ -16,17 +16,10 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Oci<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The digest of the OCI image manifest. For container images specifically
-  /// is the digest by which the container image is known.
+  /// The digest of the OCI image manifest. For container images specifically is the digest by which the container image is known.
   ///
-  /// Follows
-  /// [OCI Image Manifest Specification](https://github.com/opencontainers/image-spec/blob/main/manifest.md)
-  /// , and specifically the
-  /// [Digest property](https://github.com/opencontainers/image-spec/blob/main/descriptor.md#digests)
-  /// .
-  /// An example can be found in
-  /// [Example Image Manifest](https://github.com/opencontainers/image-spec/blob/main/manifest.md#example-image-manifest)
-  /// .
+  /// Follows [OCI Image Manifest Specification](https://github.com/opencontainers/image-spec/blob/main/manifest.md), and specifically the [Digest property](https://github.com/opencontainers/image-spec/blob/main/descriptor.md#digests).
+  /// An example can be found in [Example Image Manifest](https://github.com/opencontainers/image-spec/blob/main/manifest.md#example-image-manifest).
   ///
   /// Stability: development
   static const ociManifestDigest = Oci<String>._('oci.manifest.digest');

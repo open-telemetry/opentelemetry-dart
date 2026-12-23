@@ -16,13 +16,9 @@ import '../attribute_key.dart';
 /// Schema URL: `https://opentelemetry.io/schemas/semconv-dev/1.46.0-dev`
 extension type const Cpu<T extends Object>._(String name)
     implements AttributeKey<T> {
-  /// The identifier of a logical execution target (CPU) as seen by the
-  /// operating system, in the range `[0..n-1]`.
+  /// The identifier of a logical execution target (CPU) as seen by the operating system, in the range `[0..n-1]`.
   ///
-  /// On systems with simultaneous multithreading (SMT) enabled — such as
-  /// Intel Hyper-Threading or AMD SMT — this value will usually differ from
-  /// the physical core number, because each core presents multiple logical
-  /// CPUs for the system to use.
+  /// On systems with simultaneous multithreading (SMT) enabled — such as Intel Hyper-Threading or AMD SMT — this value will usually differ from the physical core number, because each core presents multiple logical CPUs for the system to use.
   ///
   /// Stability: release_candidate
   static const cpuLogicalNumber = Cpu<int>._('cpu.logical_number');
@@ -37,10 +33,7 @@ extension type const Cpu<T extends Object>._(String name)
 
 /// A value of [Cpu.cpuMode].
 ///
-/// The semantic conventions define the values in [CpuModeValues]. Other
-/// values, such as `CpuMode('custom')`, are allowed unless the attribute's
-/// documentation sets rules for them (for example, a fallback value to use
-/// instead).
+/// The semantic conventions define the values in [CpuModeValues]. Other values, such as `CpuMode('custom')`, are allowed unless the attribute's documentation sets rules for them (for example, a fallback value to use instead).
 extension type const CpuMode(String value) implements String {}
 
 /// The values of [Cpu.cpuMode] defined by the semantic conventions.
