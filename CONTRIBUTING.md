@@ -38,4 +38,4 @@ In a shell script, use `#` instead of `//`, after the shebang line.
 
 ## CLA verification (temporary, do not merge)
 
-- @kevmoo (Google LLC Corporate CLA verification for MindfulSoftwareLLC/dartastic_opentelemetry#331)
+- @kevmoo (Google LLC Corporate CLA verification for MindfulSoftwareLLC/dartastic_opentelemetry#331 — noreply email check)
