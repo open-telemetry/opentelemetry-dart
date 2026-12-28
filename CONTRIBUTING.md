@@ -35,3 +35,7 @@ In a shell script, use `#` instead of `//`, after the shebang line.
 2. Add `resolution: workspace` to the `pubspec.yaml` file of the package.
 3. Add the directory to the `workspace` list in the root `pubspec.yaml` file.
 4. Run `dart pub get` in the root directory.
+
+## CLA verification (temporary, do not merge)
+
+- @kevmoo (Google LLC Corporate CLA verification for MindfulSoftwareLLC/dartastic_opentelemetry#331)
